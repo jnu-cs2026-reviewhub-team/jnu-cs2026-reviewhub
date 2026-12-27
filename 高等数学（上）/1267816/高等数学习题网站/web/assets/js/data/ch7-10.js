@@ -82,7 +82,7 @@ $$-(3\mathrm{D}+7)x+6y=2\sin t-2\cos t,$$
 即
 $$y=\frac16[2\sin t-2\cos t+(3\mathrm{D}+7)x]$$
 $$=-\frac43C_1\mathrm{e}^{-5t}+C_2\mathrm{e}^{-\frac13t}+\frac{61\sin t-33\cos t}{130}.$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：(1) 将 $$\begin{cases}\dfrac{\mathrm{d}y}{\mathrm{d}x}=z,&①\\ \dfrac{\mathrm{d}z}{\mathrm{d}x}=y.&②\end{cases}$$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -187,7 +187,7 @@ $$x=\frac{12}{17}\mathrm{e}^{-\frac75t}+\frac5{17}\mathrm{e}^{2t}+\frac37t-\frac
 由①$-$②得
 $$y=\frac32x+\frac12(\mathrm{e}^{-t}-\mathrm{e}^{2t}-t-1)$$
 $$=\frac{18}{17}\mathrm{e}^{-\frac75t}-\frac1{17}\mathrm{e}^{2t}+\frac12\mathrm{e}^{-t}+\frac17t-\frac{26}{49}.$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：(1) 记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，原方程组即为。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},

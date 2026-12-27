@@ -10,8 +10,8 @@ export default {
       type: 'choice',
       score: 3,
       q: String.raw`下列函数组在其定义区间内线性相关的是（　）。`,
-      opts: [String.raw`$x,\ x^2$`, String.raw`$x,\ 2x$`, String.raw`$\mathrm{e}^{-x},\ \mathrm{e}^{x}$`, String.raw`$\cos 2x,\ \sin 2x$`],
-      ans: 'B',
+      opts: [String.raw`$x,\ 2x$`, String.raw`$\mathrm{e}^{-x},\ \mathrm{e}^{x}$`, String.raw`$\cos 2x,\ \sin 2x$`, String.raw`$x,\ x^2$`],
+      ans: 'A',
       exp: String.raw`计算朗斯基行列式 $W$，恒不为零则线性无关；恒为零时需进一步讨论。`,
       rubric: []
     },
@@ -34,7 +34,7 @@ $$y^{*''}-3y^{*'}+2y^*=\frac{25}{12}\mathrm{e}^{5x}-\frac{15}{12}\mathrm{e}^{5x}
 故 $y^*$ 是原方程的一个特解，所以
 $$y=C_1y_1+C_2y_2+y^*=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\frac1{12}\mathrm{e}^{5x}$$
 是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。`,
+      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=\mathrm{e}^x,y_2=\mathrm{e}^{2x},y^*=\dfrac1{12}\mathrm{e}^{5x}$，则。`,
       rubric: []
     },
     {
@@ -59,7 +59,7 @@ $$y^{*''}+9y^*=\frac1{32}(-4x\cos x-9\sin x)+\frac9{32}(4x\cos x+\sin x)=x\cos x
 故 $y^*$ 是原方程的一个特解. 所以
 $$y=C_1y_1+C_2y_2+y^*=C_1\cos 3x+C_2\sin 3x+\frac1{32}(4x\cos x+\sin x)$$
 是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。`,
+      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=\cos 3x,y_2=\sin 3x,y^*=\dfrac1{32}(4x\cos x+\sin x)$。`,
       rubric: []
     },
     {
@@ -79,7 +79,7 @@ $$x^2y_2''-3xy_2'+4y_2=x^2(2\ln x+3)-3x(2x\ln x+x)+4x^2\ln x=0,$$
 故 $y_1$ 与 $y_2$ 是方程的解，易见 $y_1$ 与 $y_2$ 线性无关，所以
 $$y=C_1y_1+C_2y_2=C_1x^2+C_2x^2\ln x$$
 是方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。`,
+      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=x^2,y_2=x^2\ln x$，则 $$y_1'=2x,\quad y_1''=2;\quad y_2'=2x\ln x+x,\quad y_2''=2\ln x+3.$$。`,
       rubric: []
     },
     {
@@ -101,7 +101,7 @@ $$=x^2\ln x,$$
 故 $y^*$ 是原方程的一个特解. 所以
 $$y=C_1y_1+C_2y_2+y^*=C_1x^5+C_2\frac1x-\frac19x^2\ln x$$
 是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。`,
+      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=x^5,y_2=\dfrac1x,y^*=-\dfrac19x^2\ln x$，则。`,
       rubric: []
     },
     {
@@ -126,7 +126,7 @@ $$xy^{*''}+2y^{*'}-xy^*=x\cdot\frac{\mathrm{e}^x}{2}+\mathrm{e}^x-x\cdot\frac{\m
 故 $y^*$ 是原方程的一个特解. 所以
 $$y=C_1y_1+C_2y_2+y^*=\frac{C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}}x+\frac{\mathrm{e}^x}2$$
 是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。`,
+      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=\dfrac{\mathrm{e}^x}{x},y_2=\dfrac{\mathrm{e}^{-x}}{x},y^*=\dfrac{\mathrm{e}^x}{2}$，则。`,
       rubric: []
     },
     {
@@ -156,7 +156,7 @@ $$=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}+C_3\cos x+C_4\sin x+x^2$$
 \*5. 已知 $y_1(x)=\mathrm{e}^x$ 是齐次线性方程
 $$(2x-1)y''-(2x+1)y'+2y=0$$
 的一个解，求此方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。`,
+      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：令 $y_1=\mathrm{e}^x,y_2=\mathrm{e}^{-x},y_3=\cos x,y_4=\sin x$，易见。`,
       rubric: []
     }
   ]

@@ -3,7 +3,7 @@
   --line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.28);--txt:#f2f5fc;--txt-2:#cbd5e8;--dim:#9aa9c1;
   --cyan:#3ee9ff;--violet:#a08cff;--green:#3fe0a0;--red:#ff6b85;--amber:#ffc46b;--pink:#ff8fc7;
   --shadow:0 24px 60px -30px rgba(0,0,0,.9);--r-lg:20px;--r:14px;--r-sm:10px;
-  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --serif:Georgia,"Times New Roman","PingFang SC","Microsoft YaHei","Noto Sans SC",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 }
 html{color-scheme:dark}
@@ -313,3 +313,6 @@ input,textarea,select,.study-content,.study-group p,.study-group li,.study-group
   .study-toc:hover .toc-panel{transform:translate(0,-50%);opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.22,.7,.25,1),opacity .22s ease,visibility 0s}
   .study-toc:hover .toc-tab{opacity:0;pointer-events:none}
 }
+
+.report-link{display:inline-flex;align-items:center;min-height:30px;padding:0 4px;font:inherit;font-size:12px;color:var(--dim);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap}
+.report-link:hover{color:var(--cyan)}

@@ -3,12 +3,13 @@ import { state } from '../core/state.js';
 import { store } from '../core/store.js';
 import { SETS, QMAP, QUESTIONS } from '../data/index.js';
 import { TYPES, TYPE_ORDER } from '../config.js';
-import { esc, timeAgo } from '../core/utils.js';
+import { esc, timeAgo , reportUrl } from '../core/utils.js';
 import { stats, setStats, typeStats } from '../domain/progress.js';
 import { savedForSet, stopTimer } from '../domain/session.js';
 import { syncSignature } from '../domain/sync.js';
 import { markNav } from './nav.js';
 import { app } from '../core/dom.js';
+import QUICKREF from '../data/c-quickref.js';
 
 function viewHome(){
   stopTimer();
@@ -58,7 +59,16 @@ function viewHome(){
       <h4>${TYPES[t].name}</h4>
       <div class="n">${ts.total} 题，已练 ${ts.done}</div>
     </article>`;
-  }).join('');
+  }).join('') + (()=>{
+    const n = (QUICKREF.chapters||[]).reduce((a,c)=>a+(c.blocks||[]).reduce((b,x)=>b+(x.items||[]).length,0),0);
+    return `
+    <button type="button" class="type-card" data-act="view:quickref">
+      <span class="acc">考前过一遍</span>
+      <div class="ic" style="background:rgba(62,233,255,.12);color:var(--cyan)">查</div>
+      <h4>考前速查</h4>
+      <div class="n">${(QUICKREF.chapters||[]).length} 章 · ${n} 条语法与易错点</div>
+    </button>`;
+  })();
 
   app.innerHTML = `
   <div class="view">
@@ -151,6 +161,7 @@ function viewHome(){
 
       <footer>
         <p>快捷键：<span class="kbd">Ctrl/Cmd+K</span> 搜索，<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
+        <p><a class="report-link" href="${esc(reportUrl('C语言期末刷题站', null))}" target="_blank" rel="noopener">题目报错 / 内容反馈</a></p>
         <p class="credit">当前网站主要创作者为 woteteow，配合室友与 AI 共建所成</p>
       </footer>
     </div>

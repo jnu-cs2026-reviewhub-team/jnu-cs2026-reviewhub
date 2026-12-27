@@ -10,9 +10,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`弹簧在拉伸过程中需要的力 $F=ks$（$k$ 为比例常数），将弹簧由原长拉伸 $6\ \mathrm{cm}$ 所作的功为______$\ \mathrm{J}$。`,
-      opts: [String.raw`$(2,4)$`, String.raw`$2\pi^2$`, String.raw`$0.18k$`, String.raw`$\dfrac{v_0}{g}$`],
-      ans: 'C',
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      opts: [String.raw`$(2,4)$`, String.raw`$\dfrac{v_0}{g}$`, String.raw`$2\pi^2$`, String.raw`$0.18k$`],
+      ans: 'D',
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题选 D．$0.18k$。`,
       rubric: []
     },
     {
@@ -28,7 +28,7 @@ $$W=\frac{mgRh}{R+h},$$
 ______`,
       ans: String.raw`质量为 $m$ 的物体与地球中心相距 $x$ 时，引力为 $F=G\dfrac{mM}{x^2}$，根据条件 $mg=G\dfrac{mM}{R^2}$，因此有 $G=\dfrac{R^2g}{M}$，从而作的功为
 $$W=\int_R^{R+h}\frac{mgR^2}{x^2}\mathrm{d}x=mgR^2\left(\frac1R-\frac1{R+h}\right)=\frac{mgRh}{R+h}.$$`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：质量为 $m$ 的物体与地球中心相距 $x$ 时，引力为 $F=G\dfrac{mM}{x^2}$，根据条件 $mg=G\dfrac{mM}{R^2}$，因此有。`,
       rubric: []
     },
     {
@@ -41,7 +41,7 @@ $$W=\int_R^{R+h}\frac{mgR^2}{x^2}\mathrm{d}x=mgR^2\left(\frac1R-\frac1{R+h}\righ
       q: String.raw`一颗人造地球卫星的质量为 $173\ \mathrm{kg}$，在高于地面 $630\ \mathrm{km}$ 处进入轨道. 问把这颗卫星从地面送到 $630\ \mathrm{km}$ 的高空处，克服地球引力要作多少功？已知 $g=9.8\ \mathrm{m/s^2}$，地球半径 $R=6\,370\ \mathrm{km}$.
 ______`,
       ans: String.raw`作的功为 $W=\dfrac{mgRh}{R+h}=971973\approx9.72\times10^5\ (\mathrm{kJ})$.`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：作的功为 $W=\dfrac{mgRh}{R+h}=971973\approx9.72\times10^5\ (\mathrm{kJ})$.。`,
       rubric: []
     }
   ]

@@ -31,20 +31,23 @@ for (const dir of [...mathSites, cSite]) {
     questions = (await import(pathToFileURL(path.join(dataDir, 'index.js')).href)).QUESTIONS;
   } else {
     const sets = (await import(pathToFileURL(path.join(dataDir, 'sets.js')).href)).default;
-    questions = sets.flatMap(s => s.questions);
+    const examSets = (await import(pathToFileURL(path.join(dataDir, 'obj/sets.js')).href)).default;
+    questions = sets.flatMap(s => s.questions).concat(examSets.flatMap(s => s.questions));
   }
   const ansOf = q => {
     if (q.ans != null) return Array.isArray(q.ans) ? q.ans.join(' ') : String(q.ans);
     if (Array.isArray(q.blanks)) return q.blanks.map(b => (b && b.a ? b.a.join(' ') : '')).join(' ');
     return '';
   };
+  /* 只保留检索所需前缀，避免把整段长解答塞进索引拖慢首次搜索加载 */
+  const clip = (text, max) => text.length > max ? text.slice(0, max) : text;
   const index = questions.map(q => ({
     id: q.id,
-    t: plain(q.q),
+    t: clip(plain(q.q), 280),
     p: (q.point || []).join(' '),
     y: q.type,
-    e: plain(q.exp || ''),
-    ...(dir === cSite ? {} : { o: plain((q.opts || []).join(' ')), a: plain(ansOf(q)) })
+    e: clip(plain(q.exp || ''), 180),
+    ...(dir === cSite ? {} : { o: clip(plain((q.opts || []).join(' ')), 220), a: clip(plain(ansOf(q)), 140) })
   }));
   const out = '/* 由 scripts/build-search-index.mjs 生成，请勿手改；题库变更后重新生成。 */\n'
     + 'export default ' + JSON.stringify(index) + ';\n';

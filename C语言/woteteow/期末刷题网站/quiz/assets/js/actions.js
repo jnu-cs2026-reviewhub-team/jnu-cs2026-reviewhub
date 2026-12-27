@@ -17,6 +17,7 @@ import { viewHome } from './ui/home.js';
 import { viewList } from './ui/list.js';
 import { showExport, showImport, doImport, copyCode, downloadCode } from './ui/modal.js';
 import { openSearch, setFilter } from './ui/search.js';
+import { viewQuickRef } from './ui/quickref.js';
 
 export function bindEvents(){
 document.addEventListener('click', function(e){
@@ -103,6 +104,7 @@ document.addEventListener('click', function(e){
     toast(EXAM.minutes + ' 分钟内完成 ' + examTotal + ' 道题');
     return;
   }
+  if(act === 'view:quickref'){ if(state.session) persistSession(); stopTimer(); viewQuickRef(); return; }
   if(act === 'view:wrong'){ if(state.session) persistSession(); viewList('wrong'); window.scrollTo({top:0,behavior:'smooth'}); return; }
   if(act === 'view:fav'){ if(state.session) persistSession(); viewList('fav'); window.scrollTo({top:0,behavior:'smooth'}); return; }
   if(act === 'exit'){

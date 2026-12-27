@@ -15,7 +15,7 @@ $$\boldsymbol{a}^{\mathrm{T}}\boldsymbol{b}=\lambda\boldsymbol{a}^{\mathrm{T}}\b
 $$\lambda=\frac{\boldsymbol{a}^{\mathrm{T}}\boldsymbol{b}}{\boldsymbol{a}^{\mathrm{T}}\boldsymbol{a}}=\frac{-10}{5}=-2;$$
 进而
 $$\boldsymbol{c}=\boldsymbol{b}-\lambda\boldsymbol{a}=\begin{pmatrix}-4\\2\\3\end{pmatrix}+2\begin{pmatrix}1\\0\\-2\end{pmatrix}=\begin{pmatrix}-2\\2\\-1\end{pmatrix}.$$`,
-      exp: String.raw`由正交条件 $(c,a)=0$ 求参数，再用 $b=a+c$ 解出 $c$。`,
+      exp: String.raw`$\boldsymbol{c}\perp\boldsymbol{a}$ 即 $\boldsymbol{a}^{\mathrm{T}}\boldsymbol{c}=0$；用 $\boldsymbol{a}^{\mathrm{T}}$ 左乘 $\boldsymbol{b}=\lambda\boldsymbol{a}+\boldsymbol{c}$ 得 $\lambda=\dfrac{\boldsymbol{a}^{\mathrm{T}}\boldsymbol{b}}{\boldsymbol{a}^{\mathrm{T}}\boldsymbol{a}}$，再算 $\boldsymbol{c}=\boldsymbol{b}-\lambda\boldsymbol{a}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -37,7 +37,7 @@ $$\boldsymbol{b}_3=\boldsymbol{a}_3-\frac{[\boldsymbol{b}_1,\boldsymbol{a}_3]}{[
 $$\boldsymbol{b}_2=\boldsymbol{a}_2-\frac{[\boldsymbol{b}_1,\boldsymbol{a}_2]}{[\boldsymbol{b}_1,\boldsymbol{b}_1]}\boldsymbol{b}_1=\begin{pmatrix}1\\-1\\0\\1\end{pmatrix}-\frac{2}{3}\begin{pmatrix}1\\0\\-1\\1\end{pmatrix}=\frac{1}{3}\begin{pmatrix}1\\-3\\2\\1\end{pmatrix},\ \text{单位化向量为}\ \frac{1}{\sqrt{15}}\begin{pmatrix}1\\-3\\2\\1\end{pmatrix},$$
 $$\boldsymbol{b}_3=\boldsymbol{a}_3-\frac{[\boldsymbol{b}_1,\boldsymbol{a}_3]}{[\boldsymbol{b}_1,\boldsymbol{b}_1]}\boldsymbol{b}_1-\frac{[\boldsymbol{b}_2,\boldsymbol{a}_3]}{[\boldsymbol{b}_2,\boldsymbol{b}_2]}\boldsymbol{b}_2=\begin{pmatrix}-1\\1\\1\\0\end{pmatrix}+\frac{2}{3}\begin{pmatrix}1\\0\\-1\\1\end{pmatrix}+\frac{2}{15}\begin{pmatrix}1\\-3\\2\\1\end{pmatrix}=\frac{1}{5}\begin{pmatrix}-1\\3\\3\\4\end{pmatrix},$$
 其单位化向量为 $\dfrac{1}{\sqrt{35}}(-1,3,3,4)^{\mathrm{T}}$.`,
-      exp: String.raw`依次用 $\beta_1=\alpha_1$、$\beta_k=\alpha_k-\sum\dfrac{(\alpha_k,\beta_i)}{(\beta_i,\beta_i)}\beta_i$，再各除以模长。`,
+      exp: String.raw`施密特正交化：b1=a1，bk=ak-Σ([aj,ak]/[aj,aj])bj，再把各向量除以自身模长单位化；对每组分别做。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -52,7 +52,7 @@ $$\boldsymbol{b}_3=\boldsymbol{a}_3-\frac{[\boldsymbol{b}_1,\boldsymbol{a}_3]}{[
 $$(1)\ \begin{pmatrix} 1 & -\dfrac{1}{2} & \dfrac{1}{3} \\ -\dfrac{1}{2} & 1 & \dfrac{1}{2} \\ \dfrac{1}{3} & \dfrac{1}{2} & -1 \end{pmatrix};\quad (2)\ \begin{pmatrix} \dfrac{1}{9} & -\dfrac{8}{9} & -\dfrac{4}{9} \\ -\dfrac{8}{9} & \dfrac{1}{9} & -\dfrac{4}{9} \\ -\dfrac{4}{9} & -\dfrac{4}{9} & \dfrac{7}{9} \end{pmatrix}.$$`,
       ans: String.raw`(1) 不是，因第 $1$ 个列向量不是单位向量.
 (2) 是，因为此矩阵的 $3$ 个列向量构成 $\mathbb{R}^3$ 的标准正交基，即它们两两正交，并且都是单位向量.`,
-      exp: String.raw`验证 $A^TA=E$ 或列向量组是标准正交基；证明对称正交矩阵利用 $H^T=H$、$H^TH=E$。`,
+      exp: String.raw`验证列向量是否两两正交且都为单位向量（即A^TA=E）；(1)列向量不是单位向量，(2)(3)按此判定。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -74,7 +74,7 @@ $=\boldsymbol{E}$（因 $\boldsymbol{B}^{\mathrm{T}}\boldsymbol{B}=\boldsymbol{E
 证二　因 $\boldsymbol{A},\boldsymbol{B}$ 为正交阵，故 $\boldsymbol{A},\boldsymbol{B}$ 均可逆，且 $\boldsymbol{A}^{-1}=\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{-1}=\boldsymbol{B}^{\mathrm{T}}$. 于是 $\boldsymbol{AB}$ 可逆，且有
 $$(\boldsymbol{AB})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1}=\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}=(\boldsymbol{AB})^{\mathrm{T}},$$
 从而 $\boldsymbol{AB}$ 是正交阵.`,
-      exp: String.raw`验证 $A^TA=E$ 或列向量组是标准正交基；证明对称正交矩阵利用 $H^T=H$、$H^TH=E$。`,
+      exp: String.raw`(1)证H^T=H且H^TH=E（用x^Tx=1）；(2)正交矩阵乘积仍正交：(AB)^T(AB)=B^TA^TAB=E。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -98,7 +98,7 @@ $$(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsy
 $$\boldsymbol{B}^{\mathrm{T}}\boldsymbol{B}=(\boldsymbol{AK})^{\mathrm{T}}(\boldsymbol{AK})=\boldsymbol{K}^{\mathrm{T}}(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})\boldsymbol{K}=\boldsymbol{K}^{\mathrm{T}}\boldsymbol{K}=\boldsymbol{E}_3,$$
 这表明 $\boldsymbol{B}$ 的列向量组，即 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 是两两正交单位向量组.
 注　上面所述矩阵 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 均不一定是方阵，因而不能当作正交阵.`,
-      exp: String.raw`验证 $A^TA=E$ 或列向量组是标准正交基；证明对称正交矩阵利用 $H^T=H$、$H^TH=E$。`,
+      exp: String.raw`利用ai两两正交且为单位向量，逐对计算b1,b2,b3的内积为0且各自模长为1，即证仍为两两正交的单位向量组。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -142,7 +142,7 @@ $$\boldsymbol{p}_1=(0,-1,1,0)^{\mathrm{T}},\quad \boldsymbol{p}_2=(-1,0,0,1)^{\m
 $$\boldsymbol{A}-\boldsymbol{E}=\begin{pmatrix}-1&0&0&1\\0&-1&1&0\\0&1&-1&0\\1&0&0&-1\end{pmatrix}\overset{r}{\sim}\begin{pmatrix}-1&0&0&1\\0&-1&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}$$
 得对应的线性无关特征向量为
 $$\boldsymbol{p}_3=(1,0,0,1)^{\mathrm{T}},\boldsymbol{p}_4=(0,1,1,0)^{\mathrm{T}}.$$`,
-      exp: String.raw`解特征方程 $|A-\lambda E|=0$ 得特征值，再对每个特征值解 $(A-\lambda E)x=0$ 得特征向量。`,
+      exp: String.raw`解特征方程|A-λE|=0得特征值；对每个λ解(A-λE)x=0，其基础解系就是对应的线性无关特征向量。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -159,7 +159,7 @@ $$\boldsymbol{p}_3=(1,0,0,1)^{\mathrm{T}},\boldsymbol{p}_4=(0,1,1,0)^{\mathrm{T}
 $$|\boldsymbol{A}-\lambda\boldsymbol{E}|=|(\boldsymbol{A}-\lambda\boldsymbol{E})^{\mathrm{T}}|=|\boldsymbol{A}^{\mathrm{T}}-\lambda\boldsymbol{E}|,$$
 从而它们的根也相同，即 $\boldsymbol{A}$ 与 $\boldsymbol{A}^{\mathrm{T}}$ 的特征值也相同.
 注　这里特征值相同的含义是：若 $\lambda_0$ 是 $\boldsymbol{A}$ 的 $k$ 重特征值，那么它恰好也是 $\boldsymbol{A}^{\mathrm{T}}$ 的 $k$ 重特征值.`,
-      exp: String.raw`用特征方程 $|A-\lambda E|=|(A-\lambda E)^T|$、特征值的多项式关系、矩阵秩与特征子空间维数讨论。`,
+      exp: String.raw`特征值由特征多项式|A-λE|的根决定；由|A^T-λE|=|(A-λE)^T|=|A-λE|知特征多项式相同，故特征值相同。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -181,7 +181,7 @@ $$\Leftrightarrow\text{方程}\ \begin{pmatrix}\boldsymbol{A}\\\boldsymbol{B}\en
 另一方面，由矩阵秩的性质 ⑤
 $$R\begin{pmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{pmatrix}=R(\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{\mathrm{T}})\le R(\boldsymbol{A}^{\mathrm{T}})+R(\boldsymbol{B}^{\mathrm{T}})=R(\boldsymbol{A})+R(\boldsymbol{B})<n.$$
 综上，$\boldsymbol{A}$ 与 $\boldsymbol{B}$ 有公共的特征向量.`,
-      exp: String.raw`用特征方程 $|A-\lambda E|=|(A-\lambda E)^T|$、特征值的多项式关系、矩阵秩与特征子空间维数讨论。`,
+      exp: String.raw`R(A)+R(B)<n推出R(A)<n且R(B)<n，故0是A、B公共特征值；再比较Ax=0与Bx=0的基础解系维数得公共特征向量。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -195,7 +195,7 @@ $$R\begin{pmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{pmatrix}=R(\boldsymbol{A}^{
       q: String.raw`设 $A^2-3A+2E=O$，证明 $A$ 的特征值只能取 $1$ 或 $2$.`,
       ans: String.raw`设 $\lambda$ 是 $\boldsymbol{A}$ 的特征值，则 $\lambda^2-3\lambda+2$ 是 $\boldsymbol{A}^2-3\boldsymbol{A}+2\boldsymbol{E}=\boldsymbol{O}$ 的特征值. 但是，零矩阵只有特征值 $0$，故 $\lambda^2-3\lambda+2=0\Rightarrow\lambda=1$ 或 $\lambda=2$.
 注　本题并不是说 $\boldsymbol{A}$ 必须有特征值 $1$ 和 $2$，例如当 $\boldsymbol{A}=\boldsymbol{E}$ 时，满足题设条件，但 $\boldsymbol{A}$ 只有特征值 $1$.`,
-      exp: String.raw`用特征方程 $|A-\lambda E|=|(A-\lambda E)^T|$、特征值的多项式关系、矩阵秩与特征子空间维数讨论。`,
+      exp: String.raw`设 $\lambda$ 是 $\boldsymbol{A}$ 的特征值，由 $\boldsymbol{A}^2-3\boldsymbol{A}+2\boldsymbol{E}=\boldsymbol{O}$ 得 $\lambda^2-3\lambda+2=0$，解出 $\lambda=1$ 或 $2$；注意题目只说明特征值只能取这两值，并不保证两者都出现。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -211,7 +211,7 @@ $$R\begin{pmatrix}\boldsymbol{A}\\\boldsymbol{B}\end{pmatrix}=R(\boldsymbol{A}^{
 因此只需证 $|\boldsymbol{A}+\boldsymbol{E}|=0$. 而
 $$|\boldsymbol{A}+\boldsymbol{E}|=|\boldsymbol{A}+\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}|=|(\boldsymbol{E}+\boldsymbol{A}^{\mathrm{T}})\boldsymbol{A}|=|\boldsymbol{A}+\boldsymbol{E}|\cdot|\boldsymbol{A}|=-|\boldsymbol{A}+\boldsymbol{E}|,$$
 $\Rightarrow2|\boldsymbol{A}+\boldsymbol{E}|=0\Rightarrow|\boldsymbol{A}+\boldsymbol{E}|=0$.`,
-      exp: String.raw`用特征方程 $|A-\lambda E|=|(A-\lambda E)^T|$、特征值的多项式关系、矩阵秩与特征子空间维数讨论。`,
+      exp: String.raw`λ=-1是特征值等价于|A+E|=0；由AA^T=E且|A|=-1，计算|A+E|=|A+E||A^T|=...=0。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -229,7 +229,7 @@ $$\boldsymbol{AB}\boldsymbol{\xi}=\lambda\boldsymbol{\xi}.$$
 用矩阵 $\boldsymbol{B}$ 左乘上式两边，得
 $$(\boldsymbol{BA})\boldsymbol{B}\boldsymbol{\xi}=\boldsymbol{B}(\boldsymbol{AB}\boldsymbol{\xi})=\lambda(\boldsymbol{B}\boldsymbol{\xi}),$$
 若 $\boldsymbol{B}\boldsymbol{\xi}\neq\boldsymbol{0}$，则由特征值定义知，$\lambda$ 为 $\boldsymbol{BA}$ 的特征值. 下面证明 $\boldsymbol{B}\boldsymbol{\xi}\neq\boldsymbol{0}$. 事实上，由 $\lambda\neq0,\boldsymbol{\xi}\neq\boldsymbol{0}$，有 $\lambda\boldsymbol{\xi}\neq\boldsymbol{0}$，再由 (5.2) 式得 $\boldsymbol{AB}\boldsymbol{\xi}\neq\boldsymbol{0}$，因此 $\boldsymbol{B}\boldsymbol{\xi}\neq\boldsymbol{0}$.`,
-      exp: String.raw`用特征方程 $|A-\lambda E|=|(A-\lambda E)^T|$、特征值的多项式关系、矩阵秩与特征子空间维数讨论。`,
+      exp: String.raw`设ABξ=λξ（λ≠0），令η=Bξ，则BAη=B(λξ)=λη≠0，故η是BA的特征向量，λ也是BA的特征值。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -243,7 +243,7 @@ $$(\boldsymbol{BA})\boldsymbol{B}\boldsymbol{\xi}=\boldsymbol{B}(\boldsymbol{AB}
       q: String.raw`已知 $3$ 阶矩阵 $A$ 的特征值为 $1,2,3$，求 $|A^*-5A^2+7A|$.`,
       ans: String.raw`令 $\varphi(\lambda)=\lambda^3-5\lambda^2+7\lambda$. 因 $1,2,3$ 是 $\boldsymbol{A}$ 的特征值，故 $\varphi(1)=3,\varphi(2)=2,\varphi(3)=3$ 是 $\varphi(\boldsymbol{A})=\boldsymbol{A}^3-5\boldsymbol{A}^2+7\boldsymbol{A}$ 的特征值. 又 $\varphi(\boldsymbol{A})$ 为 3 阶方阵，这样 $\varphi(1),\varphi(2),\varphi(3)$ 便是 $\varphi(\boldsymbol{A})$ 的全部特征值. 由特征值性质得
 $$\det(\varphi(\boldsymbol{A}))=\varphi(1)\varphi(2)\varphi(3)=3\times2\times3=18.$$`,
-      exp: String.raw`由特征值写出 $A^*$ 与多项式 $f(A)$ 的特征值，行列式等于特征值之积。`,
+      exp: String.raw`由特征值性质φ(A)的特征值为φ(λi)；|φ(A)|=∏φ(λi)，这里φ(λ)=λ^3-5λ^2+7λ，代入1,2,3计算。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -259,7 +259,7 @@ $$\det(\varphi(\boldsymbol{A}))=\varphi(1)\varphi(2)\varphi(3)=3\times2\times3=1
 $$\boldsymbol{B}=\boldsymbol{A}^*+3\boldsymbol{A}+2\boldsymbol{E}=-6\boldsymbol{A}^{-1}+3\boldsymbol{A}+2\boldsymbol{E}.$$
 因为当 $\lambda\ (\neq0)$ 为 $\boldsymbol{A}$ 的特征值时，$-6\lambda^{-1}+3\lambda+2$ 是 $\boldsymbol{B}$ 的特征值. 分别取 $\lambda=1,2,-3$ 知 $-1,5,-5$ 是 $\boldsymbol{B}$ 的全部特征值，故 $|\boldsymbol{B}|=(-1)\times5\times(-5)=25$.
 注　习题 12 和习题 13 中都需给出 $\boldsymbol{A}$ 的所有特征值（如果有重根，还需给出各重根的情况）. 因此 $\boldsymbol{A}$ 为 3 阶方阵的条件是不可缺少的.`,
-      exp: String.raw`由特征值写出 $A^*$ 与多项式 $f(A)$ 的特征值，行列式等于特征值之积。`,
+      exp: String.raw`$|\boldsymbol{A}|=1\cdot2\cdot(-3)=-6$，故 $\boldsymbol{A}^*=-6\boldsymbol{A}^{-1}$；把 $\boldsymbol{A}^*+3\boldsymbol{A}+2\boldsymbol{E}$ 写成 $\boldsymbol{A}$ 的多项式，再用特征值代入求行列式。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -274,7 +274,7 @@ $$\boldsymbol{B}=\boldsymbol{A}^*+3\boldsymbol{A}+2\boldsymbol{E}=-6\boldsymbol{
       ans: String.raw`因 $\boldsymbol{A}$ 可逆，故
 $$\boldsymbol{BA}=(\boldsymbol{A}^{-1}\boldsymbol{A})\boldsymbol{BA}=\boldsymbol{A}^{-1}(\boldsymbol{AB})\boldsymbol{A},$$
 由定义，$\boldsymbol{AB}$ 与 $\boldsymbol{BA}$ 相似.`,
-      exp: String.raw`由 $A$ 可逆，$AB=A(BA)A^{-1}$ 即得 $AB\sim BA$。`,
+      exp: String.raw`因 $\boldsymbol{A}$ 可逆，$\boldsymbol{BA}=\boldsymbol{A}^{-1}(\boldsymbol{AB})\boldsymbol{A}$，按相似的定义即得 $\boldsymbol{AB}$ 与 $\boldsymbol{BA}$ 相似。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -296,7 +296,7 @@ $\Leftrightarrow$ 方程 $(\boldsymbol{A}-\boldsymbol{E})\boldsymbol{x}=\boldsym
 另一方面
 $$\boldsymbol{A}-\boldsymbol{E}=\begin{pmatrix}1&0&1\\3&0&x\\4&0&4\end{pmatrix}\overset{r}{\sim}\begin{pmatrix}1&0&1\\0&0&x-3\\0&0&0\end{pmatrix},$$
 于是 $R(\boldsymbol{A}-\boldsymbol{E})=1\Leftrightarrow x=3$.`,
-      exp: String.raw`可相似对角化需有 $n$ 个线性无关特征向量（重根的特征子空间维数等于重数）；由 $Ap=\lambda p$ 解参数。`,
+      exp: String.raw`特征值为1（二重）和6；二重特征值λ=1须对应2个线性无关特征向量，即R(A-E)=1，由此列方程求x。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -318,7 +318,7 @@ $$\begin{cases}\lambda+1=0,\\a-\lambda+2=0,\\b+\lambda+1=0\end{cases}\Rightarrow
 (2) $\boldsymbol{A}$ 不能相似于对角阵. 理由是：当 $a=-3,b=0$ 时，容易求得 $\boldsymbol{A}$ 的特征多项式 $f(\lambda)=|\boldsymbol{A}-\lambda\boldsymbol{E}|=-(\lambda+1)^3$，故 $\lambda=-1$ 是 $\boldsymbol{A}$ 的三重特征值. 但 $\boldsymbol{A}+\boldsymbol{E}\neq\boldsymbol{O}$，从而 $R(\boldsymbol{A}+\boldsymbol{E})\ge1$，故齐次方程
 $$(\boldsymbol{A}+\boldsymbol{E})\boldsymbol{x}=\boldsymbol{0}$$
 没有 3 个线性无关的解. 于是 $\boldsymbol{A}$ 也就没有 3 个线性无关的特征向量. 由定理 4 知 $\boldsymbol{A}$ 不能相似于对角阵.`,
-      exp: String.raw`可相似对角化需有 $n$ 个线性无关特征向量（重根的特征子空间维数等于重数）；由 $Ap=\lambda p$ 解参数。`,
+      exp: String.raw`设Ap=λp，由分量方程解出a,b,λ；再求其余特征值，看重特征值对应特征向量个数是否够，判断能否对角化。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -352,7 +352,7 @@ $$\boldsymbol{A}=\boldsymbol{P}\boldsymbol{\Lambda}\boldsymbol{P}^{-1}\Rightarro
 求出 $\boldsymbol{P}^{-1}=\dfrac{1}{5}\begin{pmatrix}0&-2&1\\5&0&-5\\0&1&2\end{pmatrix}$，代入得
 $$\begin{aligned}\boldsymbol{A}^{100}&=\frac{1}{5}\begin{pmatrix}1&2&2\\-2&0&1\\1&0&2\end{pmatrix}\begin{pmatrix}5^{100}&&\\&1&\\&&5^{100}\end{pmatrix}\begin{pmatrix}0&-2&1\\5&0&-5\\0&1&2\end{pmatrix}\\&=\frac{1}{5}\begin{pmatrix}5^{100}&1&2\cdot5^{100}\\-2\cdot5^{100}&0&5^{100}\\5^{100}&0&2\cdot5^{100}\end{pmatrix}\begin{pmatrix}0&-2&1\\5&0&-5\\0&1&2\end{pmatrix}\end{aligned}$$
 $$=\begin{pmatrix}1&0&5^{100}-1\\0&5^{100}&0\\0&0&5^{100}\end{pmatrix}.$$`,
-      exp: String.raw`求特征值与特征向量，写 $A=P\Lambda P^{-1}$ 后求 $A^n$；人口转移构造矩阵模型并用特征值分解。`,
+      exp: String.raw`求出互异特征值 $1,-3,5$ 及对应特征向量并排成 $\boldsymbol{P}$，则 $\boldsymbol{A}=\boldsymbol{P}\boldsymbol{\Lambda}\boldsymbol{P}^{-1}$，$\boldsymbol{A}^{100}=\boldsymbol{P}\boldsymbol{\Lambda}^{100}\boldsymbol{P}^{-1}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -379,7 +379,7 @@ $$\boldsymbol{A}=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}.$$
 $$\boldsymbol{A}=\boldsymbol{P}\begin{pmatrix}1&0\\0&r\end{pmatrix}\boldsymbol{P}^{-1}$$
 $$\Rightarrow\binom{x_n}{y_n}=\boldsymbol{A}^n\binom{x_0}{y_0}=\boldsymbol{P}\begin{pmatrix}1&0\\0&r^n\end{pmatrix}\boldsymbol{P}^{-1}\binom{x_0}{y_0}$$
 $$=\frac{1}{2(p+q)}\binom{2q+(p-q)r^n}{2p+(q-p)r^n},\quad r=1-p-q.$$`,
-      exp: String.raw`求特征值与特征向量，写 $A=P\Lambda P^{-1}$ 后求 $A^n$；人口转移构造矩阵模型并用特征值分解。`,
+      exp: String.raw`写转移矩阵 $\boldsymbol{A}=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$；对角化得特征值 $1$ 与 $1-p-q$，求 $\boldsymbol{A}^n$，代入初值 $x_0=y_0=\frac12$ 得 $x_n,y_n$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -424,7 +424,7 @@ $$\boldsymbol{b}_1=\boldsymbol{a}_1=\begin{pmatrix}0\\1\\1\end{pmatrix},\ \bolds
 令
 $$\boldsymbol{P}=(\boldsymbol{p}_1,\boldsymbol{p}_2,\boldsymbol{p}_3)=\begin{pmatrix}\dfrac13&0&\dfrac{4}{3\sqrt2}\\[4pt]\dfrac23&\dfrac{1}{\sqrt2}&-\dfrac{1}{3\sqrt2}\\[4pt]-\dfrac23&\dfrac{1}{\sqrt2}&\dfrac{1}{3\sqrt2}\end{pmatrix},$$
 则 $\boldsymbol{P}$ 是正交阵，且有 $\boldsymbol{P}^{-1}\boldsymbol{AP}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP}=\begin{pmatrix}10&&\\&1&\\&&1\end{pmatrix}$.`,
-      exp: String.raw`对称矩阵不同特征值的特征向量正交，重根用施密特正交化，再单位化组成正交矩阵 $P$，使 $P^{-1}AP=\Lambda$。`,
+      exp: String.raw`实对称矩阵：求互异特征值并逐个解特征向量；不同特征值的特征向量正交，重根内部作施密特正交化并全部单位化，Q放特征向量，Q^TAQ=Λ。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -455,7 +455,7 @@ $$\boldsymbol{A}+4\boldsymbol{E}=\begin{pmatrix}5&-2&-4\\-2&8&-2\\-4&-2&5\end{pm
 $$\boldsymbol{P}^{-1}\boldsymbol{AP}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP}=\boldsymbol{\Lambda}.$$
 注　(1) 在寻找 $x,y$ 的关系式时，题解中用了 $\boldsymbol{A}$ 的对角元之和 $=\boldsymbol{\Lambda}$ 的对角元之和以及 $|\boldsymbol{A}+4\boldsymbol{E}|=0$，也可利用特征值的另一性质：$|\boldsymbol{A}|=\boldsymbol{A}$ 的特征值之积 $=\boldsymbol{\Lambda}$ 的特征值之积 $=|\boldsymbol{\Lambda}|$，得 $3x+8=4y$. 但由 $|\boldsymbol{A}-5\boldsymbol{E}|=0$ 不能得到 $x,y$ 的关系式，因 $|\boldsymbol{A}-5\boldsymbol{E}|\equiv0$.
 (2) 因相似对角阵 $\boldsymbol{\Lambda}$ 是给定的，所以要注意 $\boldsymbol{P}$ 中列向量的排列与 $\boldsymbol{\Lambda}$ 中对角元对应.`,
-      exp: String.raw`对称矩阵不同特征值的特征向量正交，重根用施密特正交化，再单位化组成正交矩阵 $P$，使 $P^{-1}AP=\Lambda$。`,
+      exp: String.raw`相似矩阵迹与行列式相等且特征值相同；由tr(A)=tr(Λ)、|A|=|Λ|求x,y；再按实对称矩阵正交对角化步骤求P。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -474,7 +474,7 @@ $$\boldsymbol{P}^{-1}\boldsymbol{AP}=\operatorname{diag}(2,-2,1)$$
 $\Rightarrow\boldsymbol{A}=\boldsymbol{P}\operatorname{diag}(2,-2,1)\boldsymbol{P}^{-1}$，
 用初等行变换求得 $\boldsymbol{P}^{-1}=\begin{pmatrix}-1&1&0\\1&-1&1\\0&1&-1\end{pmatrix}$. 于是
 $$\boldsymbol{A}=\begin{pmatrix}0&1&1\\1&1&1\\1&1&0\end{pmatrix}\begin{pmatrix}2&0&0\\0&-2&0\\0&0&1\end{pmatrix}\begin{pmatrix}-1&1&0\\1&-1&1\\0&1&-1\end{pmatrix}=\begin{pmatrix}-2&3&-3\\-4&5&-3\\-4&4&-2\end{pmatrix}.$$`,
-      exp: String.raw`按 $A=P\Lambda P^{-1}$ 求 $A$；对称矩阵利用不同特征向量正交补出第三个特征向量。`,
+      exp: String.raw`特征值互异，故 $\boldsymbol{p}_1,\boldsymbol{p}_2,\boldsymbol{p}_3$ 线性无关；令 $\boldsymbol{P}=(\boldsymbol{p}_1,\boldsymbol{p}_2,\boldsymbol{p}_3)$，则 $\boldsymbol{P}^{-1}\boldsymbol{AP}=\operatorname{diag}(2,-2,1)$，$\boldsymbol{A}=\boldsymbol{P}\boldsymbol{\Lambda}\boldsymbol{P}^{-1}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -495,7 +495,7 @@ $\boldsymbol{q}_3$ 与 $\boldsymbol{p}_1,\boldsymbol{p}_2$ 正交，于是 $\bol
 $$\begin{pmatrix}\boldsymbol{p}_1^{\mathrm{T}}\\\boldsymbol{p}_2^{\mathrm{T}}\end{pmatrix}=\begin{pmatrix}1&2&2\\2&1&-2\end{pmatrix}\overset{r}{\sim}\begin{pmatrix}1&0&-2\\0&1&2\end{pmatrix}$$
 可知 $\boldsymbol{q}_3=\dfrac13(2,-2,1)^{\mathrm{T}}$. 于是
 $$\begin{aligned}\boldsymbol{A}&=\boldsymbol{Q}\operatorname{diag}(1,-1,0)\boldsymbol{Q}^{\mathrm{T}}\\&=\frac{1}{9}\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix}\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}=\frac{1}{3}\begin{pmatrix}-1&0&2\\0&1&2\\2&2&0\end{pmatrix}.\end{aligned}$$`,
-      exp: String.raw`按 $A=P\Lambda P^{-1}$ 求 $A$；对称矩阵利用不同特征向量正交补出第三个特征向量。`,
+      exp: String.raw`实对称矩阵不同特征值的特征向量正交；λ3=0的特征向量与p1,p2都正交，解方程取单位向量，拼成正交阵Q后A=QΛQ^T。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -534,7 +534,7 @@ $$\boldsymbol{A}=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}+3\boldsymbol{E}
 $$\boldsymbol{A}=\boldsymbol{Q}\operatorname{diag}(1,-1,0)\boldsymbol{Q}^{\mathrm{T}}=(\boldsymbol{q}_1,\boldsymbol{q}_2,\boldsymbol{q}_3)\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix}\begin{pmatrix}\boldsymbol{q}_1^{\mathrm{T}}\\\boldsymbol{q}_2^{\mathrm{T}}\\\boldsymbol{q}_3^{\mathrm{T}}\end{pmatrix}=\boldsymbol{q}_1\boldsymbol{q}_1^{\mathrm{T}}-\boldsymbol{q}_2\boldsymbol{q}_2^{\mathrm{T}},$$
 由此可知对应 $\lambda_3=0$ 的特征向量 $\boldsymbol{q}_3$ 是不必具体求出的，因为这时 $\boldsymbol{A}$ 已由 $\boldsymbol{q}_1,\boldsymbol{q}_2$ 确定了. 这是由 $0$ 是 $\boldsymbol{A}$ 的特征值这一特殊情况所带来的方便之处. 由此启发得出第 23 题的解二：把求矩阵 $\boldsymbol{A}$ 转换成求 $\boldsymbol{A}-3\boldsymbol{E}$，因为 $0$ 是 $\boldsymbol{A}-3\boldsymbol{E}$ 的二重特
 征值.`,
-      exp: String.raw`按 $A=P\Lambda P^{-1}$ 求 $A$；对称矩阵利用不同特征向量正交补出第三个特征向量。`,
+      exp: String.raw`λ=3的特征向量与p1正交，解x1+x2+x3=0取两个无关解并正交化、单位化；得Q后A=QΛQ^T。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -563,7 +563,7 @@ $$\boldsymbol{A}\boldsymbol{\xi}_k=0\Rightarrow(\boldsymbol{aa}^{\mathrm{T}})\bo
 $$\boldsymbol{Aa}=(\boldsymbol{aa}^{\mathrm{T}})\boldsymbol{a}=\boldsymbol{a}(\boldsymbol{a}^{\mathrm{T}}\boldsymbol{a})=(\boldsymbol{a}^{\mathrm{T}}\boldsymbol{a})\boldsymbol{a},$$
 按定义，即知 $\boldsymbol{A}$ 有非零特征值 $\lambda_1=\boldsymbol{a}^{\mathrm{T}}\boldsymbol{a}$，且对应特征向量为 $\boldsymbol{a}$.
 注　方法二事实上给出了求 $\boldsymbol{A}$ 的非零特征值的另一方法.`,
-      exp: String.raw`$A=aa^T$ 的秩为 $1$，非零特征值为 $\mathrm{tr}A=a^Ta$，零为 $n-1$ 重特征值，特征向量由 $a^Tx=0$ 给出。`,
+      exp: String.raw`A=aa^T对称且R(A)=1（a≠0），故0是n-1重特征值；非零特征值为tr(A)=a^Ta；对0解Ax=0得n-1个无关特征向量，另一个取a。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -602,7 +602,7 @@ $$\boldsymbol{A}+\boldsymbol{E}\overset{r}{\sim}\begin{pmatrix}1&-1&0\\0&2&1\\0&
 得单位特征向量 $\boldsymbol{\xi}_1=\dfrac{1}{\sqrt6}(1,1,-2)^{\mathrm{T}}$.
 代入 (5.7) 式，即求得
 $$\varphi(\boldsymbol{A})=2\begin{pmatrix}1&1&-2\\1&1&-2\\-2&-2&4\end{pmatrix}.$$`,
-      exp: String.raw`先求特征值与特征向量，作对角化后计算 $f(A)$，或利用 $A=P\Lambda P^{-1}$。`,
+      exp: String.raw`利用特征值分解：先求给定 $\boldsymbol{A}$ 的特征值并代入 $\varphi(\lambda)$；在正交或相似对角化下 $\varphi(\boldsymbol{A})=\boldsymbol{P}\varphi(\boldsymbol{\Lambda})\boldsymbol{P}^{-1}$，再化简计算。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -620,7 +620,7 @@ $$\varphi(\boldsymbol{A})=2\begin{pmatrix}1&1&-2\\1&1&-2\\-2&-2&4\end{pmatrix}.$
       ans: String.raw`(1) $f=(x,y,z)\begin{pmatrix}1&2&1\\2&4&2\\1&2&1\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}$；
 (2) $f=(x,y,z)\begin{pmatrix}1&-1&-2\\-1&1&-2\\-2&-2&-7\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}$；
 (3) $f=(x_1,x_2,x_3)\begin{pmatrix}1&-1&0\\-1&1&3\\0&3&1\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$.`,
-      exp: String.raw`平方项系数放在对角元，交叉项 $a_{ij}x_ix_j$ 的系数平分到 $a_{ij}$ 与 $a_{ji}$。`,
+      exp: String.raw`二次型矩阵 $\boldsymbol{A}$ 对称：对角元 $a_{ii}$ 为 $x_i^2$ 的系数，非对角元 $a_{ij}=a_{ji}$ 为 $x_ix_j$ 系数的一半；按此写出 $\boldsymbol{A}$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -640,7 +640,7 @@ $$\begin{aligned}f(\boldsymbol{x})&=(x_1,x_2)\begin{pmatrix}2&1\\3&1\end{pmatrix
 (2) 与 (1) 相仿，
 $$f(\boldsymbol{x})=\boldsymbol{x}^{\mathrm{T}}\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}\boldsymbol{x}=\boldsymbol{x}^{\mathrm{T}}\begin{pmatrix}1&3&5\\3&5&7\\5&7&9\end{pmatrix}\boldsymbol{x},$$
 故 $f$ 的矩阵为 $\begin{pmatrix}1&3&5\\3&5&7\\5&7&9\end{pmatrix}$.`,
-      exp: String.raw`平方项系数放在对角元，交叉项 $a_{ij}x_ix_j$ 的系数平分到 $a_{ij}$ 与 $a_{ji}$。`,
+      exp: String.raw`二次型只看A的对称部分(A+A^T)/2；由x^TAx=x^T((A+A^T)/2)x写出对称矩阵。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -686,7 +686,7 @@ $$\boldsymbol{A}+\boldsymbol{E}=\begin{pmatrix}2&1&0\\1&1&-1\\0&-1&2\end{pmatrix
 令 $\boldsymbol{P}=(\boldsymbol{p}_1,\boldsymbol{p}_2,\boldsymbol{p}_3)$，则 $\boldsymbol{P}$ 为正交阵，再作正交变换 $\boldsymbol{x}=\boldsymbol{Py}$，
 即 $\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}\dfrac{1}{\sqrt3}&\dfrac{1}{\sqrt2}&-\dfrac{1}{\sqrt6}\\[4pt]\dfrac{1}{\sqrt3}&0&\dfrac{2}{\sqrt6}\\[4pt]-\dfrac{1}{\sqrt3}&\dfrac{1}{\sqrt2}&\dfrac{1}{\sqrt6}\end{pmatrix}\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}$，
 则化 $f$ 为标准形：$f=2y_1^2+y_2^2-y_3^2$.`,
-      exp: String.raw`求矩阵特征值，正交对角化后令 $x=Py$，标准形系数为特征值；证明最值用特征值展开。`,
+      exp: String.raw`写出二次型矩阵 $\boldsymbol{A}$，求特征值与特征向量并单位化得正交阵 $\boldsymbol{Q}$；作 $\boldsymbol{x}=\boldsymbol{Qy}$ 化为标准形 $\lambda_1y_1^2+\lambda_2y_2^2+\lambda_3y_3^2$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -717,7 +717,7 @@ $$\boldsymbol{A}-11\boldsymbol{E}=\begin{pmatrix}-8&2&-2\\2&-6&-5\\-2&-5&-6\end{
 令 $\boldsymbol{P}=(\boldsymbol{p}_1,\boldsymbol{p}_2,\boldsymbol{p}_3)=\begin{pmatrix}0&\dfrac{4}{3\sqrt2}&\dfrac13\\[4pt]\dfrac{1}{\sqrt2}&-\dfrac{1}{3\sqrt2}&\dfrac23\\[4pt]\dfrac{1}{\sqrt2}&\dfrac{1}{3\sqrt2}&-\dfrac23\end{pmatrix}$，则 $\boldsymbol{P}$ 为正交阵，并且正交变换
 $$\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}0&\dfrac{4}{3\sqrt2}&\dfrac13\\\dfrac{1}{\sqrt2}&-\dfrac{1}{3\sqrt2}&\dfrac23\\\dfrac{1}{\sqrt2}&\dfrac{1}{3\sqrt2}&-\dfrac23\end{pmatrix}\begin{pmatrix}u\\v\\w\end{pmatrix}\ \text{或}\ \begin{cases}x=\dfrac{4}{3\sqrt2}v+\dfrac13w,\\[2pt]y=\dfrac{1}{\sqrt2}u-\dfrac{1}{3\sqrt2}v+\dfrac23w,\\[2pt]z=\dfrac{1}{\sqrt2}u+\dfrac{1}{3\sqrt2}v-\dfrac23w,\end{cases}$$
 即为所求，在此变换下，二次曲面的方程化为标准方程 $2v^2+11w^2=1$（它是椭圆柱面）.`,
-      exp: String.raw`求矩阵特征值，正交对角化后令 $x=Py$，标准形系数为特征值；证明最值用特征值展开。`,
+      exp: String.raw`写出曲面方程对应的矩阵 $\boldsymbol{A}$，求特征值与正交矩阵 $\boldsymbol{Q}$；变换后化为 $\lambda_1y_1^2+\lambda_2y_2^2+\lambda_3y_3^2=1$ 并说明曲面类型。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -738,7 +738,7 @@ $$\begin{aligned}\max_{\|\boldsymbol{x}\|=1}f(\boldsymbol{x})&=\max_{\|\boldsymb
 $$f(\boldsymbol{x}_0)=\boldsymbol{y}_0^{\mathrm{T}}\boldsymbol{\Lambda y}_0=\lambda_1.$$
 综合以上知
 $$\max_{\|\boldsymbol{x}\|=1}f(\boldsymbol{x})=\max_{\|\boldsymbol{x}\|=1}\boldsymbol{x}^{\mathrm{T}}\boldsymbol{Ax}=\lambda_1.$$`,
-      exp: String.raw`求矩阵特征值，正交对角化后令 $x=Py$，标准形系数为特征值；证明最值用特征值展开。`,
+      exp: String.raw`实对称矩阵正交对角化 $\boldsymbol{x}=\boldsymbol{Qy}$，则 $f=\sum\limits_{i=1}^3\lambda_i y_i^2\leqslant\lambda_{\max}\sum\limits_{i=1}^3y_i^2=\lambda_{\max}\|\boldsymbol{x}\|^2$；取 $\boldsymbol{x}$ 为最大特征值对应的单位特征向量时取等号。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -775,7 +775,7 @@ $$=\left(\sqrt2x_1+\frac{1}{\sqrt2}x_2\right)^2+\left(\frac{1}{\sqrt2}x_2-\sqrt2
 $$\boldsymbol{C}=\boldsymbol{P}^{-1}=\frac{1}{\sqrt2}\begin{pmatrix}1&-1&-1\\0&2&2\\0&0&1\end{pmatrix}.$$
 于是在变换 $\boldsymbol{x}=\boldsymbol{Cy}$ 下，$f$ 化为规范形：
 $$f(\boldsymbol{x})=f(\boldsymbol{Cy})=y_1^2+y_2^2+y_3^2.$$`,
-      exp: String.raw`依次对含变量的平方项配方，写出线性变换并验证其可逆。`,
+      exp: String.raw`配方法：按x1,x2,x3顺序把含当前变量的项凑成完全平方，余项继续配方；每步对应线性变换，写出变换矩阵并化为规范形。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -793,7 +793,7 @@ $$\boldsymbol{A}=\begin{pmatrix}1&a&-1\\a&1&2\\-1&2&5\end{pmatrix},$$
 于是，
 $$\boldsymbol{A}\ \text{正定}\Leftrightarrow\begin{vmatrix}1&a\\a&1\end{vmatrix}>0\ \text{且}\ |\boldsymbol{A}|>0.$$
 由 $\begin{vmatrix}1&a\\a&1\end{vmatrix}>0\Rightarrow a^2<1$；由 $|\boldsymbol{A}|=-a(5a+4)>0\Rightarrow-\dfrac45<a<0$. 合起来，当 $-\dfrac45<a<0$ 时，$\boldsymbol{A}$ 正定，从而 $f$ 正定.`,
-      exp: String.raw`用顺序主子式全大于零（或特征值全正）判定并求参数范围。`,
+      exp: String.raw`二次型正定等价于其矩阵A的各阶顺序主子式全大于0；写出A解不等式（含a的条件）求a。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -809,7 +809,7 @@ $$\boldsymbol{A}\ \text{正定}\Leftrightarrow\begin{vmatrix}1&a\\a&1\end{vmatri
 (2) $f=x_1^2+3x_2^2+9x_3^2-2x_1x_2+4x_2x_3$.`,
       ans: String.raw`(1) $f$ 的矩阵 $\boldsymbol{A}=\begin{pmatrix}-2&1&1\\1&-6&0\\1&0&-4\end{pmatrix}$，它的一阶主子式 $-2<0$；二阶主子式 $\begin{vmatrix}-2&1\\1&-6\end{vmatrix}=11>0$；三阶主子式 $|\boldsymbol{A}|=-38<0$. 由定理 9 知 $f$ 为负定二次型.
 (2) $f$ 的矩阵 $\boldsymbol{A}=\begin{pmatrix}1&-1&2\\-1&3&0\\2&0&9\end{pmatrix}$，它的一阶主子式 $1>0$；二阶主子式 $\begin{vmatrix}1&-1\\-1&3\end{vmatrix}=2>0$；三阶主子式 $|\boldsymbol{A}|=6>0$，由定理 9 知 $f$ 为正定二次型.`,
-      exp: String.raw`用顺序主子式全大于零（或特征值全正）判定并求参数范围。`,
+      exp: String.raw`写出二次型矩阵A，用顺序主子式判正定/负定：负定时各阶顺序主子式符号为(-1)^k；(1)负定，(2)按主子式判断正定。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -831,7 +831,7 @@ $$\boldsymbol{\Lambda}_1^2=\operatorname{diag}(\sqrt{\lambda_1},\sqrt{\lambda_2}
 从而
 $$\boldsymbol{A}=\boldsymbol{Q}\boldsymbol{\Lambda}\boldsymbol{Q}^{\mathrm{T}}=\boldsymbol{Q}\boldsymbol{\Lambda}_1\boldsymbol{\Lambda}_1\boldsymbol{Q}^{\mathrm{T}}=(\boldsymbol{Q}\boldsymbol{\Lambda}_1)(\boldsymbol{Q}\boldsymbol{\Lambda}_1)^{\mathrm{T}},$$
 记 $\boldsymbol{U}=(\boldsymbol{Q}\boldsymbol{\Lambda}_1)^{\mathrm{T}}$，显然 $\boldsymbol{U}$ 可逆，并且 $\boldsymbol{A}=\boldsymbol{U}^{\mathrm{T}}\boldsymbol{U}$.`,
-      exp: String.raw`必要性由正定矩阵有 $A=P\Lambda P^T$ 取 $U=\Lambda^{1/2}P^T$；充分性验证 $A=U^TU$ 正定。`,
+      exp: String.raw`充分性：A=U^TU时x≠0⇒Ux≠0⇒x^TAx=||Ux||^2>0；必要性：A正定则可正交对角化得Λ>0，取U=Λ^{1/2}P^T。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

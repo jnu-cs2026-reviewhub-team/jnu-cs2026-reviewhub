@@ -40,7 +40,7 @@ $$\Rightarrow\begin{pmatrix}\lambda_{11}&\lambda_{12}\\\lambda_{12}&\lambda_{22}
 (ii) $\forall\boldsymbol{A}=\begin{pmatrix}a&b\\b&d\end{pmatrix}\in S_3$，则 $\boldsymbol{A}$ 可由 $\pi_3$ 线性表示为
 $$\boldsymbol{A}=a\boldsymbol{E}_{11}+b\widetilde{\boldsymbol{E}_{12}}+d\boldsymbol{E}_{22},$$
 故向量组 $\pi_3$ 是 $S_3$ 的一个基（从而它的维数为 $3$）.`,
-      exp: String.raw`逐条验证加法与数乘的封闭性及八条运算律；不构成线性空间时举出反例说明某条不成立。`,
+      exp: String.raw`验证对矩阵加法、数乘封闭并满足线性空间八条公理；再对S1、S2、S3分别取一组基（如E11,E12,E21,E22及对称/迹0的相应线性无关元）。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -56,7 +56,7 @@ $$\boldsymbol{A}=a\boldsymbol{E}_{11}+b\widetilde{\boldsymbol{E}_{12}}+d\boldsym
       ans: String.raw`事实上，$\begin{pmatrix}1\\0\\1\end{pmatrix}$ 与 $\begin{pmatrix}-1\\0\\1\end{pmatrix}$ 均是 $\mathbb{R}^3$ 中与向量 $\begin{pmatrix}0\\0\\1\end{pmatrix}$ 不平行的向量，但它们的和
 $$\begin{pmatrix}1\\0\\1\end{pmatrix}+\begin{pmatrix}-1\\0\\1\end{pmatrix}=\begin{pmatrix}0\\0\\2\end{pmatrix}$$
 平行于 $(0,0,1)^{\mathrm{T}}$，即该集合对于向量的加法不封闭，故不构成向量空间.`,
-      exp: String.raw`逐条验证加法与数乘的封闭性及八条运算律；不构成线性空间时举出反例说明某条不成立。`,
+      exp: String.raw`举反例说明加法不封闭：取两个都与(0,0,1)不平行的向量(1,0,1)和(-1,0,1)，其和为(0,0,2)，与(0,0,1)平行，故不构成线性空间。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -79,7 +79,7 @@ $$k_1(-1+x)+k_2(1-x^2)+k_3(-2+2x+x^2)+k_4x^3=\boldsymbol{0},$$
 因 $1,x,x^2,x^3$ 线性无关可得齐次线性方程
 $$\begin{cases}-k_1+k_2-2k_3=0,\\k_1+2k_3=0,\\-k_2+k_3=0,\\k_4=0,\end{cases}\text{即}\ \begin{pmatrix}-1&1&-2&0\\1&0&2&0\\0&-1&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}k_1\\k_2\\k_3\\k_4\end{pmatrix}=\begin{pmatrix}0\\0\\0\\0\end{pmatrix},$$
 它的系数矩阵秩为 $4$，故只有零解，从而向量组 $\mathrm{II}$ 线性无关，且含 $4$ 个向量，故是 $P[x]_3$ 的一个基.`,
-      exp: String.raw`把多项式按基展开为系数向量，判断向量组是否线性无关（即对应坐标向量组的秩是否为 $4$）。`,
+      exp: String.raw`把多项式按基 $1,x,x^2,x^3$ 的坐标写成 $4$ 维列向量，坐标组组成矩阵算行列式或秩：满秩是基，否则不是。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -96,7 +96,7 @@ $$\boldsymbol{\alpha}_{1}=(1,3,5)^{\mathrm{T}},\ \boldsymbol{\alpha}_{2}=(6,3,2)
       ans: String.raw`由定义，向量 $\boldsymbol{\alpha}$ 在基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 中的坐标就是 $\boldsymbol{\alpha}$ 由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示式中的系数，也就是方程 $(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\boldsymbol{x}=\boldsymbol{\alpha}$ 的解. 由于
 $$\begin{aligned}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha})&=\begin{pmatrix}1&6&3&7\\3&3&1&3\\5&2&0&1\end{pmatrix}\xlongequal[r_2\leftrightarrow r_3]{r_1-3r_2}\begin{pmatrix}-8&-3&0&-2\\5&2&0&1\\3&3&1&3\end{pmatrix}\\&\xlongequal[r_1+2r_2,\ r_2-2r_1]{r_3+r_1}\begin{pmatrix}2&1&0&0\\1&0&0&1\\-5&0&1&1\end{pmatrix}\xlongequal[r_3+5r_2]{r_1-2r_2,\ r_1\leftrightarrow r_2}\begin{pmatrix}1&0&0&1\\0&1&0&-2\\0&0&1&6\end{pmatrix},\end{aligned}$$
 于是，$\boldsymbol{\alpha}$ 在所给基中的坐标为 $(1,-2,6)^{\mathrm{T}}$.`,
-      exp: String.raw`由旧基线性表示新基得过渡矩阵 $P$，坐标关系为 $x=Px'$，解线性方程组求坐标。`,
+      exp: String.raw`把α与α1,α2,α3的坐标组成增广矩阵，行变换成单位阵后最后一列就是α在该基下的坐标。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -122,7 +122,7 @@ $$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\boldsymbol{B}^{-1}\boldsymbol{A}
 $$\begin{aligned}(\boldsymbol{B},\boldsymbol{A})&=\left(\begin{array}{ccc|ccc}3&5&1&1&2&3\\1&2&1&2&3&7\\4&1&-6&1&3&-2\end{array}\right)\xlongequal{r_1\leftrightarrow r_2}\left(\begin{array}{ccc|ccc}1&2&1&2&3&7\\3&5&1&1&2&3\\4&1&-6&1&3&-2\end{array}\right)\\&\xlongequal[r_3-4r_1]{r_2-3r_1}\left(\begin{array}{ccc|ccc}1&2&1&2&3&7\\0&-1&-2&-5&-7&-18\\0&-7&-10&-7&-9&-30\end{array}\right)\\&\xlongequal[r_3-7r_2]{r_1+2r_2}\left(\begin{array}{ccc|ccc}1&0&-3&-8&-11&-29\\0&1&2&5&7&18\\0&0&4&28&40&96\end{array}\right)\\&\xlongequal[r_1+3r_3]{r_3\div4,\ r_2-2r_3}\left(\begin{array}{ccc|ccc}1&0&0&13&19&43\\0&1&0&-9&-13&-30\\0&0&1&7&10&24\end{array}\right),\end{aligned}$$
 于是所求坐标变换公式为
 $$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\begin{pmatrix}13&19&43\\-9&-13&-30\\7&10&24\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}.$$`,
-      exp: String.raw`由旧基线性表示新基得过渡矩阵 $P$，坐标关系为 $x=Px'$，解线性方程组求坐标。`,
+      exp: String.raw`由两组基矩阵 $\boldsymbol{A},\boldsymbol{B}$ 求过渡矩阵 $\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}$；坐标关系为原坐标 $=\boldsymbol{P}\cdot$ 新坐标，求出 $\boldsymbol{P}$ 并写出变换式。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -162,7 +162,7 @@ $$\begin{pmatrix}x_1'\\x_2'\\x_3'\\x_4'\end{pmatrix}=\boldsymbol{P}^{-1}\begin{p
 $$\boldsymbol{y}=\boldsymbol{P}^{-1}\boldsymbol{y},$$
 即 $(\boldsymbol{P}-\boldsymbol{E})\boldsymbol{y}=\boldsymbol{0}$. 易求得此齐次线性方程系数矩阵的秩 $R(\boldsymbol{P}-\boldsymbol{E})=3$，从而解空间的维数等于 $1$，且 $\boldsymbol{\xi}=(1,1,1,-1)^{\mathrm{T}}$ 为它的一个基础解系. 故所求向量为
 $$k(1,1,1,-1)^{\mathrm{T}},k\ \text{为任意常数}.$$`,
-      exp: String.raw`由旧基线性表示新基得过渡矩阵 $P$，坐标关系为 $x=Px'$，解线性方程组求坐标。`,
+      exp: String.raw`分别求两组基之间的过渡矩阵 $\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}$；把给定向量在来源基下的坐标乘 $\boldsymbol{P}$（或 $\boldsymbol{P}^{-1}$）得目标基下的坐标。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -187,7 +187,7 @@ $$\begin{pmatrix}1&-1&1&2\\2&-1&3&-1\\1&1&3&4\\0&1&1&1\end{pmatrix}\overset{r}{\
 $$\boldsymbol{b}_1=2\boldsymbol{a}_1+\boldsymbol{a}_2;$$
 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3>R(\boldsymbol{a}_1,\boldsymbol{a}_2)=2$，故 $\boldsymbol{b}_2$ 不能由 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性表示.
 (2) 进一步 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3$，于是 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2$ 线性无关，且可作为由 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2$ 所生成空间的一个基，故 $L$ 的维数为 $3$.`,
-      exp: String.raw`由旧基线性表示新基得过渡矩阵 $P$，坐标关系为 $x=Px'$，解线性方程组求坐标。`,
+      exp: String.raw`取S1的自然基(E11,E12,E21,E22)，写出a1,a2,b1,b2在该基下的坐标列向量，再按坐标组线性表示或求过渡矩阵。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -205,7 +205,7 @@ $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3>R(\boldsymbol{a}_1,\bol
 (2) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\y\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 向 $y$ 轴投影；
 (3) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}y\\x\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 关于直线 $y=x$ 反射；
 (4) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}y\\-x\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 先关于直线 $y=x$ 反射，再关于 $x$ 轴反射；或者把向量绕原点顺时针方向旋转 $90^\circ$.`,
-      exp: String.raw`写出变换对基向量的作用，判断是否为投影、反射、旋转等；验证线性变换满足 $T(kA+lB)=kT(A)+lT(B)$。`,
+      exp: String.raw`把A作用于(x,y)观察结果：diag(-1,1)是关于y轴的反射；(2)等其余矩阵对照投影、旋转、反射等几何变换说明。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -228,7 +228,7 @@ $$T(\boldsymbol{A}+\boldsymbol{B})=\boldsymbol{P}^{\mathrm{T}}(\boldsymbol{A}+\b
 $$T(k\boldsymbol{A})=\boldsymbol{P}^{\mathrm{T}}(k\boldsymbol{A})\boldsymbol{P}=k\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP}=kT(\boldsymbol{A}).$$
 由线性变换的定义知 $T$ 是 $V$ 中的线性变换.
 注　首先要证明 $T$ 是 $V$ 中的变换才谈得上去证明 $T$ 是线性的.`,
-      exp: String.raw`写出变换对基向量的作用，判断是否为投影、反射、旋转等；验证线性变换满足 $T(kA+lB)=kT(A)+lT(B)$。`,
+      exp: String.raw`按线性变换定义验证：T(A+B)=P^T(A+B)P=T(A)+T(B)，T(kA)=P^T(kA)P=kT(A)，故T是V上的线性变换。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -251,7 +251,7 @@ $$\mathrm{D}(\boldsymbol{\alpha}_3)=\mathrm{D}(\mathrm{e}^x)=\mathrm{e}^x=(\bold
 于是有
 $$\mathrm{D}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}1&0&0\\2&1&0\\0&1&1\end{pmatrix},$$
 上式中等号右端的矩阵就是 $\mathrm{D}$ 在上述基下的矩阵.`,
-      exp: String.raw`取基后求各基向量在变换下的像的坐标，作为矩阵的列，验证线性变换并求其矩阵。`,
+      exp: String.raw`对基向量α1,α2,α3分别求导D(αi)，再把结果用该基线性表示得坐标列；将三列排成矩阵即为D在基下的矩阵。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -277,7 +277,7 @@ $$\begin{aligned}T(\boldsymbol{A}_3)&=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin
 从而
 $$T(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}1&0&0\\1&1&0\\1&2&1\end{pmatrix},$$
 即 $T$ 在基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 下的矩阵是 $\begin{pmatrix}1&0&0\\1&1&0\\1&2&1\end{pmatrix}$.`,
-      exp: String.raw`取基后求各基向量在变换下的像的坐标，作为矩阵的列，验证线性变换并求其矩阵。`,
+      exp: String.raw`在基A1=[[1,0],[0,0]]、A2=[[0,1],[1,0]]、A3=[[0,0],[0,1]]下分别计算T(Ai)，再把像用该基表示成坐标列，排成矩阵。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

@@ -17,8 +17,8 @@ export default {
       point: ['第1章 行列式', '行列式计算'],
       type: 'choice', score: 3,
       q: String.raw`方程 $\begin{vmatrix}1&1&1\\2&3&x\\4&9&x^2\end{vmatrix}=0$ 的解是（　）。`,
-      opts: [String.raw`$x=1$ 或 $x=2$`, String.raw`$x=2$ 或 $x=3$`, String.raw`$x=1$ 或 $x=3$`, String.raw`$x=3$ 或 $x=4$`],
-      ans: 'B',
+      opts: [String.raw`$x=2$ 或 $x=3$`, String.raw`$x=3$ 或 $x=4$`, String.raw`$x=1$ 或 $x=3$`, String.raw`$x=1$ 或 $x=2$`],
+      ans: 'A',
       exp: String.raw`展开得 $x^2-5x+6=0$，解得 $x=2$ 或 $x=3$。`,
       rubric: []
     },
@@ -45,12 +45,7 @@ export default {
       point: ['第1章 行列式', '行列式计算'],
       type: 'choice', score: 3,
       q: String.raw`范德蒙德行列式 $D_n=\begin{vmatrix}1&1&\cdots&1\\x_1&x_2&\cdots&x_n\\x_1^2&x_2^2&\cdots&x_n^2\\\vdots&\vdots&&\vdots\\x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}\end{vmatrix}=$（　）。`,
-      opts: [
-        String.raw`$\prod\limits_{1\leqslant i<j\leqslant n}(x_j-x_i)$`,
-        String.raw`$\prod\limits_{1\leqslant i<j\leqslant n}(x_i-x_j)$`,
-        String.raw`$\sum\limits_{i=1}^{n}x_i$`,
-        String.raw`$x_1x_2\cdots x_n$`
-      ],
+      opts: [String.raw`$\prod\limits_{1\leqslant i<j\leqslant n}(x_j-x_i)$`, String.raw`$\sum\limits_{i=1}^{n}x_i$`, String.raw`$\prod\limits_{1\leqslant i<j\leqslant n}(x_i-x_j)$`, String.raw`$x_1x_2\cdots x_n$`],
       ans: 'A',
       exp: String.raw`用数学归纳法，从最后一行起逐行减去前一行的 $x_1$ 倍，按第 $1$ 列展开并提公因子。`,
       rubric: []
@@ -59,9 +54,9 @@ export default {
       id: 'ex-xd-6',
       point: ['第1章 行列式', '行列式概念与性质'],
       type: 'tf', score: 2,
-      q: String.raw`判断：下三角行列式的值等于其主对角线元素的乘积。`,
-      ans: true,
-      exp: String.raw`下三角行列式按第 $1$ 行逐次展开，或直接由行列式定义知非对角项必含零因子。`,
+      q: String.raw`判断：上三角行列式的值等于其副对角线元素的乘积。`,
+      ans: false,
+      exp: String.raw`上三角行列式按第 $1$ 列逐次展开，值等于主对角线元素的乘积；副对角线乘积只在特殊矩阵中出现，不能作为一般公式。`,
       rubric: []
     },
     {
@@ -69,13 +64,8 @@ export default {
       point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'choice', score: 3,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix}-2&4\\1&-2\end{pmatrix}$，$\boldsymbol{B}=\begin{pmatrix}2&4\\-3&-6\end{pmatrix}$，则（　）。`,
-      opts: [
-        String.raw`$\boldsymbol{AB}=\boldsymbol{O}$ 且 $\boldsymbol{BA}=\boldsymbol{O}$`,
-        String.raw`$\boldsymbol{BA}=\boldsymbol{O}$ 但 $\boldsymbol{AB}\ne\boldsymbol{O}$`,
-        String.raw`$\boldsymbol{AB}=\boldsymbol{O}$ 但 $\boldsymbol{BA}\ne\boldsymbol{O}$`,
-        String.raw`$\boldsymbol{AB}=\boldsymbol{BA}$`
-      ],
-      ans: 'B',
+      opts: [String.raw`$\boldsymbol{AB}=\boldsymbol{O}$ 但 $\boldsymbol{BA}\ne\boldsymbol{O}$`, String.raw`$\boldsymbol{AB}=\boldsymbol{O}$ 且 $\boldsymbol{BA}=\boldsymbol{O}$`, String.raw`$\boldsymbol{BA}=\boldsymbol{O}$ 但 $\boldsymbol{AB}\ne\boldsymbol{O}$`, String.raw`$\boldsymbol{AB}=\boldsymbol{BA}$`],
+      ans: 'C',
       exp: String.raw`直接相乘：$\boldsymbol{BA}=\boldsymbol{O}$，而 $\boldsymbol{AB}=\begin{pmatrix}-16&-32\\8&16\end{pmatrix}\ne\boldsymbol{O}$，说明矩阵乘法不满足交换律且零因子可存在。`,
       rubric: []
     },
@@ -84,13 +74,8 @@ export default {
       point: ['第2章 矩阵及其运算', '逆矩阵与伴随矩阵'],
       type: 'choice', score: 3,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 且 $ad-bc\ne0$，则 $\boldsymbol{A}^{-1}=$（　）。`,
-      opts: [
-        String.raw`$\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$`,
-        String.raw`$\dfrac{1}{ad-bc}\begin{pmatrix}a&-b\\-c&d\end{pmatrix}$`,
-        String.raw`$\dfrac{1}{ad-bc}\begin{pmatrix}d&b\\c&a\end{pmatrix}$`,
-        String.raw`$\dfrac{1}{ad+bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$`
-      ],
-      ans: 'A',
+      opts: [String.raw`$\dfrac{1}{ad-bc}\begin{pmatrix}a&-b\\-c&d\end{pmatrix}$`, String.raw`$\dfrac{1}{ad+bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$`, String.raw`$\dfrac{1}{ad-bc}\begin{pmatrix}d&b\\c&a\end{pmatrix}$`, String.raw`$\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$`],
+      ans: 'D',
       exp: String.raw`二阶伴随矩阵为主对角线对调、副对角线变号：$\boldsymbol{A}^*=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。`,
       rubric: []
     },
@@ -98,9 +83,9 @@ export default {
       id: 'ex-xd-9',
       point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'tf', score: 2,
-      q: String.raw`判断：对任意实矩阵 $\boldsymbol{A}$，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=\boldsymbol{O}$ 的充分必要条件是 $\boldsymbol{A}=\boldsymbol{O}$。`,
-      ans: true,
-      exp: String.raw`把 $\boldsymbol{A}$ 按列分块，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$ 的对角元是各列与自身的内积，等于零则每列为零向量。`,
+      q: String.raw`判断：对任意实矩阵 $\boldsymbol{A}$，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=\boldsymbol{O}$ 的充分必要条件是 $\boldsymbol{A}$ 可逆。`,
+      ans: false,
+      exp: String.raw`$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}$ 的对角元是 $A$ 各列与自身的内积；实向量内积非负，故对角元全为零推出每列为零，即 $\boldsymbol{A}=\boldsymbol{O}$，与可逆无关。`,
       rubric: []
     },
     {
@@ -116,9 +101,9 @@ export default {
       id: 'ex-xd-11',
       point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'tf', score: 2,
-      q: String.raw`判断：设 $\boldsymbol{X}^{\mathrm{T}}\boldsymbol{X}=1$，则 $\boldsymbol{H}=\boldsymbol{E}-2\boldsymbol{XX}^{\mathrm{T}}$ 是对称的正交矩阵。`,
-      ans: true,
-      exp: String.raw`$\boldsymbol{H}^{\mathrm{T}}=\boldsymbol{H}$，且 $\boldsymbol{H}^2=\boldsymbol{E}-4\boldsymbol{XX}^{\mathrm{T}}+4\boldsymbol{X}(\boldsymbol{X}^{\mathrm{T}}\boldsymbol{X})\boldsymbol{X}^{\mathrm{T}}=\boldsymbol{E}$。`,
+      q: String.raw`判断：设 $\boldsymbol{X}^{\mathrm{T}}\boldsymbol{X}=1$，则 $\boldsymbol{H}=\boldsymbol{E}+2\boldsymbol{XX}^{\mathrm{T}}$ 是对称的正交矩阵。`,
+      ans: false,
+      exp: String.raw`$\boldsymbol{H}^{\mathrm{T}}=\boldsymbol{H}$，但 $\boldsymbol{H}^{\mathrm{T}}\boldsymbol{H}=(\boldsymbol{E}+2\boldsymbol{XX}^{\mathrm{T}})^2=\boldsymbol{E}+8\boldsymbol{XX}^{\mathrm{T}}\ne\boldsymbol{E}$；只有 $\boldsymbol{H}=\boldsymbol{E}-2\boldsymbol{XX}^{\mathrm{T}}$ 才满足 $\boldsymbol{H}^{\mathrm{T}}\boldsymbol{H}=\boldsymbol{E}$。`,
       rubric: []
     },
     {
@@ -134,9 +119,9 @@ export default {
       id: 'ex-xd-13',
       point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'tf', score: 2,
-      q: String.raw`判断：若 $\boldsymbol{A}_{m\times n}\boldsymbol{B}_{n\times l}=\boldsymbol{C}$ 且 $R(\boldsymbol{A})=n$，则 $R(\boldsymbol{B})=R(\boldsymbol{C})$。`,
-      ans: true,
-      exp: String.raw`存在可逆矩阵 $\boldsymbol{P}$ 使 $\boldsymbol{PA}=\begin{pmatrix}\boldsymbol{E}_n\\\boldsymbol{O}\end{pmatrix}$，故 $\boldsymbol{PC}=\begin{pmatrix}\boldsymbol{B}\\\boldsymbol{O}\end{pmatrix}$，秩不变。`,
+      q: String.raw`判断：若 $\boldsymbol{A}_{m\times n}\boldsymbol{B}_{n\times l}=\boldsymbol{C}$ 且 $R(\boldsymbol{A})=m$，则 $R(\boldsymbol{B})=R(\boldsymbol{C})$。`,
+      ans: false,
+      exp: String.raw`左乘行满秩矩阵不一定保持秩：例如 $A=(1\ 0)$ 行满秩，$B=\binom{0}{1}$ 时 $AB=0$，$R(B)=1$ 而 $R(C)=0$。需要 $A$ 列满秩才能由 $AB$ 的秩推出 $B$ 的秩。`,
       rubric: []
     },
     {
@@ -152,9 +137,9 @@ export default {
       id: 'ex-xd-15',
       point: ['第3章 矩阵的初等变换与线性方程组', '线性方程组的解'],
       type: 'tf', score: 2,
-      q: String.raw`判断：若 $n$ 元齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{0}$ 与 $\boldsymbol{Bx}=\boldsymbol{0}$ 同解，则 $R(\boldsymbol{A})=R(\boldsymbol{B})$。`,
-      ans: true,
-      exp: String.raw`同解即解空间相同，其维数 $n-R(\boldsymbol{A})=n-R(\boldsymbol{B})$。`,
+      q: String.raw`判断：若 $n$ 元齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{0}$ 与 $\boldsymbol{Bx}=\boldsymbol{0}$ 同解，则 $R(\boldsymbol{A})+R(\boldsymbol{B})=n$。`,
+      ans: false,
+      exp: String.raw`同解只说明两个系数矩阵的秩相等（都等于 $n-$ 解空间维数），即 $R(A)=R(B)$；两者之和不一定等于 $n$，例如 $A=B$ 时和为 $2R(A)$。`,
       rubric: []
     },
     {
@@ -206,9 +191,9 @@ export default {
       id: 'ex-xd-21',
       point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'tf', score: 2,
-      q: String.raw`判断：若向量组 $\boldsymbol{B}$ 能由向量组 $\boldsymbol{A}$ 线性表示，且 $R_A=R_B$，则 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 等价。`,
-      ans: true,
-      exp: String.raw`$\boldsymbol{B}$ 由 $\boldsymbol{A}$ 表示得 $R_A=R_{A,B}$，结合 $R_A=R_B$ 得 $R_A=R_B=R_{A,B}$，故两组等价。`,
+      q: String.raw`判断：若向量组 $\boldsymbol{B}$ 能由向量组 $\boldsymbol{A}$ 线性表示，则 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 等价。`,
+      ans: false,
+      exp: String.raw`只能得到 $R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$；还需 $R(\boldsymbol{A})=R(\boldsymbol{B})$ 才能保证互相线性表示、两组等价。`,
       rubric: []
     },
     {
@@ -216,12 +201,7 @@ export default {
       point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'choice', score: 3,
       q: String.raw`矩阵 $\boldsymbol{A}=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}$ 的特征值为（　）。`,
-      opts: [
-        String.raw`$4,\ 2$`,
-        String.raw`$3,\ 3$`,
-        String.raw`$2,\ -2$`,
-        String.raw`$4,\ -2$`
-      ],
+      opts: [String.raw`$4,\ 2$`, String.raw`$4,\ -2$`, String.raw`$3,\ 3$`, String.raw`$2,\ -2$`],
       ans: 'A',
       exp: String.raw`$|\boldsymbol{A}-\lambda\boldsymbol{E}|=(3-\lambda)^2-1=(\lambda-4)(\lambda-2)$。`,
       rubric: []
@@ -231,13 +211,8 @@ export default {
       point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'choice', score: 3,
       q: String.raw`设 3 阶矩阵 $\boldsymbol{A}$ 的特征值为 $1,-1,2$，则 $\boldsymbol{A}^*+3\boldsymbol{A}-2\boldsymbol{E}$ 的特征值为（　）。`,
-      opts: [
-        String.raw`$-1,\ -3,\ 3$`,
-        String.raw`$1,\ -3,\ 3$`,
-        String.raw`$-1,\ 3,\ -3$`,
-        String.raw`$2,\ -2,\ 4$`
-      ],
-      ans: 'A',
+      opts: [String.raw`$2,\ -2,\ 4$`, String.raw`$-1,\ -3,\ 3$`, String.raw`$1,\ -3,\ 3$`, String.raw`$-1,\ 3,\ -3$`],
+      ans: 'B',
       exp: String.raw`$|\boldsymbol{A}|=-2$，$\boldsymbol{A}^*=-2\boldsymbol{A}^{-1}$，对应 $\varphi(\lambda)=-\dfrac{2}{\lambda}+3\lambda-2$，代入 $1,-1,2$ 得 $-1,-3,3$。`,
       rubric: []
     },
@@ -245,9 +220,9 @@ export default {
       id: 'ex-xd-24',
       point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'tf', score: 2,
-      q: String.raw`判断：若 $\lambda$ 是方阵 $\boldsymbol{A}$ 的特征值，则 $\lambda^2$ 是 $\boldsymbol{A}^2$ 的特征值；当 $\boldsymbol{A}$ 可逆时 $\dfrac{1}{\lambda}$ 是 $\boldsymbol{A}^{-1}$ 的特征值。`,
-      ans: true,
-      exp: String.raw`设 $\boldsymbol{Ap}=\lambda\boldsymbol{p}$，则 $\boldsymbol{A}^2\boldsymbol{p}=\lambda^2\boldsymbol{p}$；可逆时左乘 $\boldsymbol{A}^{-1}$ 得 $\boldsymbol{A}^{-1}\boldsymbol{p}=\dfrac{1}{\lambda}\boldsymbol{p}$。`,
+      q: String.raw`判断：若 $\lambda$ 是方阵 $\boldsymbol{A}$ 的特征值，则 $\lambda^2$ 是 $\boldsymbol{A}^2$ 的特征值；当 $\boldsymbol{A}$ 可逆时，$-\dfrac{1}{\lambda}$ 是 $\boldsymbol{A}^{-1}$ 的特征值。`,
+      ans: false,
+      exp: String.raw`设 $A\boldsymbol{x}=\lambda\boldsymbol{x}$，则 $A^2\boldsymbol{x}=\lambda^2\boldsymbol{x}$；$A$ 可逆时 $\lambda\ne0$，左乘 $A^{-1}$ 得 $A^{-1}\boldsymbol{x}=\dfrac{1}{\lambda}\boldsymbol{x}$，应为 $\dfrac{1}{\lambda}$ 而不是 $-\dfrac{1}{\lambda}$。`,
       rubric: []
     },
     {
@@ -264,13 +239,8 @@ export default {
       point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'choice', score: 3,
       q: String.raw`对称矩阵 $\boldsymbol{A}=\begin{pmatrix}0&-1&1\\-1&0&1\\1&1&0\end{pmatrix}$ 的特征值为（　）。`,
-      opts: [
-        String.raw`$-2,\ 1,\ 1$`,
-        String.raw`$-1,\ 1,\ 2$`,
-        String.raw`$0,\ 1,\ 2$`,
-        String.raw`$-2,\ 2,\ 1$`
-      ],
-      ans: 'A',
+      opts: [String.raw`$-1,\ 1,\ 2$`, String.raw`$-2,\ 2,\ 1$`, String.raw`$0,\ 1,\ 2$`, String.raw`$-2,\ 1,\ 1$`],
+      ans: 'D',
       exp: String.raw`$|\boldsymbol{A}-\lambda\boldsymbol{E}|=-(\lambda-1)^2(\lambda+2)$，特征值为 $-2,1,1$。`,
       rubric: []
     },
@@ -279,7 +249,7 @@ export default {
       point: ['第5章 相似矩阵及二次型', '相似矩阵与对角化'],
       type: 'choice', score: 3,
       q: String.raw`矩阵 $\boldsymbol{A}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ 的特征值为（　）。`,
-      opts: [String.raw`$1,\ 3$`, String.raw`$2,\ 2$`, String.raw`$-1,\ 3$`, String.raw`$1,\ 2$`],
+      opts: [String.raw`$1,\ 3$`, String.raw`$1,\ 2$`, String.raw`$-1,\ 3$`, String.raw`$2,\ 2$`],
       ans: 'A',
       exp: String.raw`$|\boldsymbol{A}-\lambda\boldsymbol{E}|=\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)$。`,
       rubric: []
@@ -289,13 +259,8 @@ export default {
       point: ['第5章 相似矩阵及二次型', '二次型与正定性'],
       type: 'choice', score: 3,
       q: String.raw`二次型 $f=-2x_1x_2+2x_1x_3+2x_2x_3$ 经正交变换化成的标准形为（　）。`,
-      opts: [
-        String.raw`$-2y_1^2+y_2^2+y_3^2$`,
-        String.raw`$2y_1^2+y_2^2-y_3^2$`,
-        String.raw`$y_1^2+y_2^2+y_3^2$`,
-        String.raw`$-2y_1^2-2y_2^2+y_3^2$`
-      ],
-      ans: 'A',
+      opts: [String.raw`$-2y_1^2-2y_2^2+y_3^2$`, String.raw`$-2y_1^2+y_2^2+y_3^2$`, String.raw`$y_1^2+y_2^2+y_3^2$`, String.raw`$2y_1^2+y_2^2-y_3^2$`],
+      ans: 'B',
       exp: String.raw`二次型矩阵为 $\begin{pmatrix}0&-1&1\\-1&0&1\\1&1&0\end{pmatrix}$，特征值 $-2,1,1$。`,
       rubric: []
     },

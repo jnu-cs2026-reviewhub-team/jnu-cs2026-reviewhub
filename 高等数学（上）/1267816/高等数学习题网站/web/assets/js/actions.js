@@ -1,9 +1,8 @@
 /* 控制器：把DOM事件翻译成领域动作。整个应用只有这一处做事件分发。 */
 import { state } from './core/state.js';
 import { store, persist } from './core/store.js';
-import { SETS, QMAP, QUESTIONS } from './data/index.js';
-import { SITE, EXAM, RANDOM_COUNT } from './config.js';
-import { shuffle } from './core/utils.js';
+import { SETS, QMAP, QUESTIONS, QUICK_QUESTIONS, SELF_QUESTIONS, ensureExamData, examLoadedNow } from './data/index.js';
+import { SITE, EXAM, RANDOM_COUNT, CHAPTERS } from './config.js';
 import { toast, closeModal, copyText, inputValue, blankValues, syncThemeBtn } from './core/dom.js';
 import { emit } from './core/bus.js';
 import { fixSymbols, isSelfAssess } from './core/judge.js';
@@ -18,6 +17,11 @@ import { viewList } from './ui/list.js';
 import { viewExam, examDraft, ensureDraft, pointsOfChapters, selectedPool } from './ui/exam.js';
 import { showExport, showImport, doImport, copyCode, downloadCode } from './ui/modal.js';
 import { openSearch, setFilter, setPoint, moreResults } from './ui/search.js';
+import { openObjQuick } from './ui/objquick.js';
+import { viewQuickRef } from './ui/quickref.js';
+import { chapterOf } from './domain/points.js';
+import { pickQuestions } from './domain/progress.js';
+import { ensureKatex } from './core/katex-loader.js';
 
 export function bindEvents() {
   /* 记住最后聚焦的填空输入框与光标位置：Tab 到符号键按 Enter 时也能插回原输入框 */
@@ -38,7 +42,7 @@ export function bindEvents() {
   document.addEventListener('mousedown', function (e) {
     if (e.target.closest('[data-sym]')) e.preventDefault();
   });
-  document.addEventListener('click', function (e) {
+  document.addEventListener('click', async function (e) {
     const key = e.target.closest('[data-sym]');
     if (key) {
       const s = state.session;
@@ -74,8 +78,46 @@ export function bindEvents() {
     if (!el) return;
     if (el.classList.contains('modal-mask') && e.target.closest('.modal')) return;
     const act = el.dataset.act;
+    /* 公式库与客观题库均按需加载，首次点击相关功能时等待就绪，避免先渲染成纯文本 */
+    const instant = act === 'theme' || act === 'home' || act === 'closeModal' || act === 'copySyncLink' ||
+      act === 'transfer:export' || act === 'transfer:import' || act === 'copyCode' || act === 'downloadCode';
+    if (!instant) { try { await ensureKatex(); } catch (err) {} }
+    const needExam = act === 'openObjQuick' || act === 'objquick:start' || act === 'view:exam' ||
+      act === 'start:exam' || act === 'exam:start' || act === 'view:wrong' || act === 'view:fav' ||
+      act === 'search:open' || act === 'practice:one' || act === 'practice:list' ||
+      act === 'resume' || act === 'resume:saved' || act === 'discard:saved' ||
+      act === 'result:review' || act === 'result:back' || act === 'result:retrywrong';
+    if (needExam && !examLoadedNow()) {
+      try { await ensureExamData(); } catch (err) { toast('题库加载失败，请刷新重试'); return; }
+    }
     const s = state.session;
 
+    if (act === 'openObjQuick') {
+      openObjQuick();
+      return;
+    }
+    if (act === 'objquick:start') {
+      const poolSel = document.getElementById('oqPool');
+      const sel = document.getElementById('oqChapter');
+      const cntEl = document.getElementById('oqCount');
+      const modeSel = document.getElementById('oqMode');
+      const poolKey = poolSel ? poolSel.value : 'auto';
+      const ch = sel ? sel.value : 'all';
+      const cnt = Math.max(5, Math.min(50, Number(cntEl && cntEl.value) || 20));
+      const mode = modeSel ? modeSel.value : 'smart';
+      const names = ch === 'all'
+        ? CHAPTERS.map(c => c.name)
+        : [((CHAPTERS.find(c => String(c.no) === ch) || {}).name || '')];
+      let pool = poolKey === 'self' ? SELF_QUESTIONS : (poolKey === 'all' ? QUICK_QUESTIONS.concat(SELF_QUESTIONS) : QUICK_QUESTIONS);
+      pool = pool.filter(q => names.includes(chapterOf(q)));
+      if (!pool.length) { toast('这个范围暂无题目'); return; }
+      const ids = pickQuestions(pool, cnt, mode);
+      if (!ids.length) { toast(mode === 'wrong' ? '这个范围暂无错题' : '暂无可用题目'); return; }
+      closeModal();
+      const label = poolKey === 'self' ? '自评填空专项' : (poolKey === 'all' ? '客观题刷题' : '客观题快刷');
+      startSession({ids, mode: 'practice', title: label + ' · ' + ids.length + '题', fresh: true});
+      return;
+    }
     if (act === 'openSearch') {
       openSearch();
       return;
@@ -182,7 +224,7 @@ export function bindEvents() {
       return;
     }
     if (act === 'start:random') {
-      const ids = shuffle(QUESTIONS.map(q => q.id)).slice(0, RANDOM_COUNT);
+      const ids = pickQuestions(QUESTIONS, RANDOM_COUNT, 'smart');
       if (!ids.length) return;
       startSession({ids, mode: 'practice', title: '随机' + ids.length + '题 · 快刷', fresh: true});
       return;
@@ -219,6 +261,12 @@ export function bindEvents() {
       if (state.session) persistSession();
       viewList('wrong');
       window.scrollTo({top: 0, behavior: 'smooth'});
+      return;
+    }
+    if (act === 'view:quickref') {
+      if (state.session) persistSession();
+      stopTimer();
+      viewQuickRef();
       return;
     }
     if (act === 'view:fav') {

@@ -74,7 +74,7 @@ $$p\left[\frac{\mathrm{d}p}{\mathrm{d}y}-(1+p^2)\right]=0.$$
 $$\frac{\mathrm{d}p}{\mathrm{d}y}-(1+p^2)=0.$$
 分离变量，得 $\dfrac{\mathrm{d}p}{1+p^2}=\mathrm{d}y$，积分得 $\arctan p=y-C_1$，即 $p=\tan(y-C_1)$，亦即 $\cot(y-C_1)\mathrm{d}y=\mathrm{d}x$. 积分得 $\ln\sin(y-C_1)=x+\ln C_2$. 即 $\sin(y-C_1)=C_2\mathrm{e}^x$，也可写成 $y=\arcsin(C_2\mathrm{e}^x)+C_1$.
 由于当 $C_2=0$ 时，$y=C_1$，故前面所得的解 $y\equiv C$ 也包含在这个通解之内.`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：(1) $y'=\displaystyle\int(x+\sin x)\mathrm{d}x=\frac{x^2}2-\cos x+C_1$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 1},
         {text: String.raw`第(2)小题正确`, score: 1},
@@ -159,7 +159,7 @@ $$\ln(\mathrm{e}^y+\sqrt{\mathrm{e}^{2y}-1})=\pm x,$$
 $$\mathrm{e}^y=\frac{\mathrm{e}^x+\mathrm{e}^{-x}}2,$$
 或写成
 $$y=\ln\frac{\mathrm{e}^x+\mathrm{e}^{-x}}2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：(1) 将原方程写成 $y''+\dfrac1{y^3}=0$，两端乘以 $2y'$，得 $$2y'y''+\frac{2y'}{y^3}=0,$$ 即。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -183,7 +183,7 @@ $$y'=\frac{x^2}2+C_1.$$
 $$y'=\frac{x^2}2+\frac12.$$
 再积分，得 $y=\dfrac{x^3}6+\dfrac x2+C_2$，代入 $x=0,y=1$，得 $C_2=1$，于是所求积分曲线的方程为
 $$y=\frac{x^3}6+\frac x2+1.$$`,
-      exp: String.raw`由几何条件定初始条件，或由受力列 $s''$ 的方程再降阶积分。`,
+      exp: String.raw`由几何条件定初始条件，或由受力列 $s''$ 的方程再降阶积分。 本题起手：由于直线 $y=\dfrac x2+1$ 在 $(0,1)$ 处的切线斜率为 $\dfrac12$，依题意知，所求积分曲线是初值问题。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -210,7 +210,7 @@ $$s=\frac{mg}{c}\left(t+\frac mc\mathrm{e}^{-\frac cmt}\right)+C_2$$
 代入初值条件 $s|_{t=0}=0$，得 $C_2=-\dfrac{m^2g}{c^2}$. 故所求特解（即下落的距离与时间的关系）为
 $$s=\frac{mg}{c}\left(t+\frac mc\mathrm{e}^{-\frac cmt}-\frac mc\right)$$
 $$=\frac{mg}{c}t+\frac{m^2g}{c^2}\left(\mathrm{e}^{-\frac cmt}-1\right).$$`,
-      exp: String.raw`由几何条件定初始条件，或由受力列 $s''$ 的方程再降阶积分。`,
+      exp: String.raw`由几何条件定初始条件，或由受力列 $s''$ 的方程再降阶积分。 本题起手：根据牛顿第二定律，有关系式 $$m\frac{\mathrm{d}^2s}{\mathrm{d}t^2}=mg-c\frac{\mathrm{d}s}{\mathrm{d}t},$$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

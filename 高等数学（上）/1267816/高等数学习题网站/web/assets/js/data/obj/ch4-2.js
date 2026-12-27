@@ -12,9 +12,9 @@ export default {
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\mathrm{e}^{5t}\mathrm{d}t$
 （　）`,
-      opts: [String.raw`$$\int \mathrm{e}^{5t}\mathrm{d}t=\frac{1}{5}\int \mathrm{e}^{u}\mathrm{d}u=\frac{1}{5}\mathrm{e}^{u}+C=\frac{1}{5}\mathrm{e}^{5t}+C.$$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`, String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`, String.raw`$\displaystyle=\frac{1}{a}(-\cos ax)-b\mathrm{e}^{\frac{x}{b}}+C=-\frac{\cos ax}{a}-b\mathrm{e}^{\frac{x}{b}}+C.$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$\displaystyle=\frac{1}{a}(-\cos ax)-b\mathrm{e}^{\frac{x}{b}}+C=-\frac{\cos ax}{a}-b\mathrm{e}^{\frac{x}{b}}+C.$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`, String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`, String.raw`$$\int \mathrm{e}^{5t}\mathrm{d}t=\frac{1}{5}\int \mathrm{e}^{u}\mathrm{d}u=\frac{1}{5}\mathrm{e}^{u}+C=\frac{1}{5}\mathrm{e}^{5t}+C.$$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 正确答案为 D；本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第1小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -30,7 +30,7 @@ $\displaystyle\int(3-2x)^3\mathrm{d}x$
 ______`,
       ans: String.raw`令 $u=3-2x$，由第一类换元法得
 $$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：令 $u=3-2x$，由第一类换元法得。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -45,7 +45,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{1-2x}$
 （　）`,
       opts: [String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`, String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`, String.raw`$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$`, String.raw`$\int\dfrac{1+\ln x}{(x\ln x)^2}\mathrm{d}x=\int\dfrac{\mathrm{d}(x\ln x)}{(x\ln x)^2}=-\dfrac{1}{x\ln x}+C.$`],
       ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 C．$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -61,7 +61,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{\sqrt[3]{2-3x}}$
 ______`,
       ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\sqrt[3]{2-3x}}=\int-\frac{1}{3}(2-3x)^{-\frac{1}{3}}\mathrm{d}(2-3x)$
 $\displaystyle=-\frac{1}{3}\cdot\frac{3}{2}(2-3x)^{\frac{2}{3}}+C=-\frac{1}{2}(2-3x)^{\frac{2}{3}}+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：$\displaystyle\int\frac{\mathrm{d}x}{\sqrt[3]{2-3x}}=\int-\frac{1}{3}(2-3x)^{-\frac{1}{3}}\mathrm{d}(2-3x)$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -76,7 +76,7 @@ $\displaystyle\int\left(\sin ax-\mathrm{e}^{\frac{x}{b}}\right)\mathrm{d}x$
 （　）`,
       opts: [String.raw`$\displaystyle=\frac{1}{a}(-\cos ax)-b\mathrm{e}^{\frac{x}{b}}+C=-\frac{\cos ax}{a}-b\mathrm{e}^{\frac{x}{b}}+C.$`, String.raw`$$\int \mathrm{e}^{5t}\mathrm{d}t=\frac{1}{5}\int \mathrm{e}^{u}\mathrm{d}u=\frac{1}{5}\mathrm{e}^{u}+C=\frac{1}{5}\mathrm{e}^{5t}+C.$$`, String.raw`$\displaystyle=-\frac{1}{3}\cdot\frac{3}{2}(2-3x)^{\frac{2}{3}}+C=-\frac{1}{2}(2-3x)^{\frac{2}{3}}+C.$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`],
       ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 A．$\displaystyle=\frac{1}{a}(-\cos ax)-b\mathrm{e}^{\frac{x}{b}}+C=-\frac{\cos ax}{a}-b\mathrm{e}^{\frac{x}{b}}+C.$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -90,7 +90,7 @@ $\displaystyle\int\left(\sin ax-\mathrm{e}^{\frac{x}{b}}\right)\mathrm{d}x$
 $\displaystyle\int\frac{\sin\sqrt{t}}{\sqrt{t}}\mathrm{d}t$
 ______`,
       ans: String.raw`$\displaystyle\int\frac{\sin\sqrt{t}}{\sqrt{t}}\mathrm{d}t=2\int\sin\sqrt{t}\mathrm{d}\sqrt{t}=-2\cos\sqrt{t}+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第6小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -103,9 +103,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`, String.raw`$\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x=-\frac{1}{2}\int \mathrm{e}^{-x^2}\mathrm{d}(-x^2)=-\frac{1}{2}\mathrm{e}^{-x^2}+C.$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`],
-      ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x=-\frac{1}{2}\int \mathrm{e}^{-x^2}\mathrm{d}(-x^2)=-\frac{1}{2}\mathrm{e}^{-x^2}+C.$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`],
+      ans: 'B',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 正确答案为 B；本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第7小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -119,7 +119,7 @@ $\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x$
 $\displaystyle\int x\cos(x^2)\mathrm{d}x$
 ______`,
       ans: String.raw`$\displaystyle\int x\cos(x^2)\mathrm{d}x=\frac{1}{2}\int\cos(x^2)\mathrm{d}(x^2)=\frac{1}{2}\sin(x^2)+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第8小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -132,9 +132,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{x}{\sqrt{2-3x^2}}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$$=-\frac{1}{6}\cdot2\left(2-3x^2\right)^{\frac{1}{2}}+C=-\frac{\sqrt{2-3x^2}}{3}+C.$$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`, String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`, String.raw`$\ln|x|-\dfrac{1}{2}\ln|x+1|-\dfrac{1}{4}\ln(x^2+1)-\dfrac{1}{2}\arctan x+C$`],
+      opts: [String.raw`$$=-\frac{1}{6}\cdot2\left(2-3x^2\right)^{\frac{1}{2}}+C=-\frac{\sqrt{2-3x^2}}{3}+C.$$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`, String.raw`$\ln|x|-\dfrac{1}{2}\ln|x+1|-\dfrac{1}{4}\ln(x^2+1)-\dfrac{1}{2}\arctan x+C$`, String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`],
       ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 A．$$=-\frac{1}{6}\cdot2\left(2-3x^2\right)^{\frac{1}{2}}+C=-\frac{\sqrt{2-3x^2}}{3}+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -148,7 +148,7 @@ $\displaystyle\int\frac{x}{\sqrt{2-3x^2}}\mathrm{d}x$
 $\displaystyle\int\frac{3x^3}{1-x^4}\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\dfrac{3x^3}{1-x^4}\mathrm{d}x=-\dfrac{3}{4}\int\dfrac{1}{1-x^4}\mathrm{d}(1-x^4)=-\dfrac{3}{4}\ln|1-x^4|+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第10小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -161,9 +161,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{x+1}{x^2+2x+5}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$\int\dfrac{x^3}{9+x^2}\mathrm{d}x=\int x\mathrm{d}x-\dfrac{9}{2}\int\dfrac{\mathrm{d}(9+x^2)}{9+x^2}=\dfrac{x^2}{2}-\dfrac{9}{2}\ln(9+x^2)+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{(\arcsin x)^2\sqrt{1-x^2}}=\int\dfrac{\mathrm{d}(\arcsin x)}{(\arcsin x)^2}=-\dfrac{1}{\arcsin x}+C.$`, String.raw`$\int\dfrac{x+1}{x^2+2x+5}\mathrm{d}x=\dfrac{1}{2}\int\dfrac{\mathrm{d}(x^2+2x+5)}{x^2+2x+5}=\dfrac{1}{2}\ln(x^2+2x+5)+C.$`, String.raw`$$\int\frac{x^3+1}{(x^2+1)^2}\mathrm{d}x=\frac{1+x}{2(1+x^2)}+\frac{1}{2}\ln(1+x^2)+\frac{1}{2}\arctan x+C.$$`],
+      opts: [String.raw`$\int\dfrac{\mathrm{d}x}{(\arcsin x)^2\sqrt{1-x^2}}=\int\dfrac{\mathrm{d}(\arcsin x)}{(\arcsin x)^2}=-\dfrac{1}{\arcsin x}+C.$`, String.raw`$$\int\frac{x^3+1}{(x^2+1)^2}\mathrm{d}x=\frac{1+x}{2(1+x^2)}+\frac{1}{2}\ln(1+x^2)+\frac{1}{2}\arctan x+C.$$`, String.raw`$\int\dfrac{x+1}{x^2+2x+5}\mathrm{d}x=\dfrac{1}{2}\int\dfrac{\mathrm{d}(x^2+2x+5)}{x^2+2x+5}=\dfrac{1}{2}\ln(x^2+2x+5)+C.$`, String.raw`$\int\dfrac{x^3}{9+x^2}\mathrm{d}x=\int x\mathrm{d}x-\dfrac{9}{2}\int\dfrac{\mathrm{d}(9+x^2)}{9+x^2}=\dfrac{x^2}{2}-\dfrac{9}{2}\ln(9+x^2)+C.$`],
       ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 正确答案为 C；本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第11小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -179,7 +179,7 @@ $\displaystyle\int\cos^2(\omega t+\varphi)\sin(\omega t+\varphi)\mathrm{d}t$
 ______`,
       ans: String.raw`$\int\cos^2(\omega t+\varphi)\sin(\omega t+\varphi)\mathrm{d}t=-\dfrac{1}{\omega}\int\cos^2(\omega t+\varphi)\mathrm{d}[\cos(\omega t+\varphi)]$
 $$=-\frac{1}{3\omega}\cos^3(\omega t+\varphi)+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第12小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -192,9 +192,9 @@ $$=-\frac{1}{3\omega}\cos^3(\omega t+\varphi)+C.$$`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{\sin x}{\cos^3 x}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$\int\dfrac{\sin x}{\cos^3x}\mathrm{d}x=-\int\dfrac{1}{\cos^3x}\mathrm{d}(\cos x)=\dfrac{1}{2\cos^2x}+C.$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$\displaystyle\int x\cos(x^2)\mathrm{d}x=\frac{1}{2}\int\cos(x^2)\mathrm{d}(x^2)=\frac{1}{2}\sin(x^2)+C.$`, String.raw`$\int\cos^3x\mathrm{d}x=\int(1-\sin^2x)\mathrm{d}(\sin x)=\sin x-\dfrac{1}{3}\sin^3x+C.$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$\displaystyle\int x\cos(x^2)\mathrm{d}x=\frac{1}{2}\int\cos(x^2)\mathrm{d}(x^2)=\frac{1}{2}\sin(x^2)+C.$`, String.raw`$\int\cos^3x\mathrm{d}x=\int(1-\sin^2x)\mathrm{d}(\sin x)=\sin x-\dfrac{1}{3}\sin^3x+C.$`, String.raw`$\int\dfrac{\sin x}{\cos^3x}\mathrm{d}x=-\int\dfrac{1}{\cos^3x}\mathrm{d}(\cos x)=\dfrac{1}{2\cos^2x}+C.$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 D．$\int\dfrac{\sin x}{\cos^3x}\mathrm{d}x=-\int\dfrac{1}{\cos^3x}\mathrm{d}(\cos x)=\dfrac{1}{2\cos^2x}+C.$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -208,7 +208,7 @@ $\displaystyle\int\frac{\sin x}{\cos^3 x}\mathrm{d}x$
 $\displaystyle\int\frac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\dfrac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\mathrm{d}x=\int\dfrac{\mathrm{d}(\sin x-\cos x)}{\sqrt[3]{\sin x-\cos x}}=\dfrac{3}{2}(\sin x-\cos x)^{\frac{2}{3}}+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第14小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -221,9 +221,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\tan^{10}x\cdot\sec^2 x\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`, String.raw`$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$`, String.raw`$\int\tan^{10}x\cdot\sec^2x\mathrm{d}x=\int\tan^{10}x\mathrm{d}(\tan x)=\dfrac{1}{11}\tan^{11}x+C.$`, String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`],
+      opts: [String.raw`$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$`, String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`, String.raw`$\int\tan^{10}x\cdot\sec^2x\mathrm{d}x=\int\tan^{10}x\mathrm{d}(\tan x)=\dfrac{1}{11}\tan^{11}x+C.$`, String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`],
       ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 C．$\int\tan^{10}x\cdot\sec^2x\mathrm{d}x=\int\tan^{10}x\mathrm{d}(\tan x)=\dfrac{1}{11}\tan^{11}x+C.$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -237,7 +237,7 @@ $\displaystyle\int\tan^{10}x\cdot\sec^2 x\mathrm{d}x$
 $\displaystyle\int\frac{\mathrm{d}x}{x\ln x\ln\ln x}$
 ______`,
       ans: String.raw`$\int\dfrac{\mathrm{d}x}{x\ln x\ln\ln x}=\int\dfrac{\mathrm{d}(\ln x)}{\ln x\ln\ln x}=\int\dfrac{\mathrm{d}(\ln\ln x)}{\ln\ln x}=\ln|\ln\ln x|+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第16小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -250,9 +250,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{\mathrm{d}x}{(\arcsin x)^2\sqrt{1-x^2}}$
 （　）`,
-      opts: [String.raw`$\int\dfrac{\mathrm{d}x}{(\arcsin x)^2\sqrt{1-x^2}}=\int\dfrac{\mathrm{d}(\arcsin x)}{(\arcsin x)^2}=-\dfrac{1}{\arcsin x}+C.$`, String.raw`$\int\dfrac{x+1}{x^2+2x+5}\mathrm{d}x=\dfrac{1}{2}\int\dfrac{\mathrm{d}(x^2+2x+5)}{x^2+2x+5}=\dfrac{1}{2}\ln(x^2+2x+5)+C.$`, String.raw`$\int\dfrac{x^3}{9+x^2}\mathrm{d}x=\int x\mathrm{d}x-\dfrac{9}{2}\int\dfrac{\mathrm{d}(9+x^2)}{9+x^2}=\dfrac{x^2}{2}-\dfrac{9}{2}\ln(9+x^2)+C.$`, String.raw`$$\int\frac{x^3+1}{(x^2+1)^2}\mathrm{d}x=\frac{1+x}{2(1+x^2)}+\frac{1}{2}\ln(1+x^2)+\frac{1}{2}\arctan x+C.$$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$$\int\frac{x^3+1}{(x^2+1)^2}\mathrm{d}x=\frac{1+x}{2(1+x^2)}+\frac{1}{2}\ln(1+x^2)+\frac{1}{2}\arctan x+C.$$`, String.raw`$\int\dfrac{x^3}{9+x^2}\mathrm{d}x=\int x\mathrm{d}x-\dfrac{9}{2}\int\dfrac{\mathrm{d}(9+x^2)}{9+x^2}=\dfrac{x^2}{2}-\dfrac{9}{2}\ln(9+x^2)+C.$`, String.raw`$\int\dfrac{x+1}{x^2+2x+5}\mathrm{d}x=\dfrac{1}{2}\int\dfrac{\mathrm{d}(x^2+2x+5)}{x^2+2x+5}=\dfrac{1}{2}\ln(x^2+2x+5)+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{(\arcsin x)^2\sqrt{1-x^2}}=\int\dfrac{\mathrm{d}(\arcsin x)}{(\arcsin x)^2}=-\dfrac{1}{\arcsin x}+C.$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 正确答案为 D；本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第17小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -266,7 +266,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{(\arcsin x)^2\sqrt{1-x^2}}$
 $\displaystyle\int\frac{10^{2\arccos x}}{\sqrt{1-x^2}}\mathrm{d}x$.
 ______`,
       ans: String.raw`$\int\dfrac{10^{2\arccos x}}{\sqrt{1-x^2}}\mathrm{d}x=\int-10^{2\arccos x}\mathrm{d}(\arccos x)=-\dfrac{10^{2\arccos x}}{2\ln 10}+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第18小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -279,9 +279,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\tan\sqrt{1+x^2}\cdot\frac{x\mathrm{d}x}{\sqrt{1+x^2}}$
 （　）`,
-      opts: [String.raw`$$=-\frac{1}{24}\sin 12x+\frac{1}{4}\sin 2x+C.$$`, String.raw`$$=\frac{2}{3}\ln|x-2|+\frac{1}{3}\ln|x+1|+C.$$`, String.raw`$$=-\ln\left|\cos\sqrt{1+x^2}\right|+C.$$`, String.raw`$2\mathrm{e}^{\sqrt{x}}\left(\sqrt{x}-1\right)+C$`],
+      opts: [String.raw`$2\mathrm{e}^{\sqrt{x}}\left(\sqrt{x}-1\right)+C$`, String.raw`$$=\frac{2}{3}\ln|x-2|+\frac{1}{3}\ln|x+1|+C.$$`, String.raw`$$=-\ln\left|\cos\sqrt{1+x^2}\right|+C.$$`, String.raw`$$=-\frac{1}{24}\sin 12x+\frac{1}{4}\sin 2x+C.$$`],
       ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 C．$$=-\ln\left|\cos\sqrt{1+x^2}\right|+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -297,7 +297,7 @@ $\displaystyle\int\frac{\arctan\sqrt{x}}{\sqrt{x}(1+x)}\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\dfrac{\arctan\sqrt{x}}{\sqrt{x}(1+x)}\mathrm{d}x=\int\dfrac{2\arctan\sqrt{x}}{1+x}\mathrm{d}\sqrt{x}=\int2\arctan\sqrt{x}\mathrm{d}(\arctan\sqrt{x})$
 $$=(\arctan\sqrt{x})^2+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第20小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -310,9 +310,9 @@ $$=(\arctan\sqrt{x})^2+C.$$`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{1+\ln x}{(x\ln x)^2}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$\int\dfrac{1+\ln x}{(x\ln x)^2}\mathrm{d}x=\int\dfrac{\mathrm{d}(x\ln x)}{(x\ln x)^2}=-\dfrac{1}{x\ln x}+C.$`, String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`, String.raw`$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$`, String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$`, String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`, String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`, String.raw`$\int\dfrac{1+\ln x}{(x\ln x)^2}\mathrm{d}x=\int\dfrac{\mathrm{d}(x\ln x)}{(x\ln x)^2}=-\dfrac{1}{x\ln x}+C.$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 D．$\int\dfrac{1+\ln x}{(x\ln x)^2}\mathrm{d}x=\int\dfrac{\mathrm{d}(x\ln x)}{(x\ln x)^2}=-\dfrac{1}{x\ln x}+C.$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -326,7 +326,7 @@ $\displaystyle\int\frac{1+\ln x}{(x\ln x)^2}\mathrm{d}x$
 $\displaystyle\int\frac{\mathrm{d}x}{\sin x\cos x}$
 ______`,
       ans: String.raw`$\int\dfrac{\mathrm{d}x}{\sin x\cos x}=\int\csc 2x\mathrm{d}(2x)=\ln|\csc 2x-\cot 2x|+C=\ln|\tan x|+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题对应：∫dxsin xcos x；按上面的公式逐项算完，核对符号与常数。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -339,9 +339,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{\ln\tan x}{\cos x\sin x}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$\ln\left|1+\tan\dfrac{x}{2}\right|+C$`, String.raw`$\ln|x-2|+\ln|x+5|+C$`, String.raw`$$=\frac{(\ln\tan x)^2}{2}+C.$$`, String.raw`$\arctan x-\dfrac{1}{x^2+1}+C$`],
-      ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$\ln|x-2|+\ln|x+5|+C$`, String.raw`$\ln\left|1+\tan\dfrac{x}{2}\right|+C$`, String.raw`$\arctan x-\dfrac{1}{x^2+1}+C$`, String.raw`$$=\frac{(\ln\tan x)^2}{2}+C.$$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 D．$$=\frac{(\ln\tan x)^2}{2}+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -355,7 +355,7 @@ $\displaystyle\int\frac{\ln\tan x}{\cos x\sin x}\mathrm{d}x$
 $\displaystyle\int\cos^3 x\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\cos^3x\mathrm{d}x=\int(1-\sin^2x)\mathrm{d}(\sin x)=\sin x-\dfrac{1}{3}\sin^3x+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第24小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -368,9 +368,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\cos^2(\omega t+\varphi)\mathrm{d}t$
 （　）`,
-      opts: [String.raw`$\int\cos^2(\omega t+\varphi)\mathrm{d}t=\int\dfrac{\cos 2(\omega t+\varphi)+1}{2}\mathrm{d}t=\dfrac{\sin 2(\omega t+\varphi)}{4\omega}+\dfrac{t}{2}+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{2x^2-1}=\dfrac{1}{2}\int\left(\dfrac{1}{\sqrt{2}x-1}-\dfrac{1}{\sqrt{2}x+1}\right)\mathrm{d}x=\dfrac{1}{2\sqrt{2}}\ln\left|\dfrac{\sqrt{2}x-1}{\sqrt{2}x+1}\right|+C.$`, String.raw`$\int\dfrac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\mathrm{d}x=\int\dfrac{\mathrm{d}(\sin x-\cos x)}{\sqrt[3]{\sin x-\cos x}}=\dfrac{3}{2}(\sin x-\cos x)^{\frac{2}{3}}+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{1+\sqrt{2x}}\stackrel{x=\frac{u^2}{2}}{=}\int\dfrac{u\mathrm{d}u}{1+u}=u-\ln(1+u)+C=\sqrt{2x}-\ln(1+\sqrt{2x})+C.$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$\int\dfrac{\mathrm{d}x}{2x^2-1}=\dfrac{1}{2}\int\left(\dfrac{1}{\sqrt{2}x-1}-\dfrac{1}{\sqrt{2}x+1}\right)\mathrm{d}x=\dfrac{1}{2\sqrt{2}}\ln\left|\dfrac{\sqrt{2}x-1}{\sqrt{2}x+1}\right|+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{1+\sqrt{2x}}\stackrel{x=\frac{u^2}{2}}{=}\int\dfrac{u\mathrm{d}u}{1+u}=u-\ln(1+u)+C=\sqrt{2x}-\ln(1+\sqrt{2x})+C.$`, String.raw`$\int\dfrac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\mathrm{d}x=\int\dfrac{\mathrm{d}(\sin x-\cos x)}{\sqrt[3]{\sin x-\cos x}}=\dfrac{3}{2}(\sin x-\cos x)^{\frac{2}{3}}+C.$`, String.raw`$\int\cos^2(\omega t+\varphi)\mathrm{d}t=\int\dfrac{\cos 2(\omega t+\varphi)+1}{2}\mathrm{d}t=\dfrac{\sin 2(\omega t+\varphi)}{4\omega}+\dfrac{t}{2}+C.$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 正确答案为 D；本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第25小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -384,7 +384,7 @@ $\displaystyle\int\cos^2(\omega t+\varphi)\mathrm{d}t$
 $\displaystyle\int\sin 2x\cos 3x\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\sin 2x\cos 3x\mathrm{d}x=\int\dfrac{1}{2}(\sin 5x-\sin x)\mathrm{d}x=-\dfrac{1}{10}\cos 5x+\dfrac{1}{2}\cos x+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题对应：∫sin 2xcos 3xdx；按上面的公式逐项算完，核对符号与常数。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -397,9 +397,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\cos x\cos\frac{x}{2}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$$=(\arctan\sqrt{x})^2+C.$$`, String.raw`$$=\frac{1}{3}\ln\left|\frac{x-2}{x+1}\right|+C.$$`, String.raw`$$=\frac{1}{3}\sin\frac{3}{2}x+\sin\frac{1}{2}x+C.$$`, String.raw`$\dfrac{1}{x+1}+\dfrac{1}{2}\ln|x^2-1|+C$`],
-      ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$$=(\arctan\sqrt{x})^2+C.$$`, String.raw`$$=\frac{1}{3}\ln\left|\frac{x-2}{x+1}\right|+C.$$`, String.raw`$\dfrac{1}{x+1}+\dfrac{1}{2}\ln|x^2-1|+C$`, String.raw`$$=\frac{1}{3}\sin\frac{3}{2}x+\sin\frac{1}{2}x+C.$$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 D．$$=\frac{1}{3}\sin\frac{3}{2}x+\sin\frac{1}{2}x+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -415,7 +415,7 @@ $\displaystyle\int\sin 5x\sin 7x\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\sin 5x\sin 7x\mathrm{d}x=\int-\dfrac{1}{2}(\cos 12x-\cos 2x)\mathrm{d}x$
 $$=-\frac{1}{24}\sin 12x+\frac{1}{4}\sin 2x+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：$\int\sin 5x\sin 7x\mathrm{d}x=\int-\dfrac{1}{2}(\cos 12x-\cos 2x)\mathrm{d}x$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -428,9 +428,9 @@ $$=-\frac{1}{24}\sin 12x+\frac{1}{4}\sin 2x+C.$$`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\tan^3 x\sec x\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$\int\tan^3x\sec x\mathrm{d}x=\int(\sec^2x-1)\mathrm{d}(\sec x)=\dfrac{1}{3}\sec^3x-\sec x+C.$`, String.raw`$$\int\frac{\mathrm{d}x}{x+\sqrt{1-x^2}}=\frac{1}{2}\left(\arcsin x+\ln\left|x+\sqrt{1-x^2}\right|\right)+C.$$`, String.raw`$-\dfrac{1}{2}\ln\dfrac{x^2+1}{x^2+x+1}+\dfrac{\sqrt{3}}{3}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$-\dfrac{1}{2}\ln\dfrac{x^2+1}{x^2+x+1}+\dfrac{\sqrt{3}}{3}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$$\int\frac{\mathrm{d}x}{x+\sqrt{1-x^2}}=\frac{1}{2}\left(\arcsin x+\ln\left|x+\sqrt{1-x^2}\right|\right)+C.$$`, String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`, String.raw`$\int\tan^3x\sec x\mathrm{d}x=\int(\sec^2x-1)\mathrm{d}(\sec x)=\dfrac{1}{3}\sec^3x-\sec x+C.$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 D．$\int\tan^3x\sec x\mathrm{d}x=\int(\sec^2x-1)\mathrm{d}(\sec x)=\dfrac{1}{3}\sec^3x-\sec x+C.$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -444,7 +444,7 @@ $\displaystyle\int\tan^3 x\sec x\mathrm{d}x$
 $\displaystyle\int\frac{\mathrm{d}x}{\mathrm{e}^x+\mathrm{e}^{-x}}$
 ______`,
       ans: String.raw`$\int\dfrac{\mathrm{d}x}{\mathrm{e}^x+\mathrm{e}^{-x}}=\int\dfrac{\mathrm{e}^x\mathrm{d}x}{\mathrm{e}^{2x}+1}=\int\dfrac{\mathrm{d}(\mathrm{e}^x)}{\mathrm{e}^{2x}+1}=\arctan(\mathrm{e}^x)+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题对应：∫dxe^x+e^-x；按上面的公式逐项算完，核对符号与常数。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -457,9 +457,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{1-x}{\sqrt{9-4x^2}}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$$=-\frac{1}{3\omega}\cos^3(\omega t+\varphi)+C.$$`, String.raw`$$\int\frac{\mathrm{d}x}{x\sqrt{x^2-1}}=-\arcsin\frac{1}{|x|}+C.$$`, String.raw`$$=\frac{\arcsin\frac{2x}{3}}{2}+\frac{\sqrt{9-4x^2}}{4}+C.$$`, String.raw`$\dfrac{1}{\sqrt{2}}\arctan\dfrac{\tan\dfrac{x}{2}}{\sqrt{2}}+C$`],
-      ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$\dfrac{1}{\sqrt{2}}\arctan\dfrac{\tan\dfrac{x}{2}}{\sqrt{2}}+C$`, String.raw`$$=\frac{\arcsin\frac{2x}{3}}{2}+\frac{\sqrt{9-4x^2}}{4}+C.$$`, String.raw`$$\int\frac{\mathrm{d}x}{x\sqrt{x^2-1}}=-\arcsin\frac{1}{|x|}+C.$$`, String.raw`$$=-\frac{1}{3\omega}\cos^3(\omega t+\varphi)+C.$$`],
+      ans: 'B',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 B．$$=\frac{\arcsin\frac{2x}{3}}{2}+\frac{\sqrt{9-4x^2}}{4}+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -473,7 +473,7 @@ $\displaystyle\int\frac{1-x}{\sqrt{9-4x^2}}\mathrm{d}x$
 $\displaystyle\int\frac{x^3}{9+x^2}\mathrm{d}x$
 ______`,
       ans: String.raw`$\int\dfrac{x^3}{9+x^2}\mathrm{d}x=\int x\mathrm{d}x-\dfrac{9}{2}\int\dfrac{\mathrm{d}(9+x^2)}{9+x^2}=\dfrac{x^2}{2}-\dfrac{9}{2}\ln(9+x^2)+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第32小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -486,9 +486,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{\mathrm{d}x}{2x^2-1}$
 （　）`,
-      opts: [String.raw`$\int\dfrac{\mathrm{d}x}{2x^2-1}=\dfrac{1}{2}\int\left(\dfrac{1}{\sqrt{2}x-1}-\dfrac{1}{\sqrt{2}x+1}\right)\mathrm{d}x=\dfrac{1}{2\sqrt{2}}\ln\left|\dfrac{\sqrt{2}x-1}{\sqrt{2}x+1}\right|+C.$`, String.raw`$\int\dfrac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\mathrm{d}x=\int\dfrac{\mathrm{d}(\sin x-\cos x)}{\sqrt[3]{\sin x-\cos x}}=\dfrac{3}{2}(\sin x-\cos x)^{\frac{2}{3}}+C.$`, String.raw`$\int\cos^2(\omega t+\varphi)\mathrm{d}t=\int\dfrac{\cos 2(\omega t+\varphi)+1}{2}\mathrm{d}t=\dfrac{\sin 2(\omega t+\varphi)}{4\omega}+\dfrac{t}{2}+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{1+\sqrt{2x}}\stackrel{x=\frac{u^2}{2}}{=}\int\dfrac{u\mathrm{d}u}{1+u}=u-\ln(1+u)+C=\sqrt{2x}-\ln(1+\sqrt{2x})+C.$`],
+      opts: [String.raw`$\int\dfrac{\mathrm{d}x}{2x^2-1}=\dfrac{1}{2}\int\left(\dfrac{1}{\sqrt{2}x-1}-\dfrac{1}{\sqrt{2}x+1}\right)\mathrm{d}x=\dfrac{1}{2\sqrt{2}}\ln\left|\dfrac{\sqrt{2}x-1}{\sqrt{2}x+1}\right|+C.$`, String.raw`$\int\dfrac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\mathrm{d}x=\int\dfrac{\mathrm{d}(\sin x-\cos x)}{\sqrt[3]{\sin x-\cos x}}=\dfrac{3}{2}(\sin x-\cos x)^{\frac{2}{3}}+C.$`, String.raw`$\int\dfrac{\mathrm{d}x}{1+\sqrt{2x}}\stackrel{x=\frac{u^2}{2}}{=}\int\dfrac{u\mathrm{d}u}{1+u}=u-\ln(1+u)+C=\sqrt{2x}-\ln(1+\sqrt{2x})+C.$`, String.raw`$\int\cos^2(\omega t+\varphi)\mathrm{d}t=\int\dfrac{\cos 2(\omega t+\varphi)+1}{2}\mathrm{d}t=\dfrac{\sin 2(\omega t+\varphi)}{4\omega}+\dfrac{t}{2}+C.$`],
       ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 正确答案为 A；本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第33小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -504,7 +504,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{(x+1)(x-2)}$
 ______`,
       ans: String.raw`$\int\dfrac{\mathrm{d}x}{(x+1)(x-2)}=\int\dfrac{1}{3}\left(\dfrac{1}{x-2}-\dfrac{1}{x+1}\right)\mathrm{d}x$
 $$=\frac{1}{3}\ln\left|\frac{x-2}{x+1}\right|+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：$\int\dfrac{\mathrm{d}x}{(x+1)(x-2)}=\int\dfrac{1}{3}\left(\dfrac{1}{x-2}-\dfrac{1}{x+1}\right)\mathrm{d}x$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -517,9 +517,9 @@ $$=\frac{1}{3}\ln\left|\frac{x-2}{x+1}\right|+C.$$`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{x}{x^2-x-2}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$$=-\frac{1}{24}\sin 12x+\frac{1}{4}\sin 2x+C.$$`, String.raw`$$=-\ln\left|\cos\sqrt{1+x^2}\right|+C.$$`, String.raw`$$=\frac{2}{3}\ln|x-2|+\frac{1}{3}\ln|x+1|+C.$$`, String.raw`$-\dfrac{3}{2}\sqrt[3]{\dfrac{x+1}{x-1}}+C$`],
+      opts: [String.raw`$$=-\ln\left|\cos\sqrt{1+x^2}\right|+C.$$`, String.raw`$-\dfrac{3}{2}\sqrt[3]{\dfrac{x+1}{x-1}}+C$`, String.raw`$$=\frac{2}{3}\ln|x-2|+\frac{1}{3}\ln|x+1|+C.$$`, String.raw`$$=-\frac{1}{24}\sin 12x+\frac{1}{4}\sin 2x+C.$$`],
       ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 C．$$=\frac{2}{3}\ln|x-2|+\frac{1}{3}\ln|x+1|+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -537,7 +537,7 @@ ______`,
 $$\int\frac{x^2\mathrm{d}x}{\sqrt{a^2-x^2}}=\int a^2\sin^2u\mathrm{d}u=a^2\int\frac{1-\cos 2u}{2}\mathrm{d}u$$
 $$=\frac{a^2}{2}\left(u-\frac{\sin 2u}{2}\right)+C$$
 $$=\frac{a^2}{2}\arcsin\frac{x}{a}-\frac{x\sqrt{a^2-x^2}}{2}+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：设 $x=a\sin u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则 $\sqrt{a^2-x^2}=a\cos u$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -552,7 +552,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{x\sqrt{x^2-1}}$
 （　）`,
       opts: [String.raw`$$\int\frac{\mathrm{d}x}{x\sqrt{x^2-1}}=-\arcsin\frac{1}{|x|}+C.$$`, String.raw`$$=-\frac{1}{3\omega}\cos^3(\omega t+\varphi)+C.$$`, String.raw`$$=\frac{\arcsin\frac{2x}{3}}{2}+\frac{\sqrt{9-4x^2}}{4}+C.$$`, String.raw`$\dfrac{1}{\sqrt{5}}\arctan\dfrac{3\tan\dfrac{x}{2}+1}{\sqrt{5}}+C$`],
       ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 A．$$\int\frac{\mathrm{d}x}{x\sqrt{x^2-1}}=-\arcsin\frac{1}{|x|}+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -568,7 +568,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{(x^2+1)^3}}$
 ______`,
       ans: String.raw`设 $x=\tan u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则 $\sqrt{x^2+1}=\sec u,\mathrm{d}x=\sec^2u\mathrm{d}u$，于是
 $$\int\frac{\mathrm{d}x}{\sqrt{(x^2+1)^3}}=\int\cos u\mathrm{d}u=\sin u+C=\frac{x}{\sqrt{1+x^2}}+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：设 $x=\tan u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -581,9 +581,9 @@ $$\int\frac{\mathrm{d}x}{\sqrt{(x^2+1)^3}}=\int\cos u\mathrm{d}u=\sin u+C=\frac{
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{\sqrt{x^2-9}}{x}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$\int\dfrac{\sqrt{x^2-9}}{x}\mathrm{d}x=\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C.$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`],
+      opts: [String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`, String.raw`$\int\dfrac{\sqrt{x^2-9}}{x}\mathrm{d}x=\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C.$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`],
       ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 C．$\int\dfrac{\sqrt{x^2-9}}{x}\mathrm{d}x=\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C.$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -597,7 +597,7 @@ $\displaystyle\int\frac{\sqrt{x^2-9}}{x}\mathrm{d}x$
 $\displaystyle\int\frac{\mathrm{d}x}{1+\sqrt{2x}}$
 ______`,
       ans: String.raw`$\int\dfrac{\mathrm{d}x}{1+\sqrt{2x}}\stackrel{x=\frac{u^2}{2}}{=}\int\dfrac{u\mathrm{d}u}{1+u}=u-\ln(1+u)+C=\sqrt{2x}-\ln(1+\sqrt{2x})+C.$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题考查：求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）（第2题第40小问）。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -610,9 +610,9 @@ ______`,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{\mathrm{d}x}{1+\sqrt{1-x^2}}$
 （　）`,
-      opts: [String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`, String.raw`$\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x=-\frac{1}{2}\int \mathrm{e}^{-x^2}\mathrm{d}(-x^2)=-\frac{1}{2}\mathrm{e}^{-x^2}+C.$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`],
-      ans: 'A',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x=-\frac{1}{2}\int \mathrm{e}^{-x^2}\mathrm{d}(-x^2)=-\frac{1}{2}\mathrm{e}^{-x^2}+C.$`, String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`],
+      ans: 'C',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 C．$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -637,7 +637,7 @@ $$I_1=\int\frac{\cos t\mathrm{d}t}{\sin t+\cos t}=\frac{1}{2}\left(t+\ln|\sin t+
 $$\int\frac{\mathrm{d}x}{x+\sqrt{1-x^2}}=\frac{1}{2}\left(\arcsin x+\ln\left|x+\sqrt{1-x^2}\right|\right)+C;$$
 再设 $x=\sin t\left(-\dfrac{\pi}{2}<t<-\dfrac{\pi}{4}\right)$，重复上面的过程，可得在 $\left(-1,-\dfrac{\sqrt2}{2}\right)$ 内有与上面不定积分形式相同的结果. 从而在 $\left(-1,-\dfrac{\sqrt2}{2}\right)$ 或 $\left(-\dfrac{\sqrt2}{2},1\right)$ 内，有
 $$\int\frac{\mathrm{d}x}{x+\sqrt{1-x^2}}=\frac{1}{2}\left(\arcsin x+\ln\left|x+\sqrt{1-x^2}\right|\right)+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：设 $x=\sin t\left(-\dfrac{\pi}{4}<t<\dfrac{\pi}{2}\right)$，则。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -650,9 +650,9 @@ $$\int\frac{\mathrm{d}x}{x+\sqrt{1-x^2}}=\frac{1}{2}\left(\arcsin x+\ln\left|x+\
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：
 $\displaystyle\int\frac{x-1}{x^2+2x+3}\mathrm{d}x$
 （　）`,
-      opts: [String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`, String.raw`$\ln|x|-\dfrac{1}{2}\ln|x+1|-\dfrac{1}{4}\ln(x^2+1)-\dfrac{1}{2}\arctan x+C$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`, String.raw`$$\int \mathrm{e}^{5t}\mathrm{d}t=\frac{1}{5}\int \mathrm{e}^{u}\mathrm{d}u=\frac{1}{5}\mathrm{e}^{u}+C=\frac{1}{5}\mathrm{e}^{5t}+C.$$`],
-      ans: 'C',
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      opts: [String.raw`$$\int \mathrm{e}^{5t}\mathrm{d}t=\frac{1}{5}\int \mathrm{e}^{u}\mathrm{d}u=\frac{1}{5}\mathrm{e}^{u}+C=\frac{1}{5}\mathrm{e}^{5t}+C.$$`, String.raw`$\ln|x|-\dfrac{1}{2}\ln|x+1|-\dfrac{1}{4}\ln(x^2+1)-\dfrac{1}{2}\arctan x+C$`, String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`],
+      ans: 'D',
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题选 D．$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     },
@@ -675,7 +675,7 @@ $$=\frac{1}{2}\cos^2t-\ln\cos t+\frac{t}{2}+\frac{1}{2}\sin t\cos t+C.$$
 $\cos t=\dfrac{1}{\sqrt{1+x^2}},\quad\sin t=\dfrac{x}{\sqrt{1+x^2}},$
 于是
 $$\int\frac{x^3+1}{(x^2+1)^2}\mathrm{d}x=\frac{1+x}{2(1+x^2)}+\frac{1}{2}\ln(1+x^2)+\frac{1}{2}\arctan x+C.$$`,
-      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。`,
+      exp: String.raw`识别 $f(g(x))g'(x)$ 结构，令 $u=g(x)$ 凑微分后用基本公式，最后回代。 本题起手：设 $x=\tan t\left(-\dfrac{\pi}{2}<t<\dfrac{\pi}{2}\right)$，则。`,
       rubric: [],
       fig: 'assets/img/fig4-3.png'
     }

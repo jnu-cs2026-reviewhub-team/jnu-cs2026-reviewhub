@@ -1,7 +1,7 @@
 /* 结果视图：结算页、考点正确率与错题回看。 */
 import { state } from '../core/state.js';
 import { QMAP } from '../data/index.js';
-import { TYPES, CIRCLED } from '../config.js';
+import { SITE, TYPES, CIRCLED } from '../config.js';
 import { esc, mmss } from '../core/utils.js';
 import { rich } from '../core/format.js';
 import { fmtAns, isSelfAssess } from '../core/judge.js';
@@ -10,6 +10,7 @@ import { pointStatsFor } from '../domain/points.js';
 import { markNav } from './nav.js';
 import { viewHome } from './home.js';
 import { app } from '../core/dom.js';
+import { reportUrl } from '../core/report.js';
 
 function answerText(q) {
   if (q.type === 'fill' && q.blanks && q.blanks.length) {
@@ -123,6 +124,7 @@ function viewResult(note) {
                 <span class="badge ${q.type}">${TYPES[q.type].name}</span>
                 <span class="rh-idx">${esc(q.setLabel)} 第${q.num}题</span>
                 ${(q.point || []).map((p, i) => `<span class="point-tag${i === 0 ? ' ch' : ''}">${esc(p)}</span>`).join('')}
+                <a class="report-link" href="${esc(reportUrl(SITE.title, q))}" target="_blank" rel="noopener">纠错</a>
               </div>
               <div class="q">${rich(q.q)}</div>
               <div class="ans"><b>参考答案</b><div class="ans-body">${rich(String(answerText(q)))}</div></div>

@@ -141,7 +141,7 @@ $y'=4x^3-16x=4x(x-2)(x+2)$.
 比较 $y|_{x=-1}=-5,y|_{x=0}=2,y|_{x=2}=-14,y|_{x=3}=11$，得函数的最大值为 $y|_{x=3}=11$，最小值为 $y|_{x=2}=-14$.
 (3) 函数在 $[-5,1)$ 上可导，且 $y'=1-\dfrac{1}{2\sqrt{1-x}}=\dfrac{2\sqrt{1-x}-1}{2\sqrt{1-x}}$.
 令 $y'=0$，得驻点 $x=\dfrac{3}{4}$. 比较 $y|_{x=-5}=-5+\sqrt6,y|_{x=\frac{3}{4}}=\dfrac{5}{4},y|_{x=1}=1$，得函数的最大值为 $y|_{x=\frac{3}{4}}=\dfrac{5}{4}$，最小值为 $y|_{x=-5}=\sqrt6-5$.`,
-      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。`,
+      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。 本题起手：(1) 函数在 $[-1,4]$ 上可导，且 $y'=6x^2-6x=6x(x-1)$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -156,7 +156,7 @@ $y'=4x^3-16x=4x(x-2)(x+2)$.
       q: String.raw`问函数 $y=2x^3-6x^2-18x-7\ (1\leqslant x\leqslant4)$ 在何处取得最大值？并求出它的最大值。`,
       ans: String.raw`函数在 $[1,4]$ 上可导，且 $y'=6x^2-12x-18=6(x+1)(x-3)$.
 令 $y'=0$，得驻点 $x_1=-1$（舍去），$x_2=3$. 比较 $y|_{x=1}=-29,y|_{x=3}=-61$，$y|_{x=4}=-47$，得函数在 $x=1$ 处取得最大值，且最大值为 $y|_{x=1}=-29$.`,
-      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。`,
+      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。 本题起手：函数在 $[1,4]$ 上可导，且 $y'=6x^2-12x-18=6(x+1)(x-3)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -170,7 +170,7 @@ $y'=4x^3-16x=4x(x-2)(x+2)$.
       q: String.raw`问函数 $y=x^2-\dfrac{54}{x}\ (x<0)$ 在何处取得最小值？`,
       ans: String.raw`函数在 $(-\infty,0)$ 内可导，且 $y'=2x+\dfrac{54}{x^2}=\dfrac{2(x^3+27)}{x^2},y''=2-\dfrac{108}{x^3}$.
 令 $y'=0$，得驻点 $x=-3$. 由 $y''|_{x=-3}=6>0$ 知 $x=-3$ 为极小值点. 又函数在 $(-\infty,0)$ 内的驻点惟一，故极小值点就是最小值点，即 $x=-3$ 为最小值点，且最小值为 $y|_{x=-3}=27$.`,
-      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。`,
+      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。 本题起手：函数在 $(-\infty,0)$ 内可导，且 $y'=2x+\dfrac{54}{x^2}=\dfrac{2(x^3+27)}{x^2},y''=2-\dfrac{108}{x^3}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -186,7 +186,7 @@ $y'=4x^3-16x=4x(x-2)(x+2)$.
 $$y'=\frac{x^2+1-x\cdot2x}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2},$$
 $$y''=\frac{-2x(3-x^2)}{(x^2+1)^3}.$$
 令 $y'=0$，得驻点 $x=-1$（舍去），$x=1$. 由 $y''|_{x=1}=\dfrac{-4}{8}=-\dfrac{1}{2}<0$ 知 $x=1$ 为极大值点，又函数在 $[0,+\infty)$ 上的驻点惟一，故极大值点就是最大值点，即 $x=1$ 为最大值点，且最大值为 $y|_{x=1}=\dfrac{1}{2}$.`,
-      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。`,
+      exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。 本题起手：函数在 $[0,+\infty)$ 上可导，且 $$y'=\frac{x^2+1-x\cdot2x}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2},$$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -202,7 +202,7 @@ $$y''=\frac{-2x(3-x^2)}{(x^2+1)^3}.$$
 已知 $2x+y=20$，即 $y=20-2x$. 故
 $$S=x(20-2x)=20x-2x^2,x\in(0,10).$$
 $S'=20-4x,S''=-4$. 令 $S'=0$，得驻点 $x=5$. 由 $S''<0$ 知 $x=5$ 为极大值点，又驻点惟一，故极大值点就是最大值点，即当宽为 $5\ \mathrm{m}$，长为 $10\ \mathrm{m}$ 时这间小屋的面积最大.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：如图 3-3，设这间小屋的宽为 $x$，长为 $y$，则小屋的面积为 $S=xy$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -219,7 +219,7 @@ $$A=2\pi r^2+2\pi rh=2\pi r^2+2\pi r\cdot\frac{V}{\pi r^2}$$
 $$=2\pi r^2+\frac{2V}{r},\quad r\in(0,+\infty).$$
 $$A'=4\pi r-\frac{2V}{r^2},\quad A''=4\pi+\frac{4V}{r^3}.$$
 令 $A'=0$，得 $r=\sqrt[3]{\dfrac{V}{2\pi}}$. 由 $A''|_{r=\sqrt[3]{\frac{V}{2\pi}}}=4\pi+8\pi=12\pi>0$，知 $r=\sqrt[3]{\dfrac{V}{2\pi}}$ 为极小值点，又驻点惟一，故极小值点就是最小值点. 此时 $h=\dfrac{V}{\pi r^2}=2\sqrt[3]{\dfrac{V}{2\pi}}=2r$，即 $2r:h=1:1$，所以当底半径为 $r=\sqrt[3]{\dfrac{V}{2\pi}}$ 和高 $h=2\sqrt[3]{\dfrac{V}{2\pi}}$ 时，才能使表面积最小. 这时底直径与高的比为 $1:1$.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：已知 $\pi r^2h=V$，即 $h=\dfrac{V}{\pi r^2}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -235,7 +235,7 @@ $$A'=4\pi r-\frac{2V}{r^2},\quad A''=4\pi+\frac{4V}{r^3}.$$
 $$l=x+\frac{\pi x}{4}+\frac{10}{x},\quad x\in\left(0,\sqrt{\frac{40}{\pi}}\right).$$
 $$l'=1+\frac{\pi}{4}-\frac{10}{x^2},\quad l''=\frac{20}{x^3}.$$
 令 $l'=0$，得驻点 $x=\sqrt{\dfrac{40}{4+\pi}}$. 由 $l''\Big|_{x=\sqrt{\frac{40}{4+\pi}}}=\dfrac{20}{\left(\frac{40}{4+\pi}\right)^{3/2}}>0$ 知 $x=\sqrt{\dfrac{40}{4+\pi}}$ 为极小值点，又驻点惟一，故极小值点就是最小值点. 所以当截面的底宽为 $x=\sqrt{\dfrac{40}{4+\pi}}$ 时，才能使截面的周长最小，从而使建造时所用的材料最省.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：设截面的周长为 $l$，已知 $l=x+2y+\dfrac{\pi x}{2}$ 及 $xy+\dfrac{\pi}{2}\left(\dfrac{x}{2}\right)^2=5$，即。`,
       fig: 'assets/img/fig3-19.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
@@ -252,7 +252,7 @@ $$l'=1+\frac{\pi}{4}-\frac{10}{x^2},\quad l''=\frac{20}{x^3}.$$
 $$|F|=\frac{\mu P}{\cos\alpha+\mu\sin\alpha},\quad\alpha\in\left[0,\frac{\pi}{2}\right).$$
 设 $y=\cos\alpha+\mu\sin\alpha,\alpha\in\left[0,\dfrac{\pi}{2}\right)$，则 $y'=-\sin\alpha+\mu\cos\alpha$.
 令 $y'=0$，得驻点 $\alpha_0=\arctan\mu$. 又 $y''\Big|_{\alpha=\alpha_0}=-\cos\alpha_0-\mu\sin\alpha_0<0$，所以驻点 $\alpha_0$ 为极大值点，又驻点惟一，因此 $\alpha_0$ 为函数 $y=y(\alpha)$ 的最大值点，这时，即 $\alpha=\alpha_0=\arctan(0.25)\approx14^\circ2'$ 时，力 $F$ 的大小为最小.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：如图3-20，力 $F$ 的大小用 $|F|$ 表示，则由 $|F|\cos\alpha=(P-|F|\sin\alpha)\mu$ 知。`,
       fig: 'assets/img/fig3-20.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
@@ -271,7 +271,7 @@ $$x|F|=49g\times0.1+5gx\cdot\frac{x}{2}\quad(x>0),$$
 $$|F|=\frac{4.9}{x}g+\frac{5}{2}gx,\quad |F|'=-\frac{4.9}{x^2}g+\frac{5}{2}g,$$
 $$|F|''=\frac{9.8}{x^3}g.$$
 令 $|F|'=0$，得驻点 $x=1.4$. 又 $|F|''\Big|_{x=1.4}=\dfrac{9.8}{(1.4)^3}g>0$，故 $x=1.4$ 为极小值点，又驻点惟一，因此 $x=1.4$ 也是最小值点，即杆长为 $1.4\ \mathrm{m}$ 时最省力.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：如图3-21，设最省力的杆长为 $x\ (\mathrm{m})$，则此时杠杆的重力为 $5gx$，由力矩平衡公式。`,
       fig: 'assets/img/fig3-21.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
@@ -290,7 +290,7 @@ $$2\pi r=R\varphi,\quad h=\sqrt{R^2-r^2}.$$
 $$V=\frac{R^3}{24\pi^2}\sqrt{4\pi^2\varphi^4-\varphi^6}\quad(0<\varphi<2\pi),$$
 $$V'=\frac{R^3}{24\pi^2}\cdot\frac{16\pi^2\varphi^3-6\varphi^5}{2\sqrt{4\pi^2\varphi^4-\varphi^6}}=\frac{R^3}{24\pi^2}\cdot\frac{8\pi^2\varphi-3\varphi^3}{\sqrt{4\pi^2-\varphi^2}}.$$
 令 $V'=0$ 得 $\varphi=\sqrt{\dfrac{8}{3}}\pi=\dfrac{2\sqrt6}{3}\pi$. 当 $0<\varphi<\dfrac{2\sqrt6}{3}\pi$ 时，$V'>0$，故 $V$ 在 $\left[0,\dfrac{2\sqrt6}{3}\pi\right]$ 内单调增加；当 $\dfrac{2\sqrt6}{3}\pi<\varphi<2\pi$ 时，$V'<0$，故 $V$ 在 $\left[\dfrac{2\sqrt6}{3}\pi,2\pi\right)$ 内单调减少. 因此 $\varphi=\dfrac{2\sqrt6}{3}\pi$ 为极大值点，又驻点惟一，从而 $\varphi=\dfrac{2\sqrt6}{3}\pi$ 也是最大值点，即当 $\varphi$ 取 $\dfrac{2\sqrt6}{3}\pi$ 时，做成的漏斗的容积最大.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：如图3-22，设漏斗的高为 $h$，顶面的圆半径为 $r$，则漏斗的容积为 $V=\dfrac{1}{3}\pi r^2h$，又。`,
       fig: 'assets/img/fig3-22.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
@@ -308,7 +308,7 @@ $15\sin\varphi=h-1.5+2+3\tan\varphi$ 知
 $$h=15\sin\varphi-3\tan\varphi-\frac{1}{2},$$
 $$h'=15\cos\varphi-\frac{3}{\cos^2\varphi},\quad h''=-15\sin\varphi-\frac{6\sin\varphi}{\cos^3\varphi}.$$
 令 $h'=0$，得 $\cos\varphi=\sqrt[3]{\dfrac{1}{5}}$，即得惟一驻点 $\varphi_0=\arccos\sqrt[3]{\dfrac{1}{5}}\approx54^\circ13'$. 又 $h''\Big|_{\varphi=\varphi_0}<0$，故 $\varphi_0\approx54^\circ13'$ 为极大值点也是最大值点. 即当 $\varphi_0\approx54^\circ13'$ 时，$h$ 达到最大值 $h_0=15\sin54^\circ13'-3\tan54^\circ13'-\dfrac{1}{2}\approx7.506\ \mathrm{m}$，而柱子高只有 $6\ \mathrm{m}$，所以能吊得上去.`,
-      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。`,
+      exp: String.raw`建立目标函数与约束，求导找唯一驻点，结合实际意义判定最大或最小并求值。 本题起手：如图3-23，设吊臂对地面的倾角为 $\varphi$ 时，屋架能够吊到的最大高度为 $h$，由 $15\sin\varphi=h-1.5+2+3\tan\varphi$ 知。`,
       fig: 'assets/img/fig3-23.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
@@ -325,7 +325,7 @@ $$h'=15\cos\varphi-\frac{3}{\cos^2\varphi},\quad h''=-15\sin\varphi-\frac{6\sin\
 $$y=\left(70-\frac{x}{200}\right)(x-400)=-\frac{x^2}{200}+72x-28\,000.$$
 $$y'=-\frac{x}{100}+72,\quad y''=\frac{-1}{100}.$$
 令 $y'=0$，得驻点 $x=7\ 200$. 由 $y''<0$ 知 $x=7\ 200$ 为极大值点，又驻点惟一，这极大值点就是最大值点. 即当每套月房租定在 $7\ 200$ 元时，可获得最大收入.`,
-      exp: String.raw`写出收入或利润函数，求导找驻点并判断最值。`,
+      exp: String.raw`写出收入或利润函数，求导找驻点并判断最值。 本题起手：设每套月房租为 $x$ 元，则租不出去的房子套数为 $\dfrac{x-4000}{200}=\dfrac{x}{200}-20$，租出去的套数为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -343,7 +343,7 @@ $$n=\frac{a}{x-40}+b(80-x)$$
 $$p(x)=(x-40)n=a+b(x-40)(80-x).$$
 $$p'(x)=b(120-2x),$$
 令 $p'(x)=0$，得 $x=60$（元）. 由 $p''(x)=-2b<0$ 知 $x=60$ 为极大值点，又驻点惟一，这极大值点就是最大值点，即售出价格定在 60 元时能带来最大利润.`,
-      exp: String.raw`写出收入或利润函数，求导找驻点并判断最值。`,
+      exp: String.raw`写出收入或利润函数，求导找驻点并判断最值。 本题起手：设利润函数为 $p(x)$，则 $$p(x)=(x-40)n=a+b(x-40)(80-x).$$ $$p'(x)=b(120-2x),$$ 令 $p'(x)=0$，得 $x=60$（元）。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

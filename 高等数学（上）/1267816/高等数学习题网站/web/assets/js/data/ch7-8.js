@@ -108,7 +108,7 @@ $$-A-5B\cos 2x-5C\sin 2x=\frac12-\frac12\cos 2x.$$
 $$y^*=-\frac12+\frac1{10}\cos 2x.$$
 故原方程的通解为
 $$y=Y+y^*=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}-\frac12+\frac1{10}\cos 2x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：(1) 由 $2r^2+r-1=0$，解得 $r_1=\dfrac12,r^2=-1$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 1},
         {text: String.raw`第(2)小题正确`, score: 1},
@@ -195,7 +195,7 @@ $$y'=4C_2\mathrm{e}^{4x}-\frac54.$$
 $$\begin{cases}C_1+C_2=1,\\4C_2-\dfrac54=0,\end{cases}$$
 解得 $C_1=\dfrac{11}{16},C_2=\dfrac5{16}$，故所求特解为
 $$y=\frac{11}{16}+\frac5{16}\mathrm{e}^{4x}-\frac54x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：(1) 由 $r^2+1=0$ 解得 $r_{1,2}=\pm\mathrm{i}$，故对应的齐次方程的通解为 $$Y=C_1\cos x+C_2\sin x.$$ 因。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -225,7 +225,7 @@ $$x=C_3t+C_4,$$
 $$x=v_0\cos\alpha\cdot t.$$
 故弹道曲线为
 $$\begin{cases}x=v_0\cos\alpha\cdot t,\\y=v_0\sin\alpha\cdot t-\dfrac g2t^2.\end{cases}$$`,
-      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。`,
+      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。 本题起手：取炮口在原点，炮弹前进的水平方向为 $x$ 轴，铅直向上为 $y$ 轴，设在时刻 $t$，炮弹位于 $(x(t),y(t))$．按题意，有。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -257,7 +257,7 @@ $$+\mathrm{e}^{-5\times10^3t}\left[20\times5\times10^3\sin(5\times10^3t)+5\times
 $$u_C=20-20\mathrm{e}^{-5\times10^3t}\left[\cos(5\times10^3t)+\sin(5\times10^3t)\right](\mathrm{V}),$$
 $$i=Cu_C'=0.2\times10^{-6}u_C'$$
 $$=4\times10^{-2}\mathrm{e}^{-5\times10^3t}\sin(5\times10^3t)(\mathrm{A}).$$`,
-      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。`,
+      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。 本题起手：由回路定律知 $$LCu_C''+RCu_C'+u_C=E,$$ 即 $$u_C''+\frac RL u_C'+\frac1{LC}u_C=\frac E{LC},$$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -302,7 +302,7 @@ $$x=\frac32\mathrm{ch}\left(\sqrt{\frac g{10}}t\right)+\frac{21}2.$$
 $$t=\sqrt{\frac{10}{g}}\ln\left(\frac{19}{3}+\frac43\sqrt{22}\right)(\mathrm{s}),$$
 或
 $$t=\sqrt{\frac{10}{g}}\mathrm{arch}\,\frac{19}3(\mathrm{s}).$$`,
-      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。`,
+      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。 本题起手：设链条的线密度为 $\rho(\mathrm{kg/m})$，则链条的质量为 $20\rho(\mathrm{kg})$．又设在时刻 $t$，链条的一端离钉子 $x=x(t)$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -333,7 +333,7 @@ $$y'=-C_1\sin x+C_2\cos x+\frac12\mathrm{e}^x.$$
 $$\begin{cases}C_1+\dfrac12=1,\\ C_2+\dfrac12=1,\end{cases}$$
 即 $C_1=C_2=\dfrac12$. 于是得
 $$y=\varphi(x)=\frac12(\cos x+\sin x+\mathrm{e}^x).$$`,
-      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。`,
+      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。 本题起手：由所给方程可得 $\varphi(0)=1$，在该方程两端对 $x$ 求导，得。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

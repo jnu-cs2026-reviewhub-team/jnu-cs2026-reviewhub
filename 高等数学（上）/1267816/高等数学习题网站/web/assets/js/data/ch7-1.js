@@ -51,7 +51,7 @@ $$y''-(\lambda_1+\lambda_2)y'+\lambda_1\lambda_2y$$
 $$=\lambda_1^2C_1\mathrm{e}^{\lambda_1x}+\lambda_2^2C_2\mathrm{e}^{\lambda_2x}-\lambda_1(\lambda_1+\lambda_2)C_1\mathrm{e}^{\lambda_1x}-\lambda_2(\lambda_1+\lambda_2)C_2\mathrm{e}^{\lambda_2x}+$$
 $$\lambda_1\lambda_2C_1\mathrm{e}^{\lambda_1x}+\lambda_1\lambda_2C_2\mathrm{e}^{\lambda_2x}=0,$$
 故 $y=C_1\mathrm{e}^{\lambda_1x}+C_2\mathrm{e}^{\lambda_2x}$ 是所给微分方程的解.`,
-      exp: String.raw`求所需阶数的导数代入方程左右两边化简验证。`,
+      exp: String.raw`求所需阶数的导数代入方程左右两边化简验证。 本题起手：(1) 由 $y=5x^2$，得 $y'=10x$，$xy'=10x^2=2y$，故 $y=5x^2$ 是所给微分方程的解。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -75,7 +75,7 @@ $$y'=\frac{y+xy'}{xy},$$
 即 $(xy-x)y'-y=0$，再在上式两端对 $x$ 求导，得
 $$(y+xy'-1)y'+(xy-x)y''-y'=0,$$
 即 $(xy-x)y''+xy'^2+yy'-2y'=0$. 故所给二元方程所确定的函数是所给微分方程的解.`,
-      exp: String.raw`求所需阶数的导数代入方程左右两边化简验证。`,
+      exp: String.raw`求所需阶数的导数代入方程左右两边化简验证。 本题起手：(1) 在方程 $x^2-xy+y^2=C$ 两端对 $x$ 求导，得 $$2x-(y+xy')+2yy'=0,$$ 即 $(x-2y)y'=2x-y$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -126,7 +126,7 @@ $$y'=x^2,$$
 由条件知 $PQ$ 之中点位于 $y$ 轴上，故点 $Q$ 的坐标是 $(-x,0)$，于是有
 $$\frac{y-0}{x-(-x)}=-\frac1{y'},$$
 即微分方程 $yy'+2x=0$.`,
-      exp: String.raw`把切线斜率、法线条件或变化率翻译成 $y'$ 的等式，注意符号与坐标。`,
+      exp: String.raw`把切线斜率、法线条件或变化率翻译成 $y'$ 的等式，注意符号与坐标。 本题起手：(1) 设曲线方程为 $y=y(x)$，它在点 $(x,y)$ 处的切线斜率为 $y'$，依条件，有 $$y'=x^2,$$ 此为曲线方程所满足的微分方程。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -140,7 +140,7 @@ $$\frac{y-0}{x-(-x)}=-\frac1{y'},$$
       q: String.raw`用微分方程表示一物理命题：某种气体的压强 $p$ 对于温度 $T$ 的变化率与压强成正比，与温度的平方成反比.`,
       ans: String.raw`因 $\dfrac{\mathrm{d}P}{\mathrm{d}T}$ 与 $P$ 成正比，与 $T^2$ 成反比，若比例系数为 $k$，则有
 $$\frac{\mathrm{d}P}{\mathrm{d}T}=k\frac{P}{T^2}.$$`,
-      exp: String.raw`把切线斜率、法线条件或变化率翻译成 $y'$ 的等式，注意符号与坐标。`,
+      exp: String.raw`把切线斜率、法线条件或变化率翻译成 $y'$ 的等式，注意符号与坐标。 本题起手：因 $\dfrac{\mathrm{d}P}{\mathrm{d}T}$ 与 $P$ 成正比，与 $T^2$ 成反比，若比例系数为 $k$，则有。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}

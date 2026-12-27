@@ -10,7 +10,7 @@ export default {
       score: 6,
       q: String.raw`判定函数 $f(x)=\arctan x-x$ 的单调性。`,
       ans: String.raw`$f'(x)=\dfrac{1}{1+x^2}-1=-\dfrac{x^2}{1+x^2}\leqslant0$ 且 $f'(x)=0$ 仅在 $x=0$ 时成立. 因此函数 $f(x)=\arctan x-x$ 在 $(-\infty,+\infty)$ 内单调减少.`,
-      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
+      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。 本题起手：$f'(x)=\dfrac{1}{1+x^2}-1=-\dfrac{x^2}{1+x^2}\leqslant0$ 且 $f'(x)=0$ 仅在 $x=0$ 时成立。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -23,7 +23,7 @@ export default {
       score: 6,
       q: String.raw`判定函数 $f(x)=x+\cos x$ 的单调性。`,
       ans: String.raw`$f'(x)=1-\sin x\geqslant0$，且当 $x=2n\pi+\dfrac{\pi}{2}\ (n=0,\pm1,\pm2,\cdots)$ 时 $f'(x)=0$. 可以看出在 $(-\infty,+\infty)$ 的任一有限子区间上，使 $f'(x)=0$ 的点只有有限个. 因此函数 $f(x)=x+\cos x$ 在 $(-\infty,+\infty)$ 内单调增加.`,
-      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
+      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。 本题起手：$f'(x)=1-\sin x\geqslant0$，且当 $x=2n\pi+\dfrac{\pi}{2}\ (n=0,\pm1,\pm2,\cdots)$ 时 $f'(x)=0$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -80,7 +80,7 @@ $$(n=0,\pm1,\pm2,\cdots).$$
 当 $n\pi+\dfrac{\pi}{2}<x<n\pi+\dfrac{5\pi}{6}$ 时，$y'>0$，因此函数在 $\left[n\pi+\dfrac{\pi}{2},n\pi+\dfrac{5\pi}{6}\right]$ 上单调增加；
 当 $n\pi+\dfrac{5\pi}{6}<x<(n+1)\pi$ 时，$y'<0$，因此函数在 $\left[n\pi+\dfrac{5\pi}{6},(n+1)\pi\right]$ 上单调减少.
 综上可知，函数在 $\left[\dfrac{k\pi}{2},\dfrac{k\pi}{2}+\dfrac{\pi}{3}\right]$ 上单调增加，在 $\left[\dfrac{k\pi}{2}+\dfrac{\pi}{3},\dfrac{k\pi}{2}+\dfrac{\pi}{2}\right]$ 上单调减少 $(k=0,\pm1,\pm2,\cdots)$.`,
-      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
+      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。 本题起手：(1) 函数的定义域为 $(-\infty,+\infty)$，在 $(-\infty,+\infty)$ 内可导，且 $$y'=6x^2-12x-18=6(x-3)(x+1).$$ 令。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -221,7 +221,7 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
 (3) $y'=1-\dfrac{1}{x^2},y''=\dfrac{2}{x^3}>0(x>0)$，故曲线 $y=x+\dfrac{1}{x}$ 在 $(0,+\infty)$ 内是凹的.
 (4) $y'=\arctan x+\dfrac{x}{1+x^2},y''=\dfrac{1}{1+x^2}+\dfrac{1+x^2-x\cdot2x}{(1+x^2)^2}=\dfrac{2}{(1+x^2)^2}>0$，
 故曲线 $y=x\arctan x$ 在 $(-\infty,+\infty)$ 内是凹的.`,
-      exp: String.raw`求二阶导数，由 $f''$ 的符号判断凹凸区间；$f''=0$ 且两侧变号处为拐点。`,
+      exp: String.raw`求二阶导数，由 $f''$ 的符号判断凹凸区间；$f''=0$ 且两侧变号处为拐点。 本题起手：(1) $y'=4-2x,y''=-2<0$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -253,7 +253,7 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
 $$y''=12x^2(12\ln x-4)+4x^3\cdot12\frac{1}{x}=144x^2\ln x(x>0).$$
 令 $y''=0$，得 $x=1$.
 当 $0<x<1$ 时，$y''<0$，因此曲线在 $(0,1]$ 上是凸的；当 $1<x<+\infty$ 时，$y''>0$，因此曲线在 $[1,+\infty)$ 上是凹的. 故点 $(1,-7)$ 为拐点.`,
-      exp: String.raw`求二阶导数，由 $f''$ 的符号判断凹凸区间；$f''=0$ 且两侧变号处为拐点。`,
+      exp: String.raw`求二阶导数，由 $f''$ 的符号判断凹凸区间；$f''=0$ 且两侧变号处为拐点。 本题起手：(1) $y'=3x^2-10x+3,y''=6x-10$，令 $y''=0$ 得 $x=\dfrac{5}{3}$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -327,7 +327,7 @@ $$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{
 当 $-\dfrac{b}{3a}<x<+\infty$ 时，$y''>0$，因此曲线在 $\left[-\dfrac{b}{3a},+\infty\right)$ 上是凹的；
 当 $x_0=-\dfrac{b}{3a}$ 时，$y_0=a\left(-\dfrac{b}{3a}\right)^3+b\left(-\dfrac{b}{3a}\right)^2=\dfrac{2b^3}{27a^2}$. 由于 $y''$ 在 $x_0$ 的两侧变号，故点 $\left(-\dfrac{b}{3a},\dfrac{2b^3}{27a^2}\right)$ 为曲线的惟一拐点.
 从而要使点 $(1,3)$ 为拐点，则 $\begin{cases}-\dfrac{b}{3a}=1,\\[4pt]\dfrac{2b^3}{27a^2}=3,\end{cases}$ 解得 $a=-\dfrac{3}{2},b=\dfrac{9}{2}$.`,
-      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。`,
+      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。 本题起手：$y'=3ax^2+2bx,y''=6ax+2b=6a\left(x+\dfrac{b}{3a}\right)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -343,7 +343,7 @@ $$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{
 根据题意有 $y(-2)=44,y'(-2)=0,y(1)=-10,y''(1)=0$, 即
 $$\begin{cases}-8a+4b-2c+d=44,\\12a-4b+c=0,\\a+b+c+d=-10,\\6a+2b=0.\end{cases}$$
 解此方程组得 $a=1,b=-3,c=-24,d=16$.`,
-      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。`,
+      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。 本题起手：$y'=3ax^2+2bx+c,y''=6ax+2b$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -365,7 +365,7 @@ $$k=\pm\frac{\sqrt2}{8}.$$
 由 $y'|_{x=1}=-8k$ 知，过点 $(1,4k)$ 的法线方程为
 $$Y-4k=\frac{1}{8k}(X-1).$$
 同理，要使该法线过原点，将 $X=0,Y=0$ 代入上式得 $k=\pm\dfrac{\sqrt2}{8}$. 所以，当 $k=\pm\dfrac{\sqrt2}{8}$ 时，该曲线的拐点处的法线通过原点.`,
-      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。`,
+      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。 本题起手：$y'=2k(x^2-3)\cdot2x=4kx(x^2-3),y''=4k(x^2-3)+4kx\cdot2x=12k(x-1)(x+1)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}

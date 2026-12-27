@@ -12,7 +12,7 @@ export default {
 $$F=ks$$
 （$k$ 是比例常数）. 如果把弹簧由原长拉伸 $6\ \mathrm{cm}$，计算所作的功.`,
       ans: String.raw`$W=\displaystyle\int_0^6ks\mathrm{d}s=18k\ (\mathrm{N\cdot cm})=0.18k\ (\mathrm{J})$.`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：$W=\displaystyle\int_0^6ks\mathrm{d}s=18k\ (\mathrm{N\cdot cm})=0.18k\ (\mathrm{J})$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -26,7 +26,7 @@ $$F=ks$$
       q: String.raw`直径为 $20\ \mathrm{cm}$、高为 $80\ \mathrm{cm}$ 的圆筒内充满压强为 $10\ \mathrm{N/cm^2}$ 的蒸汽. 设温度保持不变，要使蒸汽体积缩小一半，问需要作多少功？`,
       ans: String.raw`由条件 $pV=k$ 为常数，故 $k=10\cdot100^2\cdot\pi\cdot0.1^2\cdot0.8=800\pi$. 设圆筒内高度减少 $h\ \mathrm{m}$ 时蒸汽的压强为 $p(h)\ \mathrm{N/m^2}$，则 $p(h)=\dfrac{k}{V}=\dfrac{800\pi}{(0.8-h)S}$，压力为 $P=p(h)S=\dfrac{800\pi}{0.8-h}$，因此作的功为
 $$W=\int_0^{0.4}\frac{800\pi}{0.8-h}\mathrm{d}h=800\pi\left[-\ln(0.8-h)\right]_0^{0.4}=800\pi\ln2\approx1742\ (\mathrm{J}).$$`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：由条件 $pV=k$ 为常数，故 $k=10\cdot100^2\cdot\pi\cdot0.1^2\cdot0.8=800\pi$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -44,7 +44,7 @@ $$W=\frac{mgRh}{R+h},$$
       ans: String.raw`(1) 质量为 $m$ 的物体与地球中心相距 $x$ 时，引力为 $F=G\dfrac{mM}{x^2}$，根据条件 $mg=G\dfrac{mM}{R^2}$，因此有 $G=\dfrac{R^2g}{M}$，从而作的功为
 $$W=\int_R^{R+h}\frac{mgR^2}{x^2}\mathrm{d}x=mgR^2\left(\frac1R-\frac1{R+h}\right)=\frac{mgRh}{R+h}.$$
 (2) 作的功为 $W=\dfrac{mgRh}{R+h}=971973\approx9.72\times10^5\ (\mathrm{kJ})$.`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：(1) 质量为 $m$ 的物体与地球中心相距 $x$ 时，引力为 $F=G\dfrac{mM}{x^2}$，根据条件 $mg=G\dfrac{mM}{R^2}$，因此有。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -60,7 +60,7 @@ $$W=\int_R^{R+h}\frac{mgR^2}{x^2}\mathrm{d}x=mgR^2\left(\frac1R-\frac1{R+h}\righ
 $$\mathrm{d}W=R\mathrm{d}x=27kc^3t^6\mathrm{d}t.$$
 设当 $t=T$ 时，$x=a$，得 $T=\left(\dfrac ac\right)^{\frac13}$，故
 $$W=\int_0^T27kc^3t^6\mathrm{d}t=\frac{27kc^3}{7}T^7=\frac{27}{7}kc^{\frac23}a^{\frac73}.$$`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：速度为 $v=\dfrac{\mathrm{d}x}{\mathrm{d}t}=3ct^2$，阻力为 $R=kv^2=9kc^2t^4$，由此得到。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -80,7 +80,7 @@ $$W_1=\int_0^1R\mathrm{d}h=\int_0^1kh\mathrm{d}h=\frac k2.$$
 设锤击第二次时，铁钉又击入 $h_0\ \mathrm{cm}$，则锤击第二次所作的功为
 $$W_2=\int_1^{1+h_0}R\mathrm{d}h=\int_1^{1+h_0}kh\mathrm{d}h=\frac k2\left[(1+h_0)^2-1\right],$$
 由条件 $W_1=W_2$ 得 $h_0=\sqrt2-1$.`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：设木板对铁钉的阻力为 $R$，则铁钉击入木板的深度为 $h$ 时的阻力为 $$R=kh,$$ 其中 $k$ 为常数。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -96,7 +96,7 @@ $$W_2=\int_1^{1+h_0}R\mathrm{d}h=\int_1^{1+h_0}kh\mathrm{d}h=\frac k2\left[(1+h_
 $h+\mathrm{d}h]$，体积为 $\pi\left(\dfrac{10}{15}h\right)^2\mathrm{d}h$，记 $\gamma$ 为水的密度，则作功为
 $$W=\int_0^{15}\frac49\pi\gamma gh^2(15-h)\mathrm{d}h=1875\pi\gamma g$$
 $$\approx5.76975\times10^7(\mathrm{J}).$$`,
-      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
+      exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。 本题起手：以高度 $h$ 为积分变量，变化范围为 $[0,15]$，对该区间内任一小区间 $[h,$ $h+\mathrm{d}h]$，体积为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -114,7 +114,7 @@ $$p(x)=1\,000gx,$$
 $$\mathrm{d}F=p(x)\mathrm{d}S=2p(x)\mathrm{d}x=2\,000gx\mathrm{d}x,$$
 因此闸门上所受的水压力为
 $$F=\int_2^5 2\,000gx\mathrm{d}x=1\,000g\left[x^2\right]_2^5=21\,000g\ (\mathrm{N})\approx205.8\ (\mathrm{kN}).$$`,
-      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。`,
+      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。 本题起手：设水深 $x$ m 的地方压强为 $p(x)$，则 $$p(x)=1\,000gx,$$ 取 $x$ 为积分变量，则 $x$ 的变化范围为 $[2,5]$，对该区间内任一小区间。`,
       fig: 'assets/img/fig6-32.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
@@ -135,7 +135,7 @@ $$\mathrm{d}S=2\sqrt{1-\frac{y^2}{0.75^2}}\mathrm{d}y,$$
 $$\mathrm{d}F=1\,000g(0.75-y)\mathrm{d}S=2\,000g(0.75-y)\sqrt{1-\frac{y^2}{0.75^2}}\mathrm{d}y,$$
 因此压力为
 $$F=\int_{-0.75}^{0.75}2\,000g(0.75-y)\sqrt{1-\frac{y^2}{0.75^2}}\mathrm{d}y\approx17\,318\ (\mathrm{N})\approx17.3\ (\mathrm{kN}).$$`,
-      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。`,
+      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。 本题起手：以侧面的椭圆长轴为 $x$ 轴，短轴为 $y$ 轴设立坐标系，则该椭圆的方程为 $$x^2+\frac{y^2}{0.75^2}=1,$$ 取 $y$ 为积分变量，则 $y$ 的变化范围为。`,
       fig: 'assets/img/fig6-33.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
@@ -150,7 +150,7 @@ $$F=\int_{-0.75}^{0.75}2\,000g(0.75-y)\sqrt{1-\frac{y^2}{0.75^2}}\mathrm{d}y\app
       q: String.raw`有一等腰梯形闸门，它的两条底边各长 $10\ \mathrm{m}$ 和 $6\ \mathrm{m}$，高为 $20\ \mathrm{m}$. 较长的底边与水面相齐. 计算闸门的一侧所受的水压力.`,
       ans: String.raw`如图6－18建立坐标系，则过 $A,B$ 两点的直线方程为 $y=10x-50$. 取 $y$ 为积分变量，$y$ 的变化范围为 $[-20,0]$，对应小区间 $[y,y+\mathrm{d}y]$ 的面积近似值为 $2x\mathrm{d}y=\left(\dfrac{y}{5}+10\right)\mathrm{d}y$，$\gamma$ 表示水的密度，因此水压力为
 $$P=\int_{-20}^0\left(\frac{y}{5}+10\right)(-y)\gamma g\mathrm{d}y=1.4373\times10^7\ (\mathrm{N})=14\,373\ (\mathrm{kN}).$$`,
-      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。`,
+      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。 本题起手：如图6－18建立坐标系，则过 $A,B$ 两点的直线方程为 $y=10x-50$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -168,7 +168,7 @@ $$\mathrm{d}S=2\cdot\frac23x\cdot\mathrm{d}x=\frac43x\mathrm{d}x.$$
 $$p=\gamma g(x+0.03)=1\,000g(x+0.03),$$
 故压力为
 $$F=\int_0^{0.06}1\,000g(x+0.03)\cdot\frac43x\mathrm{d}x=0.168g\approx1.65\ (\mathrm{N}).$$`,
-      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。`,
+      exp: String.raw`取深度微元 $\mathrm{d}h$，微元压力 $\mathrm{d}P=\rho gh\cdot l(h)\mathrm{d}h$，积分求总压力。 本题起手：如图6－19建立坐标系，取三角形顶点为原点，取积分变量为 $x$，则 $x$ 的变化范围为 $[0,0.06]$，易知 $B$ 的坐标为 $(0.06,0.04)$，因此 $OB$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -188,7 +188,7 @@ $$\mathrm{d}F_y=\frac{x}{r}\mathrm{d}F=G\frac{m\mu x}{(a^2+x^2)^{3/2}}\mathrm{d}
 因此
 $$F_x=\int_0^l-G\frac{am\mu}{(a^2+x^2)^{3/2}}\mathrm{d}x\xlongequal{x=a\tan t}-G\frac{m\mu}{a}\int_0^{\arctan\frac la}\cos t\mathrm{d}t=-\frac{Gm\mu l}{a\sqrt{a^2+l^2}},$$
 $$F_y=\int_0^lG\frac{m\mu x}{(a^2+x^2)^{3/2}}\mathrm{d}x=\left[-G\frac{m\mu}{(a^2+x^2)^{1/2}}\right]_0^l=m\mu G\left(\frac1a-\frac{1}{\sqrt{a^2+l^2}}\right).$$`,
-      exp: String.raw`取微元 $\mathrm{d}m$，由万有引力定律写微元引力，沿对称方向分解后积分，注意对称性抵消。`,
+      exp: String.raw`取微元 $\mathrm{d}m$，由万有引力定律写微元引力，沿对称方向分解后积分，注意对称性抵消。 本题起手：如图6－20设立坐标系，取 $y$ 为积分变量，则 $y$ 的变化范围为 $[0,l]$，对应小区间 $[y,y+\mathrm{d}y]$ 与质点 $M$ 的引力的大小的近似值为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -203,7 +203,7 @@ $$F_y=\int_0^lG\frac{m\mu x}{(a^2+x^2)^{3/2}}\mathrm{d}x=\left[-G\frac{m\mu}{(a^
       ans: String.raw`如图6－21建立坐标系，则相应小区间 $[\theta,\theta+\mathrm{d}\theta]$ 的弧长为 $R\mathrm{d}\theta$，根据对称性可知所求的铅直方向引力分量为零，水平方向的引力分量为
 $$F_x=\int_{-\frac{\varphi}{2}}^{\frac{\varphi}{2}}\cos\theta\frac{Gm\mu R\mathrm{d}\theta}{R^2}=\frac{2Gm\mu}{R}\sin\frac{\varphi}{2}.$$
 故所求引力的大小为 $\dfrac{2Gm\mu}{R}\sin\dfrac{\varphi}{2}$，方向为 $M$ 指向圆弧的中心.`,
-      exp: String.raw`取微元 $\mathrm{d}m$，由万有引力定律写微元引力，沿对称方向分解后积分，注意对称性抵消。`,
+      exp: String.raw`取微元 $\mathrm{d}m$，由万有引力定律写微元引力，沿对称方向分解后积分，注意对称性抵消。 本题起手：如图6－21建立坐标系，则相应小区间 $[\theta,\theta+\mathrm{d}\theta]$ 的弧长为 $R\mathrm{d}\theta$，根据对称性可知所求的铅直方向引力。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

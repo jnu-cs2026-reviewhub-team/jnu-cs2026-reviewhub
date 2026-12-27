@@ -152,7 +152,7 @@ $$=\sin x\cdot\ln\tan x.$$
 $$\dfrac{y'}{y}=\dfrac{\frac{1}{x}\cdot x-\ln x}{x^2}=\dfrac{1-\ln x}{x^2},$$
 于是
 $$y'=x^{\frac{1}{x}-2}(1-\ln x).$$`,
-      exp: String.raw`综合使用复合、对数、反三角求导；二阶与高阶导数逐次求或找规律。`,
+      exp: String.raw`综合使用复合、对数、反三角求导；二阶与高阶导数逐次求或找规律。 本题起手：(1) $y'=\dfrac{1}{\sqrt{1-\sin^2 x}}\cos x=\dfrac{\cos x}{|\cos x|}$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -173,7 +173,7 @@ $$y''=-2\cos 2x\cdot\ln x-\sin 2x\cdot\frac{1}{x}+\frac{2\cos x(-\sin x)\cdot x-
 $$=-2\cos 2x\cdot\ln x-\frac{2\sin 2x}{x}-\frac{\cos^2 x}{x^2}.$$
 (2) $y'=\dfrac{\sqrt{1-x^2}-x\dfrac{(-2x)}{2\sqrt{1-x^2}}}{(\sqrt{1-x^2})^2}=\dfrac{1}{(1-x^2)^{3/2}}.$
 $$y''=-\frac{3}{2}\cdot(1-x^2)^{-\frac{5}{2}}\cdot(-2x)=\frac{3x}{(1-x^2)^{5/2}}.$$`,
-      exp: String.raw`综合使用复合、对数、反三角求导；二阶与高阶导数逐次求或找规律。`,
+      exp: String.raw`综合使用复合、对数、反三角求导；二阶与高阶导数逐次求或找规律。 本题起手：(1) $y'=2\cos x(-\sin x)\ln x+\cos^2 x\cdot\dfrac{1}{x}=-\sin 2x\cdot\ln x+\dfrac{\cos^2 x}{x}$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -191,7 +191,7 @@ $$y^{(n)}=\frac{1}{m}\left(\frac{1}{m}-1\right)\cdots\left(\frac{1}{m}-n+1\right
 (2) 由 $\left(\dfrac{1}{1+x}\right)^{(n)}=\dfrac{(-1)^n n!}{(1+x)^{n+1}}$ 知
 $$y^{(n)}=\left(\frac{1-x}{1+x}\right)^{(n)}=\left(-1+\frac{2}{x+1}\right)^{(n)}=2\left(\frac{1}{x+1}\right)^{(n)}$$
 $$=\frac{2\cdot(-1)^n n!}{(1+x)^{n+1}}.$$`,
-      exp: String.raw`综合使用复合、对数、反三角求导；二阶与高阶导数逐次求或找规律。`,
+      exp: String.raw`综合使用复合、对数、反三角求导；二阶与高阶导数逐次求或找规律。 本题起手：(1) $y'=\dfrac{1}{m}(1+x)^{\frac{1}{m}-1},y''=\dfrac{1}{m}\left(\dfrac{1}{m}-1\right)(1+x)^{\frac{1}{m}-2},\cdots$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -225,7 +225,7 @@ $$\mathrm{e}^y y'^2+\mathrm{e}^y y''+y'+y'+xy''=0.$$
 $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\dfrac{\mathrm{d}}{\mathrm{d}\theta}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)}{\dfrac{\mathrm{d}x}{\mathrm{d}\theta}}=\frac{-\sec^2\theta}{-3a\cos^2\theta\sin\theta}=\frac{1}{3a}\sec^4\theta\csc\theta.$$
 (2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\dfrac{1}{1+t^2}}{\dfrac{t}{1+t^2}}=\dfrac{1}{t}$，
 $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\frac{-\dfrac{1}{t^2}}{\dfrac{t}{1+t^2}}=-\frac{1+t^2}{t^3}.$$`,
-      exp: String.raw`用参数方程一阶、二阶导数公式；求切线先定切点与斜率。`,
+      exp: String.raw`用参数方程一阶、二阶导数公式；求切线先定切点与斜率。 本题考查：求下列由参数方程所确定的函数的一阶导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -241,7 +241,7 @@ $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left
 $t=0$ 对应的点为 $(2,1)$，故曲线在点 $(2,1)$ 处的切线方程为
 $$y-1=-\frac{1}{2}(x-2),$$
 即 $x+2y-4=0$. 法线方程为 $y-1=2(x-2)$，即 $2x-y-3=0$.`,
-      exp: String.raw`用参数方程一阶、二阶导数公式；求切线先定切点与斜率。`,
+      exp: String.raw`用参数方程一阶、二阶导数公式；求切线先定切点与斜率。 本题考查：求曲线 $\begin{cases}x=2\mathrm{e}^t,\\[2pt]y=\mathrm{e}^{-t}\end{cases}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

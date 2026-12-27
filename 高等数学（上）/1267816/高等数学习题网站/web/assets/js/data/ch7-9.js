@@ -15,7 +15,7 @@ $$[\mathrm{D}(\mathrm{D}-1)+\mathrm{D}-1]y=0,$$
 特征方程为 $r(r-1)+r-1=0$，即 $r^2-1=0$，有特征根 $r_{1,2}=\pm1$，故方程(1)有通解
 $$y=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t},$$
 即原方程的通解为 $y=C_1x+\dfrac{C_2}{x}$.`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题起手：令 $x=\mathrm{e}^t$，记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，则原方程化为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -38,7 +38,7 @@ $$\mathrm{D}y=A(t^2+2t)\mathrm{e}^t,\mathrm{D}^2y=A(t^2+4t+2)\mathrm{e}^t,$$
 $$y=\mathrm{e}^t(C_1+C_2t)+t^2\mathrm{e}^t,$$
 即原方程的通解为
 $$y=x(C_1+C_2\ln x)+x\ln^2x.$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题起手：原方程可改写成 $x^2y''-xy'+y=2x$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -57,7 +57,7 @@ $$[\mathrm{D}(\mathrm{D}-1)(\mathrm{D}-2)+3\mathrm{D}(\mathrm{D}-1)-2\mathrm{D}+
 $$y=\mathrm{e}^t(C_1+C_2t)+C_3\mathrm{e}^{-2t},$$
 即原方程的通解为
 $$y=x(C_1+C_2\ln x)+\frac{C_3}{x^2}.$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题考查：求下列欧拉方程的通解： $x^3y'''+3x^2y''-2xy'+2y=0$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -81,7 +81,7 @@ $$y^*=\frac12t^2+\frac12t+\frac14.$$
 $$y=C_1\mathrm{e}^t+C_2\mathrm{e}^{2t}+\frac12t^2+\frac12t+\frac14,$$
 即原方程的通解为
 $$y=C_1x+C_2x^2+\frac12\ln^2x+\frac12\ln x+\frac14.$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题考查：求下列欧拉方程的通解： $x^2y''-2xy'+2y=\ln^2x-2\ln x$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -100,7 +100,7 @@ $$(\mathrm{D}^2-4)y=\mathrm{e}^{3t},$$
 $$Y=C_1\mathrm{e}^{2t}+C_2\mathrm{e}^{-2t}=C_1x^2+\frac{C_2}{x^2}.$$
 因 $f(t)=\mathrm{e}^{3t},\lambda=3$ 不是特征方程的根，故可令 $y^*=A\mathrm{e}^{3t}$ 是方程(5)的特解，即 $y^*=Ax^3$ 是原方程的特解，代入原方程 $x^2y''+xy'-4y=x^3$ 中，得 $A=\dfrac15$，即 $y^*=\dfrac15x^3$. 故原方程的通解为
 $$y=Y+y^*=C_1x^2+\frac{C_2}{x^2}+\frac15x^3.$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题考查：求下列欧拉方程的通解： $x^2y''+xy'-4y=x^3$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -123,7 +123,7 @@ $$y^*=\frac{\mathrm{e}^t}2\sin t,$$
 $$y=\mathrm{e}^t[C_1\cos(\sqrt3t)+C_2\sin(\sqrt3t)]+\frac{\mathrm{e}^t}2\sin t,$$
 即原方程的通解为
 $$y=x[C_1\cos(\sqrt3\ln x)+C_2\sin(\sqrt3\ln x)]+\frac x2\sin(\ln x).$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题起手：令 $x=\mathrm{e}^t$，记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}y}$，则原方程化为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -148,7 +148,7 @@ $$y^*=\mathrm{e}^t+\frac{t^3}6\mathrm{e}^{2t}.$$
 $$y=\mathrm{e}^{2t}(C_1+C_2t)+\mathrm{e}^t+\frac{t^3}6\mathrm{e}^{2t},$$
 即原方程的通解为
 $$y=x^2(C_1+C_2\ln x)+x+\frac{x^2}6\ln^3x.$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题起手：令 $x=\mathrm{e}^t$，记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}y}$，则原方程可化为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -171,7 +171,7 @@ $$Y=\mathrm{e}^t(C_1+C_2\cos t+C_3\sin t).$$
 对右端的 $3\mathrm{e}^t$，因 $1$ 是单根，令 $y_2=Kt\mathrm{e}^t$，代入得 $K\mathrm{e}^t=3\mathrm{e}^t$，解得 $K=3$，即 $y_2=3t\mathrm{e}^t$.
 由叠加原理并代回 $t=\ln x$，原方程的通解为
 $$y=x(C_1+C_2\cos\ln x+C_3\sin\ln x)+x^2\left(\dfrac{1}{2}\ln x-1\right)+3x\ln x.$$`,
-      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。`,
+      exp: String.raw`令 $x=e^t$（$t=\ln x$），记 $D=\dfrac{\mathrm{d}}{\mathrm{d}t}$，将 $x^ky^{(k)}$ 化为 $D(D-1)\cdots(D-k+1)y$，求出通解后代回 $t=\ln x$。 本题起手：令 $x=\mathrm{e}^t$，记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，则。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}

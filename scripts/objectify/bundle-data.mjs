@@ -17,6 +17,18 @@ for (const rel of sites) {
     fs.writeFileSync(path.join(dir, out),
       '/* 由 scripts/objectify/bundle-data.mjs 生成，请勿手改。 */\nexport default ' + JSON.stringify(sets) + ';\n',
       'utf8');
+    if (out === 'obj/all.js') {
+      const qs = sets.flatMap(s => s.questions || []);
+      const meta = {
+        total: qs.length,
+        quick: qs.filter(q => q.auto !== false).length,
+        self: qs.filter(q => q.auto === false).length,
+        sourceCount: new Set(qs.map(q => q.src).filter(Boolean)).size
+      };
+      fs.writeFileSync(path.join(dir, 'obj/meta.js'),
+        '/* 由 scripts/objectify/bundle-data.mjs 生成，请勿手改：客观题池计数，供首屏无需加载题库即可显示统计口径。 */\nexport default ' + JSON.stringify(meta) + ';\n',
+        'utf8');
+    }
   }
   console.log('bundled', rel);
 }

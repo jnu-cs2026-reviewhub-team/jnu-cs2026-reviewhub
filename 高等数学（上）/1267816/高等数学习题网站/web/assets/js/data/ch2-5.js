@@ -116,7 +116,7 @@ $$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{
 $$s=2l\left(1+\frac{2f^2}{3l^2}\right),$$
 当 $f$ 变化了 $\Delta f$ 时，电缆长的变化约为多少？`,
       ans: String.raw`$s=2l\left(1+\dfrac{2f^2}{3l^2}\right),\Delta s\approx\mathrm{d}s=2l\cdot\dfrac{4f}{3l^2}\Delta f=\dfrac{8f}{3l}\Delta f$.`,
-      exp: String.raw`选好 $x_0$ 与 $\Delta x$，用 $\Delta y\approx f'(x_0)\Delta x$。`,
+      exp: String.raw`选好 $x_0$ 与 $\Delta x$，用 $\Delta y\approx f'(x_0)\Delta x$。 本题起手：$s=2l\left(1+\dfrac{2f^2}{3l^2}\right),\Delta s\approx\mathrm{d}s=2l\cdot\dfrac{4f}{3l^2}\Delta f=\dfrac{8f}{3l}\Delta f$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -136,7 +136,7 @@ $$\Delta S\approx\dfrac{1}{2}\cdot100^2\cdot\left(-\dfrac{\pi}{360}\right)\appro
 $$\Delta S\approx\mathrm{d}S\approx\alpha R\Delta R,$$
 将 $\alpha=\dfrac{\pi}{3},R=100,\Delta R=1$ 代入上式得
 $$\Delta S\approx\dfrac{\pi}{3}\cdot100\cdot1\approx104.72\ \mathrm{cm}^2.$$`,
-      exp: String.raw`选好 $x_0$ 与 $\Delta x$，用 $\Delta y\approx f'(x_0)\Delta x$。`,
+      exp: String.raw`选好 $x_0$ 与 $\Delta x$，用 $\Delta y\approx f'(x_0)\Delta x$。 本题起手：扇形面积公式为 $S=\dfrac{R^2}{2}\alpha$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -154,7 +154,7 @@ $$\cos 29^\circ=\cos\left(\dfrac{\pi}{6}-\dfrac{\pi}{180}\right)\approx\cos\dfra
 $$\approx\dfrac{\sqrt3}{2}+\dfrac{\pi}{360}\approx0.87475.$$
 (2) 由 $\tan x\approx\tan x_0+(\tan x)'\big|_{x=x_0}\cdot(x-x_0)$，取 $x_0=\dfrac{3}{4}\pi$ 得
 $$\tan 136^\circ\approx\tan\dfrac{3}{4}\pi+\sec^2 x\big|_{x=\frac{3}{4}\pi}\cdot\dfrac{\pi}{180}\approx-0.96509.$$`,
-      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。`,
+      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。 本题起手：(1) 由 $\cos x\approx\cos x_0+(\cos x)'\big|_{x=x_0}\cdot(x-x_0)$，取。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -173,7 +173,7 @@ $$\approx30^\circ47''.$$
 (2) 由 $\arccos x\approx\arccos x_0+(\arccos x)'\big|_{x=x_0}\cdot(x-x_0)$，取 $x_0=0.5$ 得
 $$\arccos 0.4995\approx\arccos 0.5-\left.\dfrac{1}{\sqrt{1-x^2}}\right|_{x=0.5}\cdot(-0.0005)$$
 $$\approx60^\circ2'.$$`,
-      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。`,
+      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。 本题起手：(1) 由 $\arcsin x\approx\arcsin x_0+(\arcsin x)'\big|_{x=x_0}\cdot(x-x_0)$，取 $x_0=0.5$ 得。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}

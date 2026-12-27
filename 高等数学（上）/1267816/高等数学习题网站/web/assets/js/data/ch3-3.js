@@ -21,7 +21,7 @@ x^4-5x^3+x^2-3x+4
 &=f(4)+f'(4)(x-4)+\frac{f''(4)}{2!}(x-4)^2+\frac{f'''(4)}{3!}(x-4)^3+\frac{f^{(4)}(4)}{4!}(x-4)^4\\
 &=-56+21(x-4)+37(x-4)^2+11(x-4)^3+(x-4)^4.
 \end{aligned}$$`,
-      exp: String.raw`用泰勒公式 $f(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k$，或令 $t=x-x_0$ 展开多项式。`,
+      exp: String.raw`用泰勒公式 $f(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k$，或令 $t=x-x_0$ 展开多项式。 本题考查：按 $(x-4)$ 的幂展开多项式 $f(x)=x^4-5x^3+x^2-3x+4$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -49,7 +49,7 @@ $$\begin{aligned}
 &=f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\frac{f^{(4)}(0)}{4!}x^4+\frac{f^{(5)}(0)}{5!}x^5+\frac{f^{(6)}(0)}{6!}x^6\\
 &=1-9x+30x^2-45x^3+30x^4-9x^5+x^6.
 \end{aligned}$$`,
-      exp: String.raw`用泰勒公式 $f(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k$，或令 $t=x-x_0$ 展开多项式。`,
+      exp: String.raw`用泰勒公式 $f(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k$，或令 $t=x-x_0$ 展开多项式。 本题考查：应用麦克劳林公式，按 $x$ 的幂展开函数 $f(x)=(x^2-3x+1)^3$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -69,7 +69,7 @@ $$\begin{aligned}
 &=2+\frac{1}{4}(x-4)-\frac{1}{64}(x-4)^2+\frac{1}{512}(x-4)^3-\frac{15}{384\xi^{7/2}}(x-4)^4,
 \end{aligned}$$
 其中 $\xi$ 介于 $x$ 与 $4$ 之间.`,
-      exp: String.raw`计算各阶导数在 $x_0$ 处的值，写出 $n$ 阶公式及余项 $R_n=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$。`,
+      exp: String.raw`计算各阶导数在 $x_0$ 处的值，写出 $n$ 阶公式及余项 $R_n=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$。 本题起手：因为 $f(x)=\sqrt{x}$, $f'(x)=\dfrac{1}{2}x^{-\frac{1}{2}}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -88,7 +88,7 @@ $$\begin{aligned}
 \ln x&=f(2)+f'(2)(x-2)+\frac{f''(2)}{2!}(x-2)^2+\frac{f'''(2)}{3!}(x-2)^3+\cdots+\frac{f^{(n)}(2)}{n!}(x-2)^n+o[(x-2)^n]\\
 &=\ln 2+\frac{1}{2}(x-2)-\frac{1}{2^3}(x-2)^2+\frac{1}{3\cdot2^3}(x-2)^3+\cdots+(-1)^{n-1}\frac{1}{n\cdot2^n}(x-2)^n+o[(x-2)^n].
 \end{aligned}$$`,
-      exp: String.raw`计算各阶导数在 $x_0$ 处的值，写出 $n$ 阶公式及余项 $R_n=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$。`,
+      exp: String.raw`计算各阶导数在 $x_0$ 处的值，写出 $n$ 阶公式及余项 $R_n=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$。 本题起手：因为 $$f^{(n)}(x)=\frac{(-1)^{n-1}(n-1)!}{x^n},\quad f^{(n)}(2)=\frac{(-1)^{n-1}(n-1)!}{2^n},$$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -108,7 +108,7 @@ $$\begin{aligned}
 &=-\left[1+(x+1)+(x+1)^2+\cdots+(x+1)^n\right]+(-1)^{n+1}\xi^{-(n+2)}(x+1)^{n+1},
 \end{aligned}$$
 其中 $\xi$ 介于 $x$ 与 $-1$ 之间.`,
-      exp: String.raw`计算各阶导数在 $x_0$ 处的值，写出 $n$ 阶公式及余项 $R_n=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$。`,
+      exp: String.raw`计算各阶导数在 $x_0$ 处的值，写出 $n$ 阶公式及余项 $R_n=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$。 本题考查：求函数 $f(x)=\dfrac{1}{x}$ 按 $(x+1)$ 的幂展开的带有拉格朗日余项的 $n$ 阶泰勒公式。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -130,7 +130,7 @@ f^{(4)}(x)&=8\sec^2 x\tan^3 x+8\sec^4 x\tan x+8\sec^4 x\tan x\\
 f(0)&=0,\quad f'(0)=1,\quad f''(0)=0,\quad f'''(0)=2,
 \end{aligned}$$
 故 $f(x)=x+\dfrac{x^3}{3}+o(x^3)$.`,
-      exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。`,
+      exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。 本题考查：求函数 $f(x)=\tan x$ 的带有佩亚诺余项的 3 阶麦克劳林公式。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -147,7 +147,7 @@ $$\begin{aligned}
 x\mathrm{e}^x&=f(0)+f'(0)x+\frac{1}{2!}f''(0)x^2+\cdots+\frac{1}{n!}f^{(n)}(0)x^n+o(x^n)\\
 &=x+x^2+\frac{x^3}{2!}+\cdots+\frac{x^n}{(n-1)!}+o(x^n).
 \end{aligned}$$`,
-      exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。`,
+      exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。 本题考查：求函数 $f(x)=x\mathrm{e}^x$ 的带有佩亚诺余项的 $n$ 阶麦克劳林公式。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}

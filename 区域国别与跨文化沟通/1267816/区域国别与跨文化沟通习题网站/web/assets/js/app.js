@@ -47,12 +47,22 @@ const pClass = p => ({ '必背': 'must', '重点': 'key', '冲高分': 'stretch'
 const unitName = u => `Unit${u}`;
 const typeLabel = q => q.type === 'choice' ? '单选' : q.type === 'multi' ? '多选' : q.type === 'tf' ? '判断' : q.type === 'read' ? '阅读' : '案例';
 
+const REPO_ISSUE_URL = 'https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/issues/new';
+function reportUrl(site, q) {
+  const id = q && q.id ? q.id : '';
+  const title = '[题目纠错] ' + site + (id ? ' · ' + id : '');
+  const page = location.href.split('#')[0];
+  const body = ['站点：' + site, id ? ('题目 ID：' + id) : '', '页面：' + page, '', '问题描述（题面 / 答案 / 解析哪里不对）：', ''].filter(Boolean).join('\n');
+  return REPO_ISSUE_URL + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+
 function badges(q, showPriority = true) {
   let h = `<button class="chip link" data-act="unit" data-u="${q.unit}">${esc(unitName(q.unit))}</button>`;
   if (q.point) h += `<button class="chip link" data-act="point" data-p="${esc(q.point)}">考点：${esc(q.point)}</button>`;
   if (showPriority) h += `<span class="badge ${pClass(q.priority)}">${esc(q.priority)}</span>`;
   h += `<span class="badge origin">${esc(q.origin)}</span>`;
   if (q.type !== 'case') h += `<span class="chip">${esc(typeLabel(q))}</span>`;
+  h += `<a class="report-link" href="${reportUrl('区域国别与跨文化沟通习题网站', q)}" target="_blank" rel="noopener">纠错</a>`;
   return h;
 }
 

@@ -69,7 +69,7 @@ $$\ln|u+2\mathrm{e}^u|+\ln|y|=\ln C_1,$$
 即
 $$y(u+2\mathrm{e}^u)=\pm C_1.$$
 将 $u=\dfrac xy$ 代入上式，得通解 $x+2y\mathrm{e}^{\frac xy}=C$.`,
-      exp: String.raw`令 $u=\dfrac yx$（$y=ux$，$y'=u+xu'$）化为可分离变量方程。`,
+      exp: String.raw`令 $u=\dfrac yx$（$y=ux$，$y'=u+xu'$）化为可分离变量方程。 本题起手：(1) 当 $x>0$ 时，可将原方程写成 $y'=\dfrac yx+\sqrt{\left(\dfrac yx\right)^2-1}$，令 $u=\dfrac yx$，即 $y=xu$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -119,7 +119,7 @@ $$=\ln\frac{|u+1|}{u^2+1}=\ln|x|+\ln C,$$
 $$\frac{u+1}{u^2+1}=Cx.$$
 代入 $u=\dfrac yx$ 并整理，得通解 $\dfrac{y+x}{y^2+x^2}=C$. 以初值条件 $x=1,y=1$ 定出 $C=1$. 故所求特解为
 $$\frac{x+y}{x^2+y^2}=1.$$`,
-      exp: String.raw`令 $u=\dfrac yx$（$y=ux$，$y'=u+xu'$）化为可分离变量方程。`,
+      exp: String.raw`令 $u=\dfrac yx$（$y=ux$，$y'=u+xu'$）化为可分离变量方程。 本题起手：(1) 原方程可写成 $1-3\dfrac{x^2}{y^2}+2\dfrac xy\dfrac{\mathrm{d}x}{\mathrm{d}y}=0$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -146,7 +146,7 @@ $$u=-4\ln x+C.$$
 $$y=x(-4\ln x+C).$$
 又因曲线过点 $A(1,1)$，故 $1=C$. 于是得曲线弧的方程
 $$y=x(1-4\ln x).$$`,
-      exp: String.raw`由面积条件列齐次型方程；对含常数项的方程用平移代换消去常数项后化为齐次。`,
+      exp: String.raw`由面积条件列齐次型方程；对含常数项的方程用平移代换消去常数项后化为齐次。 本题起手：设曲线弧的方程为 $y=y(x)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -218,7 +218,7 @@ $$\frac{\mathrm{d}u}{\mathrm{d}x}-1=\frac u{4-3u},$$
 $$\frac{3u-4}{u-2}\mathrm{d}u=2\mathrm{d}x.$$
 积分得 $3u+2\ln|u-2|=2x+C$. 将 $u=x+y$ 代入上式，得原方程的通解
 $$x+3y+2\ln|x+y-2|=C.$$`,
-      exp: String.raw`由面积条件列齐次型方程；对含常数项的方程用平移代换消去常数项后化为齐次。`,
+      exp: String.raw`由面积条件列齐次型方程；对含常数项的方程用平移代换消去常数项后化为齐次。 本题起手：(1) 令 $x=X+h,y=Y+k$，则 $\mathrm{d}x=\mathrm{d}X,\mathrm{d}y=\mathrm{d}Y$，且原方程成为。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},

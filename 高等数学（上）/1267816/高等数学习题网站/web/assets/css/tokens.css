@@ -20,7 +20,7 @@
   --r-lg:22px;
   --r:16px;
   --r-sm:10px;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei','Noto Sans SC',monospace;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
 }
 html[data-theme="light"]{

@@ -13,7 +13,7 @@ export default {
 $\displaystyle\int_a^b kf(x)\mathrm{d}x=k\int_a^b f(x)\mathrm{d}x$（$k$ 是常数）
 ______`,
       ans: String.raw`$\displaystyle\int_a^b kf(x)\mathrm{d}x=\lim_{\lambda\to0}\sum_{i=1}^{n}kf(\xi_i)\Delta x_i=k\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i)\Delta x_i=k\int_a^b f(x)\mathrm{d}x$`,
-      exp: String.raw`用定积分定义（黎曼和）或几何意义证明，常数因子可提出。`,
+      exp: String.raw`用定积分定义（黎曼和）或几何意义证明，常数因子可提出。 本题考查：证明定积分的性质： $\displaystyle\int_a^b kf(x)\mathrm{d}x=k\int_a^b f(x)\mathrm{d}x$。`,
       rubric: []
     },
     {
@@ -26,7 +26,7 @@ ______`,
 $\displaystyle\int_a^b 1\cdot\mathrm{d}x=\int_a^b\mathrm{d}x=b-a$.
 ______`,
       ans: String.raw`$\displaystyle\int_a^b 1\cdot\mathrm{d}x=\lim_{\lambda\to0}\sum_{i=1}^{n}\Delta x_i=\lim_{\lambda\to0}(b-a)=b-a$`,
-      exp: String.raw`用定积分定义（黎曼和）或几何意义证明，常数因子可提出。`,
+      exp: String.raw`用定积分定义（黎曼和）或几何意义证明，常数因子可提出。 本题考查：证明定积分的性质： $\displaystyle\int_a^b 1\cdot\mathrm{d}x=\int_a^b\mathrm{d}x=b-a$.。`,
       rubric: []
     },
     {
@@ -44,7 +44,7 @@ $$\int_a^b f(x)\mathrm{d}x=\int_a^\alpha f(x)\mathrm{d}x+\int_\alpha^\beta f(x)\
 由定积分性质得到：
 $$\int_a^\alpha f(x)\mathrm{d}x\ge0,\quad \int_\alpha^\beta f(x)\mathrm{d}x\ge\int_\alpha^\beta\frac{f(x_0)}{2}\mathrm{d}x=\frac{\beta-\alpha}{2}f(x_0)>0,\quad \int_\beta^b f(x)\mathrm{d}x\ge0,$$
 故得到结论 $\displaystyle\int_a^b f(x)\mathrm{d}x>0$.`,
-      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。`,
+      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。 本题起手：根据条件必定存在 $x_0\in[a,b]$，使得 $f(x_0)>0$。`,
       rubric: []
     },
     {
@@ -58,7 +58,7 @@ $$\int_a^\alpha f(x)\mathrm{d}x\ge0,\quad \int_\alpha^\beta f(x)\mathrm{d}x\ge\i
 若在 $[a,b]$ 上 $f(x)\geqslant 0$，且 $\displaystyle\int_a^b f(x)\mathrm{d}x=0$，则在 $[a,b]$ 上 $f(x)\equiv 0$
 ______`,
       ans: String.raw`用反证法. 如果 $f(x)\neq0$，则由 (1) 得到 $\displaystyle\int_a^b f(x)\mathrm{d}x>0$，与假设条件矛盾，因此结论成立.`,
-      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。`,
+      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。 本题起手：用反证法。`,
       rubric: []
     },
     {
@@ -76,7 +76,7 @@ $$\int_a^b h(x)\mathrm{d}x=\int_a^b g(x)\mathrm{d}x-\int_a^b f(x)\mathrm{d}x=0,$
 由 (2) 可得在 $[a,b]$ 上
 $$h(x)=0,$$
 从而结论成立.`,
-      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。`,
+      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。 本题起手：因为 $h(x)=g(x)-f(x)\ge0$，且。`,
       rubric: []
     },
     {
@@ -86,8 +86,8 @@ $$h(x)=0,$$
       type: 'choice',
       score: 3,
       q: String.raw`下列各对定积分中，前者小于后者的是（　）。`,
-      opts: [String.raw`$\displaystyle\int_0^1 x^2\mathrm{d}x$ 与 $\displaystyle\int_0^1 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2 x^2\mathrm{d}x$ 与 $\displaystyle\int_1^2 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2\ln x\mathrm{d}x$ 与 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$`, String.raw`以上都不对`],
-      ans: 'B',
+      opts: [String.raw`$\displaystyle\int_0^1 x^2\mathrm{d}x$ 与 $\displaystyle\int_0^1 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2\ln x\mathrm{d}x$ 与 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2 x^2\mathrm{d}x$ 与 $\displaystyle\int_1^2 x^3\mathrm{d}x$`, String.raw`以上都不对`],
+      ans: 'C',
       exp: String.raw`比较区间上被积函数的大小，或利用对称性、奇偶性判断。`,
       rubric: []
     }

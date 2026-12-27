@@ -45,5 +45,33 @@ for (const site of sites) {
     }
   }
 }
+for (const site of sites) {
+  const base = path.join(repoRoot, site.dir);
+  const katex = require(path.join(base, 'assets/vendor/katex/katex.min.js'));
+  const qr = (await import(pathToFileURL(path.join(base, 'assets/js/data/ch-quickref.js')).href)).default;
+  const texts = [qr.title, qr.lead, qr.foot];
+  for (const ch of qr.chapters || []) {
+    texts.push(ch.name);
+    for (const b of ch.blocks || []) {
+      texts.push(b.h);
+      for (const it of b.items || []) texts.push(it);
+    }
+  }
+  for (const raw of texts) {
+    const text = String(raw || '').replace(/\\\$/g, '');
+    const re = /\$\$?([\s\S]*?)\$\$?/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const expr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
+      total++;
+      try {
+        katex.renderToString(expr, { throwOnError: true, strict: 'ignore', displayMode: /\$\$/.test(m[0]) });
+      } catch (e) {
+        errors++;
+        console.error('KaTeX error', site.label, 'quickref', JSON.stringify(expr), e.message);
+      }
+    }
+  }
+}
 console.log('KaTeX formulas:', total, 'errors:', errors);
 assert.equal(errors, 0, 'KaTeX render errors');

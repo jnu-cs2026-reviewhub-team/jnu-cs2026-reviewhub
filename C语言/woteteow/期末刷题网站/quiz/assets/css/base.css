@@ -42,3 +42,6 @@ section.block{margin-top:54px}
 /* 页面文字不可选定，输入区域除外 */
 body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+
+.report-link{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;font:inherit;font-size:12px;color:var(--dim);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap;border-radius:6px;transition:color .18s}
+.report-link:hover{color:var(--cyan)}

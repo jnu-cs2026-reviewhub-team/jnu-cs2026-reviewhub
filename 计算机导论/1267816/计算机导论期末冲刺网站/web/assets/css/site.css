@@ -408,3 +408,20 @@ html[data-theme="light"] .type-card .ic.s-choice{color:#0a6647}
 html[data-theme="light"] .type-card .ic.s-tf{color:#8a5a05}
 html[data-theme="light"] .type-card .ic.s-fill{color:#a52a63}
 @media(max-width:760px){.sql-stats .mini-stats{grid-template-columns:repeat(3,1fr)}}
+
+/* SQL 真判题反馈与结果表 */
+.sql-judge-result{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);font-size:13px;line-height:1.7}
+.sql-judge-result.ok{border-color:rgba(63,224,160,.4);background:rgba(63,224,160,.07);color:var(--green)}
+.sql-judge-result.bad{border-color:rgba(255,107,133,.4);background:rgba(255,107,133,.07);color:var(--red)}
+.sql-judge-result.loading{color:var(--dim)}
+.sql-judge-result .sql-msg{color:var(--txt);margin-top:4px;word-break:break-word}
+.sql-sub{margin-top:8px;font-size:12px;color:var(--dim)}
+.sql-table-wrap{margin-top:6px;overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.sql-table{border-collapse:collapse;width:100%;font-size:12.5px}
+.sql-table th,.sql-table td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;color:var(--txt)}
+.sql-table th{color:var(--dim);font-weight:600;background:var(--panel)}
+.sql-table tr:last-child td{border-bottom:0}
+.sql-null{color:var(--dim);font-style:italic}
+
+.report-link{display:inline-flex;align-items:center;min-height:30px;padding:0 4px;font:inherit;font-size:12px;color:var(--dim);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap}
+.report-link:hover{color:var(--cyan)}

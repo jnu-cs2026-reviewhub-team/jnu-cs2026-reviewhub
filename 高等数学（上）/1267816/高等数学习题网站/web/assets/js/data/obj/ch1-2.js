@@ -10,8 +10,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`下列数列中发散的是（　）。`,
-      opts: [String.raw`$\left\{\dfrac{1}{2^n}\right\}$`, String.raw`$\left\{(-1)^n\dfrac{1}{n}\right\}$`, String.raw`$\{n(-1)^n\}$`, String.raw`$\left\{2+\dfrac{1}{n^2}\right\}$`],
-      ans: 'C',
+      opts: [String.raw`$\left\{\dfrac{1}{2^n}\right\}$`, String.raw`$\left\{(-1)^n\dfrac{1}{n}\right\}$`, String.raw`$\left\{2+\dfrac{1}{n^2}\right\}$`, String.raw`$\{n(-1)^n\}$`],
+      ans: 'D',
       exp: String.raw`先看通项随 $n$ 增大的趋势；含 $(-1)^n$ 时分别考察奇、偶子列，两个子列极限不同则发散。`,
       rubric: []
     },
@@ -46,9 +46,9 @@ export default {
       q: String.raw`根据数列极限的定义证明：
 $\lim\limits_{n\to\infty}\dfrac{1}{n^2}=0$
 （　）`,
-      opts: [String.raw`$y=\dfrac{b-dx}{cx-a}\ \left(x\ne\dfrac{a}{c}\right)$`, String.raw`$F=1.8\times(-5)+32=23^\circ\mathrm{F}$`, String.raw`$\lim\limits_{n\to\infty}\dfrac{1}{n^2}=0$`, String.raw`$\lim\limits_{x\to-1}f(x)=-1$`],
-      ans: 'C',
-      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。`,
+      opts: [String.raw`$y=\dfrac{b-dx}{cx-a}\ \left(x\ne\dfrac{a}{c}\right)$`, String.raw`$\lim\limits_{n\to\infty}\dfrac{1}{n^2}=0$`, String.raw`$F=1.8\times(-5)+32=23^\circ\mathrm{F}$`, String.raw`$\lim\limits_{x\to-1}f(x)=-1$`],
+      ans: 'B',
+      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。 本题选 B．$\lim\limits_{n\to\infty}\dfrac{1}{n^2}=0$。`,
       rubric: []
     },
     {
@@ -64,7 +64,7 @@ ______`,
       ans: String.raw`因为
 $$\left|\frac{3n+1}{2n+1}-\frac{3}{2}\right|=\frac{1}{2(2n+1)}<\frac{1}{4n},$$
 对任意 $\varepsilon>0$，只要 $\dfrac{1}{4n}<\varepsilon$，即 $n>\dfrac{1}{4\varepsilon}$。取 $N=\left[\dfrac{1}{4\varepsilon}\right]$，则当 $n>N$ 时 $\left|\dfrac{3n+1}{2n+1}-\dfrac{3}{2}\right|<\varepsilon$，所以极限为 $\dfrac{3}{2}$。`,
-      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。`,
+      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。 本题起手：因为 $$\left|\frac{3n+1}{2n+1}-\frac{3}{2}\right|=\frac{1}{2(2n+1)}<\frac{1}{4n},$$ 对任意。`,
       rubric: []
     },
     {
@@ -76,9 +76,9 @@ $$\left|\frac{3n+1}{2n+1}-\frac{3}{2}\right|=\frac{1}{2(2n+1)}<\frac{1}{4n},$$
       q: String.raw`根据数列极限的定义证明：
 $\lim\limits_{n\to\infty}\dfrac{\sqrt{n^2+a^2}}{n}=1$
 （　）`,
-      opts: [String.raw`$1$`, String.raw`$0$`, String.raw`$2$`, String.raw`$8$`],
-      ans: 'A',
-      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。`,
+      opts: [String.raw`$0$`, String.raw`$8$`, String.raw`$2$`, String.raw`$1$`],
+      ans: 'D',
+      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。 本题选 D．$1$。`,
       rubric: []
     },
     {
@@ -94,7 +94,7 @@ ______`,
       ans: String.raw`因为 $0.\underbrace{999\cdots9}_{n\text{个}}=1-\dfrac{1}{10^n}$，所以
 $$\left|0.\underbrace{999\cdots9}_{n\text{个}}-1\right|=\frac{1}{10^n}.$$
 对任意 $\varepsilon>0$，要使 $\dfrac{1}{10^n}<\varepsilon$，只要 $n>\lg\dfrac{1}{\varepsilon}$。取 $N=\left[\lg\dfrac{1}{\varepsilon}\right]$，则当 $n>N$ 时不等式成立，所以极限为 $1$。`,
-      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。`,
+      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。 本题起手：因为 $0.\underbrace{999\cdots9}_{n\text{个}}=1-\dfrac{1}{10^n}$，所以。`,
       rubric: []
     }
   ]

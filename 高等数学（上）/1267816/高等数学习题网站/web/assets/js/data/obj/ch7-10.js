@@ -23,7 +23,7 @@ $$y=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}.$$
 $$z=\frac{\mathrm{d}y}{\mathrm{d}x}=C_1\mathrm{e}^x-C_2\mathrm{e}^{-x}.$$
 故方程组的通解为
 $$\begin{cases}y=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x},\\ z=C_1\mathrm{e}^x-C_2\mathrm{e}^{-x}.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：将 $$\begin{cases}\dfrac{\mathrm{d}y}{\mathrm{d}x}=z,&①\\ \dfrac{\mathrm{d}z}{\mathrm{d}x}=y.&②\end{cases}$$。`,
       rubric: []
     },
     {
@@ -46,7 +46,7 @@ $$x=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t}+C_3\cos t+C_4\sin t.$$
 $$y=\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t}-C_3\cos t-C_4\sin t.$$
 故方程组的通解为
 $$\begin{cases}x=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t}+C_3\cos t+C_4\sin t,\\ y=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t}-C_3\cos t-C_4\sin t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：将 $$\begin{cases}\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=y,&①\\ \dfrac{\mathrm{d}^2y}{\mathrm{d}t^2}=x.&②\end{cases}$$。`,
       rubric: []
     },
     {
@@ -71,7 +71,7 @@ $$x=C_1\cos t+C_2\sin t+3.$$
 $$y=x'=-C_1\sin t+C_2\cos t,$$
 故方程组的通解为
 $$\begin{cases}x=C_1\cos t+C_2\sin t+3,\\ y=-C_1\sin t+C_2\cos t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：将 $$\begin{cases}x'+y'=-x+y+3,&①\\ x'-y'=x+y-3.&②\end{cases}$$ 的①+②得 $$x'=y,$$ 代入①式，得。`,
       rubric: []
     },
     {
@@ -96,7 +96,7 @@ $$x=C_1\mathrm{e}^{(-1+\sqrt{15})t}+C_2\mathrm{e}^{(-1-\sqrt{15})t}+\frac2{11}\m
 $$y=\mathrm{e}^t-(\mathrm{D}+5)x,$$
 即
 $$y=(-4-\sqrt{15})C_1\mathrm{e}^{(-1+\sqrt{15})t}-(4-\sqrt{15})C_2\mathrm{e}^{(-1-\sqrt{15})t}-\frac1{11}\mathrm{e}^t-\frac76\mathrm{e}^{2t}.$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，则方程组可表示为。`,
       rubric: []
     },
     {
@@ -119,7 +119,7 @@ $$(\mathrm{D}^2+1)y=2t^2-3t.$$
 $$y=C_1\cos t+C_2\sin t+2t^2-3t-4.$$
 再由②得 $x=\dfrac15[t^2-(\mathrm{D}+3)y]$，即
 $$x=-\frac{3C_1+C_2}5\cos t+\frac{C_1-3C_2}5\sin t-t^2+t+3.$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题考查：求下列微分方程组的通解。`,
       rubric: []
     },
     {
@@ -148,7 +148,7 @@ $$-(3\mathrm{D}+7)x+6y=2\sin t-2\cos t,$$
 即
 $$y=\frac16[2\sin t-2\cos t+(3\mathrm{D}+7)x]$$
 $$=-\frac43C_1\mathrm{e}^{-5t}+C_2\mathrm{e}^{-\frac13t}+\frac{61\sin t-33\cos t}{130}.$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组可表示为 本题考查：1° 从方程组中消去一些未知函数及其各阶导数，得到只含一个未知函数的线性微分方程，然后求出该线性微分方程的通解，本题的(1)(2)(3)题采用这种方法求解；对于学过“线性代数”的读…。`,
       rubric: []
     },
     {
@@ -173,7 +173,7 @@ $$x=C_1\cos t+C_2\sin t.$$
 $$y=\mathrm{D}x=C_2\cos t,$$
 代入初值条件 $t=0,y=1$，得 $C_2=1$. 故方程组的特解为
 $$\begin{cases}x=\sin t,\\ y=\cos t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，原方程组即为 本题考查：dxdt=y,x|_t=0=0,\ dydt=-x,y|_t=0=1; ______。`,
       rubric: []
     },
     {
@@ -198,7 +198,7 @@ $$x=C_1\cos t+C_2\sin t.$$
 $$y=-\mathrm{D}x=\sin t-C_2\cos t.$$
 代入初值条件 $t=0,y=0$，得 $C_2=0$. 故方程组的特解为
 $$\begin{cases}x=\cos t,\\ y=\sin t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题考查：求下列微分方程组满足所给初值条件的特解（第2题第2小问）。`,
       rubric: []
     },
     {
@@ -225,7 +225,7 @@ $$y=(\mathrm{D}+3)x=4C_1\mathrm{e}^t-2C_2\mathrm{e}^{-5t}.$$
 $$\begin{cases}C_1+C_2=1,\\ 4C_1-2C_2=4,\end{cases}$$
 解得 $C_1=1,C_2=0$. 故方程组的特解为
 $$\begin{cases}x=\mathrm{e}^t,\\ y=4\mathrm{e}^t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组即为 本题考查：dxdt+3x-y=0,x|_t=0=1,\ dydt-8x+y=0,y|_t=0=4; ______。`,
       rubric: []
     },
     {
@@ -254,7 +254,7 @@ $$y=-(\mathrm{D}+3)x=(C_1-3C_2)\sin t-(3C_1+C_2)\cos t+2\mathrm{e}^t.$$
 $$\begin{cases}C_1-\dfrac12=\dfrac32,\\ -3C_1-C_2+2=0,\end{cases}$$
 解得 $C_1=2,C_2=-4$. 故方程组的特解为
 $$\begin{cases}x=2\cos t-4\sin t-\dfrac12\mathrm{e}^t,\\ y=14\sin t-2\cos t+2\mathrm{e}^t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组即为 本题考查：2dxdt-4x+dydt-y=e^t,x|_t=0=3/2,\ dxdt+3x+y=0,y|_t=0=0; ______。`,
       rubric: []
     },
     {
@@ -282,7 +282,7 @@ $$=\mathrm{e}^{-t}(C_2\cos t-C_1\sin t)+4\cos t+3\sin t-2\mathrm{e}^{-2t}.$$
 $$\begin{cases}C_2+4-2=2,\\ C_1-2=0,\end{cases}$$
 解得 $C_1=2,C_2=0$. 故方程组的特解为
 $$\begin{cases}x=4\cos t+3\sin t-2\mathrm{e}^{-2t}-2\mathrm{e}^{-t}\sin t,\\ y=2\cos t+\sin t+2\mathrm{e}^{-t}\cos t.\end{cases}$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组即为 本题考查：dxdt+2x-dydt=10cos t,x|_t=0=2,\ dxdt+dydt+2y=4e^-2t,y|_t=0=0; ______。`,
       rubric: []
     },
     {
@@ -311,7 +311,7 @@ $$x=\frac{12}{17}\mathrm{e}^{-\frac75t}+\frac5{17}\mathrm{e}^{2t}+\frac37t-\frac
 由①$-$②得
 $$y=\frac32x+\frac12(\mathrm{e}^{-t}-\mathrm{e}^{2t}-t-1)$$
 $$=\frac{18}{17}\mathrm{e}^{-\frac75t}-\frac1{17}\mathrm{e}^{2t}+\frac12\mathrm{e}^{-t}+\frac17t-\frac{26}{49}.$$`,
-      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。`,
+      exp: String.raw`由方程组消元导出一个高阶常系数方程，或写成矩阵形式求特征值与特征向量，再求通解或特解。 本题考查：求下列微分方程组满足所给初值条件的特解（第2题第6小问）。`,
       rubric: []
     }
   ]

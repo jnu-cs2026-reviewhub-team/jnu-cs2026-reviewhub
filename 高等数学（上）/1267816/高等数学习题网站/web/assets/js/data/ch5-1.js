@@ -17,7 +17,7 @@ $$=(b-a)(a^2+1)+a(b-a)^2\frac{n+1}{n}+(b-a)^3\frac{(n+1)(2n+1)}{6n^2}.$$
 当 $n\to\infty$ 时，上式极限为
 $$(b-a)(a^2+1)+a(b-a)^2+\frac{1}{3}(b-a)^3=\frac{b^3-a^3}{3}+b-a,$$
 即为所求图形的面积。`,
-      exp: String.raw`按“分割、近似、求和、取极限”写黎曼和并化简求极限。`,
+      exp: String.raw`按“分割、近似、求和、取极限”写黎曼和并化简求极限。 本题起手：由于函数 $f(x)=x^2+1$ 在区间 $[a,b]$ 上连续，因此可积，为计算方便，不妨把 $[a,b]$ 分成 $n$ 等份，则分点为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -36,7 +36,7 @@ $$=\lim_{n\to\infty}\left[a(b-a)+\frac{(b-a)^2}{n^2}\frac{n(n+1)}{2}\right]$$
 $$=a(b-a)+\frac{(b-a)^2}{2}=\frac{b^2-a^2}{2}.$$
 (2) $\displaystyle\int_0^1\mathrm{e}^x\mathrm{d}x=\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{n}\mathrm{e}^{\frac{i}{n}}=\lim_{n\to\infty}\frac{\left(\mathrm{e}^{\frac{1}{n}}\right)^{n+1}-1}{n\left(\mathrm{e}^{\frac{1}{n}}-1\right)}$
 $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim\limits_{n\to\infty}n\left(\mathrm{e}^{\frac{1}{n}}-1\right)}=\mathrm{e}-1.$$`,
-      exp: String.raw`按“分割、近似、求和、取极限”写黎曼和并化简求极限。`,
+      exp: String.raw`按“分割、近似、求和、取极限”写黎曼和并化简求极限。 本题起手：由于被积函数在积分区间上连续，因此把积分区间分成 $n$ 等份，并取 $\xi_i$ 为小区间的右端点，得到 (1)。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -54,7 +54,7 @@ $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim
 (2) 根据定积分的几何意义，定积分 $\displaystyle\int_0^1\sqrt{1-x^2}\mathrm{d}x$ 表示的是由曲线 $y=\sqrt{1-x^2}$ 以及 $x$ 轴、$y$ 轴围成的在第Ⅰ象限内的图形面积，即单位圆的四分之一的图形，因此有 $\displaystyle\int_0^1\sqrt{1-x^2}\mathrm{d}x=\frac{\pi}{4}$.
 (3) 由于函数 $y=\sin x$ 在区间 $[0,\pi]$ 上非负，在区间 $[-\pi,0]$ 上非正. 根据定积分的几何意义，定积分 $\displaystyle\int_{-\pi}^{\pi}\sin x\mathrm{d}x$ 表示曲线 $y=\sin x\ (x\in[0,\pi])$ 与 $x$ 轴所围成的图形 $D_1$ 的面积减去曲线 $y=\sin x\ (x\in[-\pi,0])$ 与 $x$ 轴所围成的图形 $D_2$ 的面积，显然图形 $D_1$ 与 $D_2$ 的面积是相等的，因此有 $\displaystyle\int_{-\pi}^{\pi}\sin x\mathrm{d}x=0$.
 (4) 由于函数 $y=\cos x$ 在区间 $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$ 上非负. 根据定积分的几何意义，定积分 $\displaystyle\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos x\mathrm{d}x$ 表示曲线 $y=\cos x\left(x\in\left[0,\dfrac{\pi}{2}\right]\right)$ 与 $x$ 轴和 $y$ 轴所围成的图形 $D_1$ 的面积加上曲线 $y=\cos x\left(x\in\left[-\dfrac{\pi}{2},0\right]\right)$ 与 $x$ 轴和 $y$ 轴所围成的图形 $D_2$ 的面积，而图形 $D_1$ 的面积和图形 $D_2$ 的面积显然相等，因此有 $\displaystyle\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos x\mathrm{d}x=2\int_0^{\frac{\pi}{2}}\cos x\mathrm{d}x$.`,
-      exp: String.raw`把积分看成曲边梯形或圆（曲边）面积，利用对称性计算。`,
+      exp: String.raw`把积分看成曲边梯形或圆（曲边）面积，利用对称性计算。 本题起手：(1) 根据定积分的几何意义，定积分 $\displaystyle\int_0^1 2x\mathrm{d}x$ 表示由直线 $y=2x,x=1$ 及 $x$ 轴围成的图形的面积，该图形是三。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -75,7 +75,7 @@ $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim
 (2) 根据定积分的几何意义，$\displaystyle\int_{-2}^{4}\left(\frac{x}{2}+3\right)\mathrm{d}x$ 表示的是由直线 $y=\dfrac{x}{2}+3,x=-2,x=4$ 以及 $x$ 轴所围成的梯形的面积，该梯形的两底长分别为 $\dfrac{-2}{2}+3=2$ 和 $\dfrac{4}{2}+3=5$，梯形的高为 $4-(-2)=6$，因此面积为 $21$. 故有 $\displaystyle\int_{-2}^{4}\left(\frac{x}{2}+3\right)\mathrm{d}x=21$.
 (3) 根据定积分的几何意义，$\displaystyle\int_{-1}^{2}|x|\mathrm{d}x$ 表示的是由折线 $y=|x|$ 和直线 $x=-1,x=2$ 以及 $x$ 轴所围成的图形的面积. 该图形由两个等腰直角三角形组成，一个由直线 $y=-x,x=-1$ 和 $x$ 轴所围成，其直角边长为 $1$，面积为 $\dfrac{1}{2}$；另一个由直线 $y=x,x=2$ 和 $x$ 轴所围成，其直角边长为 $2$，面积为 $2$. 因此 $\displaystyle\int_{-1}^{2}|x|\mathrm{d}x=\frac{5}{2}$.
 (4) 根据定积分的几何意义，$\displaystyle\int_{-3}^{3}\sqrt{9-x^2}\mathrm{d}x$ 表示的是由上半圆周 $y=\sqrt{9-x^2}$ 以及 $x$ 轴所围成的半圆的面积，因此有 $\displaystyle\int_{-3}^{3}\sqrt{9-x^2}\mathrm{d}x=\frac{9}{2}\pi$.`,
-      exp: String.raw`把积分看成曲边梯形或圆（曲边）面积，利用对称性计算。`,
+      exp: String.raw`把积分看成曲边梯形或圆（曲边）面积，利用对称性计算。 本题起手：(1) 根据定积分的几何意义，$\displaystyle\int_0^t x\mathrm{d}x$ 表示的是由直线 $y=x,x=t$ 以及 $x$ 轴所 围成的直角三角形面积，该直角三。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -208,7 +208,7 @@ $$\int_0^1[f(x)-a]^2\mathrm{d}x\ge0,$$
 $$\int_0^1[f(x)-a]^2\mathrm{d}x=\int_0^1 f^2(x)\mathrm{d}x-2a\int_0^1 f(x)\mathrm{d}x+a^2$$
 $$=\int_0^1 f^2(x)\mathrm{d}x-2a^2+a^2=\int_0^1 f^2(x)\mathrm{d}x-\left[\int_0^1 f(x)\mathrm{d}x\right]^2\ge0,$$
 由此结论成立。`,
-      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。`,
+      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。 本题起手：记 $a=\displaystyle\int_0^1 f(x)\mathrm{d}x$，则由定积分性质 $5$，得。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -234,7 +234,7 @@ $$\int_a^b h(x)\mathrm{d}x=\int_a^b g(x)\mathrm{d}x-\int_a^b f(x)\mathrm{d}x=0,$
 由 (2) 可得在 $[a,b]$ 上
 $$h(x)=0,$$
 从而结论成立.`,
-      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。`,
+      exp: String.raw`构造非负函数的积分（如 $(tf(x)-1)^2$ 或差函数）证明不等式。 本题起手：(1) 根据条件必定存在 $x_0\in[a,b]$，使得 $f(x_0)>0$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},

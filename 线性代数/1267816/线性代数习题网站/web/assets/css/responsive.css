@@ -12,10 +12,12 @@
     background:var(--bg-soft);color:var(--txt);font-family:inherit;font-size:13px;cursor:pointer;
     box-shadow:var(--shadow);
   }
-  .sheet-fab b{font-family:var(--mono);color:var(--cyan);font-weight:600}
+  .sheet-fab b{font-family:var(--sans);color:var(--cyan);font-weight:600}
 }
 @media(max-width:760px){
   .wrap{padding:0 16px}
+  .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero-actions .btn{width:100%}
   .topbar-in{height:58px;gap:10px}
   .nav button{padding:7px 9px;font-size:12.5px}
   .brand small{display:none}
@@ -30,4 +32,62 @@
   .hero-actions .btn{flex:1}
   .code{font-size:12px;padding:13px 14px}
   .tf-row{grid-template-columns:1fr}
+}
+
+/* 窄屏顶栏：导航换行，避免 390 以下（含 360/320）被导航撑宽页面；与计导/区域站点窄屏做法一致 */
+@media(max-width:760px){
+  html[data-site-theme="on"] .topbar .nav{flex-wrap:wrap;justify-content:flex-start;gap:4px 3px;width:100%;margin-left:0}
+  html[data-site-theme="on"] .topbar .nav button{flex:0 0 auto;padding:6px 7px;font-size:12px}
+  html[data-site-theme="on"] .topbar .nav #rh-site-theme-btn{height:30px;padding:0 9px;font-size:12px}
+  html[data-site-theme="on"] .topbar .nav .icon-btn{position:static;width:30px;height:30px;margin:0}
+}
+@media(max-width:380px){
+  html[data-site-theme="on"] .topbar .nav button{padding:5px 6px;font-size:11.5px}
+}
+
+/* ============ 手机端触控尺寸与首页首屏 ============ */
+@media(max-width:760px){
+  .btn.sm{min-height:40px;padding:9px 13px}
+  .qhead .fav{min-width:40px;min-height:40px;display:grid;place-items:center;padding:0}
+  .qhead .report-link{min-height:40px}
+  .sheet-fab{min-height:44px;padding:10px 16px}
+  .report-link{min-height:40px}
+  .sheet-grid{grid-template-columns:repeat(6,1fr);gap:8px}
+  .sheet-grid button{aspect-ratio:auto;height:44px;min-height:44px;font-size:12.5px}
+  .sp-filter,.sp-select,.sp-input{min-height:40px}
+  .qr-toc a{min-height:40px;display:inline-flex;align-items:center;padding:8px 13px}
+  .si-pt{min-height:30px;display:inline-flex;align-items:center}
+  .book-item .ft .report-link,.review-item .rh .report-link{margin-left:auto}
+  /* 首页首屏：折叠次要说明、压缩统计卡，章节卡片前置（桌面布局不变） */
+  .home-wrap{display:flex;flex-direction:column}
+  .home-wrap .hero{order:1;padding:20px 0 4px;gap:14px}
+  .home-wrap .resume-bar{order:2;margin-top:18px}
+  .home-wrap .block-sets{order:3;margin-top:30px}
+  .home-wrap .block-exam{order:4;margin-top:32px}
+  .home-wrap .block-mine{order:5;margin-top:36px}
+  .home-wrap footer{order:6;padding-top:36px}
+  .hero p.lead{display:none}
+  .hero h1{font-size:28px}
+  .hero-actions{gap:8px;margin-top:18px}
+  .hero-actions .btn{padding:10px 12px;font-size:13.5px;min-height:42px}
+  .hero-actions.sub{margin-top:8px}
+  .hero-meta{gap:8px 14px;margin-top:14px;font-size:12px}
+  .hero-stats{padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ring-wrap{gap:12px;flex:0 0 auto;min-width:0}
+  .ring{width:68px;height:68px}
+  .ring svg{width:68px;height:68px}
+  .ring-txt b{font-size:18px}
+  .ring-txt small{font-size:10px}
+  .ring-info{display:none}
+  .mini-stats{margin-top:0;flex:1 1 0;min-width:0;gap:6px}
+  .mini{padding:7px 4px;border-radius:10px}
+  .mini b{font-size:14px}
+  .mini span{font-size:10px;line-height:1.3}
+  .stats-note{margin-top:0;flex:1 1 100%;font-size:11px}
+  /* 手机端关闭大范围毛玻璃，降低滚动掉帧；颜色令牌不变 */
+  .card{backdrop-filter:none}
+  .topbar{backdrop-filter:none}
+}
+@media(max-width:360px){
+  .sheet-grid{grid-template-columns:repeat(5,1fr)}
 }

@@ -9,6 +9,7 @@ import { curQ, persistSession, answeredCount, scoreFor } from '../domain/session
 import { rubricScores } from '../domain/progress.js';
 import { app } from '../core/dom.js';
 import { viewHome } from './home.js';
+import { reportUrl } from '../core/report.js';
 
 const SYM_KEYS = ['π', '∞', '√', '≤', '≥', '≠', '±', '×', '÷', '→', '^', '_', '(', ')', '|', ';', '/'];
 function symBar() {
@@ -72,7 +73,7 @@ function renderQuiz() {
         </main>
         <aside class="quiz-side">
           <div class="card sheet">
-            <h4><span>答题卡</span><span style="font-family:var(--mono)">${s.idx + 1}/${total}</span></h4>
+            <h4><span>答题卡</span><span style="font-family:var(--sans)">${s.idx + 1}/${total}</span></h4>
             <div class="sheet-grid">${sheet}</div>
             <div class="legend">
               ${hideJudge
@@ -115,6 +116,7 @@ function questionHead(q, s) {
     ${(q.point || []).map((p, i) => `<span class="point-tag${i === 0 ? ' ch' : ''}">${esc(p)}</span>`).join('')}
     ${full ? `<span class="chip score-chip">满分${full}分</span>` : ''}
     ${s.mode === 'exam' && s.revealed ? '<span class="chip">解析已开放</span>' : ''}
+    <a class="report-link" href="${esc(reportUrl(SITE.title, q))}" target="_blank" rel="noopener" title="到 GitHub 提交本题勘误">纠错</a>
     <button class="fav ${fav ? 'on' : ''}" data-act="fav" title="收藏（F）" aria-label="${fav ? '取消收藏' : '收藏本题'}" aria-pressed="${fav}">${fav ? '★' : '☆'}</button>
   </div>`;
 }

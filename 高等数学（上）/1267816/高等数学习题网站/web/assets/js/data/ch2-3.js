@@ -148,7 +148,7 @@ $$y''-\lambda^2 y=0.$$`,
       ans: String.raw`$y'=C_1\lambda\mathrm{e}^{\lambda x}-C_2\lambda\mathrm{e}^{-\lambda x}, y''=C_1\lambda^2\mathrm{e}^{\lambda x}+C_2\lambda^2\mathrm{e}^{-\lambda x}$,
 故
 $$y''-\lambda^2y=C_1\lambda^2\mathrm{e}^{\lambda x}+C_2\lambda^2\mathrm{e}^{-\lambda x}-\lambda^2\left(C_1\mathrm{e}^{\lambda x}+C_2\mathrm{e}^{-\lambda x}\right)=0.$$`,
-      exp: String.raw`逐次求导，代入方程左边化简验证恒等。`,
+      exp: String.raw`逐次求导，代入方程左边化简验证恒等。 本题考查：验证函数 $y=C_1\mathrm{e}^{\lambda x}+C_2\mathrm{e}^{-\lambda x}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -165,7 +165,7 @@ $$y''-2y'+2y=0.$$`,
 $$y''=\mathrm{e}^x(\sin x+\cos x)+\mathrm{e}^x(\cos x-\sin x)=2\mathrm{e}^x\cos x,$$
 故
 $$y''-2y'+2y=2\mathrm{e}^x\cos x-2\mathrm{e}^x(\sin x+\cos x)+2\mathrm{e}^x\sin x=0.$$`,
-      exp: String.raw`逐次求导，代入方程左边化简验证恒等。`,
+      exp: String.raw`逐次求导，代入方程左边化简验证恒等。 本题起手：$y'=\mathrm{e}^x\sin x+\mathrm{e}^x\cos x=\mathrm{e}^x(\sin x+\cos x)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}

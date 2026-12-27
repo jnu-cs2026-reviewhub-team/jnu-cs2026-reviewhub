@@ -80,7 +80,7 @@ $$\int_0^1\left(\ln\frac{1}{x}\right)^p\mathrm{d}x=\int_{+\infty}^0-u^p\mathrm{e
       q: String.raw`证明 $\Gamma\left(\dfrac{2k+1}{2}\right)=\dfrac{1\cdot3\cdot5\cdot\cdots\cdot(2k-1)\sqrt{\pi}}{2^k}$，其中 $k\in\mathbf{N}_+$.`,
       ans: String.raw`$\displaystyle\Gamma\left(\frac{2k+1}{2}\right)=\frac{2k-1}{2}\Gamma\left(\frac{2k-1}{2}\right)=\frac{2k-1}{2}\cdot\frac{2k-3}{2}\Gamma\left(\frac{2k-3}{2}\right)$
 $$=\frac{2k-1}{2}\cdot\frac{2k-3}{2}\cdot\cdots\cdot\frac{1}{2}\Gamma\left(\frac{1}{2}\right)=\frac{1\cdot3\cdot5\cdot\cdots\cdot(2k-1)}{2^k}\sqrt{\pi}.$$`,
-      exp: String.raw`用 $\Gamma(s+1)=s\Gamma(s)$ 逐次化简；倍量公式用换元与对称性证明。`,
+      exp: String.raw`用 $\Gamma(s+1)=s\Gamma(s)$ 逐次化简；倍量公式用换元与对称性证明。 本题考查：第4题。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -101,7 +101,7 @@ $$\Gamma(n)\Gamma\left(n+\frac12\right)=(n-1)!\frac{1\cdot3\cdot5\cdot\ldots\cdo
 $$=\frac{2\cdot4\cdot6\cdot\ldots\cdot(2n-2)}{2^{n-1}}\cdot\frac{1\cdot3\cdot5\cdot\ldots\cdot(2n-1)\sqrt{\pi}}{2^n}$$
 $$=\frac{(2n-1)!}{2^{2n-1}}\sqrt{\pi},$$
 因此结论成立.`,
-      exp: String.raw`用 $\Gamma(s+1)=s\Gamma(s)$ 逐次化简；倍量公式用换元与对称性证明。`,
+      exp: String.raw`用 $\Gamma(s+1)=s\Gamma(s)$ 逐次化简；倍量公式用换元与对称性证明。 本题起手：(1) $2\cdot4\cdot6\cdot\cdots\cdot(2n)=2^nn!=2^n\Gamma(n+1)$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},

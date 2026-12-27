@@ -1,7 +1,7 @@
-/* 题库装配：章节练习用教材原题（all.js），模拟考试用改造的客观题版本（obj/all.js）。
-   两套题独立 id，客观题的 src 指向对应原题；QMAP 合并两者供会话按 id 取题。 */
+/* 题库装配：首屏只加载课后题库（all.js），客观题（obj/all.js，体积大）按需动态加载。
+   客观题的 id 独立，src 指向对应原题；QMAP 在客观题加载后原地补齐，模块间共享同一引用。 */
 import RAW_SETS from './all.js';
-import RAW_EXAM_SETS from './obj/all.js';
+import OBJ_META from './obj/meta.js';
 
 function build(rawSets) {
   const questions = [];
@@ -46,13 +46,54 @@ function build(rawSets) {
 }
 
 const practice = build(RAW_SETS);
-const exam = build(RAW_EXAM_SETS);
 
 const QUESTIONS = practice.questions;
 const SETS = practice.sets;
-const EXAM_QUESTIONS = exam.questions;
-const EXAM_SETS = exam.sets;
-const EXAM_QMAP = exam.map;
-const QMAP = Object.assign(Object.create(null), practice.map, exam.map);
+/* 客观题相关容器保持同一引用，加载完成后原地填充，供已导入模块的 live binding 直接读取 */
+const EXAM_QUESTIONS = [];
+const EXAM_SETS = [];
+const EXAM_QMAP = Object.create(null);
+/* 客观题快刷池：只收自动判分题（单选/判断/固定答案填空）；自评填空单列。 */
+const QUICK_QUESTIONS = [];
+const SELF_QUESTIONS = [];
+const QMAP = Object.assign(Object.create(null), practice.map);
 
-export {QUESTIONS, SETS, QMAP, EXAM_QUESTIONS, EXAM_SETS, EXAM_QMAP};
+let examPromise = null;
+let examLoaded = false;
+function ensureExamData() {
+  if (examLoaded) return Promise.resolve(true);
+  if (!examPromise) {
+    examPromise = import('./obj/all.js').then(mod => {
+      const exam = build(mod.default);
+      EXAM_QUESTIONS.push(...exam.questions);
+      EXAM_SETS.push(...exam.sets);
+      Object.assign(EXAM_QMAP, exam.map);
+      Object.assign(QMAP, exam.map);
+      for (const q of exam.questions) {
+        if (q.auto !== false) QUICK_QUESTIONS.push(q);
+        else SELF_QUESTIONS.push(q);
+      }
+      examLoaded = true;
+      return true;
+    }).catch(err => {
+      examPromise = null;
+      throw err;
+    });
+  }
+  return examPromise;
+}
+function examLoadedNow() { return examLoaded; }
+function hasObjectiveRecords(store) {
+  const isObj = id => /^(o-|ex-)/.test(id);
+  const has = obj => obj && Object.keys(obj).some(isObj);
+  if (!store) return false;
+  return has(store.progress) || has(store.wrong) || has(store.fav) ||
+    !!(store.session && Array.isArray(store.session.ids) && store.session.ids.some(isObj));
+}
+
+export {
+  QUESTIONS, SETS, QMAP,
+  EXAM_QUESTIONS, EXAM_SETS, EXAM_QMAP,
+  QUICK_QUESTIONS, SELF_QUESTIONS, OBJ_META,
+  ensureExamData, examLoadedNow, hasObjectiveRecords
+};

@@ -12,7 +12,7 @@ export default {
       ans: String.raw`函数 $f(x)=\ln\sin x$ 在 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上连续，在 $\left(\dfrac{\pi}{6},\dfrac{5\pi}{6}\right)$ 内可导，又
 $$f\left(\frac{\pi}{6}\right)=\ln\sin\frac{\pi}{6}=\ln\frac{1}{2},\quad f\left(\frac{5\pi}{6}\right)=\ln\sin\frac{5\pi}{6}=\ln\frac{1}{2},$$
 即 $f\left(\dfrac{\pi}{6}\right)=f\left(\dfrac{5\pi}{6}\right)$，故 $f(x)$ 在 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上满足罗尔定理条件，由罗尔定理知至少存在一点 $\xi\in\left(\dfrac{\pi}{6},\dfrac{5\pi}{6}\right)$，使 $f'(\xi)=0$. 又 $f'(x)=\dfrac{\cos x}{\sin x}=\cot x$，令 $f'(x)=0$ 得 $x=n\pi+\dfrac{\pi}{2}$ $(n=0,\pm1,\pm2,\cdots)$. 取 $n=0$，得 $\xi=\dfrac{\pi}{2}\in\left(\dfrac{\pi}{6},\dfrac{5\pi}{6}\right)$. 因此罗尔定理对函数 $y=\ln\sin x$ 在区间 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上是正确的.`,
-      exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。`,
+      exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。 本题起手：函数 $f(x)=\ln\sin x$ 在 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上连续，在。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -27,7 +27,7 @@ $$f\left(\frac{\pi}{6}\right)=\ln\sin\frac{\pi}{6}=\ln\frac{1}{2},\quad f\left(\
       ans: String.raw`函数 $f(x)=4x^3-5x^2+x-2$ 在区间 $[0,1]$ 上连续，在 $(0,1)$ 内可导，故 $f(x)$ 在 $[0,1]$ 上满足拉格朗日中值定理条件，从而至少存在一点 $\xi\in(0,1)$，使
 $$f'(\xi)=\frac{f(1)-f(0)}{1-0}=\frac{-2-(-2)}{1}=0.$$
 又，由 $f'(\xi)=12\xi^2-10\xi+1=0$ 可知 $\xi=\dfrac{5\pm\sqrt{13}}{12}\in(0,1)$，因此拉格朗日中值定理对函数 $y=4x^3-5x^2+x-2$ 在区间 $[0,1]$ 上是正确的.`,
-      exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。`,
+      exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。 本题起手：函数 $f(x)=4x^3-5x^2+x-2$ 在区间 $[0,1]$ 上连续，在 $(0,1)$ 内可导，故 $f(x)$ 在 $[0,1]$ 上满足拉格朗日中值定理条件，从而至少存在一点。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -44,7 +44,7 @@ $$\frac{f\left(\dfrac{\pi}{2}\right)-f(0)}{F\left(\dfrac{\pi}{2}\right)-F(0)}=\f
 由
 $$\frac{1-0}{\dfrac{\pi}{2}-1}=\frac{\cos\xi}{1-\sin\xi},$$
 即 $\dfrac{\cos\dfrac{\xi}{2}+\sin\dfrac{\xi}{2}}{\cos\dfrac{\xi}{2}-\sin\dfrac{\xi}{2}}=\dfrac{2}{\pi-2}$，可得 $\tan\dfrac{\xi}{2}=\dfrac{4-\pi}{\pi}$. 所以，$\xi=2n\pi+2\arctan\dfrac{4-\pi}{\pi}$. 由题设，取 $n=0$，得 $\xi_0=2\arctan\dfrac{4-\pi}{\pi}$. 因 $0<\dfrac{4-\pi}{\pi}<1$，故 $\xi_0=2\arctan\left(\dfrac{4-\pi}{\pi}\right)\in\left(0,\dfrac{\pi}{2}\right)$. 因此，柯西中值定理对 $f(x)=\sin x,F(x)=x+\cos x$ 在区间 $\left[0,\dfrac{\pi}{2}\right]$ 上是正确的.`,
-      exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。`,
+      exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。 本题起手：函数 $f(x)=\sin x,F(x)=x+\cos x$ 在区间 $\left[0,\dfrac{\pi}{2}\right]$ 上连续，在。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -138,7 +138,7 @@ $$0<b^{n-1}<\xi^{n-1}<a^{n-1}.$$
 因此
 $$nb^{n-1}(a-b)<n\xi^{n-1}(a-b)<na^{n-1}(a-b),$$
 即 $nb^{n-1}(a-b)<a^n-b^n<na^{n-1}(a-b)$.`,
-      exp: String.raw`对 $x^n$ 或 $\ln x$ 在区间 $[b,a]$ 上用拉格朗日中值定理，再按 $\xi$ 的范围放缩。`,
+      exp: String.raw`对 $x^n$ 或 $\ln x$ 在区间 $[b,a]$ 上用拉格朗日中值定理，再按 $\xi$ 的范围放缩。 本题起手：取函数 $f(x)=x^n,f(x)$ 在 $[b,a]$ 上连续，在 $(b,a)$ 内可导，由拉格朗日中值定理知，至少存在一点 $\xi\in(b,a)$，使。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -156,7 +156,7 @@ $$f(a)-f(b)=f'(\xi)(a-b),$$
 即 $\ln a-\ln b=\dfrac{1}{\xi}(a-b)$. 又 $0<b<\xi<a$，故 $0<\dfrac{1}{a}<\dfrac{1}{\xi}<\dfrac{1}{b}$，因此
 $$\frac{a-b}{a}<\frac{a-b}{\xi}<\frac{a-b}{b},$$
 即 $\dfrac{a-b}{a}<\ln\dfrac{a}{b}<\dfrac{a-b}{b}$.`,
-      exp: String.raw`对 $x^n$ 或 $\ln x$ 在区间 $[b,a]$ 上用拉格朗日中值定理，再按 $\xi$ 的范围放缩。`,
+      exp: String.raw`对 $x^n$ 或 $\ln x$ 在区间 $[b,a]$ 上用拉格朗日中值定理，再按 $\xi$ 的范围放缩。 本题起手：取函数 $f(x)=\ln x,f(x)$ 在 $[b,a]$ 上连续，在 $(b,a)$ 内可导，由拉格朗日中值定理知，至少存在一点 $\xi\in(b,a)$，使。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

@@ -21,11 +21,12 @@
 .badge.output{color:var(--green);background:rgba(63,224,160,.1);border-color:rgba(63,224,160,.28)}
 .badge.codefill{color:var(--pink);background:rgba(255,143,199,.1);border-color:rgba(255,143,199,.28)}
 .qhead .idx{font-family:var(--sans);font-size:12px;color:var(--dim)}
-.qhead .fav{margin-left:auto;background:none;border:none;cursor:pointer;font-size:16px;color:var(--dim);transition:.2s;padding:4px 6px;border-radius:8px}
+.qhead .report-link{margin-left:auto}
+.qhead .fav{margin-left:0;background:none;border:none;cursor:pointer;font-size:16px;color:var(--dim);transition:.2s;padding:4px 6px;border-radius:8px}
 .qhead .fav:hover{color:var(--amber);background:var(--panel-2)}
 .qhead .fav.on{color:var(--amber);filter:drop-shadow(0 0 8px rgba(255,196,107,.6))}
 .qstem{font-size:16.5px;line-height:1.85;font-weight:500;white-space:pre-wrap;word-break:break-word}
-.qstem .blank{color:var(--cyan);font-family:var(--mono)}
+.qstem .blank{color:var(--cyan);font-family:var(--sans)}
 
 .code{
   margin:16px 0 6px;padding:16px 18px;border-radius:14px;

@@ -222,6 +222,8 @@ assert.ok(Math.abs(xe.all.filter(q => q.type === 'choice').length - xe.all.filte
 assert.ok(ge.all.filter(q => q.type !== 'fill' || q.auto !== false).length / ge.total > 0.35, 'gaoshu auto-judge ratio');
 assert.equal(judge.isSelfAssess(gsSelfFills[0]), true);
 assert.equal(judge.isRight(gsSelfFills[0], judge.fmtAns(gsSelfFills[0])), false, 'self-assess fill never auto-judges');
+const gsData = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js');
+await gsData.ensureExamData();
 const sessionMod = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/session.js');
 const flow = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/quiz-flow.js');
 store.progress = {}; store.scores = {}; store.wrong = {}; store.streak = {}; store.fav = {};
@@ -299,6 +301,7 @@ console.log('sync legacy decode OK');
 
 // Plan exam: 只从改造的客观题考试库抽题，与章节练习原题库分离
 const dataG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js');
+await dataG.ensureExamData();
 const QMAP_G = dataG.QMAP;
 const EXAM_IDS_G = new Set(ge.all.map(q => q.id));
 const examG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/exam.js');
@@ -364,6 +367,8 @@ assert.equal(p1.ok, 1); assert.ok(p1.rate > 0);
 console.log('planExam & point stats OK');
 
 // xiandai scope + insufficient template error
+const xdData = await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/index.js');
+await xdData.ensureExamData();
 const examX = await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/domain/exam.js');
 let px = examX.planExam({ mode: 'scope', chapters: ['第1章 行列式'], countMode: 'count', count: 5 }, rng);
 assert.ok(px.ok && px.count === 5);
@@ -404,9 +409,11 @@ const xIdx = (await import(root + '线性代数/1267816/线性代数习题网站
 const cIdx = (await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/search-index.js')).default;
 const gSets = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/sets.js')).default;
 const xSets = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/sets.js')).default;
+const gObj = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/obj/sets.js')).default;
+const xObj = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/obj/sets.js')).default;
 const cData = await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/index.js');
-assert.deepEqual(gIdx.map(e => e.id).sort(), gSets.flatMap(s => s.questions.map(q => q.id)).sort(), 'gaoshu index');
-assert.deepEqual(xIdx.map(e => e.id).sort(), xSets.flatMap(s => s.questions.map(q => q.id)).sort(), 'xiandai index');
+assert.deepEqual(gIdx.map(e => e.id).sort(), [...gSets, ...gObj].flatMap(s => s.questions.map(q => q.id)).sort(), 'gaoshu index');
+assert.deepEqual(xIdx.map(e => e.id).sort(), [...xSets, ...xObj].flatMap(s => s.questions.map(q => q.id)).sort(), 'xiandai index');
 assert.deepEqual(cIdx.map(e => e.id).sort(), cData.QUESTIONS.map(q => q.id).sort(), 'C index');
 assert.ok(gIdx.every(e => typeof e.o === 'string' && typeof e.a === 'string'), 'gaoshu index covers options & answers');
 assert.ok(xIdx.every(e => typeof e.o === 'string' && typeof e.a === 'string'), 'xiandai index covers options & answers');

@@ -11,7 +11,7 @@ export default {
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{4x^2-9}}$.`,
       ans: String.raw`$\dfrac{1}{2}\ln\left|2x+\sqrt{4x^2-9}\right|+C$.`,
-      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。`,
+      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。 本题起手：$\dfrac{1}{2}\ln\left|2x+\sqrt{4x^2-9}\right|+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -25,7 +25,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{4x^2-9}}$.`,
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int\frac{1}{x^2+2x+5}\mathrm{d}x$.`,
       ans: String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$.`,
-      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。`,
+      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。 本题起手：$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -39,7 +39,7 @@ $\displaystyle\int\frac{1}{x^2+2x+5}\mathrm{d}x$.`,
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{5-4x+x^2}}$.`,
       ans: String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$.`,
-      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。`,
+      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。 本题起手：$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -53,7 +53,7 @@ $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{5-4x+x^2}}$.`,
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int\sqrt{2x^2+9}\mathrm{d}x$.`,
       ans: String.raw`$\dfrac{x}{2}\sqrt{2x^2+9}+\dfrac{9\sqrt{2}}{4}\ln(\sqrt{2}x+\sqrt{2x^2+9})+C$.`,
-      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。`,
+      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。 本题起手：$\dfrac{x}{2}\sqrt{2x^2+9}+\dfrac{9\sqrt{2}}{4}\ln(\sqrt{2}x+\sqrt{2x^2+9})+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -67,7 +67,7 @@ $\displaystyle\int\sqrt{2x^2+9}\mathrm{d}x$.`,
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int\sqrt{3x^2-2}\mathrm{d}x$.`,
       ans: String.raw`$\dfrac{x}{2}\sqrt{3x^2-2}-\dfrac{\sqrt{3}}{3}\ln\left|\sqrt{3}x+\sqrt{3x^2-2}\right|+C$.`,
-      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。`,
+      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。 本题起手：$\dfrac{x}{2}\sqrt{3x^2-2}-\dfrac{\sqrt{3}}{3}\ln\left|\sqrt{3}x+\sqrt{3x^2-2}\right|+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -81,7 +81,7 @@ $\displaystyle\int\sqrt{3x^2-2}\mathrm{d}x$.`,
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int\mathrm{e}^{2x}\cos x\mathrm{d}x$.`,
       ans: String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$.`,
-      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。`,
+      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。 本题起手：$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -95,7 +95,7 @@ $\displaystyle\int\mathrm{e}^{2x}\cos x\mathrm{d}x$.`,
       q: String.raw`利用积分表计算下列不定积分：
 $\displaystyle\int x\arcsin\frac{x}{2}\mathrm{d}x$.`,
       ans: String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$.`,
-      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。`,
+      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。 本题起手：$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

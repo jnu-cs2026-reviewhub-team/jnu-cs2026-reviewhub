@@ -81,7 +81,7 @@ $\displaystyle\int x^2\ln x\mathrm{d}x$.`,
       q: String.raw`求下列不定积分：
 $\displaystyle\int\mathrm{e}^{-x}\cos x\mathrm{d}x$.`,
       ans: String.raw`$\dfrac{\mathrm{e}^{-x}}{2}(\sin x-\cos x)+C$.`,
-      exp: String.raw`取 $u$ 为指数或三角函数，分部两次后移项解出积分；注意符号与系数。`,
+      exp: String.raw`取 $u$ 为指数或三角函数，分部两次后移项解出积分；注意符号与系数。 本题起手：$\dfrac{\mathrm{e}^{-x}}{2}(\sin x-\cos x)+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -95,7 +95,7 @@ $\displaystyle\int\mathrm{e}^{-x}\cos x\mathrm{d}x$.`,
       q: String.raw`求下列不定积分：
 $\displaystyle\int\mathrm{e}^{-2x}\sin\frac{x}{2}\mathrm{d}x$.`,
       ans: String.raw`$-\dfrac{2}{17}\mathrm{e}^{-2x}\left(\cos\dfrac{x}{2}+4\sin\dfrac{x}{2}\right)+C$.`,
-      exp: String.raw`取 $u$ 为指数或三角函数，分部两次后移项解出积分；注意符号与系数。`,
+      exp: String.raw`取 $u$ 为指数或三角函数，分部两次后移项解出积分；注意符号与系数。 本题起手：$-\dfrac{2}{17}\mathrm{e}^{-2x}\left(\cos\dfrac{x}{2}+4\sin\dfrac{x}{2}\right)+C$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

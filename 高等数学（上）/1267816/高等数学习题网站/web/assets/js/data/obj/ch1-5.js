@@ -14,7 +14,7 @@ export default {
 $\lim\limits_{x\to2}\dfrac{x^2+5}{x-3}$
 ______`,
       ans: String.raw`分母极限为 $-1\ne0$，直接代入：$\dfrac{4+5}{2-3}=-9$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：分母极限为 $-1\ne0$，直接代入：$\dfrac{4+5}{2-3}=-9$。`,
       rubric: []
     },
     {
@@ -26,9 +26,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{x\to-\sqrt{3}}\dfrac{x^2-3}{x^2+1}$
 （　）`,
-      opts: [String.raw`$L=(abc)^{\frac{1}{3}}$`, String.raw`$\dfrac{4+5}{2-3}=-9$`, String.raw`$\dfrac{3-3}{3+1}=0$`, String.raw`$\lim\limits_{x\to0}f(x)$`],
-      ans: 'C',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$\dfrac{3-3}{3+1}=0$`, String.raw`$\dfrac{4+5}{2-3}=-9$`, String.raw`$\lim\limits_{x\to0}f(x)$`, String.raw`$L=(abc)^{\frac{1}{3}}$`],
+      ans: 'A',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题选 A．$\dfrac{3-3}{3+1}=0$。`,
       rubric: []
     },
     {
@@ -42,7 +42,7 @@ $\lim\limits_{x\to-\sqrt{3}}\dfrac{x^2-3}{x^2+1}$
 $\lim\limits_{x\to1}\dfrac{x^2-2x+1}{x^2-1}$
 ______`,
       ans: String.raw`约去 $(x-1)$：$\lim\limits_{x\to1}\dfrac{(x-1)^2}{(x-1)(x+1)}=\lim\limits_{x\to1}\dfrac{x-1}{x+1}=0$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：约去 $(x-1)$：$\lim\limits_{x\to1}\dfrac{(x-1)^2}{(x-1)(x+1)}=\lim\limits_{x\to1}\dfrac{x-1}{x+1}=0$。`,
       rubric: []
     },
     {
@@ -54,9 +54,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{x\to0}\dfrac{4x^3-2x^2+x}{3x^2+2x}$
 （　）`,
-      opts: [String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`, String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)=2-0+0=2$`, String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`],
-      ans: 'A',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)=2-0+0=2$`, String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`, String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`],
+      ans: 'C',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题选 C．$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$。`,
       rubric: []
     },
     {
@@ -70,7 +70,7 @@ $\lim\limits_{x\to0}\dfrac{4x^3-2x^2+x}{3x^2+2x}$
 $\lim\limits_{h\to0}\dfrac{(x+h)^2-x^2}{h}$
 ______`,
       ans: String.raw`展开约去 $h$：$\lim\limits_{h\to0}\dfrac{2xh+h^2}{h}=\lim\limits_{h\to0}(2x+h)=2x$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：展开约去 $h$：$\lim\limits_{h\to0}\dfrac{2xh+h^2}{h}=\lim\limits_{h\to0}(2x+h)=2x$。`,
       rubric: []
     },
     {
@@ -82,9 +82,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)$
 （　）`,
-      opts: [String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`, String.raw`$\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)=2-0+0=2$`, String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`],
-      ans: 'C',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`, String.raw`$\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)=2-0+0=2$`, String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`],
+      ans: 'B',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题选 B．$\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)=2-0+0=2$。`,
       rubric: []
     },
     {
@@ -98,7 +98,7 @@ $\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)$
 $\lim\limits_{x\to\infty}\dfrac{x^2-1}{2x^2-x-1}$
 ______`,
       ans: String.raw`分子分母同除以 $x^2$：$\lim\limits_{x\to\infty}\dfrac{1-\frac{1}{x^2}}{2-\frac{1}{x}-\frac{1}{x^2}}=\dfrac{1}{2}$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：分子分母同除以 $x^2$：$\lim\limits_{x\to\infty}\dfrac{1-\frac{1}{x^2}}{2-\frac{1}{x}-\frac{1}{x^2}}=\dfrac{1}{2}$。`,
       rubric: []
     },
     {
@@ -110,9 +110,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{x\to\infty}\dfrac{x^2+x}{x^4-3x^2+1}$
 （　）`,
-      opts: [String.raw`$\lim\limits_{x\to\infty}\dfrac{\frac{1}{x^2}+\frac{1}{x^3}}{1-\frac{3}{x^2}+\frac{1}{x^4}}=0$`, String.raw`$\lim\limits_{x\to0}\dfrac{\tan3x}{2x}=\lim\limits_{x\to0}\dfrac{3x}{2x}=\dfrac{3}{2}$`, String.raw`$\lim\limits_{x\to0}\dfrac{\tan3x}{x}=3\lim\limits_{x\to0}\dfrac{\tan3x}{3x}=3$`, String.raw`$\lim\limits_{h\to0}\dfrac{2xh+h^2}{h}=\lim\limits_{h\to0}(2x+h)=2x$`],
-      ans: 'A',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$\lim\limits_{x\to0}\dfrac{\tan3x}{x}=3\lim\limits_{x\to0}\dfrac{\tan3x}{3x}=3$`, String.raw`$\lim\limits_{h\to0}\dfrac{2xh+h^2}{h}=\lim\limits_{h\to0}(2x+h)=2x$`, String.raw`$\lim\limits_{x\to0}\dfrac{\tan3x}{2x}=\lim\limits_{x\to0}\dfrac{3x}{2x}=\dfrac{3}{2}$`, String.raw`$\lim\limits_{x\to\infty}\dfrac{\frac{1}{x^2}+\frac{1}{x^3}}{1-\frac{3}{x^2}+\frac{1}{x^4}}=0$`],
+      ans: 'D',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题选 D．$\lim\limits_{x\to\infty}\dfrac{\frac{1}{x^2}+\frac{1}{x^3}}{1-\frac{3}{x^2}+\frac{1}{x^4}}=0$。`,
       rubric: []
     },
     {
@@ -126,7 +126,7 @@ $\lim\limits_{x\to\infty}\dfrac{x^2+x}{x^4-3x^2+1}$
 $\lim\limits_{x\to4}\dfrac{x^2-6x+8}{x^2-5x+4}$
 ______`,
       ans: String.raw`约去 $(x-4)$：$\lim\limits_{x\to4}\dfrac{(x-4)(x-2)}{(x-4)(x-1)}=\lim\limits_{x\to4}\dfrac{x-2}{x-1}=\dfrac{2}{3}$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：约去 $(x-4)$：$\lim\limits_{x\to4}\dfrac{(x-4)(x-2)}{(x-4)(x-1)}=\lim\limits_{x\to4}\dfrac{x-2}{x-1}=\dfrac{2}{3}$。`,
       rubric: []
     },
     {
@@ -138,9 +138,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{x\to\infty}\left(1+\dfrac{1}{x}\right)\left(2-\dfrac{1}{x^2}\right)$
 （　）`,
-      opts: [String.raw`$=\dfrac{1}{2}$`, String.raw`$=e^0=1$`, String.raw`$1\times2=2$`, String.raw`$\omega$`],
-      ans: 'C',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$\omega$`, String.raw`$=e^0=1$`, String.raw`$=\dfrac{1}{2}$`, String.raw`$1\times2=2$`],
+      ans: 'D',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题选 D．$1\times2=2$。`,
       rubric: []
     },
     {
@@ -154,7 +154,7 @@ $\lim\limits_{x\to\infty}\left(1+\dfrac{1}{x}\right)\left(2-\dfrac{1}{x^2}\right
 $\lim\limits_{n\to\infty}\left(1+\dfrac{1}{2}+\dfrac{1}{4}+\cdots+\dfrac{1}{2^n}\right)$
 ______`,
       ans: String.raw`等比数列求和：$1+\dfrac{1}{2}+\cdots+\dfrac{1}{2^n}=\dfrac{1-\frac{1}{2^{n+1}}}{1-\frac{1}{2}}=2\left(1-\dfrac{1}{2^{n+1}}\right)$，极限为 $2$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：等比数列求和：$1+\dfrac{1}{2}+\cdots+\dfrac{1}{2^n}=\dfrac{1-\frac{1}{2^{n+1}}}{1-\frac{1}{2}}=2\left(1-\dfrac{1}{2^{n+1}}\right)$。`,
       rubric: []
     },
     {
@@ -166,9 +166,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{n\to\infty}\dfrac{1+2+3+\cdots+(n-1)}{n^2}$
 （　）`,
-      opts: [String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`, String.raw`$\lim\limits_{n\to\infty}\sqrt{1+\dfrac{1}{n}}=1$`, String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`],
-      ans: 'A',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`, String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{n\to\infty}\sqrt{1+\dfrac{1}{n}}=1$`, String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`],
+      ans: 'D',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题选 D．$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$。`,
       rubric: []
     },
     {
@@ -182,7 +182,7 @@ $\lim\limits_{n\to\infty}\dfrac{1+2+3+\cdots+(n-1)}{n^2}$
 $\lim\limits_{n\to\infty}\dfrac{(n+1)(n+2)(n+3)}{5n^3}$
 ______`,
       ans: String.raw`$\lim\limits_{n\to\infty}\dfrac{1}{5}\left(1+\dfrac{1}{n}\right)\left(1+\dfrac{2}{n}\right)\left(1+\dfrac{3}{n}\right)=\dfrac{1}{5}$。`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 本题起手：$\lim\limits_{n\to\infty}\dfrac{1}{5}\left(1+\dfrac{1}{n}\right)\left(1+\dfrac{2}{n}\right)\left(1+\dfrac{3}{n}\right)=\dfrac{1}{5}$。`,
       rubric: []
     },
     {
@@ -194,9 +194,9 @@ ______`,
       q: String.raw`*1. 计算下列极限：
 $\lim\limits_{x\to1}\left(\dfrac{1}{1-x}-\dfrac{3}{1-x^3}\right)$
 （　）`,
-      opts: [String.raw`$$\lim_{x\to0}\frac{\sin(x^n)}{(\sin x)^m}=\lim_{x\to0}\frac{x^n}{x^m}=\begin{cases}0, & n>m,\\ 1, & n=m,\\ \infty, & n<m.\end{cases}$$`, String.raw`$\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt{x^2+1}+x}=\lim\limits_{x\to+\infty}\dfrac{1}{\sqrt{1+\frac{1}{x^2}}+1}=\dfrac{1}{2}$`, String.raw`$$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{-(x+2)}{1+x+x^2}=-1.$$`, String.raw`$$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\right)}{t}=\frac{1}{a}\lim_{t\to0}\ln\left(1+\frac{t}{a}\right)^{\frac{a}{t}}=\frac{1}{a}.$$`],
-      ans: 'C',
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      opts: [String.raw`$\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt{x^2+1}+x}=\lim\limits_{x\to+\infty}\dfrac{1}{\sqrt{1+\frac{1}{x^2}}+1}=\dfrac{1}{2}$`, String.raw`$$\lim_{x\to0}\frac{\sin(x^n)}{(\sin x)^m}=\lim_{x\to0}\frac{x^n}{x^m}=\begin{cases}0, & n>m,\\ 1, & n=m,\\ \infty, & n<m.\end{cases}$$`, String.raw`$$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\right)}{t}=\frac{1}{a}\lim_{t\to0}\ln\left(1+\frac{t}{a}\right)^{\frac{a}{t}}=\frac{1}{a}.$$`, String.raw`$$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{-(x+2)}{1+x+x^2}=-1.$$`],
+      ans: 'D',
+      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。 正确答案为 D；本题考查：计算下列极限： $\lim\limits_{x\to1}\left(\dfrac{1}{1-x}-\dfrac{3}{1-x^3}\right)$。`,
       rubric: []
     },
     {
@@ -210,7 +210,7 @@ $\lim\limits_{x\to1}\left(\dfrac{1}{1-x}-\dfrac{3}{1-x^3}\right)$
 $\lim\limits_{x\to2}\dfrac{x^3+2x^2}{(x-2)^2}$
 ______`,
       ans: String.raw`因为 $\lim\limits_{x\to2}\dfrac{(x-2)^2}{x^3+2x^2}=\dfrac{0}{16}=0$，所以 $\lim\limits_{x\to2}\dfrac{x^3+2x^2}{(x-2)^2}=\infty$。`,
-      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。`,
+      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。 本题起手：因为 $\lim\limits_{x\to2}\dfrac{(x-2)^2}{x^3+2x^2}=\dfrac{0}{16}=0$，所以。`,
       rubric: []
     },
     {
@@ -222,9 +222,9 @@ ______`,
       q: String.raw`*2. 计算下列极限：
 $\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}$
 （　）`,
-      opts: [String.raw`$\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}=\infty$`, String.raw`$\lim\limits_{x\to\infty}(2x^3-x+1)=\infty$`, String.raw`$\lim\limits_{x\to2}\dfrac{x^3+2x^2}{(x-2)^2}=\infty$`, String.raw`$\sec x-1\sim\dfrac{x^2}{2}\ (x\to0)$`],
-      ans: 'A',
-      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。`,
+      opts: [String.raw`$\lim\limits_{x\to\infty}(2x^3-x+1)=\infty$`, String.raw`$\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}=\infty$`, String.raw`$\lim\limits_{x\to2}\dfrac{x^3+2x^2}{(x-2)^2}=\infty$`, String.raw`$\sec x-1\sim\dfrac{x^2}{2}\ (x\to0)$`],
+      ans: 'B',
+      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。 本题选 B．$\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}=\infty$。`,
       rubric: []
     },
     {
@@ -238,7 +238,7 @@ $\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}$
 $\lim\limits_{x\to\infty}(2x^3-x+1)$
 ______`,
       ans: String.raw`因为 $\lim\limits_{x\to\infty}\dfrac{1}{2x^3-x+1}=\lim\limits_{x\to\infty}\dfrac{\frac{1}{x^3}}{2-\frac{1}{x^2}+\frac{1}{x^3}}=0$，所以 $\lim\limits_{x\to\infty}(2x^3-x+1)=\infty$。`,
-      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。`,
+      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。 本题起手：因为 $\lim\limits_{x\to\infty}\dfrac{1}{2x^3-x+1}=\lim\limits_{x\to\infty}\dfrac{\frac{1}{x^3}}{2-\frac{1}{x^2}+\frac{1}{x^3}}=0$。`,
       rubric: []
     },
     {
@@ -248,8 +248,8 @@ ______`,
       type: 'choice',
       score: 2,
       q: String.raw`$\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}=$______。`,
-      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$2$`, String.raw`$-1$`],
-      ans: 'A',
+      opts: [String.raw`$-1$`, String.raw`$0$`, String.raw`$1$`, String.raw`$2$`],
+      ans: 'B',
       exp: String.raw`无穷小乘有界量仍是无穷小。`,
       rubric: []
     },

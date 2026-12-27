@@ -42,7 +42,7 @@ $$y_i''+\omega^2y_i=0\ (i=1,2),$$
 故 $y_1$ 与 $y_2$ 都是方程 $y''+\omega^2y=0$ 的解.
 又因 $\dfrac{y_1}{y_2}=\cot\omega x\neq$ 常数，故 $y_1$ 与 $y_2$ 线性无关. 于是方程的通解为
 $$y=C_1y_1+C_2y_2=C_1\cos\omega x+C_2\sin\omega x.$$`,
-      exp: String.raw`求导代入方程验证两个解，再由线性无关（比值或朗斯基行列式）写 $y=C_1y_1+C_2y_2$。`,
+      exp: String.raw`求导代入方程验证两个解，再由线性无关（比值或朗斯基行列式）写 $y=C_1y_1+C_2y_2$。 本题起手：由 $y_1=\cos\omega x$，得 $y_1'=-\omega\sin\omega x,y_1''=-\omega^2\cos\omega x$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -60,7 +60,7 @@ $$y_2''-4xy_2'+(4x^2-2)y_2=(6x+4x^3)\mathrm{e}^{x^2}-4x(1+2x^2)\mathrm{e}^{x^2}+
 故 $y_1$ 与 $y_2$ 都是方程的解.
 又因 $\dfrac{y_2}{y_1}=x\neq$ 常数，故 $y_1$ 与 $y_2$ 线性无关，于是方程的通解为
 $$y=C_1y_1+C_2y_2=(C_1+C_2x)\mathrm{e}^{x^2}.$$`,
-      exp: String.raw`求导代入方程验证两个解，再由线性无关（比值或朗斯基行列式）写 $y=C_1y_1+C_2y_2$。`,
+      exp: String.raw`求导代入方程验证两个解，再由线性无关（比值或朗斯基行列式）写 $y=C_1y_1+C_2y_2$。 本题起手：由 $y_1=\mathrm{e}^{x^2}$，得 $y_1'=2x\mathrm{e}^{x^2},y_1''=(2+4x^2)\mathrm{e}^{x^2}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -179,7 +179,7 @@ $$y_2=\mathrm{e}^xu=-(2x+1).$$
 $y_2$ 与 $y_1$ 线性无关，故原方程的通解为
 $$y=C_1(2x+1)+C_2\mathrm{e}^x.$$
 \*6. 已知 $y_1(x)=x$ 是齐次线性方程 $x^2y''-2xy'+2y=0$ 的一个解，求非齐次线性方程 $x^2y''-2xy'+2y=2x^3$ 的通解.`,
-      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。`,
+      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。 本题起手：设 $y_2(x)=y_1u=\mathrm{e}^xu$ 是方程的解，则 $y_2'=\mathrm{e}^x(u+u'),y_2''=\mathrm{e}^x(u+2u'+u'')$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -203,7 +203,7 @@ $$y=C_1y_1+C_2y_2-y_1\int\frac{y_2f}{W}\mathrm{d}x+y_2\int\frac{y_1f}{W}\mathrm{
 $$y=C_1x+C_2x^2-x\int\frac{2x^3}{x^2}\mathrm{d}x+x^2\int\frac{2x^2}{x^2}\mathrm{d}x$$
 $$=C_1x+C_2x^2+x^3.$$
 \*7. 已知齐次线性方程 $y''+y=0$ 的通解为 $Y(x)=C_1\cos x+C_2\sin x$，求非齐次线性方程 $y''+y=\sec x$ 的通解.`,
-      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。`,
+      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。 本题起手：设 $y_2=y_1u=xu$ 是非齐次线性方程的解，则 $y_2'=u+xu',y_2''=2u'+xu''$，代入方程并整理，得 $$u''=0.$$ 不妨取 $u=x$，则。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -224,7 +224,7 @@ $$f=\sec x,\quad W=\begin{vmatrix}y_1&y_2\\y_1'&y_2'\end{vmatrix}=\begin{vmatrix
 $$y=C_1\cos x+C_2\sin x-\cos x\int\frac{\sin x}{\cos x}\mathrm{d}x+\sin x\int\frac{\cos x}{\cos x}\mathrm{d}x$$
 $$=C_1\cos x+C_2\sin x+\cos x\ln|\cos x|+x\sin x.$$
 \*8. 已知齐次线性方程 $x^2y''-xy'+y=0$ 的通解为 $Y(x)=C_1x+C_2x\ln|x|$，求非齐次线性方程 $x^2y''-xy'+y=x$ 的通解.`,
-      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。`,
+      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。 本题起手：由题设知，$y_1=\cos x$ 与 $y_2=\sin x$ 都是齐次方程 $y''+y=0$ 的解，且 $y_1$ 与 $y_2$ 线性无关，则非齐次方程 $y''+y=\sec x$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -246,7 +246,7 @@ $$\int\frac{y_1f}{W}\mathrm{d}x=\int\frac1x\mathrm{d}x=\ln|x|,$$
 故非齐次方程的通解为
 $$y=C_1x+C_2x\ln|x|-x\cdot\frac12\ln^2|x|+x\ln|x|\cdot\ln|x|$$
 $$=C_1x+C_2x\ln|x|+\frac x2\ln^2|x|.$$`,
-      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。`,
+      exp: String.raw`设 $y_2=u(x)y_1$ 代入化为一阶方程求 $u$；非齐次用常数变易法或直接观察特解。 本题起手：由题设知 $y_1=x$ 与 $y_2=x\ln|x|$ 都是齐次方程的解，$y_1$ 与 $y_2$ 显然是线性无关的。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

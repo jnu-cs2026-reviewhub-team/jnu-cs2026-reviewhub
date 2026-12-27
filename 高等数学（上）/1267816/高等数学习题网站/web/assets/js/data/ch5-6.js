@@ -21,7 +21,7 @@ $$\int_0^xtf(t^2-x^2)\mathrm{d}t=\frac12\int_0^xf(t^2-x^2)\mathrm{d}(t^2-x^2)=\f
 $$=-\frac12\int_0^{-x^2}f(u)\mathrm{d}u,$$
 因此
 $$\frac{\mathrm{d}}{\mathrm{d}x}\int_0^xtf(t^2-x^2)\mathrm{d}t=-\frac12f(-x^2)(-2x)=xf(-x^2).$$`,
-      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。`,
+      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。 本题起手：(1) 必要，充分。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -51,7 +51,7 @@ $$\frac{\sqrt2}{10}=\int_0^1\frac{1}{\sqrt2}x^4\mathrm{d}x\leqslant\int_0^1\frac
 $G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
 又 $F(x)=G(x)+C$，其中 $C$ 是一常数，而常数是偶函数，故由奇、偶函数的性质知应选(A).
 取周期函数 $f(x)=\cos x+1$，则 $F(x)=\sin x+x+C$ 不是周期函数，故(C)不成立；取单调增加函数 $f(x)=2x,x\in\mathbf{R}$，则 $F(x)=x^2+C$ 在 $\mathbf{R}$ 上不是单调函数，故(D)不成立.`,
-      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。`,
+      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。 本题起手：(1) 当 $0\leqslant x\leqslant1$ 时。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -73,7 +73,7 @@ $G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
 (3) $\displaystyle\int_{t_1}^{t_2}\varphi(t)\mathrm{d}t$ 表示在时间段 $[t_1,t_2]$ 内向水池注入的水的总量.
 (4) $\displaystyle\int_{T_1}^{T_2}u(t)\mathrm{d}t$ 表示该国在 $[T_1,T_2]$ 时间段内增加的人口总量.
 (5) $\displaystyle\int_{1000}^{2000}P'(x)\mathrm{d}x$ 表示从经营第 1 000 个产品起一直到第 2 000 个产品的利润总量.`,
-      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。`,
+      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。 本题起手：(1) $\displaystyle\int_a^b[f(x)-g(x)]\mathrm{d}x$ 表示由曲线 $y=f(x),y=g(x)$ 以及直线 $x=a$，$x=b$ 所围成的图形的面积。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -192,7 +192,7 @@ $$=\int_a^b f^2(x)\mathrm{d}x+2\int_a^b f(x)g(x)\mathrm{d}x+\int_a^b g^2(x)\math
 $$\leqslant\int_a^b f^2(x)\mathrm{d}x+2\left(\int_a^b f^2(x)\mathrm{d}x\int_a^b g^2(x)\mathrm{d}x\right)^{\frac12}+\int_a^b g^2(x)\mathrm{d}x$$
 $$=\left[\left(\int_a^b f^2(x)\mathrm{d}x\right)^{\frac12}+\left(\int_a^b g^2(x)\mathrm{d}x\right)^{\frac12}\right]^2,$$
 从而本题得证.`,
-      exp: String.raw`利用 $\int_a^b(f-tg)^2\mathrm{d}x\ge0$ 或对 $f\cdot\dfrac1f$ 用柯西不等式。`,
+      exp: String.raw`利用 $\int_a^b(f-tg)^2\mathrm{d}x\ge0$ 或对 $f\cdot\dfrac1f$ 用柯西不等式。 本题起手：(1) 对任意实数 $\lambda$，有 $\displaystyle\int_a^b[f(x)+\lambda g(x)]^2\mathrm{d}x\geqslant0$，即。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -209,7 +209,7 @@ $$\int_a^bf(x)\mathrm{d}x\cdot\int_a^b\frac{\mathrm{d}x}{f(x)}\geqslant(b-a)^2.$
 $$\left(\int_a^b\sqrt{f(x)}\cdot\frac{1}{\sqrt{f(x)}}\mathrm{d}x\right)^2\leqslant\int_a^b(\sqrt{f(x)})^2\mathrm{d}x\cdot\int_a^b\left(\frac{1}{\sqrt{f(x)}}\right)^2\mathrm{d}x,$$
 即得
 $$\int_a^b f(x)\mathrm{d}x\cdot\int_a^b\frac{1}{f(x)}\mathrm{d}x\geqslant(b-a)^2.$$`,
-      exp: String.raw`利用 $\int_a^b(f-tg)^2\mathrm{d}x\ge0$ 或对 $f\cdot\dfrac1f$ 用柯西不等式。`,
+      exp: String.raw`利用 $\int_a^b(f-tg)^2\mathrm{d}x\ge0$ 或对 $f\cdot\dfrac1f$ 用柯西不等式。 本题考查：设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)>0$. 证明。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

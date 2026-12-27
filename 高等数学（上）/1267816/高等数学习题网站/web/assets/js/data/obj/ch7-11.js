@@ -13,7 +13,7 @@ export default {
 $xy'''+2x^2y'^2+x^3y=x^4+1$ 是____阶微分方程
 ______`,
       ans: String.raw`3.`,
-      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。`,
+      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。 本题考查：填空： $xy'''+2x^2y'^2+x^3y=x^4+1$ 是 阶微分方程。`,
       rubric: []
     },
     {
@@ -25,9 +25,9 @@ ______`,
       q: String.raw`填空：
 一阶线性微分方程 $y'+P(x)y=Q(x)$ 的通解为________.
 （　）`,
-      opts: [String.raw`$2\sqrt{x}-4\sqrt[4]{x}+4\ln(\sqrt[4]{x}+1)+C$`, String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{3bt^2}{2at}=\dfrac{3b}{2a}t$`, String.raw`$y=\mathrm{e}^{-\int P(x)\mathrm{d}x}\left(\int Q(x)\mathrm{e}^{\int P(x)\mathrm{d}x}\mathrm{d}x+C\right)$`, String.raw`$\int\dfrac{\mathrm{d}x}{1+\cos 2x}=\int\dfrac{\sec^2x}{2}\mathrm{d}x=\dfrac{\tan x}{2}+C$`],
-      ans: 'C',
-      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。`,
+      opts: [String.raw`$2\sqrt{x}-4\sqrt[4]{x}+4\ln(\sqrt[4]{x}+1)+C$`, String.raw`$y=\mathrm{e}^{-\int P(x)\mathrm{d}x}\left(\int Q(x)\mathrm{e}^{\int P(x)\mathrm{d}x}\mathrm{d}x+C\right)$`, String.raw`$\int\dfrac{\mathrm{d}x}{1+\cos 2x}=\int\dfrac{\sec^2x}{2}\mathrm{d}x=\dfrac{\tan x}{2}+C$`, String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{3bt^2}{2at}=\dfrac{3b}{2a}t$`],
+      ans: 'B',
+      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。 本题选 B．$y=\mathrm{e}^{-\int P(x)\mathrm{d}x}\left(\int Q(x)\mathrm{e}^{\int P(x)\mathrm{d}x}\mathrm{d}x+C\right)$。`,
       rubric: []
     },
     {
@@ -45,7 +45,7 @@ ______`,
 2° 由于积分方程 $y=\displaystyle\int_{x_0}^x f(t,y)\mathrm{d}t$ 确定了隐函数 $y=y(x)$，因此积分方程中的 $y$ 取 $y=y(x)$ 后，有恒等式
 $$y(x)=\int_{x_0}^x f[t,y(t)]\mathrm{d}t.$$
 于是上式两端对 $x$ 求导，就得 $y'(x)=f[x,y(x)]$，即 $y'=f(x,y)$. 显然，当 $x=x_0$ 时，$y=\displaystyle\int_{x_0}^{x_0} f(x,y)\mathrm{d}x=0$，即 $y|_{x=x_0}=0$.`,
-      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。`,
+      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。 本题起手：$y'=f(x,y),y|_{x=x_0}=0$。`,
       rubric: []
     },
     {
@@ -60,7 +60,7 @@ $$y(x)=\int_{x_0}^x f[t,y(t)]\mathrm{d}t.$$
 ______`,
       ans: String.raw`$y=C_1(x-1)+C_2(x^2-1)+1$.
 因为由叠加原理知 $x-1$ 与 $x^2-1$ 是非齐次方程对应的齐次方程的解，且它们是线性无关的，于是根据线性方程通解结构得出以上结论.`,
-      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。`,
+      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。 本题起手：$y=C_1(x-1)+C_2(x^2-1)+1$。`,
       rubric: []
     },
     {
@@ -70,8 +70,8 @@ ______`,
       type: 'choice',
       score: 3,
       q: String.raw`设非齐次线性微分方程 $y'+P(x)y=Q(x)$ 有两个不同的解 $y_1(x),y_2(x)$，$C$ 为任意常数，则该方程的通解是（　）。`,
-      opts: [String.raw`$C[y_1(x)-y_2(x)]$`, String.raw`$y_1(x)+C[y_1(x)-y_2(x)]$`, String.raw`$C[y_1(x)+y_2(x)]$`, String.raw`$y_1(x)+C[y_1(x)+y_2(x)]$`],
-      ans: 'B',
+      opts: [String.raw`$y_1(x)+C[y_1(x)+y_2(x)]$`, String.raw`$C[y_1(x)-y_2(x)]$`, String.raw`$C[y_1(x)+y_2(x)]$`, String.raw`$y_1(x)+C[y_1(x)-y_2(x)]$`],
+      ans: 'D',
       exp: String.raw`利用非齐次解与齐次解的关系：两解之差为齐次解，非齐次通解为特解加齐次通解。`,
       rubric: []
     },
@@ -91,7 +91,7 @@ $$x+C+yy'=0,$$
 $$C=-x-yy',$$
 将其代入 $(x+C)^2+y^2=1$ 中，得
 $$y^2(1+y'^2)=1.$$`,
-      exp: String.raw`对通解求导消去任意常数，得到相应阶数的微分方程。`,
+      exp: String.raw`对通解求导消去任意常数，得到相应阶数的微分方程。 本题起手：将 $(x+C)^2+y^2=1$ 两端关于 $x$ 求导，得 $$x+C+yy'=0,$$ 即有 $$C=-x-yy',$$ 将其代入 $(x+C)^2+y^2=1$ 中，得。`,
       rubric: []
     },
     {
@@ -111,7 +111,7 @@ $$C_1=(2y'-y'')\mathrm{e}^{-x},\quad C_2=\frac12(y''-y')\mathrm{e}^{-2x},$$
 代入 $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}$ 中，得
 $$y=(2y'-y'')+\frac12(y''-y'),$$
 即 $y''-3y'+2y=0$.`,
-      exp: String.raw`对通解求导消去任意常数，得到相应阶数的微分方程。`,
+      exp: String.raw`对通解求导消去任意常数，得到相应阶数的微分方程。 本题起手：将 $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}$ 关于 $x$ 求二次导数，得。`,
       rubric: []
     },
     {
@@ -131,7 +131,7 @@ $$[\mathrm{D}(\mathrm{D}-1)+3\mathrm{D}+1]y=0,$$
 $$y=(C_1+C_2t)\mathrm{e}^{-t},$$
 故原方程的通解为
 $$y=\frac{C_1+C_2\ln x}{x}.$$`,
-      exp: String.raw`令 $x=e^t$ 化为常系数方程求解后回代。`,
+      exp: String.raw`令 $x=e^t$ 化为常系数方程求解后回代。 本题考查：求下列欧拉方程的通解： $x^2y''+3xy'+y=0$。`,
       rubric: []
     },
     {
@@ -155,7 +155,7 @@ $$y^*=\frac12\mathrm{e}^t.$$
 $$y=C_1\mathrm{e}^{2t}+C_2\mathrm{e}^{3t}+\frac12\mathrm{e}^t,$$
 即原方程的通解为
 $$y=C_1x^2+C_2x^3+\frac x2.$$`,
-      exp: String.raw`令 $x=e^t$ 化为常系数方程求解后回代。`,
+      exp: String.raw`令 $x=e^t$ 化为常系数方程求解后回代。 本题考查：求下列欧拉方程的通解： $x^2y''-4xy'+6y=x$.。`,
       rubric: []
     },
     {
@@ -181,7 +181,7 @@ $$y=-(\mathrm{D}+1)x+t$$
 $$=-(C_1+C_2+C_2t)\mathrm{e}^{-t}-\frac12,$$
 故方程组的通解为
 $$\begin{cases}x=(C_1+C_2t)\mathrm{e}^{-t}+\dfrac12t,\\ y=-(C_1+C_2+C_2t)\mathrm{e}^{-t}-\dfrac12.\end{cases}$$`,
-      exp: String.raw`消元化为高阶方程，或用矩阵特征值法求通解。`,
+      exp: String.raw`消元化为高阶方程，或用矩阵特征值法求通解。 本题起手：记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组可表示为 本题考查：dxdt+2dydt+y=0,\ 3dxdt+2x+4dydt+3y=t; ______。`,
       rubric: []
     },
     {
@@ -220,7 +220,7 @@ $$\begin{cases}
 x=C_1+C_2\mathrm{e}^{-t}+C_3\mathrm{e}^{-2t}-\dfrac16\mathrm{e}^t,\\[3pt]
 y=C_4\mathrm{e}^{-t}-C_1+C_3\mathrm{e}^{-2t}+\dfrac13\mathrm{e}^t.
 \end{cases}$$`,
-      exp: String.raw`消元化为高阶方程，或用矩阵特征值法求通解。`,
+      exp: String.raw`消元化为高阶方程，或用矩阵特征值法求通解。 本题考查：求下列常系数线性微分方程组的通解。`,
       rubric: []
     }
   ]

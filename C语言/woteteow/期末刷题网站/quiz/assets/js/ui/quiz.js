@@ -2,7 +2,7 @@
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
 import { TYPES, CIRCLED } from '../config.js';
-import { esc } from '../core/utils.js';
+import { esc , reportUrl } from '../core/utils.js';
 import { codeBlock } from '../core/highlight.js';
 import { fmtAns } from '../core/judge.js';
 import { curQ, persistSession } from '../domain/session.js';
@@ -57,7 +57,7 @@ function renderQuiz(){
         </main>
         <aside class="quiz-side">
           <div class="card sheet">
-            <h4><span>答题卡</span><span style="font-family:var(--mono)">${s.idx+1}/${total}</span></h4>
+            <h4><span>答题卡</span><span style="font-family:var(--sans)">${s.idx+1}/${total}</span></h4>
             <div class="sheet-grid">${sheet}</div>
             <div class="legend">
               ${hideJudge
@@ -96,6 +96,7 @@ function questionHead(q, s){
     <span class="idx">${q.setLabel} · 第 ${q.num} 题</span>
     ${(q.point||[]).map((p,i)=>`<span class="point-tag${i===0?' ch':''}">${esc(p)}</span>`).join('')}
     ${s.mode==='exam' && s.revealed ? '<span class="chip">解析已开放</span>':''}
+    <a class="report-link" href="${esc(reportUrl('C语言期末刷题站', q))}" target="_blank" rel="noopener" title="到 GitHub 提交本题勘误">纠错</a>
     <button class="fav ${fav?'on':''}" data-act="fav" title="收藏（F）" aria-label="${fav?'取消收藏':'收藏本题'}" aria-pressed="${fav}">${fav?'★':'☆'}</button>
   </div>`;
 }

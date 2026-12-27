@@ -1,7 +1,7 @@
 /* 进度域：自评记录、得分、错题本、收藏、统计。
    解答题按评分标准逐项给分，status 由得分推出：满分 ok、0 分 no、其余 partial。 */
 import { store, persist } from '../core/store.js';
-import { QUESTIONS, QMAP } from '../data/index.js';
+import { QUESTIONS, QMAP, QUICK_QUESTIONS, SELF_QUESTIONS, OBJ_META } from '../data/index.js';
 import { emit } from '../core/bus.js';
 
 function normStatus(v) {
@@ -63,8 +63,9 @@ function stats() {
     score += Number(store.scores[id]) || 0;
     maxScore += Number(q.score) || 0;
   });
-  const wrong = Object.keys(store.wrong).filter(id => own.has(id)).length;
-  const fav = Object.keys(store.fav).filter(id => own.has(id)).length;
+  /* 错题/收藏与错题本页口径一致：原题库与客观题都计入 */
+  const wrong = Object.keys(store.wrong).filter(id => QMAP[id]).length;
+  const fav = Object.keys(store.fav).filter(id => QMAP[id]).length;
   return {
     done: ids.length,
     ok,
@@ -97,6 +98,38 @@ function typeStats(type) {
   const ok = ids.filter(id => store.progress[id] === 'ok').length;
   const partial = ids.filter(id => store.progress[id] === 'partial').length;
   return {total: ids.length, done, ok, partial, acc: done ? ok / done : 0};
+}
+
+/* 客观题池进度：与首页「快刷 x/总数」和弹窗文案共用；客观题尚未加载时用元数据总数占位 */
+function quickStats() {
+  const loaded = QUICK_QUESTIONS.length > 0;
+  const done = loaded ? QUICK_QUESTIONS.filter(q => store.progress[q.id]).length : 0;
+  const ok = loaded ? QUICK_QUESTIONS.filter(q => store.progress[q.id] === 'ok').length : 0;
+  return {
+    total: loaded ? QUICK_QUESTIONS.length : OBJ_META.quick,
+    done,
+    ok,
+    selfTotal: loaded ? SELF_QUESTIONS.length : OBJ_META.self,
+    loaded
+  };
+}
+
+/* 抽题策略：smart=错题优先、未练优先、再到部分正确/没答对、已掌握放最后；random=完全随机；wrong=只抽错题 */
+function pickQuestions(pool, count, mode = 'smart') {
+  if (!Array.isArray(pool) || !pool.length || count <= 0) return [];
+  let list = pool.slice();
+  if (mode === 'wrong') list = list.filter(q => store.wrong[q.id]);
+  if (!list.length) return [];
+  const rnd = new Map(list.map(q => [q.id, Math.random()]));
+  const rank = q => {
+    if (mode === 'random') return 0;
+    if (mode === 'wrong' || store.wrong[q.id]) return 0;
+    if (!store.progress[q.id]) return 1;
+    if (store.progress[q.id] !== 'ok') return 2;
+    return 3;
+  };
+  list.sort((a, b) => rank(a) - rank(b) || rnd.get(a.id) - rnd.get(b.id));
+  return list.slice(0, Math.min(count, list.length)).map(q => q.id);
 }
 
 /* 错题本需连续2次完全答对才移出，避免一次蒙对就消掉错题；
@@ -133,4 +166,4 @@ function record(q, status, score, silent, noBump) {
   persist();
 }
 
-export {normStatus, scoreOf, rubricScores, rubricScore, statusForScore, stats, setStats, typeStats, record};
+export {normStatus, scoreOf, rubricScores, rubricScore, statusForScore, stats, quickStats, pickQuestions, setStats, typeStats, record};

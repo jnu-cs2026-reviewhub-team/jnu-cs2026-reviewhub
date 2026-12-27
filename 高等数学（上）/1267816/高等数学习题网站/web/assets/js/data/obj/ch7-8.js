@@ -21,7 +21,7 @@ $$2a\mathrm{e}^x+a\mathrm{e}^x-a\mathrm{e}^x=2\mathrm{e}^x.$$
 $$y^*=\mathrm{e}^x.$$
 故原方程的通解为
 $$y=Y+y^*=C_1\mathrm{e}^{\frac x2}+C_2\mathrm{e}^{-x}+\mathrm{e}^x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $2r^2+r-1=0$，解得 $r_1=\dfrac12,r^2=-1$。`,
       rubric: []
     },
     {
@@ -40,7 +40,7 @@ $$Y=C_1\cos ax+C_2\sin ax.$$
 $$b\mathrm{e}^x+a^2b\mathrm{e}^x=\mathrm{e}^x,$$
 消去 $\mathrm{e}^x$，有 $b=\dfrac1{1+a^2}$，即 $y^*=\dfrac{\mathrm{e}^x}{1+a^2}$. 故原方程的通解为
 $$y=Y+y^*=C_1\cos ax+C_2\sin ax+\frac{\mathrm{e}^x}{1+a^2}.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2+a^2=0$，解得 $r_{1,2}=\pm a\mathrm{i}$。`,
       rubric: []
     },
     {
@@ -61,7 +61,7 @@ $$15b_0x^2+(12b_0+10b_1)x+4b_1+5b_2=5x^2-2x-1.$$
 $$y^*=\frac13x^3-\frac35x^2+\frac7{25}x.$$
 故原方程的通解为
 $$y=Y+y^*=C_1+C_2\mathrm{e}^{-\frac52x}+\frac13x^3-\frac35x^2+\frac7{25}x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $2r^2+5r=0$，解得 $r_1=0,r_2=-\dfrac52$，故对应的齐次方程的通解为 $$Y=C_1+C_2\mathrm{e}^{-\frac52x}.$$ 因。`,
       rubric: []
     },
     {
@@ -84,7 +84,7 @@ $$2ax+(2a+b)=3x.$$
 $$y^*=\mathrm{e}^{-x}\left(\frac32x^2-3x\right).$$
 故原方程的通解为
 $$y=Y+y^*=C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{-2x}+\mathrm{e}^{-x}\left(\frac32x^2-3x\right).$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2+3r+2=0$ 解得 $r_1=-1,r_2=-2$，故对应的齐次方程的通解为 $$Y=C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{-2x}.$$ 因。`,
       rubric: []
     },
     {
@@ -107,7 +107,7 @@ $$4b\cos 2x-4a\sin 2x=\sin 2x.$$
 $$y^*=x\mathrm{e}^x\left(-\frac14\cos 2x\right)=-\frac14x\mathrm{e}^x\cos 2x.$$
 故原方程的通解为
 $$y=Y+y^*=\mathrm{e}^x(C_1\cos 2x+C_2\sin 2x)-\frac14x\mathrm{e}^x\cos 2x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-2r+5=0$，解得 $r_{1,2}=1\pm2\mathrm{i}$，故对应的齐次方程的通解为。`,
       rubric: []
     },
     {
@@ -130,7 +130,7 @@ $$6ax+2b=x+1.$$
 $$y^*=\mathrm{e}^{3x}\left(\frac16+\frac12x\right)x^2.$$
 故原方程的通解为
 $$y=Y+y^*=\mathrm{e}^{3x}(C_1+C_2x)+\mathrm{e}^{3x}\left(\frac16x+\frac12\right)x^2.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-6r+9=0$ 得 $r_{1,2}=3$，故对应的齐次方程的通解为 $$Y=\mathrm{e}^{3x}(C_1+C_2x).$$ 因。`,
       rubric: []
     },
     {
@@ -153,7 +153,7 @@ $$4ax+5a+4b=-2x+3.$$
 $$y^*=-\frac12x+\frac{11}{8}.$$
 故原方程的通解为
 $$y=Y+y^*=C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{-4x}-\frac12x+\frac{11}{8}.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2+5r+4=0$ 解得 $r_1=-1,r_2=-4$，故对应的齐次方程的通解为 $$Y=C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{-4x}.$$ 因。`,
       rubric: []
     },
     {
@@ -178,7 +178,7 @@ $$\begin{cases}3a=1,\\3b+2c=0,\\3c=0,\\3d-2a=0,\end{cases}$$
 $$\begin{cases}a=\dfrac13,\\b=0,\\c=0,\\d=\dfrac29,\end{cases}$$
 即 $y^*=\dfrac13x\cos x+\dfrac29\sin x$. 故原方程的通解为
 $$y=Y+y^*=C_1\cos 2x+C_2\sin 2x+\frac13x\cos x+\frac29\sin x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2+4=0$ 解得 $r_{1,2}=\pm2\mathrm{i}$，故对应的齐次方程的通解为 $$Y=C_1\cos 2x+C_2\sin 2x.$$ 因。`,
       rubric: []
     },
     {
@@ -201,7 +201,7 @@ $$2A\mathrm{e}^x+2C\cos x-2B\sin x=\mathrm{e}^x+\cos x.$$
 $$y^*=\frac12\mathrm{e}^x+\frac12x\sin x.$$
 故原方程的通解为
 $$y=Y+y^*=C_1\cos x+C_2\sin x+\frac12\mathrm{e}^x+\frac12x\sin x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2+1=0$ 解得 $r_{1,2}=\pm\mathrm{i}$，故对应的齐次方程的通解为 $$Y=C_1\cos x+C_2\sin x.$$ 因 本题考查：y''+y=e^x+cos x ______。`,
       rubric: []
     },
     {
@@ -224,7 +224,7 @@ $$-A-5B\cos 2x-5C\sin 2x=\frac12-\frac12\cos 2x.$$
 $$y^*=-\frac12+\frac1{10}\cos 2x.$$
 故原方程的通解为
 $$y=Y+y^*=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}-\frac12+\frac1{10}\cos 2x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-1=0$ 解得 $r_{1,2}=\pm1$，故对应的齐次方程的通解为 $$Y=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}.$$ 因。`,
       rubric: []
     },
     {
@@ -253,7 +253,7 @@ $$y'=-C_1\sin x+C_2\cos x+\frac23\cos 2x.$$
 $$\begin{cases}-C_1=1,\\-C_2+\dfrac23=1,\end{cases}$$
 解得 $C_1=-1,C_2=-\dfrac13$，故所求特解为
 $$y=-\cos x-\frac13\sin x+\frac13\sin 2x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2+1=0$ 解得 $r_{1,2}=\pm\mathrm{i}$，故对应的齐次方程的通解为 $$Y=C_1\cos x+C_2\sin x.$$ 因 本题考查：y''+y+sin 2x=0, y|_x=π=1, y'|_x=π=1 ______。`,
       rubric: []
     },
     {
@@ -274,7 +274,7 @@ $$y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\frac52,$$
 $$\begin{cases}C_1+C_2+\dfrac52=1,\\C_1+2C_2=2,\end{cases}$$
 解得 $C_1=-5,C_2=\dfrac72$，故所求特解为
 $$y=-5\mathrm{e}^x+\frac72\mathrm{e}^{2x}+\frac52.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-3r+2=0$ 解得 $r_1=1,r_2=2$，故对应的齐次方程的通解为 $$Y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}.$$ 因。`,
       rubric: []
     },
     {
@@ -297,7 +297,7 @@ $$y'=C_1\mathrm{e}^x+9C_2\mathrm{e}^{9x}-\frac27\mathrm{e}^{2x}.$$
 $$\begin{cases}C_1+C_2-\dfrac17=\dfrac67,\\C_1+9C_2-\dfrac27=\dfrac{33}{7},\end{cases}$$
 解得 $C_1=\dfrac12,C_2=\dfrac12$，故所求特解为
 $$y=\frac12\mathrm{e}^x+\frac12\mathrm{e}^{9x}-\frac17\mathrm{e}^{2x}.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-10r+9=0$ 解得 $r_1=1,r_2=9$，故对应的齐次方程的通解为 $$Y=C_1\mathrm{e}^x+C_2\mathrm{e}^{9x}.$$ 因。`,
       rubric: []
     },
     {
@@ -326,7 +326,7 @@ $$y'=\mathrm{e}^x(x^2+x-1+C_1)-C_2\mathrm{e}^{-x}.$$
 $$\begin{cases}C_1+C_2=0,\\C_1-C_2-1=1,\end{cases}$$
 解得 $C_1=1,C_2=-1$，故所求特解为
 $$y=\mathrm{e}^x(x^2-x+1)-\mathrm{e}^{-x}.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-1=0$ 得特征根 $r_{1,2}=\pm1$，故对应的齐次方程的通解为 $$y=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}.$$ 因。`,
       rubric: []
     },
     {
@@ -351,7 +351,7 @@ $$y'=4C_2\mathrm{e}^{4x}-\frac54.$$
 $$\begin{cases}C_1+C_2=1,\\4C_2-\dfrac54=0,\end{cases}$$
 解得 $C_1=\dfrac{11}{16},C_2=\dfrac5{16}$，故所求特解为
 $$y=\frac{11}{16}+\frac5{16}\mathrm{e}^{4x}-\frac54x.$$`,
-      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。`,
+      exp: String.raw`先求对应齐次方程通解，再按自由项形式设特解（$e^{\lambda x}P_m(x)$ 或 $e^{\alpha x}[P\cos\beta x+Q\sin\beta x]$），用待定系数法。 本题起手：由 $r^2-4r=0$，解得 $r_1=0,r_2=4$，故对应的齐次方程的通解为 $$Y=C_1+C_2\mathrm{e}^{4x}.$$ 因。`,
       rubric: []
     },
     {
@@ -380,7 +380,7 @@ $$x=2\mathrm{ch}\left(\sqrt{\frac g{10}}t\right)+10.$$
 $$t=\sqrt{\frac{10}{g}}\ln(5+2\sqrt6)(\mathrm{s}),$$
 或
 $$t=\sqrt{\frac{10}{g}}\mathrm{arch}\,5(\mathrm{s}).$$`,
-      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。`,
+      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。 本题起手：若不计摩擦力，则运动过程中的链条所受力的大小为 $[x-(20-x)]\rho g$，按牛顿定律，有 $$20\rho x''=[x-(20-x)]\rho g,$$ 即。`,
       rubric: []
     },
     {
@@ -407,7 +407,7 @@ $$x=\frac32\mathrm{ch}\left(\sqrt{\frac g{10}}t\right)+\frac{21}2.$$
 $$t=\sqrt{\frac{10}{g}}\ln\left(\frac{19}{3}+\frac43\sqrt{22}\right)(\mathrm{s}),$$
 或
 $$t=\sqrt{\frac{10}{g}}\mathrm{arch}\,\frac{19}3(\mathrm{s}).$$`,
-      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。`,
+      exp: String.raw`列方程或求导化为微分方程，确定特解形式，结合初始条件求解。 本题起手：摩擦力为 $1\ \mathrm{m}$ 长链条的重量即为 $\rho g$，则运动过程中的链条所受力的大小为 $[x-(20-x)]\rho g-\rho g$，按牛顿定律，有。`,
       rubric: []
     }
   ]

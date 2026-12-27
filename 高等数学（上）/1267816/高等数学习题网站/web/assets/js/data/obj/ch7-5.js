@@ -15,7 +15,7 @@ $y''=x+\sin x$
 ______`,
       ans: String.raw`$y'=\displaystyle\int(x+\sin x)\mathrm{d}x=\frac{x^2}2-\cos x+C_1$，
 $$y=\int\left(\frac{x^2}2-\cos x+C_1\right)\mathrm{d}x=\frac{x^3}{6}-\sin x+C_1x+C_2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：$y'=\displaystyle\int(x+\sin x)\mathrm{d}x=\frac{x^2}2-\cos x+C_1$。`,
       rubric: []
     },
     {
@@ -33,7 +33,7 @@ $$y'=\int[(x-1)\mathrm{e}^x+C_1']\mathrm{d}x=(x-1)\mathrm{e}^x-\int\mathrm{e}^x\
 $$=(x-2)\mathrm{e}^x+C_1'x+C_2,$$
 $$y=\int[(x-2)\mathrm{e}^x+C_1'x+C_2]\mathrm{d}x=(x-2)\mathrm{e}^x-\int\mathrm{e}^x\mathrm{d}x+\frac{C_1'}2x^2+C_2x+C_3$$
 $$=(x-3)\mathrm{e}^x+C_1x^2+C_2x+C_3.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：$y''=\displaystyle\int x\mathrm{e}^x\mathrm{d}x=x\mathrm{e}^x-\mathrm{e}^x+C_1=(x-1)\mathrm{e}^x+C_1$。`,
       rubric: []
     },
     {
@@ -49,7 +49,7 @@ ______`,
       ans: String.raw`$y'=\displaystyle\int\frac{\mathrm{d}x}{1+x^2}=\arctan x+C_1$,
 $$y=\int(\arctan x+C_1)\mathrm{d}x=x\arctan x-\int\frac{x}{1+x^2}\mathrm{d}x+C_1x$$
 $$=x\arctan x-\frac12\ln(1+x^2)+C_1x+C_2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：$y'=\displaystyle\int\frac{\mathrm{d}x}{1+x^2}=\arctan x+C_1$。`,
       rubric: []
     },
     {
@@ -66,7 +66,7 @@ ______`,
 $$\frac{\mathrm{d}p}{1+p^2}=\mathrm{d}x.$$
 积分得 $\arctan p=x+C_1$，即 $p=y'=\tan(x+C_1)$，再积分得通解
 $$y=\int\tan(x+C_1)\mathrm{d}x=-\ln|\cos(x+C_1)|+C_2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p'$，且原方程化为 $p'=1+p^2$。`,
       rubric: []
     },
     {
@@ -86,7 +86,7 @@ $$p=\mathrm{e}^{\int\mathrm{d}x}\left(\int x\mathrm{e}^{-\int\mathrm{d}x}\mathrm
 $$=\mathrm{e}^x(-x\mathrm{e}^{-x}-\mathrm{e}^{-x}+C_1)=-x-1+C_1\mathrm{e}^x.$$
 积分得通解
 $$y=\int(C_1\mathrm{e}^x-x-1)\mathrm{d}x=C_1\mathrm{e}^x-\frac{x^2}2-x+C_2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题考查：求下列各微分方程的通解： $y''=y'+x$。`,
       rubric: []
     },
     {
@@ -103,7 +103,7 @@ ______`,
 $$\frac{\mathrm{d}p}{p}=-\frac{\mathrm{d}x}{x},$$
 积分得 $\ln|p|=\ln\left|\dfrac1x\right|+\ln C_1$，即 $p=\dfrac{C_1}x$. 再积分，得通解
 $$y=\int\frac{C_1}{x}\mathrm{d}x=C_1\ln|x|+C_2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p'$，且原方程化为 $xp'+p=0$，分离变量，得 $$\frac{\mathrm{d}p}{p}=-\frac{\mathrm{d}x}{x},$$。`,
       rubric: []
     },
     {
@@ -119,7 +119,7 @@ ______`,
       ans: String.raw`令 $y'=p$，则 $y''=p'=\dfrac{\mathrm{d}p}{\mathrm{d}y}\cdot\dfrac{\mathrm{d}y}{\mathrm{d}x}=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$，且原方程化为 $yp\dfrac{\mathrm{d}p}{\mathrm{d}y}+2p^2=0$. 分离变量，得
 $$\frac{\mathrm{d}p}{p}=-2\frac{\mathrm{d}y}{y},$$
 积分得 $\ln|p|=\ln\dfrac1{y^2}+\ln C_0$，即 $y'=p=\dfrac{C_0}{y^2}$，分离变量，得 $y^2\mathrm{d}y=C_0\mathrm{d}x$，积分得 $y^3=3C_0x+C_2$，即通解为 $y^3=C_1x+C_2$.`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p'=\dfrac{\mathrm{d}p}{\mathrm{d}y}\cdot\dfrac{\mathrm{d}y}{\mathrm{d}x}=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
       rubric: []
     },
     {
@@ -142,7 +142,7 @@ $$\frac{|y|\mathrm{d}y}{\sqrt{C_1y^2-1}}=\pm\mathrm{d}x.$$
 $$\mathrm{sgn}(y)\int\frac{y\mathrm{d}y}{\sqrt{C_1y^2-1}}=\pm\int\mathrm{d}x,$$
 $$\mathrm{sgn}(y)\sqrt{C_1y^2-1}=\pm C_1x+C_2.$$
 两边平方，得 $C_1y^2-1=(C_1x+C_2)^2$.`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$，且原方程化为。`,
       rubric: []
     },
     {
@@ -170,7 +170,7 @@ $$\mathrm{d}x=\pm\frac{\mathrm{d}y}{2\sqrt{\sqrt y+C_1}}.$$
 $$x=\pm\int\frac{\mathrm{d}(\sqrt y)^2}{2\sqrt{\sqrt y+C_1}}=\pm\int\frac{\sqrt y\mathrm{d}\sqrt y}{\sqrt{\sqrt y+C_1}}=\pm\int\frac{(\sqrt y+C_1)-C_1}{\sqrt{\sqrt y+C_1}}\mathrm{d}(\sqrt y)$$
 $$=\pm\left[\int\sqrt{\sqrt y+C_1}\mathrm{d}(\sqrt y+C_1)-C_1\int\frac1{\sqrt{\sqrt y+C_1}}\mathrm{d}(\sqrt y+C_1)\right]$$
 $$=\pm\left[\frac23(\sqrt y+C_1)^{\frac32}-2C_1(\sqrt y+C_1)^{\frac12}\right]+C_2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：方程 $y''=\dfrac1{\sqrt y}$ 属于 $y''=f(y)$ 型方程，除了设 $y'=p,y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
       rubric: []
     },
     {
@@ -190,7 +190,7 @@ $$p\left[\frac{\mathrm{d}p}{\mathrm{d}y}-(1+p^2)\right]=0.$$
 $$\frac{\mathrm{d}p}{\mathrm{d}y}-(1+p^2)=0.$$
 分离变量，得 $\dfrac{\mathrm{d}p}{1+p^2}=\mathrm{d}y$，积分得 $\arctan p=y-C_1$，即 $p=\tan(y-C_1)$，亦即 $\cot(y-C_1)\mathrm{d}y=\mathrm{d}x$. 积分得 $\ln\sin(y-C_1)=x+\ln C_2$. 即 $\sin(y-C_1)=C_2\mathrm{e}^x$，也可写成 $y=\arcsin(C_2\mathrm{e}^x)+C_1$.
 由于当 $C_2=0$ 时，$y=C_1$，故前面所得的解 $y\equiv C$ 也包含在这个通解之内.`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$，原方程化为。`,
       rubric: []
     },
     {
@@ -216,7 +216,7 @@ $$\frac{y\mathrm{d}y}{\sqrt{1-y^2}}=\pm\mathrm{d}x,$$
 $$-\sqrt{1-y^2}=\pm(x-1).$$
 两边平方，得 $x^2+y^2=2x$. 由于在点 $x=1$ 处，$y=1$，故在 $x=1$ 的某邻域内 $y>0$，因而特解可表示为
 $$y=\sqrt{2x-x^2}.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：将原方程写成 $y''+\dfrac1{y^3}=0$，两端乘以 $2y'$，得 $$2y'y''+\frac{2y'}{y^3}=0,$$ 即。`,
       rubric: []
     },
     {
@@ -237,7 +237,7 @@ $$y'=-\frac1{ax+1},$$
 $$y=-\frac1a\ln(ax+1)+C_2.$$
 代入初值条件 $y|_{x=0}=0$，得 $C_2=0$，故所求特解为
 $$y=-\frac1a\ln(ax+1).$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p'$，原方程化为 $p'-ap^2=0$，分离变量即 $$\frac{\mathrm{d}p}{p^2}=a\mathrm{d}x,$$ 积分得。`,
       rubric: []
     },
     {
@@ -259,7 +259,7 @@ $$=\frac1{a^2}\mathrm{e}^{ax}-\frac{\mathrm{e}^a}a x+\frac{\mathrm{e}^a}a\left(1
 $$y=\int_1^xy'\mathrm{d}x=\int_1^x\left[\frac1{a^2}\mathrm{e}^{ax}-\frac{\mathrm{e}^a}ax+\frac{\mathrm{e}^a}a\left(1-\frac1a\right)\right]\mathrm{d}x$$
 $$=\frac1{a^3}(\mathrm{e}^{ax}-\mathrm{e}^a)-\frac{\mathrm{e}^a}{2a}(x^2-1)+\frac{\mathrm{e}^a}a\left(1-\frac1a\right)(x-1)$$
 $$=\frac1{a^3}\mathrm{e}^{ax}-\frac{\mathrm{e}^a}{2a}x^2+\frac{\mathrm{e}^a}{a^2}(a-1)x+\frac{\mathrm{e}^a}{2a^3}(2a-a^2-2).$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：因 $y'''=\mathrm{e}^{ax}$，并由初值条件 $x=1,y''=0$，故积分得。`,
       rubric: []
     },
     {
@@ -283,7 +283,7 @@ $$\int\frac{\mathrm{d}(\mathrm{e}^{-y})}{\sqrt{1-\mathrm{e}^{-2y}}}=\mp\int\math
 得 $\arcsin(\mathrm{e}^{-y})=\mp x+C_2$. 代入初值条件：$x=0,y=0$，得 $C_2=\dfrac\pi2$. 于是得特解
 $$\mathrm{e}^{-y}=\sin\left(\frac\pi2\mp x\right)=\cos x,$$
 即 $y=-\ln\cos x=\ln\sec x$.`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：在原方程两端同乘以 $2y'$，得 $2y'y''=2y'\mathrm{e}^{2y}$，即 $(y'^2)'=(\mathrm{e}^{2y})'$，积分得。`,
       rubric: []
     },
     {
@@ -298,7 +298,7 @@ $y''=3\sqrt{y},y|_{x=0}=1,y'|_{x=0}=2$
 ______`,
       ans: String.raw`在原方程两端同乘以 $2y'$，得 $2y'y''=6y'\sqrt y$，即 $(y'^2)'=(4y^{\frac32})'$，积分得 $y'^2=4y^{\frac32}+C_1$. 代入初值条件 $x=0,y=1,y'=2$，得 $C_1=0$，从而有 $y'=\pm2y^{\frac34}$. 并由于 $y'|_{x=0}=2$，故取 $y'=2y^{\frac34}$. 分离变量后积分 $\displaystyle\int\frac{\mathrm{d}y}{y^{\frac34}}=2\int\mathrm{d}x$ 得 $4y^{\frac14}=2x+C_2$. 代入初值条件：$x=0,y=1$，得 $C_2=4$，于是得特解
 $$y=\left(\frac x2+1\right)^4.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：在原方程两端同乘以 $2y'$，得 $2y'y''=6y'\sqrt y$，即 $(y'^2)'=(4y^{\frac32})'$，积分得 $y'^2=4y^{\frac32}+C_1$。`,
       rubric: []
     },
     {
@@ -327,7 +327,7 @@ $$\ln(\mathrm{e}^y+\sqrt{\mathrm{e}^{2y}-1})=\pm x,$$
 $$\mathrm{e}^y=\frac{\mathrm{e}^x+\mathrm{e}^{-x}}2,$$
 或写成
 $$y=\ln\frac{\mathrm{e}^x+\mathrm{e}^{-x}}2.$$`,
-      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。`,
+      exp: String.raw`$y^{(n)}=f(x)$ 型逐次积分；缺 $y$ 令 $y'=p(x)$，缺 $x$ 令 $y'=p(y)$ 且 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$。 本题起手：令 $y'=p$，则 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$，原方程变为。`,
       rubric: []
     }
   ]

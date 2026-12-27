@@ -31,3 +31,19 @@
   .code{font-size:12px;padding:13px 14px}
   .tf-row{grid-template-columns:1fr}
 }
+
+/* 窄屏顶栏：允许导航换行并缩小内边距，避免「上机OJ」竖排折行与 360/320 页面被撑宽 */
+@media(max-width:760px){
+  html[data-site-theme="on"] .topbar-in{padding:9px 16px;min-height:58px;flex-wrap:wrap;row-gap:4px;gap:4px;height:auto}
+  html[data-site-theme="on"] .topbar .nav{flex-wrap:wrap;justify-content:flex-start;gap:4px 2px;width:100%;margin-left:0}
+  html[data-site-theme="on"] .topbar .nav button{flex:0 0 auto;padding:6px 7px;font-size:12px;white-space:nowrap}
+  html[data-site-theme="on"] .topbar .nav #rh-site-theme-btn{height:30px;padding:0 9px;font-size:12px}
+  html[data-site-theme="on"] .topbar .nav .icon-btn{position:static;width:30px;height:30px;margin:0}
+}
+@media(max-width:380px){
+  html[data-site-theme="on"] .topbar .nav button{padding:5px 6px;font-size:11.5px}
+}
+
+@media(max-width:760px){
+  .qr-toc a{min-height:40px;display:inline-flex;align-items:center;padding:8px 13px}
+}

@@ -10,9 +10,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`椭圆 $4x^2+y^2=4$ 在点 $(0,2)$ 处的曲率为（　）。`,
-      opts: [String.raw`$2$`, String.raw`$1$`, String.raw`$\dfrac{1}{2}$`, String.raw`$4$`],
-      ans: 'A',
-      exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
+      opts: [String.raw`$\dfrac{1}{2}$`, String.raw`$1$`, String.raw`$4$`, String.raw`$2$`],
+      ans: 'D',
+      exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。 正确答案为 D；本题考查：椭圆 $4x^2+y^2=4$ 在点 $(0,2)$ 处的曲率为 。`,
       rubric: []
     },
     {
@@ -22,9 +22,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`抛物线 $y=x^2-4x+3$ 在其顶点处的曲率为______。`,
-      opts: [String.raw`$2$`, String.raw`$0$`, String.raw`$1$`, String.raw`$-1$`],
-      ans: 'A',
-      exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
+      opts: [String.raw`$-1$`, String.raw`$1$`, String.raw`$0$`, String.raw`$2$`],
+      ans: 'D',
+      exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。 正确答案为 D；本题考查：抛物线 $y=x^2-4x+3$ 在其顶点处的曲率为 。`,
       rubric: []
     }
   ]

@@ -237,7 +237,7 @@ $\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{\dfrac{1}{4}\left(-\dfrac{1}{t^2}+1
 $\dfrac{\mathrm{d}S}{\mathrm{d}t}=2\pi r\dfrac{\mathrm{d}r}{\mathrm{d}t}$.
 当 $t=2$ 时，$r=6\times2=12$，$\dfrac{\mathrm{d}r}{\mathrm{d}t}=6$，代入上式得
 $\left.\dfrac{\mathrm{d}S}{\mathrm{d}t}\right|_{t=2}=2\pi\cdot12\cdot6=144\pi\ (\mathrm{m}^2/\mathrm{s})$.`,
-      exp: String.raw`建立几何量之间的函数关系，两边对 $t$ 求导，代入已知变化率求未知变化率。`,
+      exp: String.raw`建立几何量之间的函数关系，两边对 $t$ 求导，代入已知变化率求未知变化率。 本题起手：设最外一圈波的半径为 $r=r(t)$，圆的面积 $S=S(t)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -255,7 +255,7 @@ $V=\dfrac{1}{3}\pi r^2h=\dfrac{1}{3}\pi\left(\dfrac{h}{2}\right)^2h=\dfrac{\pi}{
 $\dfrac{\mathrm{d}V}{\mathrm{d}t}=\dfrac{\pi}{4}h^2\dfrac{\mathrm{d}h}{\mathrm{d}t}$，$\dfrac{\mathrm{d}h}{\mathrm{d}t}=\dfrac{4}{\pi h^2}\dfrac{\mathrm{d}V}{\mathrm{d}t}$.
 故
 $\left.\dfrac{\mathrm{d}h}{\mathrm{d}t}\right|_{h=5}=\dfrac{4}{25\pi}\cdot4=\dfrac{16}{25\pi}\approx0.204\ (\mathrm{m/min})$.`,
-      exp: String.raw`建立几何量之间的函数关系，两边对 $t$ 求导，代入已知变化率求未知变化率。`,
+      exp: String.raw`建立几何量之间的函数关系，两边对 $t$ 求导，代入已知变化率求未知变化率。 本题起手：如图 2－1 所示，设在 $t$ 时刻容器中的水深为 $h(t)$，水的容积为 $V(t)$，因为 $\dfrac{r}{4}=\dfrac{h}{8}$，即。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -277,7 +277,7 @@ $\dfrac{1}{3}\pi6^2\cdot18-\dfrac{1}{3}\pi\left(\dfrac{H}{3}\right)^2H=\pi5^2h$�
 $-\dfrac{3}{27}\pi H^2\dfrac{\mathrm{d}H}{\mathrm{d}t}=25\pi\dfrac{\mathrm{d}h}{\mathrm{d}t}$.
 当 $H=12$ 时，$\dfrac{\mathrm{d}H}{\mathrm{d}t}=-1$，此时
 $\left.\dfrac{\mathrm{d}h}{\mathrm{d}t}\right|_{\substack{H=12\\\frac{\mathrm{d}H}{\mathrm{d}t}=-1}}=\dfrac{1}{25\pi}\left(-\dfrac{3}{27}\pi H^2\dfrac{\mathrm{d}H}{\mathrm{d}t}\right)=\dfrac{16}{25}\approx0.64\ (\mathrm{cm/min})$.`,
-      exp: String.raw`建立几何量之间的函数关系，两边对 $t$ 求导，代入已知变化率求未知变化率。`,
+      exp: String.raw`建立几何量之间的函数关系，两边对 $t$ 求导，代入已知变化率求未知变化率。 本题起手：如图 2－2，设在 $t$ 时刻漏斗中的水深为 $H=H(t)$，圆柱形筒中水深为 $h=h(t)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

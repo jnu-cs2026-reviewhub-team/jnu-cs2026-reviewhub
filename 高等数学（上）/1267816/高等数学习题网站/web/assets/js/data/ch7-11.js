@@ -175,7 +175,7 @@ $$2u^3-3xu^2+x^3=C_2.$$
 再代入 $u=\sqrt{x^2+y}$，得原方程的通解
 $$2(x^2+y)^{\frac32}-3x(x^2+y)+x^3=C_2,$$
 即 $(x^2+y)^{\frac32}=x^3+\dfrac32xy+C\left(C=\dfrac{C_2}{2}\right)$.`,
-      exp: String.raw`判断类型（可分离、齐次、线性、伯努利），选择相应解法，必要时换元。`,
+      exp: String.raw`判断类型（可分离、齐次、线性、伯努利），选择相应解法，必要时换元。 本题起手：(1) 将方程化为 $y'+\dfrac yx=2\sqrt{\dfrac yx}$，并令 $\dfrac yx=u$，则方程成为 $$xu'=2\sqrt u-2u.$$ 分离变量后有。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 1},
         {text: String.raw`第(2)小题正确`, score: 1},
@@ -249,7 +249,7 @@ $$y'=(C_2-C_1-C_2x)\mathrm{e}^{-x}+\frac12\cos x.$$
 $$\begin{cases}C_1=0,\\ C_2-C_1+\dfrac12=\dfrac32,\end{cases}$$
 即 $C_1=0,C_2=1$. 故所求特解为
 $$y=x\mathrm{e}^{-x}+\frac12\sin x.$$`,
-      exp: String.raw`判断类型（可分离、齐次、线性、伯努利），选择相应解法，必要时换元。`,
+      exp: String.raw`判断类型（可分离、齐次、线性、伯努利），选择相应解法，必要时换元。 本题起手：*(1) 原方程可以表示成伯努利方程 $$\frac{\mathrm{d}x}{\mathrm{d}y}-\frac2y x=-\frac2{y^3}x^2,$$ 即。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -272,7 +272,7 @@ $$y=\mathrm{e}^{\int\frac1x\mathrm{d}x}\left(-\int\mathrm{e}^{-\int\frac1x\mathr
 $$=x(C-\ln|x|).$$
 代入初值条件 $x=1,y=1$，得 $C=1$. 故所求曲线的方程为
 $$y=x(1-\ln|x|).$$`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。`,
+      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：设 $(x,y)$ 为曲线上的点，则曲线在该点处的切线方程为 $$Y-y=y'(X-x).$$ 切线在纵轴上的截距为 $y-xy'$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -296,7 +296,7 @@ $$x=0.0004+0.0008\mathrm{e}^{-\frac{v}{5400}t}.$$
 依题意，当 $t=30$ 时，$x\le0.0006$，将 $t=30,x=0.0006$ 代入上式，解得
 $$v=180\ln4\approx250(\mathrm{m}^3).$$
 故每分钟至少输入新鲜空气 $250\ \mathrm{m}^3$.`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。`,
+      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：设每分钟输入 $v(\mathrm{m}^3)$ 的空气，又设在时刻 $t$ 车间中 $\mathrm{CO}_2$ 的浓度为 $x=x(t)(\%)$，则在时间间隔。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -319,7 +319,7 @@ $$=\cos x\left(\int\sec^2x\mathrm{d}x+C\right)=\cos x(\tan x+C)$$
 $$=\sin x+C\cos x.$$
 代入初值条件 $x=0,\varphi=1$，可得 $C=1$，故
 $$\varphi(x)=\sin x+\cos x.$$`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。`,
+      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：在方程 $\varphi(x)\cos x+2\int_0^x\varphi(t)\sin t\mathrm{d}t=x+1$ 两端关于 $x$ 求导，得。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -340,7 +340,7 @@ $$y=\sqrt{\mathrm{e}^{2x}-1}-\arctan\sqrt{\mathrm{e}^{2x}-1}+C,$$
 由初值条件 $y|_{x=0}=0$ 知 $C=0$，故
 $$y=\sqrt{\mathrm{e}^{2x}-1}-\arctan\sqrt{\mathrm{e}^{2x}-1}.$$
 注：此函数满足题设条件：$x>0$ 时，$y=\varphi(x)>0$. 若取 $y'=-\sqrt{\mathrm{e}^{2x}-1}$，则积分所得的函数不满足这个题设条件.`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。`,
+      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：根据题设条件得 $$\int_0^x\sqrt{1+y'^2}\mathrm{d}x=\mathrm{e}^x-1,\quad y|_{x=0}=0.$$ 在积分方程两端对 $x$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

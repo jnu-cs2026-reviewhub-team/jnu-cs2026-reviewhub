@@ -1,4 +1,5 @@
 import { BANK } from './data.js';
+import { judgeSql, sqlResultHTML } from './sqljudge.js';
 
 const META = BANK.meta;
 const CHAPTERS = BANK.chapters;
@@ -111,6 +112,15 @@ function clearResume() {
 }
 function selfFull(q) { return q.rubric.reduce((a, it) => a + Number(it.p), 0); }
 
+const REPO_ISSUE_URL = 'https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/issues/new';
+function reportUrl(site, q) {
+  const id = q && q.id ? q.id : '';
+  const title = '[题目纠错] ' + site + (id ? ' · ' + id : '');
+  const page = location.href.split('#')[0];
+  const body = ['站点：' + site, id ? ('题目 ID：' + id) : '', '页面：' + page, '', '问题描述（题面 / 答案 / 解析哪里不对）：', ''].filter(Boolean).join('\n');
+  return REPO_ISSUE_URL + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+
 function badges(q) {
   let h = '';
   if (q.ch === 'sql') h += `<button type="button" class="chip link" data-act="go" data-v="sql">SQL上机</button>`;
@@ -119,6 +129,7 @@ function badges(q) {
   if (q.priority === '重点') h += `<span class="badge core">重点</span>`;
   if (String(q.origin).startsWith('AI')) h += `<span class="badge origin">AI原创</span>`;
   h += `<span class="chip">${esc(typeLabel(q))}</span>`;
+  h += `<a class="report-link" href="${reportUrl('计算机导论期末冲刺站', q)}" target="_blank" rel="noopener">纠错</a>`;
   return h;
 }
 function stemHTML(q) {
@@ -793,6 +804,7 @@ function resultHTML() {
         <div class="q-stem">${esc(q.q)}</div>
         ${q.type === 'sqlwrite' && q.schema ? `<pre class="code-block">${esc(q.schema)}</pre>` : ''}
         <div class="feedback"><b>参考答案</b><div class="exp">${esc(q.ans)}</div>${q.exp ? `<div class="src">思路：${esc(q.exp)}</div>` : ''}<div class="src">来源：${esc(q.source)}</div></div>
+        ${q.type === 'sqlwrite' ? `<div class="q-actions"><button type="button" class="btn sm" data-act="exam-sql-judge" data-qid="${q.id}" ${st.saved ? 'disabled' : ''}>运行我的作答并判分</button></div><div id="examSqlResult-${q.id}">${(exam.sqlMsg && exam.sqlMsg[q.id]) ? sqlResultHTML(exam.sqlMsg[q.id]) : ''}</div>` : ''}
         <ul class="rubric">${q.rubric.map((it, i) => `<li><input type="checkbox" id="rs-${q.id}-${i}" data-input="result-rubric" data-qid="${q.id}" data-i="${i}" ${st.checks[i] ? 'checked' : ''}><label class="r-text" for="rs-${q.id}-${i}">${esc(it.t)}</label><span class="r-point">${fmtNum(it.p)}分</span></li>`).join('')}</ul>
         <div class="self-total">自评合计：<span data-self-total="${q.id}">${fmtNum(score)}</span> / ${fmtNum(fullS)} 分
           <button type="button" class="btn sm primary" data-act="save-self" data-qid="${q.id}" ${st.saved ? 'disabled' : ''} style="margin-left:10px">${st.saved ? '已保存' : '保存本题自评'}</button>
@@ -914,8 +926,15 @@ function practiceHTML() {
     const checks = session.rubric[q.id] || q.rubric.map(() => false);
     const fullS = selfFull(q);
     const curScore = q.rubric.reduce((a, it, i) => a + (checks[i] ? Number(it.p) : 0), 0);
-    body += `<textarea class="${q.type === 'sqlwrite' ? 'code' : ''}" data-input="practice-draft" data-qid="${q.id}" placeholder="草稿区：先写下要点，再对照参考答案自评，草稿只保存在本机浏览器">${esc(draft)}</textarea>`;
-    body += `<div class="q-actions"><button type="button" class="btn ${revealed ? '' : 'primary'}" data-act="toggle-reveal">${revealed ? '收起参考答案与评分要点' : '查看参考答案与评分要点'}</button></div>`;
+    const draftPh = q.type === 'sqlwrite' ? '在此写出 SQL 语句，可带分号，支持多条语句' : '草稿区：先写下要点，再对照参考答案自评，草稿只保存在本机浏览器';
+    body += `<textarea class="${q.type === 'sqlwrite' ? 'code' : ''}" data-input="practice-draft" data-qid="${q.id}" placeholder="${draftPh}">${esc(draft)}</textarea>`;
+    if (q.type === 'sqlwrite') {
+      const jr = session.sqlMsg && session.sqlMsg[q.id];
+      body += `<div class="q-actions"><button type="button" class="btn primary" data-act="practice-sql-judge" data-qid="${q.id}" ${submitted ? 'disabled' : ''}>${submitted ? '已通过判题' : '运行并判分'}</button><button type="button" class="btn" data-act="toggle-reveal">${revealed ? '收起参考答案与评分要点' : '查看参考答案与评分要点'}</button></div>`;
+      body += `<div id="practiceSqlResult-${q.id}">${jr ? sqlResultHTML(jr) : ''}</div>`;
+    } else {
+      body += `<div class="q-actions"><button type="button" class="btn ${revealed ? '' : 'primary'}" data-act="toggle-reveal">${revealed ? '收起参考答案与评分要点' : '查看参考答案与评分要点'}</button></div>`;
+    }
     if (revealed) {
       body += `<div class="ref-answer">${q.type === 'sqlwrite' ? `<pre>${esc(q.ans)}</pre>` : esc(q.ans)}</div>`;
       if (q.exp) body += `<div class="feedback"><b>思路与易错点</b><div class="exp">${esc(q.exp)}</div></div>`;
@@ -926,7 +945,7 @@ function practiceHTML() {
     if (submitted) {
       const sc = session.scores[q.id] || 0;
       const isFull = sc >= fullS - 1e-9;
-      body += `<div class="feedback ${isFull ? 'ok' : 'bad'}"><b>${isFull ? '自评满分' : '自评未满分'}：${fmtNum(sc)} / ${fmtNum(fullS)} 分</b><div class="exp">${isFull ? '已记录下来；若在错题本中，连续两次自评满分后移出。' : '已记入错题本，连续两次自评满分后移出。'}</div><div class="src">来源：${esc(q.source)}</div></div>`;
+      body += `<div class="feedback ${isFull ? 'ok' : 'bad'}"><b>${isFull ? (q.type === 'sqlwrite' ? 'SQL 判题通过（满分）' : '自评满分') : '自评未满分'}：${fmtNum(sc)} / ${fmtNum(fullS)} 分</b><div class="exp">${isFull ? '已记录下来；若在错题本中，连续两次自评满分后移出。' : '已记入错题本，连续两次自评满分后移出。'}</div><div class="src">来源：${esc(q.source)}</div></div>`;
     }
   }
   if (submitted && !SUBJECTIVE.has(q.type)) {
@@ -1208,6 +1227,32 @@ document.addEventListener('click', async e => {
     render();
     return;
   }
+  if (act === 'practice-sql-judge') {
+    if (!session) return;
+    const q = curQ();
+    if (!q || q.type !== 'sqlwrite' || session.submitted[q.id]) return;
+    const box = document.getElementById('practiceSqlResult-' + q.id);
+    const ta = document.querySelector(`[data-input="practice-draft"][data-qid="${q.id}"]`);
+    const sql = ta ? ta.value : (store.drafts[q.id] || '');
+    store.drafts[q.id] = sql; save();
+    if (box) box.innerHTML = sqlResultHTML({ loading: true });
+    btn.disabled = true;
+    const res = await judgeSql(q, sql, q.ans);
+    btn.disabled = false;
+    session.sqlMsg = session.sqlMsg || {};
+    session.sqlMsg[q.id] = res;
+    if (res.ok) {
+      session.rubric[q.id] = q.rubric.map(() => true);
+      session.scores[q.id] = selfFull(q);
+      session.submitted[q.id] = true;
+      recordOutcome(q, true);
+      toast('SQL 判题通过，已记为满分');
+    } else {
+      toast(res.error && res.error.startsWith('SQL') ? 'SQL 执行出错，请查看反馈' : '未通过判题，可修改后重试');
+    }
+    render();
+    return;
+  }
   if (act === 'submit-self') {
     if (!session) return;
     const q = curQ();
@@ -1241,7 +1286,7 @@ document.addEventListener('click', async e => {
   if (act === 'restart-session') {
     if (session) {
       session.idx = 0; session.sel = {}; session.fillAns = {}; session.submitted = {}; session.revealed = {};
-      session.rubric = {}; session.scores = {}; session.done = false; session.result = {};
+      session.rubric = {}; session.scores = {}; session.done = false; session.result = {}; session.sqlMsg = {};
       render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     return;
@@ -1319,6 +1364,32 @@ document.addEventListener('click', async e => {
     exam = null;
     view = mode === 'paper' ? 'paper' : 'exam';
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (act === 'exam-sql-judge') {
+    if (!exam || !exam.result) return;
+    const qid = btn.dataset.qid;
+    const q = QMAP[qid], st = exam.result.self[qid], det = exam.result.details[qid];
+    if (!q || q.type !== 'sqlwrite' || !st || !det) return;
+    const box = document.getElementById('examSqlResult-' + qid);
+    if (box) box.innerHTML = sqlResultHTML({ loading: true });
+    btn.disabled = true;
+    const res = await judgeSql(q, det.user || '', q.ans);
+    btn.disabled = false;
+    exam.sqlMsg = exam.sqlMsg || {};
+    exam.sqlMsg[qid] = res;
+    if (res.ok) {
+      st.checks = q.rubric.map(() => true);
+      st.score = selfFull(q);
+      document.querySelectorAll(`[data-input="result-rubric"][data-qid="${qid}"]`).forEach(c => { c.checked = true; });
+      const tot = document.querySelector(`[data-self-total="${qid}"]`);
+      if (tot) tot.textContent = fmtNum(st.score);
+      refreshResultTotals();
+      toast('SQL 判题通过，评分要点已全部勾选，记得点「保存本题自评」');
+    } else {
+      toast(res.error && res.error.startsWith('SQL') ? 'SQL 执行出错，请查看反馈' : '未通过判题，可修改后重来');
+    }
+    if (box) box.innerHTML = sqlResultHTML(res);
     return;
   }
   if (act === 'save-self') {
@@ -1400,6 +1471,14 @@ document.addEventListener('input', e => {
   if (el.matches('[data-input="practice-draft"]')) {
     store.drafts[el.dataset.qid] = el.value;
     save();
+    if (session) {
+      const q0 = QMAP[el.dataset.qid];
+      if (q0 && q0.type === 'sqlwrite' && session.sqlMsg && session.sqlMsg[el.dataset.qid]) {
+        delete session.sqlMsg[el.dataset.qid];
+        const box = document.getElementById('practiceSqlResult-' + el.dataset.qid);
+        if (box) box.innerHTML = '';
+      }
+    }
     return;
   }
   if (el.matches('[data-input="practice-rubric"]')) {

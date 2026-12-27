@@ -62,7 +62,7 @@ $$\int_a^bf(x)\mathrm{d}x>\frac12[f(a)+f(b)](b-a),$$
       ans: String.raw`$[0,x]$ 一段的质量为
 $$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqrt{1+x}-1),$$
 总质量为 $m(3)=2$，要满足 $m(x)=\dfrac12m(3)$，求得 $x=\dfrac54$ (m).`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。`,
+      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：$[0,x]$ 一段的质量为 $$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqrt{1+x}-1),$$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -78,7 +78,7 @@ $$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqr
 $$A=\int_{\frac\pi2}^{\frac{3\pi}4}\frac12[a(\cos\theta+\sin\theta)]^2\mathrm{d}\theta+\frac12\pi\left(\frac a2\right)^2$$
 $$=\frac{a^2}{2}\int_{\frac\pi2}^{\frac{3\pi}4}(1+\sin2\theta)\mathrm{d}\theta+\frac{\pi a^2}{8}$$
 $$=\frac{a^2}{4}(\pi-1).$$`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。`,
+      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：首先求出两曲线的交点，联立方程 $\begin{cases}\rho=a\sin\theta,\\\rho=a(\cos\theta+\sin\theta),\end{cases}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -99,7 +99,7 @@ $$\sqrt{\frac y2}-f(y)=\frac y2\cdot\frac{1}{2\sqrt{2y}},$$
 因此
 $$f(y)=\frac{3\sqrt{2y}}{8},$$
 即曲线 $C$ 为 $x=\dfrac{3\sqrt{2y}}{8}$，或 $y=\dfrac{32}{9}x^2\ (x\geqslant0)$.`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。`,
+      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：设曲线 $C$ 的方程为 $x=f(y)$，$P$ 点坐标为 $\left(\sqrt{\dfrac y2},y\right)$，则。`,
       fig: 'assets/img/fig6-35.png',
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
@@ -120,7 +120,7 @@ $$V=\int_0^1\pi(ax^2+bx)^2\mathrm{d}x=\pi\left(\frac{a^2}{5}+\frac{ab}{2}+\frac{
 因此当 $b=2$ 时体积为最小，此时 $a=-\dfrac53$，抛物线为
 $$y=-\frac53x^2+2x=\frac x3(6-5x),$$
 在区间 $[0,1]$ 上，此抛物线满足 $y\geqslant0$，故所求解：$a=-\dfrac53,b=2,c=0$ 符合题目要求.`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。`,
+      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：由已知条件：抛物线 $y=ax^2+bx+c$ 通过点 $(0,0)$，可得 $c=0$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -146,7 +146,7 @@ $$V_1=\frac13\pi e^2.$$
 $$V_2=\int_0^1\pi(e-e^y)^2\mathrm{d}y=\frac\pi2(-e^2+4e-1),$$
 因此，所求旋转体的体积为
 $$V=V_1-V_2=\frac\pi6(5e^2-12e+3).$$`,
-      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。`,
+      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。 本题起手：(1) 设切点的横坐标为 $x_0$，则曲线 $y=\ln x$ 在点 $(x_0,\ln x_0)$ 处的切线方程是 $$y=\ln x_0+\frac1{x_0}(x-x_0).$$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -160,7 +160,7 @@ $$V=V_1-V_2=\frac\pi6(5e^2-12e+3).$$`,
       q: String.raw`求由曲线 $y=x^{\frac{3}{2}}$、直线 $x=4$ 及 $x$ 轴所围图形绕 $y$ 轴旋转而成的旋转体的体积.`,
       ans: String.raw`如图6－26，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,4]$，因此体积为
 $$V=\int_0^4 2\pi xf(x)\mathrm{d}x=\int_0^4 2\pi x^{\frac52}\mathrm{d}x=\frac{512}{7}\pi.$$`,
-      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。`,
+      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。 本题起手：如图6－26，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,4]$，因此体积为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -175,7 +175,7 @@ $$V=\int_0^4 2\pi xf(x)\mathrm{d}x=\int_0^4 2\pi x^{\frac52}\mathrm{d}x=\frac{51
       ans: String.raw`这是一个圆环面，可以看作由图形 $\{(x,y)\mid 0\leqslant x\leqslant2+\sqrt{1-y^2},-1\leqslant y\leqslant1\}$ 绕 $y$ 轴旋转所得的立体减去由图形 $\{(x,y)\mid 0\leqslant x\leqslant2-\sqrt{1-y^2},-1\leqslant y\leqslant1\}$ 绕 $y$ 轴旋转所得的立体，因此
 $$V=\int_{-1}^1\pi(2+\sqrt{1-y^2})^2\mathrm{d}y-\int_{-1}^1\pi(2-\sqrt{1-y^2})^2\mathrm{d}y=8\pi\int_{-1}^1\sqrt{1-y^2}\mathrm{d}y$$
 $$=8\pi\left[\frac y2\sqrt{1-y^2}+\frac12\arcsin y\right]_{-1}^1=4\pi^2.$$`,
-      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。`,
+      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。 本题起手：这是一个圆环面，可以看作由图形 $\{(x,y)\mid 0\leqslant x\leqslant2+\sqrt{1-y^2},-1\leqslant y\leqslant1\}$ 绕。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -210,7 +210,7 @@ $$\mathrm{d}V=\pi(\sqrt{r^2-x^2})^2\mathrm{d}x=\pi(r^2-x^2)\mathrm{d}x,$$
 $$W=\int_{-r}^rg\pi(r^2-x^2)(r+x)\mathrm{d}x$$
 $$=\int_{-r}^rg\pi r(r^2-x^2)\mathrm{d}x+\int_{-r}^rg\pi x(r^2-x^2)\mathrm{d}x$$
 $$=2\pi gr\int_0^r(r^2-x^2)\mathrm{d}x=\frac43\pi gr^4.$$`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。`,
+      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题起手：取 $x$ 轴的正向铅直向上，沉入水中的球心为原点，并取 $x$ 为积分变量，则 $x$ 的变化范围为 $[-r,r]$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -224,7 +224,7 @@ $$=2\pi gr\int_0^r(r^2-x^2)\mathrm{d}x=\frac43\pi gr^4.$$`,
       q: String.raw`边长为 $a$ 和 $b$ 的矩形薄板，与液面成 $\alpha$ 角斜沉于液体内，长边平行于液面而位于深 $h$ 处，设 $a>b$，液体的密度为 $\rho$，试求薄板每面所受的压力.`,
       ans: String.raw`如图6－27，记 $x$ 为薄板上点到近水面的长边的距离，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,b]$，对应小区间 $[x,x+\mathrm{d}x]$，压强为 $\rho g(h+x\sin\alpha)$，面积为 $a\mathrm{d}x$，因此压力为
 $$F=\int_0^b\rho ga(h+x\sin\alpha)\mathrm{d}x=\frac12\rho gab(2h+b\sin\alpha).$$`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。`,
+      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题起手：如图6－27，记 $x$ 为薄板上点到近水面的长边的距离，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,b]$，对应小区间 $[x,x+\mathrm{d}x]$，压强为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -246,7 +246,7 @@ $$=\int_0^{\frac\pi2}3Ga^2\cos^4t\sin t\mathrm{d}t=3Ga^2\left[-\frac{\cos^5t}{5}
 $$F_y=\int_0^{\frac\pi2}\frac{a\sin^3t}{\sqrt{a^2\cos^6t+a^2\sin^6t}}3Ga^2\cos t\sin t(\cos^6t+\sin^6t)^{\frac12}\mathrm{d}t$$
 $$=\int_0^{\frac\pi2}3Ga^2\cos t\sin^4t\mathrm{d}t=3Ga^2\left[\frac{\sin^5t}{5}\right]_0^{\frac\pi2}=\frac35Ga^2,$$
 因此所求引力 $F=\left(\dfrac35Ga^2,\dfrac35Ga^2\right)$，即大小为 $\dfrac{3\sqrt2}{5}Ga^2$，方向角为 $\dfrac\pi4$.`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。`,
+      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题考查：设星形线 $x=a\cos^3 t,y=a\sin^3 t$ 上每一点处的线密度的大小等于该点到原点距离的立方，在原点 $O$ 处有一单位质点。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -279,7 +279,7 @@ $$x_n=\sqrt{1+r+\cdots+r^{n-1}}a,$$
 故
 $$\lim_{n\to\infty}x_n=\lim_{n\to\infty}a\sqrt{\frac{1-r^n}{1-r}}=\frac{a}{\sqrt{1-r}},$$
 即若击打次数不限，汽锤至多能将桩打进地下 $\dfrac{a}{\sqrt{1-r}}$ m.`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。`,
+      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题起手：(1) 设第 $n$ 次击打后，桩被打进地下 $x_n$，第 $n$ 次击打时，汽锤克服阻力所作的功为 $W_n(n\in\mathbf{N}^*)$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}

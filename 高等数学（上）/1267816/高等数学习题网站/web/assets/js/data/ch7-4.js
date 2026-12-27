@@ -46,7 +46,7 @@ $$=(x-2)[(x-2)^2+C]=(x-2)^3+C(x-2).$$
 $$x=\mathrm{e}^{\int\frac3y\mathrm{d}y}\left(\int-\frac y2\mathrm{e}^{-\int\frac3y\mathrm{d}y}\mathrm{d}y+C\right)$$
 $$=y^3\left(\int-\frac y2\cdot\frac1{y^3}\mathrm{d}y+C\right)=y^3\left(\int-\frac1{2y^2}\mathrm{d}y+C\right)$$
 $$=y^3\left(\frac1{2y}+C\right)=\frac{y^2}{2}+Cy^3.$$`,
-      exp: String.raw`用通解公式 $y=e^{-\int P\mathrm{d}x}\left(\int Qe^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$ 或常数变易法。`,
+      exp: String.raw`用通解公式 $y=e^{-\int P\mathrm{d}x}\left(\int Qe^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$ 或常数变易法。 本题考查：求下列微分方程的通解： (1)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+y=\mathrm{e}^{-x}$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 1},
         {text: String.raw`第(2)小题正确`, score: 1},
@@ -92,7 +92,7 @@ $$=x^3\mathrm{e}^{\frac1{x^2}}\left(\int\frac{\mathrm{e}^{-\frac1{x^2}}}{x^3}\ma
 $$=x^3\mathrm{e}^{\frac1{x^2}}\left(\frac12\mathrm{e}^{-\frac1{x^2}}+C\right)=\frac{x^3}{2}+Cx^3\mathrm{e}^{\frac1{x^2}},$$
 代入初值条件 $x=1,y=0$，得 $C=-\dfrac1{2\mathrm{e}}$，故所求特解为
 $$y=\frac{x^3}{2}\left(1-\mathrm{e}^{\frac1{x^2}-1}\right).$$`,
-      exp: String.raw`用通解公式 $y=e^{-\int P\mathrm{d}x}\left(\int Qe^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$ 或常数变易法。`,
+      exp: String.raw`用通解公式 $y=e^{-\int P\mathrm{d}x}\left(\int Qe^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$ 或常数变易法。 本题起手：(1) $y=\mathrm{e}^{\int\tan x\mathrm{d}x}\left(\int\sec x\mathrm{e}^{-\int\tan x\mathrm{d}x}\mathrm{d}x+C\right)$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -113,7 +113,7 @@ $$y=\mathrm{e}^{\int\mathrm{d}x}\left(\int2x\mathrm{e}^{-\int\mathrm{d}x}\mathrm
 $$=\mathrm{e}^x\left(-2x\mathrm{e}^{-x}-2\mathrm{e}^{-x}+C\right)=-2x-2+C\mathrm{e}^x.$$
 由 $x=0,y=0$，得 $C=2$. 故所求曲线的方程为
 $$y=2(\mathrm{e}^x-x-1).$$`,
-      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。`,
+      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。 本题考查：求一曲线的方程，这曲线通过原点，并且它在点 $(x,y)$ 处的切线斜率等于 $2x+y$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -134,7 +134,7 @@ $$=\mathrm{e}^{-\frac{k_2}{m}t}\left(\frac{k_1}{k_2}t\mathrm{e}^{\frac{k_2}{m}t}
 $$=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}+C\mathrm{e}^{-\frac{k_2}{m}t}.$$
 由 $t=0,v=0$，得 $C=\dfrac{k_1m}{k_2^2}$，故速度与时间的关系为
 $$v=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}\left(1-\mathrm{e}^{-\frac{k_2}{m}t}\right).$$`,
-      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。`,
+      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。 本题起手：依题意，有 $ma=k_1t-k_2v,a=\dfrac{\mathrm{d}v}{\mathrm{d}t}$，即。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -162,7 +162,7 @@ $= \sin 5t-\cos 5t+C\mathrm{e}^{-5t}$.
 $$i=\mathrm{e}^{-5t}+\sin 5t-\cos 5t,$$
 按电学的习惯，可写成
 $$i=\mathrm{e}^{-5t}+\sqrt2\sin\left(5t-\frac\pi4\right).$$`,
-      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。`,
+      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。 本题起手：依题意，有 $20\sin5t=10i+2\dfrac{\mathrm{d}i}{\mathrm{d}t}$，即。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -181,7 +181,7 @@ $$\frac{g(v)\mathrm{d}v}{v[f(v)-g(v)]}+\frac{\mathrm{d}x}{x}=0.$$
 积分得
 $$\int\frac{g(v)\mathrm{d}v}{v[f(v)-g(v)]}+\ln|x|=C,$$
 代入 $v=xy$ 后，便是原方程的通解.`,
-      exp: String.raw`令 $v=xy$ 或作适当代换（如 $u=x+y$、$u=x-y$ 等），求导后化为可分离或线性方程。`,
+      exp: String.raw`令 $v=xy$ 或作适当代换（如 $u=x+y$、$u=x-y$ 等），求导后化为可分离或线性方程。 本题起手：由 $v=xy$，即 $y=\dfrac v x$，得 $\mathrm{d}y=\dfrac{x\mathrm{d}v-v\mathrm{d}x}{x^2}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -217,7 +217,7 @@ $$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{x\dfrac{\mathrm{d}u}{\mathrm{d}x}-u}{x^2
 $$u(u+1)+(1+u+u^2)\left(x\frac{\mathrm{d}u}{\mathrm{d}x}-u\right)=0,$$
 整理并分离变量，得 $\dfrac{1+u+u^2}{u^3}\mathrm{d}u=\dfrac{\mathrm{d}x}{x}$. 积分得 $-\dfrac1{2u^2}-\dfrac1u+\ln|u|=\ln|x|+C_1$，代入 $u=xy$，并整理，得原方程的通解为
 $$2x^2y^2\ln|y|-2xy-1=Cx^2y^2\ (C=2C_1).$$`,
-      exp: String.raw`令 $v=xy$ 或作适当代换（如 $u=x+y$、$u=x-y$ 等），求导后化为可分离或线性方程。`,
+      exp: String.raw`令 $v=xy$ 或作适当代换（如 $u=x+y$、$u=x-y$ 等），求导后化为可分离或线性方程。 本题起手：(1) 令 $u=x+y$，则 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=1+\dfrac{\mathrm{d}y}{\mathrm{d}x}$，且原方程变为。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},

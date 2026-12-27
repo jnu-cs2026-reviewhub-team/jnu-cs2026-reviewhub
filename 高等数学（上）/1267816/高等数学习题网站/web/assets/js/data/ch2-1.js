@@ -13,7 +13,7 @@ export default {
 $$\bar{\omega}=\frac{\Delta\theta}{\Delta t}=\frac{\theta(t_0+\Delta t)-\theta(t_0)}{\Delta t}.$$
 在时刻 $t_0$ 的角速度
 $$\omega=\lim_{\Delta t\to0}\bar{\omega}=\lim_{\Delta t\to0}\frac{\Delta\theta}{\Delta t}=\theta'(t_0).$$`,
-      exp: String.raw`先写增量比的极限，再把结果解释为瞬时速度、冷却速度或边际成本，注意平均量取极限得瞬时量。`,
+      exp: String.raw`先写增量比的极限，再把结果解释为瞬时速度、冷却速度或边际成本，注意平均量取极限得瞬时量。 本题起手：物体在时间间隔 $[t_0,t_0+\Delta t]$ 上的平均角速度。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -29,7 +29,7 @@ $$\omega=\lim_{\Delta t\to0}\bar{\omega}=\lim_{\Delta t\to0}\frac{\Delta\theta}{
 $$\bar{v}=\frac{\Delta T}{\Delta t}=\frac{T(t+\Delta t)-T(t)}{\Delta t}.$$
 在时刻 $t$ 的冷却速度
 $$v=\lim_{\Delta t\to0}\frac{\Delta T}{\Delta t}=\lim_{\Delta t\to0}\frac{T(t+\Delta t)-T(t)}{\Delta t}=T'(t).$$`,
-      exp: String.raw`先写增量比的极限，再把结果解释为瞬时速度、冷却速度或边际成本，注意平均量取极限得瞬时量。`,
+      exp: String.raw`先写增量比的极限，再把结果解释为瞬时速度、冷却速度或边际成本，注意平均量取极限得瞬时量。 本题起手：物体在时间间隔 $[t,t+\Delta t]$ 上平均冷却速度。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -51,7 +51,7 @@ $$C'(100)=100-20=80$$（元/件）.
 $C(100)=2\,000+100\times100-0.1\times(100)^2=11\,000$（元），
 $C(101)-C(100)=11\,079.9-11\,000=79.9$（元）.
 即生产第 101 件产品的成本为 79.9 元，与(1)中求得的边际成本比较，可以看出边际成本 $C'(x)$ 的实际意义是近似表达产量达到 $x$ 单位时再增加一个单位产品所需的成本.`,
-      exp: String.raw`先写增量比的极限，再把结果解释为瞬时速度、冷却速度或边际成本，注意平均量取极限得瞬时量。`,
+      exp: String.raw`先写增量比的极限，再把结果解释为瞬时速度、冷却速度或边际成本，注意平均量取极限得瞬时量。 本题起手：(1) $C'(x)=100-0.2x$， $$C'(100)=100-20=80$$（元/件）。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -67,7 +67,7 @@ $C(101)-C(100)=11\,079.9-11\,000=79.9$（元）.
 f'(-1)&=\lim_{\Delta x\to0}\frac{f(-1+\Delta x)-f(-1)}{\Delta x}=\lim_{\Delta x\to0}\frac{10(-1+\Delta x)^2-10(-1)^2}{\Delta x}\\
 &=\lim_{\Delta x\to0}\frac{-20\Delta x+10(\Delta x)^2}{\Delta x}=\lim_{\Delta x\to0}(-20+10\Delta x)=-20.
 \end{aligned}$$`,
-      exp: String.raw`写出 $\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$，化简后令 $\Delta x\to0$；三角函数用和差化积或重要极限。`,
+      exp: String.raw`写出 $\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$，化简后令 $\Delta x\to0$；三角函数用和差化积或重要极限。 本题考查：设 $f(x)=10x^2$，试按定义求 $f'(-1)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -83,7 +83,7 @@ f'(-1)&=\lim_{\Delta x\to0}\frac{f(-1+\Delta x)-f(-1)}{\Delta x}=\lim_{\Delta x\
 (\cos x)'&=\lim_{\Delta x\to0}\frac{\cos(x+\Delta x)-\cos x}{\Delta x}=\lim_{\Delta x\to0}\frac{-2\sin\left(x+\dfrac{\Delta x}{2}\right)\sin\dfrac{\Delta x}{2}}{\Delta x}\\
 &=\lim_{\Delta x\to0}\left[-\sin\left(x+\frac{\Delta x}{2}\right)\right]\frac{\sin\dfrac{\Delta x}{2}}{\dfrac{\Delta x}{2}}=-\sin x.
 \end{aligned}$$`,
-      exp: String.raw`写出 $\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$，化简后令 $\Delta x\to0$；三角函数用和差化积或重要极限。`,
+      exp: String.raw`写出 $\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$，化简后令 $\Delta x\to0$；三角函数用和差化积或重要极限。 本题考查：证明 $(\cos x)'=-\sin x$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -129,7 +129,7 @@ x^2, & x>1,
 $=\lim\limits_{x\to1^-}\dfrac{2}{3}\cdot\dfrac{x^3-1}{x-1}=\lim\limits_{x\to1^-}\dfrac{2}{3}(x^2+x+1)=2;$
 $f'_+(1)=\lim\limits_{x\to1^+}\dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to1^+}\dfrac{x^2-\frac{2}{3}}{x-1}=\infty,$
 故该函数左导数存在，右导数不存在，因此应选(B).`,
-      exp: String.raw`分段点分别求左右导数；含绝对值时先分左右两侧讨论，再判断可导的充分必要条件。`,
+      exp: String.raw`分段点分别求左右导数；含绝对值时先分左右两侧讨论，再判断可导的充分必要条件。 本题起手：$f'_-(1)=\lim\limits_{x\to1^-}\dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to1^-}\dfrac{\frac{2}{3}x^3-\frac{2}{3}}{x-1}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -148,7 +148,7 @@ $=\lim\limits_{x\to0^+}\left[\dfrac{f(x)-f(0)}{x}+f(x)\dfrac{\sin x}{x}\right]=f
 $F'_-(0)=\lim\limits_{x\to0^-}\dfrac{F(x)-F(0)}{x-0}=\lim\limits_{x\to0^-}\dfrac{f(x)(1-\sin x)-f(0)}{x}$
 $=\lim\limits_{x\to0^-}\left[\dfrac{f(x)-f(0)}{x}-f(x)\dfrac{\sin x}{x}\right]=f'(0)-f(0).$
 当 $f(0)=0$ 时，$F'_+(0)=F'_-(0)$，反之当 $F'_+(0)=F'_-(0)$ 时，$f(0)=0$，因此应选(A).`,
-      exp: String.raw`分段点分别求左右导数；含绝对值时先分左右两侧讨论，再判断可导的充分必要条件。`,
+      exp: String.raw`分段点分别求左右导数；含绝对值时先分左右两侧讨论，再判断可导的充分必要条件。 本题起手：$F'_+(0)=\lim\limits_{x\to0^+}\dfrac{F(x)-F(0)}{x-0}=\lim\limits_{x\to0^+}\dfrac{f(x)(1+\sin x)-f(0)}{x}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -238,7 +238,7 @@ $$y-\frac{1}{2}=-\frac{\sqrt{3}}{2}\left(x-\frac{\pi}{3}\right),$$
 曲线在点 $\left(\dfrac{\pi}{3},\dfrac{1}{2}\right)$ 处的法线方程为
 $$y-\frac{1}{2}=\frac{2}{\sqrt{3}}\left(x-\frac{\pi}{3}\right),$$
 即 $\dfrac{2\sqrt{3}}{3}x-y+\dfrac{1}{2}-\dfrac{2\sqrt{3}}{9}\pi=0$.`,
-      exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。`,
+      exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。 本题起手：$y'|_{x=\frac{\pi}{3}}=(-\sin x)|_{x=\frac{\pi}{3}}=-\dfrac{\sqrt{3}}{2}$， 故曲线在点。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -254,7 +254,7 @@ $$y-\frac{1}{2}=\frac{2}{\sqrt{3}}\left(x-\frac{\pi}{3}\right),$$
 故曲线在 $(0,1)$ 处的切线方程为
 $$y-1=1\cdot(x-0),$$
 即 $x-y+1=0$.`,
-      exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。`,
+      exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。 本题起手：$y'|_{x=0}=\mathrm{e}^x|_{x=0}=1$， 故曲线在 $(0,1)$ 处的切线方程为 $$y-1=1\cdot(x-0),$$ 即 $x-y+1=0$.。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -271,7 +271,7 @@ $$k=\frac{3^2-1^2}{3-1}=\frac{8}{2}=4.$$
 假设抛物线上点 $(x_0,x_0^2)$ 处的切线平行于该割线，则有
 $(x^2)'|_{x=x_0}=4$，即 $2x_0=4$.
 故 $x_0=2$，由此得所求点为 $(2,4)$.`,
-      exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。`,
+      exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。 本题起手：割线的斜率 $$k=\frac{3^2-1^2}{3-1}=\frac{8}{2}=4.$$ 假设抛物线上点 $(x_0,x_0^2)$ 处的切线平行于该割线，则有。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -292,7 +292,7 @@ $f'_-(0)\neq f'_+(0)$，故 $y=|\sin x|$ 在 $x=0$ 处不可导.
 (2) $\lim\limits_{x\to0}f(x)=\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}=0=f(0)$，故函数在 $x=0$ 处连续. 又
 $$f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{x^2\sin\frac{1}{x}}{x}=\lim_{x\to0}x\sin\frac{1}{x}=0,$$
 故函数在 $x=0$ 处可导.`,
-      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
+      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。 本题起手：(1) $\lim\limits_{x\to0}f(x)=\lim\limits_{x\to0}|\sin x|=0=f(0)$，故 $y=|\sin x|$ 在 $x=0$ 处连续。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -314,7 +314,7 @@ $$f'_-(1)=\lim_{x\to1^-}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^-}\frac{x^2-1}{x-1}=2,
 $$f'_+(1)=\lim_{x\to1^+}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^+}\frac{ax+b-1}{x-1}$$
 $$=\lim_{x\to1^+}\frac{a(x-1)+a+b-1}{x-1}=\lim_{x\to1^+}\frac{a(x-1)}{x-1}=a.$$
 故 $a=2,b=-1$.`,
-      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
+      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。 本题起手：要函数 $f(x)$ 在 $x=1$ 处连续，应有 $$\lim_{x\to1^-}f(x)=\lim_{x\to1^+}f(x)=f(1),$$ 即 $1=a+b$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -329,7 +329,7 @@ $$=\lim_{x\to1^+}\frac{a(x-1)+a+b-1}{x-1}=\lim_{x\to1^+}\frac{a(x-1)}{x-1}=a.$$
       ans: String.raw`$f'_-(0)=\lim\limits_{x\to0^-}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^-}\dfrac{-x-0}{x}=-1$，
 $f'_+(0)=\lim\limits_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^+}\dfrac{x^2-0}{x}=0$.
 由于 $f'_-(0)\neq f'_+(0)$，故 $f'(0)$ 不存在.`,
-      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
+      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。 本题起手：$f'_-(0)=\lim\limits_{x\to0^-}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^-}\dfrac{-x-0}{x}=-1$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -345,7 +345,7 @@ $f'_+(0)=\lim\limits_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^+}\dfrac
 $f'_+(0)=\lim\limits_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^+}\dfrac{x}{x}=1$.
 由于 $f'_-(0)=f'_+(0)=1$，故 $f'(0)=1$. 因此
 $$f'(x)=\begin{cases}\cos x, & x<0,\\1, & x\geqslant0.\end{cases}$$`,
-      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
+      exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。 本题起手：$f'_-(0)=\lim\limits_{x\to0^-}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^-}\dfrac{\sin x}{x}=1$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

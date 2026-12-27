@@ -56,7 +56,7 @@ $$\ln|y|=\int\frac{\mathrm{d}x}{(4-x)x}=\frac14\int\left(\frac1{4-x}+\frac1x\rig
 $$=\frac14(\ln|x|-\ln|4-x|)+\ln C_1=\frac14\ln\left|\frac{x}{4-x}\right|+\ln C_1,$$
 即 $\ln|y^4(4-x)|=\ln|4C_1x|$，或写成 $y^4(4-x)=\pm4C_1x$，故原方程的通解为
 $$y^4(4-x)=Cx.$$`,
-      exp: String.raw`分离变量后两边积分，注意除以可能为零的因式并补回解；特解由初值定常数。`,
+      exp: String.raw`分离变量后两边积分，注意除以可能为零的因式并补回解；特解由初值定常数。 本题起手：(1) 原方程为 $x\dfrac{\mathrm{d}y}{\mathrm{d}x}-y\ln y=0$，分离变量得。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 1},
         {text: String.raw`第(2)小题正确`, score: 1},
@@ -102,7 +102,7 @@ $$\mathrm{e}^x+1=2\sqrt2\cos y,$$
 (5) 分离变量，得 $\dfrac{\mathrm{d}y}{y}=-2\dfrac{\mathrm{d}x}{x}$，两端积分得
 $$\ln|y|=-2\ln|x|+\ln C_1=\ln x^{-2}+\ln C_1,$$
 即 $x^2y=C$. 代入初值条件：$x=2,y=1$，得 $C=4$，故所求特解为 $x^2y=4$.`,
-      exp: String.raw`分离变量后两边积分，注意除以可能为零的因式并补回解；特解由初值定常数。`,
+      exp: String.raw`分离变量后两边积分，注意除以可能为零的因式并补回解；特解由初值定常数。 本题起手：(1) 分离变量，得 $\mathrm{e}^y\mathrm{d}y=\mathrm{e}^{2x}\mathrm{d}x$，两端积分得。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 2},
         {text: String.raw`第(2)小题正确`, score: 2},
@@ -135,7 +135,7 @@ $$t=\frac{2\pi}{15\times0.62S\sqrt{2g}}\left(10^{\frac52}-h^{\frac52}\right).$$
 代入 $S=0.5\ (\mathrm{cm}^2)$，$g=980\ (\mathrm{cm/s}^2)$，即得
 $$t=-0.0305h^{\frac52}+9.64,$$
 代入 $h=0$ 得，流完所需时间 $t\approx10\ (\mathrm{s})$.`,
-      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。`,
+      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。 本题起手：水从孔口流出的流量 $Q$ 是单位时间内流出孔口的水的体积，即 $Q=\dfrac{\mathrm{d}V}{\mathrm{d}t}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -154,7 +154,7 @@ $$v'=20\frac{t}{v}.$$
 分离变量得 $v\mathrm{d}v=20t\mathrm{d}t$，积分得 $v^2=20t^2+C$. 代入条件：$t=10,v=50$，得 $C=500$，于是有特解
 $$v=\sqrt{20t^2+500}.$$
 当 $t=60\ (\mathrm{s})$ 时，$v=\sqrt{20\times60^2+500}=269.3\ (\mathrm{cm/s})$.`,
-      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。`,
+      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。 本题起手：设在时刻 $t$，质点运动速度为 $v=v(t)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -169,7 +169,7 @@ $$v=\sqrt{20t^2+500}.$$
       ans: String.raw`设在时刻 $t$，镭的存量为 $R=R(t)$. 由题设条件知，$\dfrac{\mathrm{d}R}{\mathrm{d}t}=-\lambda R$，即 $\dfrac{\mathrm{d}R}{R}=-\lambda\mathrm{d}t$. 积分得 $\ln R=-\lambda t+\ln C$，即 $R=C\mathrm{e}^{-\lambda t}$.
 因 $t=0$ 时，$R=R_0$，故 $C=R_0$，$R=R_0\mathrm{e}^{-\lambda t}$. 将 $t=1600,R=\dfrac12R_0$ 代入上式，得
 $\dfrac12=\mathrm{e}^{-1600\lambda}$，即 $\lambda=\dfrac{\ln2}{1600}$. 所以 $R=R_0\mathrm{e}^{-\frac{\ln2}{1600}t}=R_0\mathrm{e}^{-0.000433t}$.`,
-      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。`,
+      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。 本题起手：设在时刻 $t$，镭的存量为 $R=R(t)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -186,7 +186,7 @@ $$y'=\frac{2y-0}{0-2x}=-\frac yx.$$
 分离变量得
 $$\frac{\mathrm{d}y}{y}=-\frac{\mathrm{d}x}{x}.$$
 积分得 $\ln|y|=-\ln|x|+\ln C_1$，即 $xy=C$. 代入初值条件 $x=2,y=3$，得 $C=6$，故曲线方程为 $xy=6$.`,
-      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。`,
+      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。 本题起手：设曲线方程为 $y=y(x)$，切点为 $(x,y)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 4},
         {text: String.raw`最终结果正确`, score: 2}
@@ -208,7 +208,7 @@ $$x=\frac ka\int(hy-y^2)\mathrm{d}y$$
 $$=\frac ka\left(\frac h2y^2-\frac13y^3\right)+C.$$
 由于小船始发于点 $(0,0)$，代入 $x=0,y=0$，得 $C=0$，故小船航行的路线的方程为
 $$x=\frac ka\left(\frac h2y^2-\frac13y^3\right).$$`,
-      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。`,
+      exp: String.raw`根据物理或几何条件建立 $y'$ 与 $y$、$t$ 的关系，分离变量积分并用初值定常数。 本题起手：设小船的航行路线为 $$C:\begin{cases}x=x(t),\\y=y(t),\end{cases}$$ 则在时刻 $t$，小船的实际航行速度为。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

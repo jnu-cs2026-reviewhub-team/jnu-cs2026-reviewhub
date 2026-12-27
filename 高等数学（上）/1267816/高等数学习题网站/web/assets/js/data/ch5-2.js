@@ -23,7 +23,7 @@ export default {
       score: 8,
       q: String.raw`求由参数表达式 $x=\displaystyle\int_0^t\sin u\mathrm{d}u,\ y=\int_0^t\cos u\mathrm{d}u$ 所确定的函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$.`,
       ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=\dfrac{\cos t}{\sin t}=\cot t$.`,
-      exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。`,
+      exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。 本题起手：$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=\dfrac{\cos t}{\sin t}=\cot t$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -36,7 +36,7 @@ export default {
       score: 8,
       q: String.raw`求由 $\displaystyle\int_0^y e^t\mathrm{d}t+\int_0^x\cos t\mathrm{d}t=0$ 所确定的隐函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$.`,
       ans: String.raw`方程两端分别对 $x$ 求导，得 $\mathrm{e}^y\dfrac{\mathrm{d}y}{\mathrm{d}x}+\cos x=0$，故 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\mathrm{e}^{-y}\cos x$.`,
-      exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。`,
+      exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。 本题起手：方程两端分别对 $x$ 求导，得 $\mathrm{e}^y\dfrac{\mathrm{d}y}{\mathrm{d}x}+\cos x=0$，故。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -140,7 +140,7 @@ $$=\left[x^3+\arctan x\right]_{-1}^0=1+\frac{\pi}{4}.$$
 $$=[-\cos x]_0^{\pi}+[\cos x]_{\pi}^{2\pi}=4.$$
 (12) $\displaystyle\int_0^2 f(x)\mathrm{d}x=\int_0^1(x+1)\mathrm{d}x+\int_1^2\frac{1}{2}x^2\mathrm{d}x$
 $$=\left[\frac{x^2}{2}+x\right]_0^1+\left[\frac{x^3}{6}\right]_1^2=\frac{8}{3}.$$`,
-      exp: String.raw`求原函数（或利用奇偶性、对称性、三角恒等式化简）后代入上下限；三角积分注意对称区间性质。`,
+      exp: String.raw`求原函数（或利用奇偶性、对称性、三角恒等式化简）后代入上下限；三角积分注意对称区间性质。 本题起手：(1) $\displaystyle\int_0^a(3x^2-x+1)\mathrm{d}x=\left[x^3-\frac{1}{2}x^2+x\right]_0^a$。`,
       rubric: [
         {text: String.raw`第(1)–(3)小题正确`, score: 2},
         {text: String.raw`第(4)–(6)小题正确`, score: 2},
@@ -161,7 +161,7 @@ $$=\left[\frac{x^2}{2}+x\right]_0^1+\left[\frac{x^3}{6}\right]_1^2=\frac{8}{3}.$
 (2) $\displaystyle\int_{-\pi}^{\pi}\sin kx\mathrm{d}x=\left[-\frac{1}{k}\cos kx\right]_{-\pi}^{\pi}=0$.
 (3) $\displaystyle\int_{-\pi}^{\pi}\cos^2kx\mathrm{d}x=\frac{1}{2}\int_{-\pi}^{\pi}(1+\cos 2kx)\mathrm{d}x=\frac{1}{2}\int_{-\pi}^{\pi}\mathrm{d}x=\pi$，其中由(1)得到 $\displaystyle\int_{-\pi}^{\pi}\cos 2kx\mathrm{d}x=0$.
 (4) $\displaystyle\int_{-\pi}^{\pi}\sin^2kx\mathrm{d}x=\frac{1}{2}\int_{-\pi}^{\pi}(1-\cos 2kx)\mathrm{d}x=\frac{1}{2}\int_{-\pi}^{\pi}\mathrm{d}x=\pi$，其中由(1)得到 $\displaystyle\int_{-\pi}^{\pi}\cos 2kx\mathrm{d}x=0$.`,
-      exp: String.raw`求原函数（或利用奇偶性、对称性、三角恒等式化简）后代入上下限；三角积分注意对称区间性质。`,
+      exp: String.raw`求原函数（或利用奇偶性、对称性、三角恒等式化简）后代入上下限；三角积分注意对称区间性质。 本题起手：(1) $\displaystyle\int_{-\pi}^{\pi}\cos kx\mathrm{d}x=\left[\frac{1}{k}\sin kx\right]_{-\pi}^{\pi}=0$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -189,7 +189,7 @@ $$=0,$$
 $$=-\frac{1}{2}\int_{-\pi}^{\pi}\cos(k+l)x\mathrm{d}x+\frac{1}{2}\int_{-\pi}^{\pi}\cos(k-l)x\mathrm{d}x$$
 $$=0,$$
 其中由上一题 $\displaystyle\int_{-\pi}^{\pi}\cos(k+l)x\mathrm{d}x=0$，$\displaystyle\int_{-\pi}^{\pi}\cos(k-l)x\mathrm{d}x=0$.`,
-      exp: String.raw`求原函数（或利用奇偶性、对称性、三角恒等式化简）后代入上下限；三角积分注意对称区间性质。`,
+      exp: String.raw`求原函数（或利用奇偶性、对称性、三角恒等式化简）后代入上下限；三角积分注意对称区间性质。 本题起手：(1) $\displaystyle\int_{-\pi}^{\pi}\cos kx\sin lx\mathrm{d}x=\frac{1}{2}\int_{-\pi}^{\pi}[\sin(k+l)x-\sin(k-l)x]\mathrm{d}x$。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -225,7 +225,7 @@ $$\Phi(x)=\begin{cases}\dfrac{x^3}{3}, & x\in[0,1),\\ \dfrac{x^2}{2}-\dfrac{1}{6
 注　事实上，由于 $f(x)$ 在 $(0,2)$ 内连续，故 $\Phi(x)=\displaystyle\int_0^x f(t)\mathrm{d}t$ 在 $(0,2)$ 内可导，
 因此 $\Phi(x)$ 必在 $(0,2)$ 内连续. 我们甚至有以下更强的结论：
 若 $f(x)$ 在 $[a,b]$ 上有界并可积，则 $\Phi(x)=\displaystyle\int_0^x f(t)\mathrm{d}t$ 在 $[a,b]$ 上连续. 按照连续函数定义不难证明这一结论. 作为练习，请读者自己证明之.`,
-      exp: String.raw`按分段点分区间讨论，用积分可加性写出 $\Phi(x)$ 的分段表达式并判断连续性。`,
+      exp: String.raw`按分段点分区间讨论，用积分可加性写出 $\Phi(x)$ 的分段表达式并判断连续性。 本题起手：当 $x\in[0,1)$ 时，$\Phi(x)=\displaystyle\int_0^x t^2\mathrm{d}t=\frac{x^3}{3}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -245,7 +245,7 @@ $$f(x)=\begin{cases}\dfrac{1}{2}\sin x,&0\leqslant x\leqslant\pi,\\0,&x<0\ \vee\
 $$=\int_0^\pi\frac{1}{2}\sin t\mathrm{d}t=1.$$
 即
 $$\Phi(x)=\begin{cases}0, & x<0,\\ \dfrac{1-\cos x}{2}, & 0\le x\le\pi,\\ 1, & x>\pi.\end{cases}$$`,
-      exp: String.raw`按分段点分区间讨论，用积分可加性写出 $\Phi(x)$ 的分段表达式并判断连续性。`,
+      exp: String.raw`按分段点分区间讨论，用积分可加性写出 $\Phi(x)$ 的分段表达式并判断连续性。 本题起手：当 $x<0$ 时，$\Phi(x)=\displaystyle\int_0^x f(t)\mathrm{d}t=0$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -263,7 +263,7 @@ $$F(x)=\frac{1}{x-a}\int_a^x f(t)\mathrm{d}t.$$
 $$=\frac{1}{(x-a)^2}\left[(x-a)f(x)-(x-a)f(\xi)\right]\quad(\xi\in(a,x)\subset[a,b])$$
 $$=\frac{x-\xi}{x-a}f'(\eta)\quad(\eta\in(\xi,x)\subset(a,b)),$$
 由条件可知结论成立.`,
-      exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。`,
+      exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。 本题起手：$F'(x)=\dfrac{1}{(x-a)^2}\left[(x-a)f(x)-\displaystyle\int_a^x f(t)\mathrm{d}t\right]$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -277,7 +277,7 @@ $$=\frac{x-\xi}{x-a}f'(\eta)\quad(\eta\in(\xi,x)\subset(a,b)),$$
       q: String.raw`设 $F(x)=\displaystyle\int_0^x\frac{\sin t}{t}\mathrm{d}t$，求 $F'(0)$.`,
       ans: String.raw`$F'(0)=\displaystyle\lim_{x\to0}\frac{F(x)-F(0)}{x}=\lim_{x\to0}\frac{\int_0^x\frac{\sin t}{t}\mathrm{d}t}{x}$
 $$=\lim_{x\to0}\frac{\frac{\sin x}{x}}{1}=1.$$`,
-      exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。`,
+      exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。 本题起手：$F'(0)=\displaystyle\lim_{x\to0}\frac{F(x)-F(0)}{x}=\lim_{x\to0}\frac{\int_0^x\frac{\sin t}{t}\mathrm{d}t}{x}$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -302,7 +302,7 @@ $$\ge\int_0^{X_0}\mathrm{e}^t f(t)\mathrm{d}t+\int_{X_0}^x\frac{1}{2}\mathrm{e}^
 $$=\int_0^{X_0}\mathrm{e}^t f(t)\mathrm{d}t+\frac{1}{2}\mathrm{e}^{X_0}(x-X_0),$$
 故，当 $x\to+\infty$ 时，$\displaystyle\int_0^x\mathrm{e}^t f(t)\mathrm{d}t\to+\infty$，从而利用洛必达法则，有
 $$\lim_{x\to+\infty}y(x)=\lim_{x\to+\infty}\frac{\int_0^x\mathrm{e}^t f(t)\mathrm{d}t}{\mathrm{e}^x}=\lim_{x\to+\infty}\frac{\mathrm{e}^x f(x)}{\mathrm{e}^x}=1.$$`,
-      exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。`,
+      exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。 本题起手：$\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\mathrm{e}^{-x}\displaystyle\int_0^x\mathrm{e}^t f(t)\mathrm{d}t+\mathrm{e}^{-x}\cdot\mathrm{e}^x f(x)$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}

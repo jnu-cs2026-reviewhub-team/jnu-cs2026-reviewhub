@@ -10,9 +10,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{1}{x^2+2x+5}\mathrm{d}x$=______`,
-      opts: [String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`],
-      ans: 'C',
-      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。`,
+      opts: [String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`],
+      ans: 'A',
+      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。 本题选 A．$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$。`,
       rubric: []
     },
     {
@@ -22,9 +22,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{5-4x+x^2}}$=______`,
-      opts: [String.raw`$\dfrac{x}{2(1+x^2)}+\dfrac{1}{2}\arctan x+C$`, String.raw`$x\ln^3x-3x\ln^2x+6x\ln x-6x+C$`, String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`],
-      ans: 'D',
-      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。`,
+      opts: [String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`, String.raw`$x\ln^3x-3x\ln^2x+6x\ln x-6x+C$`, String.raw`$\dfrac{x}{2(1+x^2)}+\dfrac{1}{2}\arctan x+C$`],
+      ans: 'B',
+      exp: String.raw`配方化成标准形式，查积分表中 $\int\dfrac{\mathrm{d}x}{\sqrt{X}}$ 或 $\int\dfrac{\mathrm{d}x}{X}$ 的公式。 本题选 B．$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$。`,
       rubric: []
     },
     {
@@ -35,7 +35,7 @@ export default {
       score: 2,
       q: String.raw`填空：$\displaystyle\int\sqrt{2x^2+9}\mathrm{d}x$=______`,
       ans: String.raw`$\dfrac{x}{2}\sqrt{2x^2+9}+\dfrac{9\sqrt{2}}{4}\ln(\sqrt{2}x+\sqrt{2x^2+9})+C$`,
-      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。`,
+      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。 本题考查：填空：$\displaystyle\int\sqrt{2x^2+9}\mathrm{d}x$=。`,
       rubric: []
     },
     {
@@ -46,7 +46,7 @@ export default {
       score: 2,
       q: String.raw`填空：$\displaystyle\int\sqrt{3x^2-2}\mathrm{d}x$=______`,
       ans: String.raw`$\dfrac{x}{2}\sqrt{3x^2-2}-\dfrac{\sqrt{3}}{3}\ln\left|\sqrt{3}x+\sqrt{3x^2-2}\right|+C$`,
-      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。`,
+      exp: String.raw`提出系数后配方，套用积分表中 $\int\sqrt{X}\,\mathrm{d}x$ 的公式。 本题考查：填空：$\displaystyle\int\sqrt{3x^2-2}\mathrm{d}x$=。`,
       rubric: []
     },
     {
@@ -56,9 +56,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\mathrm{e}^{2x}\cos x\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\arcsin x+\sqrt{1-x^2}+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`],
-      ans: 'A',
-      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。`,
+      opts: [String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\arcsin x+\sqrt{1-x^2}+C$`],
+      ans: 'B',
+      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。 本题选 B．$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$。`,
       rubric: []
     },
     {
@@ -68,9 +68,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int x\arcsin\frac{x}{2}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`, String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`],
+      opts: [String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`, String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`],
       ans: 'B',
-      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。`,
+      exp: String.raw`直接套用积分表中 $\int e^{ax}\cos bx\,\mathrm{d}x$、$\int x\arcsin x\,\mathrm{d}x$ 等公式，注意回代。 本题选 B．$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$。`,
       rubric: []
     },
     {
@@ -80,7 +80,7 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{(x^2+9)^2}$=______`,
-      opts: [String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`],
+      opts: [String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`],
       ans: 'C',
       exp: String.raw`套用积分表中 $\int\dfrac{\mathrm{d}x}{(x^2+a^2)^2}$ 的递推公式，或分部积分降幂。`,
       rubric: []
@@ -92,7 +92,7 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{\sin^3 x}$=______`,
-      opts: [String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`],
+      opts: [String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`],
       ans: 'D',
       exp: String.raw`套用积分表中 $\int\csc^3x\,\mathrm{d}x$ 的公式，或分部积分建立递推。`,
       rubric: []
@@ -104,8 +104,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\mathrm{e}^{-2x}\sin 3x\mathrm{d}x$=______`,
-      opts: [String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`],
-      ans: 'A',
+      opts: [String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`],
+      ans: 'D',
       exp: String.raw`套用积分表中 $\int e^{ax}\sin bx\,\mathrm{d}x$ 的公式。`,
       rubric: []
     },
@@ -116,7 +116,7 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\sin 3x\sin 5x\mathrm{d}x$=______`,
-      opts: [String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`],
+      opts: [String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`],
       ans: 'B',
       exp: String.raw`用 $\sin3x\sin5x=\dfrac12(\cos2x-\cos8x)$ 化简后积分。`,
       rubric: []
@@ -140,8 +140,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{1}{x^2(1-x)}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`],
-      ans: 'D',
+      opts: [String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`],
+      ans: 'C',
       exp: String.raw`把 $\dfrac1{x^2(1-x)}$ 分解为部分分式，或套用积分表相应公式。`,
       rubric: []
     },
@@ -152,8 +152,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{\sqrt{x-1}}{x}\mathrm{d}x$=______`,
-      opts: [String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`],
-      ans: 'A',
+      opts: [String.raw`$\dfrac{x}{18(9+x^2)}+\dfrac{1}{54}\arctan\dfrac{x}{3}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$-\dfrac{\mathrm{e}^{-2x}}{13}(2\sin3x+3\cos3x)+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`],
+      ans: 'D',
       exp: String.raw`令 $t=\sqrt{x-1}$ 化为有理函数，或套用积分表中 $\int\dfrac{\sqrt{x-1}}{x}\mathrm{d}x$ 的公式。`,
       rubric: []
     },
@@ -164,8 +164,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{1}{(1+x^2)^2}\mathrm{d}x$=______`,
-      opts: [String.raw`$x\ln^3x-3x\ln^2x+6x\ln x-6x+C$`, String.raw`$\dfrac{x}{2(1+x^2)}+\dfrac{1}{2}\arctan x+C$`, String.raw`$\dfrac{1}{9}\left(\ln|2+3x|+\dfrac{2}{2+3x}\right)+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`],
-      ans: 'B',
+      opts: [String.raw`$\dfrac{x}{2(1+x^2)}+\dfrac{1}{2}\arctan x+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`, String.raw`$x\ln^3x-3x\ln^2x+6x\ln x-6x+C$`, String.raw`$\dfrac{1}{9}\left(\ln|2+3x|+\dfrac{2}{2+3x}\right)+C$`],
+      ans: 'A',
       exp: String.raw`套用积分表中 $\int\dfrac{\mathrm{d}x}{(1+x^2)^2}$ 的递推公式。`,
       rubric: []
     },
@@ -176,8 +176,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{1}{x\sqrt{x^2-1}}\mathrm{d}x$=______`,
-      opts: [String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$\arccos\dfrac{1}{|x|}+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`],
-      ans: 'C',
+      opts: [String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\dfrac{1}{2}\arctan\dfrac{x+1}{2}+C$`, String.raw`$\arccos\dfrac{1}{|x|}+C$`],
+      ans: 'D',
       exp: String.raw`套用积分表中 $\int\dfrac{\mathrm{d}x}{x\sqrt{x^2-1}}$ 的公式（或令 $x=\sec t$）。`,
       rubric: []
     },
@@ -188,8 +188,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{x}{(2+3x)^2}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{x}{2(1+x^2)}+\dfrac{1}{2}\arctan x+C$`, String.raw`$x\ln^3x-3x\ln^2x+6x\ln x-6x+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`, String.raw`$\dfrac{1}{9}\left(\ln|2+3x|+\dfrac{2}{2+3x}\right)+C$`],
-      ans: 'D',
+      opts: [String.raw`$\dfrac{1}{9}\left(\ln|2+3x|+\dfrac{2}{2+3x}\right)+C$`, String.raw`$\dfrac{x}{2(1+x^2)}+\dfrac{1}{2}\arctan x+C$`, String.raw`$x\ln^3x-3x\ln^2x+6x\ln x-6x+C$`, String.raw`$\ln\left[(x-2)+\sqrt{5-4x+x^2}\right]+C$`],
+      ans: 'A',
       exp: String.raw`令 $t=2+3x$ 后拆分，或套用积分表中 $\int\dfrac{x}{(a+bx)^2}\mathrm{d}x$ 的公式。`,
       rubric: []
     },
@@ -233,8 +233,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{x^2\sqrt{2x-1}}$=______`,
-      opts: [String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`, String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`],
-      ans: 'A',
+      opts: [String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`, String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`],
+      ans: 'D',
       exp: String.raw`令 $t=\sqrt{2x-1}$ 化为有理函数，或套用积分表中 $\int\dfrac{\mathrm{d}x}{x^2\sqrt{ax+b}}$ 的公式。`,
       rubric: []
     },
@@ -245,8 +245,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\sqrt{\frac{1-x}{1+x}}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`, String.raw`$\arcsin x+\sqrt{1-x^2}+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`],
-      ans: 'B',
+      opts: [String.raw`$\arcsin x+\sqrt{1-x^2}+C$`, String.raw`$-\dfrac{1}{x}-\ln\left|\dfrac{1-x}{x}\right|+C$`, String.raw`$-\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C$`, String.raw`$\dfrac{\mathrm{e}^{2x}}{5}(\sin x+2\cos x)+C$`],
+      ans: 'A',
       exp: String.raw`先有理化根式或令 $t=\sqrt{\dfrac{1-x}{1+x}}$，再套用相应公式。`,
       rubric: []
     },
@@ -268,8 +268,8 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{x\mathrm{d}x}{\sqrt{1+x-x^2}}$=______`,
-      opts: [String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$`, String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`, String.raw`$-\sqrt{1+x-x^2}+\dfrac{1}{2}\arcsin\dfrac{2x-1}{\sqrt{5}}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`],
-      ans: 'C',
+      opts: [String.raw`$\left(\dfrac{x^2}{2}-1\right)\arcsin\dfrac{x}{2}+\dfrac{x}{4}\sqrt{4-x^2}+C$`, String.raw`$-\sqrt{1+x-x^2}+\dfrac{1}{2}\arcsin\dfrac{2x-1}{\sqrt{5}}+C$`, String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`],
+      ans: 'B',
       exp: String.raw`配方 $1+x-x^2=\dfrac54-(x-\frac12)^2$，令 $t=x-\frac12$ 后套积分表公式。`,
       rubric: []
     },
@@ -280,7 +280,7 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`填空：$\displaystyle\int\frac{x^4}{25+4x^2}\mathrm{d}x$=______`,
-      opts: [String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`],
+      opts: [String.raw`$\dfrac{\sqrt{2x-1}}{x}+2\arctan\sqrt{2x-1}+C$`, String.raw`$-\dfrac{1}{2}\dfrac{\cos x}{\sin^2x}+\dfrac{1}{2}\ln\left|\tan\dfrac{x}{2}\right|+C$`, String.raw`$2\sqrt{x-1}-2\arctan\sqrt{x-1}+C$`, String.raw`$\dfrac{1}{12}x^3-\dfrac{25}{16}x+\dfrac{125}{32}\arctan\dfrac{2x}{5}+C$`],
       ans: 'D',
       exp: String.raw`先做多项式除法化为多项式加 $\dfrac{A}{25+4x^2}$，再套积分表公式。`,
       rubric: []

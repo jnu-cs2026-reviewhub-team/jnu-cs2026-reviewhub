@@ -12,9 +12,9 @@ export default {
       q: String.raw`用初等行变换把下列矩阵化为行最简形矩阵：
 $$\begin{pmatrix} 1 & 0 & 2 & -1 \\ 2 & 0 & 3 & 1 \\ 3 & 0 & 4 & 3 \end{pmatrix}$$
 （　）`,
-      opts: [String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & -1 & 3 & 6 \\ 2 & 1 & -6 & -10 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`, String.raw`$$\xrightarrow{r_1-2r_2} \begin{pmatrix} 1 & 0 & 0 & 5 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`],
-      ans: 'C',
-      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。`,
+      opts: [String.raw`$$\xrightarrow{r_1-2r_2} \begin{pmatrix} 1 & 0 & 0 & 5 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & -1 & 3 & 6 \\ 2 & 1 & -6 & -10 \end{pmatrix}.$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`],
+      ans: 'A',
+      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。 本题选 A．$$\xrightarrow{r_1-2r_2} \begin{pmatrix} 1 & 0 & 0 & 5 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 0 \end{pmatrix};$$。`,
       rubric: []
     },
     {
@@ -29,7 +29,7 @@ $$\begin{pmatrix} 0 & 2 & -3 & 1 \\ 0 & 3 & -4 & 3 \\ 0 & 4 & -7 & -1 \end{pmatr
 ______`,
       ans: String.raw`$$\begin{pmatrix} 0 & 2 & -3 & 1 \\ 0 & 3 & -4 & 3 \\ 0 & 4 & -7 & -1 \end{pmatrix}\xrightarrow[r_3-2r_1]{r_2-r_1} \begin{pmatrix} 0 & 2 & -3 & 1 \\ 0 & 1 & -1 & 2 \\ 0 & 0 & -1 & -3 \end{pmatrix}\xrightarrow{r_1\leftrightarrow r_2} \begin{pmatrix} 0 & 1 & -1 & 2 \\ 0 & 2 & -3 & 1 \\ 0 & 0 & -1 & -3 \end{pmatrix}$$
 $$\xrightarrow[r_2-2r_1]{r_3\times(-1)} \begin{pmatrix} 0 & 1 & -1 & 2 \\ 0 & 0 & -1 & -3 \\ 0 & 0 & 1 & 3 \end{pmatrix}\xrightarrow{r_3+r_2} \begin{pmatrix} 0 & 1 & 0 & 5 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix};$$`,
-      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。`,
+      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。 本题考查：用初等行变换把下列矩阵化为行最简形矩阵（第1题第2小问）。`,
       rubric: []
     },
     {
@@ -41,9 +41,9 @@ $$\xrightarrow[r_2-2r_1]{r_3\times(-1)} \begin{pmatrix} 0 & 1 & -1 & 2 \\ 0 & 0 
       q: String.raw`用初等行变换把下列矩阵化为行最简形矩阵：
 $$\begin{pmatrix} 1 & -1 & 3 & -4 & 3 \\ 3 & -3 & 5 & -4 & 1 \\ 2 & -2 & 3 & -2 & 0 \\ 3 & -3 & 4 & -2 & -1 \end{pmatrix}$$
 （　）`,
-      opts: [String.raw`$$\xrightarrow[r_3+3r_2]{r_1-3r_2} \begin{pmatrix} 1 & -1 & 0 & 2 & -3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} \dfrac{3}{17} \\ \dfrac{19}{17} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} -\dfrac{13}{17} \\ -\dfrac{20}{17} \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} \dfrac{1}{7} \\ \dfrac{5}{7} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{7} \\ -\dfrac{9}{7} \\ 0 \\ 1 \end{pmatrix}+\begin{pmatrix} \dfrac{6}{7} \\ -\dfrac{5}{7} \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`],
-      ans: 'A',
-      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。`,
+      opts: [String.raw`$$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`, String.raw`$$\xrightarrow[r_3+3r_2]{r_1-3r_2} \begin{pmatrix} 1 & -1 & 0 & 2 & -3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} \dfrac{1}{7} \\ \dfrac{5}{7} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{7} \\ -\dfrac{9}{7} \\ 0 \\ 1 \end{pmatrix}+\begin{pmatrix} \dfrac{6}{7} \\ -\dfrac{5}{7} \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} \dfrac{3}{17} \\ \dfrac{19}{17} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} -\dfrac{13}{17} \\ -\dfrac{20}{17} \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`],
+      ans: 'B',
+      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。 正确答案为 B；本题考查：用初等行变换把下列矩阵化为行最简形矩阵。`,
       rubric: []
     },
     {
@@ -59,7 +59,7 @@ ______`,
       ans: String.raw`$$\begin{pmatrix} 2 & 3 & 1 & -3 & -7 \\ 1 & 2 & 0 & -2 & -4 \\ 3 & -2 & 8 & 3 & 0 \\ 2 & -3 & 7 & 4 & 3 \end{pmatrix}\xrightarrow{r_1\leftrightarrow r_2} \begin{pmatrix} 1 & 2 & 0 & -2 & -4 \\ 2 & 3 & 1 & -3 & -7 \\ 3 & -2 & 8 & 3 & 0 \\ 2 & -3 & 7 & 4 & 3 \end{pmatrix}$$
 $$\xrightarrow[r_3-3r_1,\ r_4-2r_1]{r_2-2r_1} \begin{pmatrix} 1 & 2 & 0 & -2 & -4 \\ 0 & -1 & 1 & 1 & 1 \\ 0 & -8 & 8 & 9 & 12 \\ 0 & -7 & 7 & 8 & 11 \end{pmatrix}\xrightarrow[r_1-2r_2,\ r_3+8r_2,\ r_4+7r_2]{r_2\times(-1)} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & -1 & -1 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 1 & 4 \end{pmatrix}$$
 $$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`,
-      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。`,
+      exp: String.raw`行最简形要求：非零行在零行之上、主元全为 $1$、主元所在列其余元全为 $0$。按“先造主元、再向上消元”的顺序做。 本题考查：用初等行变换把下列矩阵化为行最简形矩阵（第1题第4小问）。`,
       rubric: []
     },
     {
@@ -71,9 +71,9 @@ $$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -
       q: String.raw`试利用矩阵的初等变换，求下列方阵的逆矩阵：
 $$\begin{pmatrix} 3 & 2 & 1 \\ 3 & 1 & 5 \\ 3 & 2 & 3 \end{pmatrix}$$
 （　）`,
-      opts: [String.raw`$$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \end{pmatrix}=c\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}+\begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}\quad(c\in\mathbb{R});$$`],
-      ans: 'C',
-      exp: String.raw`不必套伴随矩阵公式：把 $E$ 放在右侧作同样行变换，左侧变成 $E$ 时右侧就是逆矩阵。`,
+      opts: [String.raw`$$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \end{pmatrix}=c\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}+\begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}\quad(c\in\mathbb{R});$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`],
+      ans: 'B',
+      exp: String.raw`不必套伴随矩阵公式：把 $E$ 放在右侧作同样行变换，左侧变成 $E$ 时右侧就是逆矩阵。 正确答案为 B；本题考查：试利用矩阵的初等变换，求下列方阵的逆矩阵。`,
       rubric: []
     },
     {
@@ -93,7 +93,7 @@ $$\xrightarrow[r_2-2r_3]{r_1-r_3,\ r_4+2r_3} \begin{pmatrix} 1 & 0 & 0 & -1 & -1
 $$\xrightarrow[r_2+r_4]{r_1+r_4,\ r_3-r_4} \begin{pmatrix} 1 & 0 & 0 & 0 & 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & 0 & 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 0 & -1 & -1 & 3 & 6 \\ 0 & 0 & 0 & 1 & 2 & 1 & -6 & -10 \end{pmatrix},$$
 因 $\boldsymbol{A}\overset{r}{\sim}\boldsymbol{E}$，由定理 1 之推论，知 $\boldsymbol{A}$ 可逆，并且
 $$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & -1 & 3 & 6 \\ 2 & 1 & -6 & -10 \end{pmatrix}.$$`,
-      exp: String.raw`不必套伴随矩阵公式：把 $E$ 放在右侧作同样行变换，左侧变成 $E$ 时右侧就是逆矩阵。`,
+      exp: String.raw`不必套伴随矩阵公式：把 $E$ 放在右侧作同样行变换，左侧变成 $E$ 时右侧就是逆矩阵。 本题考查：试利用矩阵的初等变换，求下列方阵的逆矩阵。`,
       rubric: []
     },
     {
@@ -103,7 +103,7 @@ $$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & 
       type: 'choice',
       score: 2,
       q: String.raw`用初等行变换解线性方程组 $\begin{cases}x_1+x_2+x_3=2,\\x_1+2x_2+4x_3=3,\\x_1+3x_2+9x_3=5,\end{cases}$ 其解为______。`,
-      opts: [String.raw`$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$`, String.raw`$(1,-2,6)^{\mathrm{T}}$`, String.raw`$x_1=2,\ x_2=-\dfrac{1}{2},\ x_3=\dfrac{1}{2}$`, String.raw`$\begin{pmatrix}1&2&5&2\\0&1&2&-4\\0&0&-4&3\\0&0&0&-9\end{pmatrix}$`],
+      opts: [String.raw`$(1,-2,6)^{\mathrm{T}}$`, String.raw`$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$`, String.raw`$x_1=2,\ x_2=-\dfrac{1}{2},\ x_3=\dfrac{1}{2}$`, String.raw`$\begin{pmatrix}1&2&5&2\\0&1&2&-4\\0&0&-4&3\\0&0&0&-9\end{pmatrix}$`],
       ans: 'C',
       exp: String.raw`写出增广矩阵，化到行最简形直接读出解；与逆矩阵法相比不需要先求逆。`,
       rubric: []
@@ -118,7 +118,7 @@ $$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & 
 （　）`,
       opts: [String.raw`$\boldsymbol{X}=\begin{pmatrix} 10 & 2 \\ -15 & -3 \\ 12 & 4 \end{pmatrix}$`, String.raw`$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$`, String.raw`$\boldsymbol{X}=\begin{pmatrix} 2 & -1 & -1 \\ -4 & 7 & 4 \end{pmatrix}$`, String.raw`$x_1=2,\ x_2=-\dfrac{1}{2},\ x_3=\dfrac{1}{2}$`],
       ans: 'A',
-      exp: String.raw`$AX=B$ 用 $(A\mid B)\to(E\mid A^{-1}B)$；$AX=2X+A$ 先移项左提出 $X$ 得 $(A-2E)X=A$，保证 $A-2E$ 可逆。`,
+      exp: String.raw`$AX=B$ 用 $(A\mid B)\to(E\mid A^{-1}B)$；$AX=2X+A$ 先移项左提出 $X$ 得 $(A-2E)X=A$，保证 $A-2E$ 可逆。 本题选 A．$\boldsymbol{X}=\begin{pmatrix} 10 & 2 \\ -15 & -3 \\ 12 & 4 \end{pmatrix}$。`,
       rubric: []
     },
     {
@@ -134,7 +134,7 @@ ______`,
 $$(\boldsymbol{A}^{\mathrm{T}},\boldsymbol{B}^{\mathrm{T}})=\begin{pmatrix} 0 & 2 & -3 & 1 & 2 \\ 2 & -1 & 3 & 2 & -3 \\ 1 & 3 & -4 & 3 & 1 \end{pmatrix}\xrightarrow[r_2-2r_1]{r_1\leftrightarrow r_3} \begin{pmatrix} 1 & 3 & -4 & 3 & 1 \\ 0 & -7 & 11 & -4 & -5 \\ 0 & 2 & -3 & 1 & 2 \end{pmatrix}$$
 $$\xrightarrow[r_1-3r_2]{r_2+4r_3} \begin{pmatrix} 1 & 0 & -1 & 3 & -8 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & -1 & 1 & -4 \end{pmatrix}\xrightarrow[r_2-r_3,\ r_3\times(-1)]{r_1-r_3} \begin{pmatrix} 1 & 0 & 0 & 2 & -4 \\ 0 & 1 & 0 & -1 & 7 \\ 0 & 0 & 1 & -1 & 4 \end{pmatrix},$$
 于是 $\boldsymbol{X}^{\mathrm{T}}=\begin{pmatrix} 2 & -4 \\ -1 & 7 \\ -1 & 4 \end{pmatrix}$，从而 $\boldsymbol{X}=\begin{pmatrix} 2 & -1 & -1 \\ -4 & 7 & 4 \end{pmatrix}$.`,
-      exp: String.raw`$AX=B$ 用 $(A\mid B)\to(E\mid A^{-1}B)$；$AX=2X+A$ 先移项左提出 $X$ 得 $(A-2E)X=A$，保证 $A-2E$ 可逆。`,
+      exp: String.raw`$AX=B$ 用 $(A\mid B)\to(E\mid A^{-1}B)$；$AX=2X+A$ 先移项左提出 $X$ 得 $(A-2E)X=A$，保证 $A-2E$ 可逆。 本题起手：因 $\boldsymbol{XA}=\boldsymbol{B}\Rightarrow\boldsymbol{A}^{\mathrm{T}}\boldsymbol{X}^{\mathrm{T}}=\boldsymbol{B}^{\mathrm{T}}$。`,
       rubric: []
     },
     {
@@ -145,9 +145,9 @@ $$\xrightarrow[r_1-3r_2]{r_2+4r_3} \begin{pmatrix} 1 & 0 & -1 & 3 & -8 \\ 0 & 1 
       score: 4,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix},\boldsymbol{AX}=2\boldsymbol{X}+\boldsymbol{A}$，求 $\boldsymbol{X}$.
 （　）`,
-      opts: [String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \end{pmatrix}=c\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}+\begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}\quad(c\in\mathbb{R});$$`, String.raw`$$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`],
-      ans: 'C',
-      exp: String.raw`$AX=B$ 用 $(A\mid B)\to(E\mid A^{-1}B)$；$AX=2X+A$ 先移项左提出 $X$ 得 $(A-2E)X=A$，保证 $A-2E$ 可逆。`,
+      opts: [String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`, String.raw`$$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \end{pmatrix}=c\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}+\begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}\quad(c\in\mathbb{R});$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`],
+      ans: 'B',
+      exp: String.raw`$AX=B$ 用 $(A\mid B)\to(E\mid A^{-1}B)$；$AX=2X+A$ 先移项左提出 $X$ 得 $(A-2E)X=A$，保证 $A-2E$ 可逆。 正确答案为 B；本题考查：第6题第3小问。`,
       rubric: []
     },
     {
@@ -168,8 +168,8 @@ $$\xrightarrow[r_1-3r_2]{r_2+4r_3} \begin{pmatrix} 1 & 0 & -1 & 3 & -8 \\ 0 & 1 
       type: 'choice',
       score: 2,
       q: String.raw`从矩阵 $\boldsymbol{A}$ 中划去一行得到矩阵 $\boldsymbol{B}$，则二者秩的关系为______。`,
-      opts: [String.raw`$x_1=2,\ x_2=-\dfrac{1}{2},\ x_3=\dfrac{1}{2}$`, String.raw`$(1,-2,6)^{\mathrm{T}}$`, String.raw`$-4\times10^{7}$`, String.raw`$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$`],
-      ans: 'D',
+      opts: [String.raw`$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$`, String.raw`$(1,-2,6)^{\mathrm{T}}$`, String.raw`$x_1=2,\ x_2=-\dfrac{1}{2},\ x_3=\dfrac{1}{2}$`, String.raw`$-4\times10^{7}$`],
+      ans: 'A',
       exp: String.raw`把矩阵的秩看成行向量组的秩：少一个向量秩至多不变，多一个向量秩至多增加 $1$。`,
       rubric: []
     },
@@ -180,8 +180,8 @@ $$\xrightarrow[r_1-3r_2]{r_2+4r_3} \begin{pmatrix} 1 & 0 & -1 & 3 & -8 \\ 0 & 1 
       type: 'choice',
       score: 2,
       q: String.raw`矩阵 $\begin{pmatrix}3&1&0&2\\1&-1&2&-1\\1&3&-4&4\end{pmatrix}$ 的秩为（　）。`,
-      opts: [String.raw`$2$`, String.raw`$1$`, String.raw`$3$`, String.raw`$0$`],
-      ans: 'A',
+      opts: [String.raw`$3$`, String.raw`$0$`, String.raw`$2$`, String.raw`$1$`],
+      ans: 'C',
       exp: String.raw`用初等行变换化为行阶梯形，数非零行的个数；若能观察出行的线性组合，可直接判断。`,
       rubric: []
     },
@@ -191,9 +191,9 @@ $$\xrightarrow[r_1-3r_2]{r_2+4r_3} \begin{pmatrix} 1 & 0 & -1 & 3 & -8 \\ 0 & 1 
       point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'tf',
       score: 2,
-      q: String.raw`判断：同型矩阵 $\boldsymbol{A},\boldsymbol{B}$ 等价的充分必要条件是 $R(\boldsymbol{A})=R(\boldsymbol{B})$。`,
-      ans: true,
-      exp: String.raw`把初等变换和标准形联系起来：矩阵按秩分类，同秩的矩阵都与同一个标准形等价。`,
+      q: String.raw`判断：同型矩阵 $\boldsymbol{A},\boldsymbol{B}$ 等价的充分必要条件是 $R(\boldsymbol{A})=R(\boldsymbol{B})$ 且它们的迹相等。`,
+      ans: false,
+      exp: String.raw`同型矩阵等价的充要条件只是 $R(\boldsymbol{A})=R(\boldsymbol{B})$（同秩则都等价于同一标准形）；初等变换会改变迹，迹相等既非必要也非充分。`,
       rubric: []
     },
     {
@@ -203,8 +203,8 @@ $$\xrightarrow[r_1-3r_2]{r_2+4r_3} \begin{pmatrix} 1 & 0 & -1 & 3 & -8 \\ 0 & 1 
       type: 'choice',
       score: 2,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix}1&-2&3k\\-1&2k&-3\\k&-2&3\end{pmatrix}$，使 $R(\boldsymbol{A})=1$ 的 $k$ 值为（　）。`,
-      opts: [String.raw`$1$`, String.raw`$-2$`, String.raw`$0$`, String.raw`$3$`],
-      ans: 'A',
+      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$-2$`, String.raw`$3$`],
+      ans: 'B',
       exp: String.raw`先算行列式定出 $R=3$ 的范围，再对 $|A|=0$ 的两个参数值分别验证是秩 $1$ 还是秩 $2$。`,
       rubric: []
     },
@@ -224,7 +224,7 @@ $$\xrightarrow[r_2-3r_3]{r_1-r_2} \begin{pmatrix} 1 & 0 & -1 & 0 \\ 0 & 1 & 0 & 
 $$\begin{cases} x_1-\dfrac{4}{3}x_4=0, \\ x_2+3x_4=0, \\ x_3-\dfrac{4}{3}x_4=0, \end{cases}$$
 取 $x_4$ 为自由未知数，得
 $$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`,
-      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。`,
+      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。 本题考查：求解下列齐次线性方程组（第13题第1小问）。`,
       rubric: []
     },
     {
@@ -236,9 +236,9 @@ $$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac
       q: String.raw`求解下列齐次线性方程组：
 $$\begin{cases} x_1+2x_2+x_3-\ \ x_4=0, \\ 3x_1+6x_2-x_3-3x_4=0, \\ 5x_1+10x_2+x_3-5x_4=0; \end{cases}$$
 （　）`,
-      opts: [String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} 1 \\ 0 \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} -\dfrac{1}{2} \\ 1 \\ 0 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{2} \\ 0 \\ 1 \\ 0 \end{pmatrix}+\begin{pmatrix} \dfrac{1}{2} \\ 0 \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R});$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & -1 & 3 & 6 \\ 2 & 1 & -6 & -10 \end{pmatrix}.$$`, String.raw`$$\xrightarrow{r_1-2r_2} \begin{pmatrix} 1 & 0 & 0 & 5 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 0 \end{pmatrix};$$`],
-      ans: 'A',
-      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。`,
+      opts: [String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & -1 & 3 & 6 \\ 2 & 1 & -6 & -10 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} 1 \\ 0 \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\xrightarrow{r_1-2r_2} \begin{pmatrix} 1 & 0 & 0 & 5 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} -\dfrac{1}{2} \\ 1 \\ 0 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{2} \\ 0 \\ 1 \\ 0 \end{pmatrix}+\begin{pmatrix} \dfrac{1}{2} \\ 0 \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R});$$`],
+      ans: 'B',
+      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。 正确答案为 B；本题考查：求解下列齐次线性方程组。`,
       rubric: []
     },
     {
@@ -255,7 +255,7 @@ ______`,
 $$\xrightarrow[r_2\div2,\ r_1+2r_2,\ r_3-7r_2,\ r_4-7r_2]{r_2\leftrightarrow r_3} \begin{pmatrix} 1 & 0 & -5 & 13 \\ 0 & 1 & -5 & 9 \\ 0 & 0 & 22 & -55 \\ 0 & 0 & 2 & -5 \end{pmatrix}\xrightarrow[r_1+5r_3,\ r_2+5r_3,\ r_4-2r_3]{r_3\div22} \begin{pmatrix} 1 & 0 & 0 & \dfrac{1}{2} \\ 0 & 1 & 0 & -\dfrac{7}{2} \\ 0 & 0 & 1 & -\dfrac{5}{2} \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
 取 $x_4$ 为自由未知数，得
 $$\begin{cases} x_1=-\dfrac{1}{2}x_4, \\ x_2=\dfrac{7}{2}x_4, \\ x_3=\dfrac{5}{2}x_4, \end{cases}\quad\text{即有通解}\quad \begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} -\dfrac{1}{2} \\ \dfrac{7}{2} \\ \dfrac{5}{2} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`,
-      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。`,
+      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。 本题考查：求解下列齐次线性方程组（第13题第3小问）。`,
       rubric: []
     },
     {
@@ -267,9 +267,9 @@ $$\begin{cases} x_1=-\dfrac{1}{2}x_4, \\ x_2=\dfrac{7}{2}x_4, \\ x_3=\dfrac{5}{2
       q: String.raw`求解下列齐次线性方程组：
 $$\begin{cases} 3x_1+4x_2-5x_3+7x_4=0, \\ 2x_1-3x_2+3x_3-2x_4=0, \\ 4x_1+11x_2-13x_3+16x_4=0, \\ 7x_1-2x_2+\ \ x_3+3x_4=0. \end{cases}$$
 （　）`,
-      opts: [String.raw`$$\xrightarrow[r_3+3r_2]{r_1-3r_2} \begin{pmatrix} 1 & -1 & 0 & 2 & -3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} \dfrac{1}{7} \\ \dfrac{5}{7} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{7} \\ -\dfrac{9}{7} \\ 0 \\ 1 \end{pmatrix}+\begin{pmatrix} \dfrac{6}{7} \\ -\dfrac{5}{7} \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} \dfrac{3}{17} \\ \dfrac{19}{17} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} -\dfrac{13}{17} \\ -\dfrac{20}{17} \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`],
-      ans: 'C',
-      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。`,
+      opts: [String.raw`$$\xrightarrow[r_3+3r_2]{r_1-3r_2} \begin{pmatrix} 1 & -1 & 0 & 2 & -3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} \dfrac{1}{7} \\ \dfrac{5}{7} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{7} \\ -\dfrac{9}{7} \\ 0 \\ 1 \end{pmatrix}+\begin{pmatrix} \dfrac{6}{7} \\ -\dfrac{5}{7} \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} \dfrac{3}{17} \\ \dfrac{19}{17} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} -\dfrac{13}{17} \\ -\dfrac{20}{17} \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`],
+      ans: 'D',
+      exp: String.raw`系数矩阵化行最简形，主元变量用自由未知量表示，自由未知量依次取单位向量即得基础解系；基础解系中向量个数为 $n-R(A)$。 正确答案为 D；本题考查：求解下列齐次线性方程组。`,
       rubric: []
     },
     {
@@ -285,7 +285,7 @@ ______`,
       ans: String.raw`$$\boldsymbol{B}=\begin{pmatrix} 4 & 2 & -1 & 2 \\ 3 & -1 & 2 & 10 \\ 11 & 3 & 0 & 8 \end{pmatrix}\xrightarrow{r_1-r_2} \begin{pmatrix} 1 & 3 & -3 & -8 \\ 3 & -1 & 2 & 10 \\ 11 & 3 & 0 & 8 \end{pmatrix}\xrightarrow[r_3-11r_1]{r_2-3r_1} \begin{pmatrix} 1 & 3 & -3 & -8 \\ 0 & -10 & 11 & 34 \\ 0 & -30 & 33 & 96 \end{pmatrix}$$
 $$\xrightarrow{r_3-3r_2} \begin{pmatrix} 1 & 3 & -3 & -8 \\ 0 & -10 & 11 & 34 \\ 0 & 0 & 0 & -6 \end{pmatrix},$$
 因 $R(\boldsymbol{A})=2,R(\boldsymbol{B})=3,R(\boldsymbol{A})\neq R(\boldsymbol{B})$，知方程组无解；`,
-      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。`,
+      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。 本题考查：求解下列非齐次线性方程组（第14题第1小问）。`,
       rubric: []
     },
     {
@@ -297,9 +297,9 @@ $$\xrightarrow{r_3-3r_2} \begin{pmatrix} 1 & 3 & -3 & -8 \\ 0 & -10 & 11 & 34 \\
       q: String.raw`求解下列非齐次线性方程组：
 $$\begin{cases} 2x+3y+\ \ z=\ \ 4, \\ \ \ x-2y+4z=-5, \\ 3x+8y-2z=13, \\ 4x-\ \ y+9z=-6; \end{cases}$$
 （　）`,
-      opts: [String.raw`$$\begin{pmatrix} x \\ y \\ z \end{pmatrix}=c\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}+\begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}\quad(c\in\mathbb{R});$$`, String.raw`$$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`],
-      ans: 'A',
-      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。`,
+      opts: [String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c\begin{pmatrix} \dfrac{4}{3} \\ -3 \\ \dfrac{4}{3} \\ 1 \end{pmatrix}\quad(c\in\mathbb{R}).$$`, String.raw`$$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \end{pmatrix}=c\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}+\begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}\quad(c\in\mathbb{R});$$`, String.raw`$$\boldsymbol{A}^{-1}=\begin{pmatrix} \dfrac{7}{6} & \dfrac{2}{3} & -\dfrac{3}{2} \\ -1 & -1 & 2 \\ -\dfrac{1}{2} & 0 & \dfrac{1}{2} \end{pmatrix};$$`],
+      ans: 'C',
+      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。 正确答案为 C；本题考查：求解下列非齐次线性方程组。`,
       rubric: []
     },
     {
@@ -318,7 +318,7 @@ $$\xrightarrow[r_3-2r_2,\ r_1\div2]{r_2\times(-1)} \begin{pmatrix} 1 & \dfrac{1}
 $$\begin{cases} x=-\dfrac{1}{2}y+\dfrac{1}{2}z+\dfrac{1}{2}, \\ w=0, \end{cases}$$
 即得
 $$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} -\dfrac{1}{2} \\ 1 \\ 0 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{2} \\ 0 \\ 1 \\ 0 \end{pmatrix}+\begin{pmatrix} \dfrac{1}{2} \\ 0 \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R});$$`,
-      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。`,
+      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。 本题考查：求解下列非齐次线性方程组（第14题第3小问）。`,
       rubric: []
     },
     {
@@ -330,9 +330,9 @@ $$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} -\dfrac{1}{2
       q: String.raw`求解下列非齐次线性方程组：
 $$\begin{cases} 2x+y-z+w=1, \\ 3x-2y+z-3w=4, \\ \ \ x+4y-3z+5w=-2. \end{cases}$$
 （　）`,
-      opts: [String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} \dfrac{3}{17} \\ \dfrac{19}{17} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} -\dfrac{13}{17} \\ -\dfrac{20}{17} \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\xrightarrow[r_3+3r_2]{r_1-3r_2} \begin{pmatrix} 1 & -1 & 0 & 2 & -3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} \dfrac{1}{7} \\ \dfrac{5}{7} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{7} \\ -\dfrac{9}{7} \\ 0 \\ 1 \end{pmatrix}+\begin{pmatrix} \dfrac{6}{7} \\ -\dfrac{5}{7} \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`],
-      ans: 'C',
-      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。`,
+      opts: [String.raw`$$\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}=c_1\begin{pmatrix} \dfrac{3}{17} \\ \dfrac{19}{17} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} -\dfrac{13}{17} \\ -\dfrac{20}{17} \\ 0 \\ 1 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`, String.raw`$$\xrightarrow[r_3+3r_2]{r_1-3r_2} \begin{pmatrix} 1 & -1 & 0 & 2 & -3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix};$$`, String.raw`$$\xrightarrow[r_4-r_3]{r_2+r_3} \begin{pmatrix} 1 & 0 & 2 & 0 & -2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 0 & 1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$`, String.raw`$$\begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix}=c_1\begin{pmatrix} \dfrac{1}{7} \\ \dfrac{5}{7} \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix} \dfrac{1}{7} \\ -\dfrac{9}{7} \\ 0 \\ 1 \end{pmatrix}+\begin{pmatrix} \dfrac{6}{7} \\ -\dfrac{5}{7} \\ 0 \\ 0 \end{pmatrix}\quad(c_1,c_2\in\mathbb{R}).$$`],
+      ans: 'D',
+      exp: String.raw`先由 $R(A)$ 与 $R(A\mid b)$ 判断无解或有解；有解时用行最简形求一个特解，再求对应齐次方程组的基础解系，通解=特解+齐次通解。 正确答案为 D；本题考查：求解下列非齐次线性方程组。`,
       rubric: []
     },
     {
@@ -341,9 +341,9 @@ $$\begin{cases} 2x+y-z+w=1, \\ 3x-2y+z-3w=4, \\ \ \ x+4y-3z+5w=-2. \end{cases}$$
       point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'tf',
       score: 2,
-      q: String.raw`判断：$R(\boldsymbol{A})=1$ 的充分必要条件是存在非零列向量 $\boldsymbol{a}$ 与非零行向量 $\boldsymbol{b}^{\mathrm{T}}$，使 $\boldsymbol{A}=\boldsymbol{ab}^{\mathrm{T}}$。`,
-      ans: true,
-      exp: String.raw`秩为 $1$ 的矩阵各列都成比例，把比例系数收集成行向量即可；反过来列向量乘行向量的所得各列成比例，秩不超过 $1$。`,
+      q: String.raw`判断：$R(\boldsymbol{A})=2$ 的充分必要条件是存在非零列向量 $\boldsymbol{a}$ 与非零行向量 $\boldsymbol{b}^{\mathrm{T}}$，使 $\boldsymbol{A}=\boldsymbol{ab}^{\mathrm{T}}$。`,
+      ans: false,
+      exp: String.raw`$\boldsymbol{ab}^{\mathrm{T}}$ 的秩至多为 $1$（非零时恰为 $1$），只能刻画秩 $1$ 矩阵；$R(\boldsymbol{A})=2$ 需要两个线性无关的列（行）向量，不能写成单个外积。`,
       rubric: []
     },
     {
@@ -352,9 +352,9 @@ $$\begin{cases} 2x+y-z+w=1, \\ 3x-2y+z-3w=4, \\ \ \ x+4y-3z+5w=-2. \end{cases}$$
       point: ['第3章 矩阵的初等变换与线性方程组', '线性方程组的解'],
       type: 'tf',
       score: 2,
-      q: String.raw`判断：若 $A$ 为列满秩矩阵且 $AB=C$，则方程 $Bx=0$ 与 $Cx=0$ 同解。`,
-      ans: true,
-      exp: String.raw`列满秩等价于“$A\boldsymbol{y}=\boldsymbol{0}$ 只有零解”；把 $\boldsymbol{Cx}=\boldsymbol{0}$ 看成 $\boldsymbol{Bx}$ 再左乘 $A$ 的复合。`,
+      q: String.raw`判断：若 $A$ 为行满秩矩阵且 $AB=C$，则方程 $Bx=0$ 与 $Cx=0$ 同解。`,
+      ans: false,
+      exp: String.raw`同解需要 $A\boldsymbol{y}=\boldsymbol{0}$ 只有零解，即 $A$ 列满秩；行满秩时 $A$ 的零空间非平凡，$AB\boldsymbol{x}=\boldsymbol{0}$ 未必推出 $B\boldsymbol{x}=\boldsymbol{0}$。`,
       rubric: []
     },
     {
@@ -363,9 +363,9 @@ $$\begin{cases} 2x+y-z+w=1, \\ 3x-2y+z-3w=4, \\ \ \ x+4y-3z+5w=-2. \end{cases}$$
       point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'tf',
       score: 2,
-      q: String.raw`判断：设 $\boldsymbol{A}$ 为 $m\times n$ 矩阵，方程 $\boldsymbol{AX}=\boldsymbol{E}_m$ 有解的充分必要条件是 $R(\boldsymbol{A})=m$。`,
-      ans: true,
-      exp: String.raw`按列拆开矩阵方程，转化为 $m$ 个有右端项 $\boldsymbol{e}_j$ 的线性方程组；有解条件用秩判定 $R(A)=R(A\mid\boldsymbol{e}_j)$。`,
+      q: String.raw`判断：设 $\boldsymbol{A}$ 为 $m\times n$ 矩阵，方程 $\boldsymbol{AX}=\boldsymbol{E}_m$ 有解的充分必要条件是 $R(\boldsymbol{A})=n$。`,
+      ans: false,
+      exp: String.raw`$\boldsymbol{AX}=\boldsymbol{E}_m$ 有解等价于 $A$ 的列空间包含全部 $m$ 维单位向量，即 $A$ 行满秩 $R(\boldsymbol{A})=m$；$R(\boldsymbol{A})=n$ 只说明列满秩（$n\leqslant m$），两者一般不相等。`,
       rubric: []
     }
   ]

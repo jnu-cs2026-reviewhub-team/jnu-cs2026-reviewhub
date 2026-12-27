@@ -1,19 +1,30 @@
 /* 题目检索面板：Ctrl/Cmd+K 唤起，按题干、考点、思路提示匹配，支持按考点、题型与掌握状态筛选。 */
-import { QMAP } from '../data/index.js';
+import { QMAP, ensureExamData } from '../data/index.js';
 import { TYPES } from '../config.js';
 import { store } from '../core/store.js';
 import { esc } from '../core/utils.js';
 import { rich } from '../core/format.js';
 import { openModal } from '../core/dom.js';
+import { ensureKatex } from '../core/katex-loader.js';
 
 const FILTERS = [
   {v:'all', n:'全部'}, {v:'untested', n:'未练'}, {v:'ok', n:'已掌握'},
   {v:'partial', n:'部分正确'}, {v:'no', n:'没答对'}, {v:'wrong', n:'错题'}, {v:'fav', n:'收藏'}
 ];
-const LIMIT = 80;
+const TYPE_FILTERS = [
+  {v:'all', n:'全部题型'},
+  {v:'objective', n:'客观题（快刷）'},
+  {v:'main', n:'课后题原题库'},
+  {v:'choice', n:'单项选择题'},
+  {v:'tf', n:'判断题'},
+  {v:'fill', n:'填空题'},
+  {v:'calc', n:'解答题'}
+];
+const LIMIT = 15;
 let filter = 'all';
 let keyword = '';
 let pointFilter = '';
+let typeFilter = 'all';
 let shown = LIMIT;
 let INDEX = null;
 
@@ -42,8 +53,21 @@ function hitKeyword(item) {
   const hay = (item.id + ' ' + item.t + ' ' + item.p + ' ' + item.e + ' ' + (item.o || '') + ' ' + (item.a || '')).toLowerCase();
   return keyword.toLowerCase().split(/\s+/).every(k => hay.indexOf(k) >= 0);
 }
+function isObjective(id) {
+  return /^(o-|ex-)/.test(id);
+}
+function hitType(item) {
+  if (typeFilter === 'all') return true;
+  if (typeFilter === 'objective') return isObjective(item.id);
+  if (typeFilter === 'main') return !isObjective(item.id);
+  if (typeFilter === 'choice') return item.y === 'choice';
+  if (typeFilter === 'tf') return item.y === 'tf';
+  if (typeFilter === 'fill') return item.y === 'fill';
+  if (typeFilter === 'calc') return ['calc', 'text', 'proof', 'multi'].includes(item.y);
+  return true;
+}
 function matched() {
-  return (INDEX || []).filter(item => QMAP[item.id] && hitFilter(item) && hitPoint(item) && hitKeyword(item));
+  return (INDEX || []).filter(item => QMAP[item.id] && hitFilter(item) && hitPoint(item) && hitType(item) && hitKeyword(item));
 }
 function statusTag(id) {
   const st = store.progress[id];
@@ -79,8 +103,9 @@ function resultHtml(list) {
     const pts = (q && q.point || []).map((p, i) => i === 0
       ? `<span class="si-pt">${esc(p)}</span>`
       : `<button type="button" class="si-pt" data-act="search:point" data-point="${esc(p)}">${esc(p)}</button>`).join('');
+    const obj = isObjective(item.id);
     return `<div class="search-item" role="button" tabindex="0" data-act="search:open" data-id="${esc(item.id)}">
-      <div class="si-top"><span class="si-id">${esc(item.id)}</span><span class="si-type">${esc(t.short)}</span>${statusTag(item.id)}${store.fav[item.id] ? '<span class="s-tag fav">★</span>' : ''}</div>
+      <div class="si-top"><span class="si-id">${esc(item.id)}</span><span class="si-type${obj ? ' obj' : ''}">${obj ? '客观题·' : ''}${esc(t.short)}</span>${statusTag(item.id)}${store.fav[item.id] ? '<span class="s-tag fav">★</span>' : ''}</div>
       <div class="si-stem">${stemHtml(q)}</div>
       <div class="si-pts">${pts}</div>
     </div>`;
@@ -90,32 +115,34 @@ function resultHtml(list) {
     : '');
 }
 function renderResults() {
+  if (!INDEX) return;
   const list = matched();
   const cnt = document.getElementById('searchCount');
   const box = document.getElementById('searchResults');
   const sel = document.getElementById('searchPoint');
+  const tsel = document.getElementById('searchType');
   if (cnt) cnt.textContent = '匹配' + list.length + '题' + (list.length > shown ? '，已显示' + shown + '题' : '');
   if (box) box.innerHTML = resultHtml(list);
   if (sel) sel.value = pointFilter;
+  if (tsel) tsel.value = typeFilter;
   document.querySelectorAll('[data-act="search:filter"]').forEach(b => {
     b.classList.toggle('on', b.dataset.v === filter);
   });
 }
 async function openSearch() {
-  if (!INDEX) {
-    try {
-      INDEX = (await import('../data/search-index.js')).default;
-    } catch (e) {
-      INDEX = [];
-    }
-  }
+  const needLoad = !INDEX;
   filter = 'all';
   keyword = '';
   pointFilter = '';
+  typeFilter = 'all';
   shown = LIMIT;
   openModal(`<div class="search-panel">
     <div class="sp-head"><h3>搜索题目</h3><button class="btn sm ghost" data-act="closeModal">关闭</button></div>
     <input id="searchInput" class="sp-input" type="search" placeholder="输入题干、考点或知识点关键词，支持空格多词" autocomplete="off">
+    <div class="sp-bar">
+      <label class="sp-label" for="searchType">题型</label>
+      <select id="searchType" class="sp-select">${TYPE_FILTERS.map(f => `<option value="${f.v}">${f.n}</option>`).join('')}</select>
+    </div>
     <div class="sp-bar">
       <label class="sp-label" for="searchPoint">考点</label>
       <select id="searchPoint" class="sp-select"><option value="">全部考点</option>${allPoints().map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
@@ -129,11 +156,33 @@ async function openSearch() {
   if (mod) mod.classList.add('modal-wide');
   const input = document.getElementById('searchInput');
   const sel = document.getElementById('searchPoint');
+  let debounceId = 0;
   if (input) {
     input.focus();
-    input.addEventListener('input', () => { keyword = input.value.trim(); shown = LIMIT; renderResults(); });
+    input.addEventListener('input', () => {
+      clearTimeout(debounceId);
+      debounceId = setTimeout(() => { keyword = input.value.trim(); shown = LIMIT; renderResults(); }, 70);
+    });
   }
   if (sel) sel.addEventListener('change', () => { pointFilter = sel.value; shown = LIMIT; renderResults(); });
+  const tsel = document.getElementById('searchType');
+  if (tsel) tsel.addEventListener('change', () => { typeFilter = tsel.value; shown = LIMIT; renderResults(); });
+  const box = document.getElementById('searchResults');
+  if (needLoad && box) box.innerHTML = '<div class="search-empty">正在加载题库…</div>';
+  try {
+    const jobs = [ensureKatex().catch(() => {}), ensureExamData().catch(() => {})];
+    if (needLoad) {
+      jobs.push(import('../data/search-index.js').then(m => { INDEX = m.default || []; }).catch(() => { INDEX = []; }));
+    }
+    await Promise.all(jobs);
+  } catch (e) {}
+  if (!document.getElementById('searchResults')) return;
+  const psel = document.getElementById('searchPoint');
+  if (psel) {
+    const cur = pointFilter;
+    psel.innerHTML = '<option value="">全部考点</option>' + allPoints().map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    psel.value = cur;
+  }
   renderResults();
 }
 function setFilter(v) {

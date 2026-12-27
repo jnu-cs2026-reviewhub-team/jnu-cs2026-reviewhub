@@ -27,4 +27,13 @@ function shuffle(arr){
   return a;
 }
 
-export { esc, pad, mmss, timeAgo, shuffle };
+function reportUrl(site, q) {
+  const repo = 'https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub';
+  const id = q && q.id ? q.id : '';
+  const title = '[题目纠错] ' + (site || 'C语言刷题站') + (id ? ' · ' + id : '');
+  const page = (typeof location !== 'undefined' ? location.href.split('#')[0] : '');
+  const body = ['站点：' + (site || ''), id ? ('题目 ID：' + id) : '', page ? ('页面：' + page) : '', '', '问题描述（题面 / 答案 / 解析哪里不对）：', ''].join('\n');
+  return repo + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+
+export { esc, pad, mmss, timeAgo, shuffle, reportUrl };

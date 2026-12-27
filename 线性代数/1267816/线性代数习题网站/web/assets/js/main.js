@@ -3,12 +3,16 @@ import { SITE } from './config.js';
 import { store, persist } from './core/store.js';
 import { on } from './core/bus.js';
 import { toast, setTimerText, scrollToFeedback, syncThemeBtn } from './core/dom.js';
+import { state } from './core/state.js';
 import { viewHome } from './ui/home.js';
 import { viewResult } from './ui/result.js';
 import { rerender } from './ui/router.js';
 import { finishExam } from './domain/quiz-flow.js';
 import { mergeProgress, decodeSyncCode, syncSignature } from './domain/sync.js';
 import { bindEvents } from './actions.js';
+import { initFitMath } from './core/fitmath.js';
+import { ensureKatex } from './core/katex-loader.js';
+import { ensureExamData, hasObjectiveRecords } from './data/index.js';
 
 /* 领域事件 -> 视图动作。domain只广播，DOM细节全部在这里收口。 */
 on('render', rerender);
@@ -65,6 +69,30 @@ function applySyncFromHash() {
   return n;
 }
 
+function warmBackground() {
+  /* 首屏渲染后再空闲加载公式库与客观题库，避免阻塞首屏；点击时若尚未就绪会等待加载完成 */
+  const warm = () => {
+    ensureKatex().then(() => {
+      if (state.view === 'quickref' || state.view === 'wrong' || state.view === 'fav' ||
+          state.view === 'exam' || state.view === 'result' || (state.view === 'quiz' && state.session)) {
+        rerender();
+      }
+    }).catch(() => {});
+    ensureExamData().catch(() => {});
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(warm, {timeout: 900});
+  else setTimeout(warm, 80);
+}
+
 bindEvents();
-applySyncFromHash();
-viewHome();
+(async function boot() {
+  /* 本机已有客观题记录或同步链接时，先补齐客观题库再渲染，保证统计与同步解析准确；其余首屏不等待 */
+  const needObj = hasObjectiveRecords(store) || /sync=/.test(location.hash || '');
+  if (needObj) {
+    try { await ensureExamData(); } catch (e) {}
+  }
+  applySyncFromHash();
+  viewHome();
+  initFitMath();
+  warmBackground();
+})();

@@ -4,17 +4,19 @@ import { store } from '../core/store.js';
 import { SETS, QMAP, QUESTIONS } from '../data/index.js';
 import { SITE, RANDOM_COUNT } from '../config.js';
 import { esc, timeAgo } from '../core/utils.js';
-import { stats, setStats } from '../domain/progress.js';
+import { stats, quickStats, setStats } from '../domain/progress.js';
 import { savedForSet, stopTimer } from '../domain/session.js';
 import { syncSignature } from '../domain/sync.js';
 import { markNav } from './nav.js';
 import { app } from '../core/dom.js';
+import { reportUrl } from '../core/report.js';
 
 function viewHome() {
   stopTimer();
   state.session = null;
   state.view = 'home';
   const st = stats();
+  const qs = quickStats();
   const sv = store.session;
   const svIds = (sv && Array.isArray(sv.ids)) ? sv.ids.filter(id => QMAP[id]) : [];
   const resumeCard = svIds.length ? `
@@ -53,7 +55,7 @@ function viewHome() {
 
   app.innerHTML = `
   <div class="view">
-    <div class="wrap">
+    <div class="wrap home-wrap">
       <section class="hero">
         <div>
           <h1>${heroTitle}</h1>
@@ -64,9 +66,14 @@ function viewHome() {
             <button class="btn" data-act="openSearch">搜索题目</button>
             <button class="btn" data-act="view:exam">模拟考试</button>
           </div>
+          <div class="hero-actions sub">
+            <button class="btn" data-act="openObjQuick">客观题快刷</button>
+            <button class="btn" data-act="view:quickref">考前速查</button>
+          </div>
           <div class="hero-meta">
-            <span>题库<b>${QUESTIONS.length}</b>题</span>
+            <span>课后题<b>${QUESTIONS.length}</b>题</span>
             <span>已练<b>${st.done}</b>题</span>
+            <span>快刷<b>${qs.done}/${qs.total}</b>题</span>
             <span>错题<b>${st.wrong}</b>题</span>
             <span>得分<b>${st.score}/${st.maxScore}</b></span>
           </div>
@@ -92,15 +99,16 @@ function viewHome() {
             </div>
           </div>
           <div class="mini-stats">
-            <div class="mini"><b>${st.done}</b><span>已练题数</span></div>
-            <div class="mini"><b>${st.score}/${st.maxScore}</b><span>已得分数</span></div>
+            <div class="mini"><b>${st.done}</b><span>已练课后题</span></div>
+            <div class="mini"><b>${st.score}/${st.maxScore}</b><span>课后题得分</span></div>
             <div class="mini"><b>${st.wrong}</b><span>错题</span></div>
           </div>
+          <p class="stats-note">已练、得分与掌握度只统计 ${QUESTIONS.length} 道课后题；错题、收藏与快刷进度含客观题。</p>
         </div>
       </section>
       ${resumeCard}
 
-      <section class="block">
+      <section class="block block-exam">
         <div class="card exam-entry">
           <div>
             <h3>模拟考试</h3>
@@ -110,7 +118,7 @@ function viewHome() {
         </div>
       </section>
 
-      <section class="block">
+      <section class="block block-sets">
         <div class="sec-head">
           <div><h2>${esc(SITE.setsTitle)}</h2></div>
           <span class="chip"><span class="dot"></span>含参考答案</span>
@@ -118,7 +126,7 @@ function viewHome() {
         <div class="set-grid">${setCards}</div>
       </section>
 
-      <section class="block">
+      <section class="block block-mine">
         <div class="sec-head">
           <div><h2>我的题库</h2></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -145,6 +153,7 @@ function viewHome() {
 
       <footer>
         <p>快捷键：<span class="kbd">Ctrl/Cmd+K</span> 搜索，<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
+        <p><a class="report-link" href="${esc(reportUrl(SITE.title, null))}" target="_blank" rel="noopener">题目报错 / 内容反馈</a></p>
         <p class="credit">${esc(SITE.footerCredit)}</p>
       </footer>
     </div>

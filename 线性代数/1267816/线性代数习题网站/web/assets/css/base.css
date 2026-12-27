@@ -45,3 +45,15 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;-moz-user-selec
 
 /* 行间公式过长时横向滚动 */
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+/* 窄屏宽公式：缩放后仍超宽时保留横向滚动，右侧渐隐提示可滑动 */
+.katex-display.is-scroll{box-shadow:inset -26px 0 18px -18px rgba(126,140,166,.55)}
+html[data-theme="light"] .katex-display.is-scroll{box-shadow:inset -26px 0 18px -18px rgba(15,23,42,.22)}
+.katex-hint{display:block;margin:-4px 0 8px;font-size:11.5px;line-height:1.5;color:var(--dim);text-align:right}
+/* KaTeX 公式内中文（cjk_fallback）显式使用黑体，避免回退到系统宋体 */
+.katex .cjk_fallback{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Heiti SC",sans-serif}
+
+/* 行内超宽公式：缩到保底仍放不下时在公式内部横向滚动，不撑破页面 */
+.katex.is-scroll{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+/* 题目纠错链接 */
+.report-link{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;font:inherit;font-size:12px;color:var(--dim);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap;border-radius:6px;transition:color .18s}
+.report-link:hover{color:var(--cyan)}

@@ -5,12 +5,14 @@ import { renderQuiz } from './quiz.js';
 import { viewResult } from './result.js';
 import { viewList } from './list.js';
 import { viewExam } from './exam.js';
+import { viewQuickRef } from './quickref.js';
 
 function rerender() {
   if (state.view === 'quiz' && state.session) renderQuiz();
   else if (state.view === 'result') viewResult();
   else if (state.view === 'wrong' || state.view === 'fav') viewList(state.view);
   else if (state.view === 'exam') viewExam();
+  else if (state.view === 'quickref') viewQuickRef();
   else viewHome();
 }
 

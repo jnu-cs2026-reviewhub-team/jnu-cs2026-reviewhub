@@ -111,7 +111,7 @@ $$=\int_a^b f(a+b-x)\mathrm{d}x.$$`,
       score: 8,
       q: String.raw`证明：$\displaystyle\int_x^1\frac{\mathrm{d}t}{1+t^2}=\int_1^{\frac{1}{x}}\frac{\mathrm{d}t}{1+t^2}\ (x>0)$.`,
       ans: String.raw`$\displaystyle\int_x^1\frac{\mathrm{d}t}{1+t^2}\stackrel{t=\frac{1}{u}}{=}-\int_{\frac{1}{x}}^1\frac{\mathrm{d}u}{1+u^2}=\int_1^{\frac{1}{x}}\frac{\mathrm{d}u}{1+u^2}=\int_1^{\frac{1}{x}}\frac{\mathrm{d}t}{1+t^2}.$`,
-      exp: String.raw`作代换 $t=\dfrac1x$ 或 $t=1-x$ 后合并或比较两边。`,
+      exp: String.raw`作代换 $t=\dfrac1x$ 或 $t=1-x$ 后合并或比较两边。 本题考查：第3题。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
@@ -125,7 +125,7 @@ $$=\int_a^b f(a+b-x)\mathrm{d}x.$$`,
       q: String.raw`证明：$\displaystyle\int_0^1 x^m(1-x)^n\mathrm{d}x=\int_0^1 x^n(1-x)^m\mathrm{d}x\ (m,n\in\mathbf{N})$.`,
       ans: String.raw`令 $x=1-u$，则
 $$\int_0^1 x^m(1-x)^n\mathrm{d}x=\int_1^0-(1-u)^m u^n\mathrm{d}u=\int_0^1 x^n(1-x)^m\mathrm{d}x.$$`,
-      exp: String.raw`作代换 $t=\dfrac1x$ 或 $t=1-x$ 后合并或比较两边。`,
+      exp: String.raw`作代换 $t=\dfrac1x$ 或 $t=1-x$ 后合并或比较两边。 本题起手：令 $x=1-u$，则 $$\int_0^1 x^m(1-x)^n\mathrm{d}x=\int_1^0-(1-u)^m u^n\mathrm{d}u=\int_0^1 x^n(1-x)^m\mathrm{d}x.$$。`,
       rubric: [
         {text: String.raw`主要步骤与变形正确`, score: 5},
         {text: String.raw`最终结果正确`, score: 3}
