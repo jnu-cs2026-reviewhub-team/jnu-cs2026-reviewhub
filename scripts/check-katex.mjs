@@ -17,6 +17,7 @@ let total = 0, errors = 0;
 for (const site of sites) {
   const base = path.join(repoRoot, site.dir);
   const katex = require(path.join(base, 'assets/vendor/katex/katex.min.js'));
+  const { spaceMatrixRows } = await import(pathToFileURL(path.join(base, 'assets/js/core/format.js')).href);
   for (const rel of ['sets.js', 'obj/sets.js']) {
     const sets = (await import(pathToFileURL(path.join(base, 'assets/js/data', rel)).href)).default;
     for (const s of sets) {
@@ -27,7 +28,8 @@ for (const site of sites) {
           const re = /\$\$?([\s\S]*?)\$\$?/g;
           let m;
           while ((m = re.exec(text))) {
-            const expr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
+            const rawExpr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
+            const expr = spaceMatrixRows(rawExpr);
             total++;
             try {
               katex.renderToString(expr, {
@@ -48,6 +50,7 @@ for (const site of sites) {
 for (const site of sites) {
   const base = path.join(repoRoot, site.dir);
   const katex = require(path.join(base, 'assets/vendor/katex/katex.min.js'));
+  const { spaceMatrixRows } = await import(pathToFileURL(path.join(base, 'assets/js/core/format.js')).href);
   const qr = (await import(pathToFileURL(path.join(base, 'assets/js/data/ch-quickref.js')).href)).default;
   const texts = [qr.title, qr.lead, qr.foot];
   for (const ch of qr.chapters || []) {
@@ -62,7 +65,8 @@ for (const site of sites) {
     const re = /\$\$?([\s\S]*?)\$\$?/g;
     let m;
     while ((m = re.exec(text))) {
-      const expr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
+      const rawExpr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
+      const expr = spaceMatrixRows(rawExpr);
       total++;
       try {
         katex.renderToString(expr, { throwOnError: true, strict: 'ignore', displayMode: /\$\$/.test(m[0]) });

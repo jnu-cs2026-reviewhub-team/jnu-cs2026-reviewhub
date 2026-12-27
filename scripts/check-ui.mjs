@@ -20,6 +20,8 @@ for (const base of mathWeb) {
     assert.ok(resp.includes(rule), base + ': responsive.css 缺少触控/首屏规则 ' + rule);
   }
   assert.ok(read(base + '/assets/css/base.css').includes('.katex.is-scroll'), base + ': 缺少行内宽公式滚动规则');
+  const fmt = read(base + '/assets/js/core/format.js');
+  assert.ok(fmt.includes('spaceMatrixRows') && fmt.includes('pmatrix'), base + ': 缺少矩阵/分段函数分式行距预处理');
   const fit = read(base + '/assets/js/core/fitmath.js');
   assert.ok(fit.includes('fitInlineBatch') && fit.includes("'is-scroll'"), base + ': fitmath 未处理行内公式');
   const quiz = read(base + '/assets/js/ui/quiz.js');
