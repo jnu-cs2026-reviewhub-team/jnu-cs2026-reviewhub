@@ -53,7 +53,7 @@
     switcher.title = '切换到' + name + '模式';
     switcher.setAttribute('aria-label',switcher.title);
     switcher.dataset.cursorLabel = name;
-    switcher.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[mode]}</svg>`;
+    switcher.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[mode]}</svg>`;
   }
 
   function refresh() {

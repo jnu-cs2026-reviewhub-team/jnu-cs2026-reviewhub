@@ -1,4 +1,7 @@
 @import url("../skins/appearance.css");
+/* 页面展示文字不允许选中；答题、搜索、代码编辑等输入保留正常选择。 */
+html,html :not(input,textarea,select,.CodeMirror,.CodeMirror *,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:none !important;user-select:none !important}
+html :is(input,textarea,select,.CodeMirror,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:text !important;user-select:text !important}
 /* 五门课和导入的课程沿用当前皮肤的颜色、字体和按钮。 */
 .rh-start, .rh-ui { color:var(--txt); font-family:var(--sans,inherit); line-height:1.6; overflow-wrap:anywhere }
 .rh-start { margin:clamp(14px,3vw,36px) 0 0; padding:clamp(16px,2.6vw,30px); border-radius:var(--r,16px); background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px) }

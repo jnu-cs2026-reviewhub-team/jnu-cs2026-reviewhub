@@ -71,6 +71,10 @@ def open_site(page, url):
     assert not page.locator('input[type=file],iframe').count()
     assert page.locator("[data-act=theme] svg").count() == 1
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.locator(".hero h1").evaluate("e=>getComputedStyle(e).userSelect") == "none"
+    assert page.locator(".mark svg").get_attribute("width") == "16"
+    assert page.locator("#ghost-back-top svg").get_attribute("width") == "15"
+    assert page.locator("#themeBtn svg").get_attribute("width") == "16"
     return {c.get_attribute("data-course"): c.locator(".btn-accent").evaluate("a=>a.href") for c in cards.all()}
 
 
@@ -176,7 +180,7 @@ def check_native(page, links):
     for site in ("xiandai", "gaoshu", "cquiz"):
         page.goto(links[site], wait_until="networkidle")
         page.locator('[data-act="start:set"]').first.click()
-        assert page.locator(".qstem").first.evaluate("e=>getComputedStyle(e).userSelect") != "none"
+        assert page.locator(".qstem").first.evaluate("e=>getComputedStyle(e).userSelect") == "none"
         if site == "cquiz":
             page.click('[data-act=opt][data-v="C"]')
             assert page.locator(".quiz-main .btn.primary").all_inner_texts() == ["提交答案"]
@@ -192,6 +196,7 @@ def check_native(page, links):
             assert sizes and all(0 < h < 20 for h in sizes), sizes
             page.click('[data-act=jump][data-i="25"]')
         field = page.locator("#ansInput" if site == "cquiz" else "#calcDraft")
+        assert field.evaluate("e=>getComputedStyle(e).userSelect") == "text"
         field.fill("正在写的草稿")
         field.evaluate("el=>{window.draft=el; el.setSelectionRange(2,4)}")
         old = page.evaluate("document.documentElement.dataset.theme")
@@ -260,7 +265,7 @@ def check_practice(page, links):
         else:
             page.click("[data-act=next-learning]")
         page.wait_for_selector(".rh-run")
-        assert page.locator(".q-stem").first.evaluate("e=>getComputedStyle(e).userSelect") != "none"
+        assert page.locator(".q-stem").first.evaluate("e=>getComputedStyle(e).userSelect") == "none"
         info = page.locator(".rh-question-meta")
         assert info.locator(".report-link").is_visible()
         info.locator("summary").click()
@@ -295,6 +300,7 @@ def check_drafts(page, links):
         choice = page.locator("[data-act=pick-opt][data-k=B]")
         start(first)
         if site == "jidao":
+            assert fill.evaluate("e=>getComputedStyle(e).userSelect") == "text"
             fill.fill("未交的草稿")
         else:
             choice.click()
