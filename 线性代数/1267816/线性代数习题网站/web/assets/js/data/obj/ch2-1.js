@@ -35,7 +35,7 @@ export default {
       score: 2,
       q: String.raw`判断：若方阵 $A$ 满足 $A^2=A$，则必有 $A=O$ 或 $A=E$。`,
       ans: false,
-      exp: String.raw`取$A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$。它的作用是把第二个坐标清零，做两次与一次效果相同，故$A^2=A$。它保留第一坐标但舍去第二坐标，所以既非$O$又非$E$。`,
+      exp: String.raw`对一个数，$t^2=t$确实只有$0,1$两种解。试试对角阵，每个对角元都满足这个方程，却可以各选各的。让第一个取1、第二个取0，得到$A=\operatorname{diag}(1,0)$。它的平方仍是自身，既非$O$也非$E$。`,
       rubric: []
     },
     {

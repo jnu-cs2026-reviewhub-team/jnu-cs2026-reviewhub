@@ -112,6 +112,11 @@ def check_modal_cursor(page):
 
 def check_course(page, url):
     links = open_site(page, url)
+    assert not page.locator("dialog[open]").count()
+    assert not page.locator("#sites a[href*='github.com']:visible").count()
+    page.click("[data-detail]")
+    assert page.locator("#sites a[href*='github.com']:visible").count() == len(links)
+    page.click("[data-detail]")
     assert links[SAMPLE] == url + "learn/?course=" + SAMPLE
     if page.viewport_size["width"] >= 700:
         check_modal_cursor(page)
@@ -315,6 +320,71 @@ def check_drafts(page, links):
         assert page.locator("[data-act=pick-opt][data-k=A]").get_attribute("aria-pressed") == "true"
 
 
+def check_review(browser, url, links, width):
+    page = browser.new_page(viewport={"width":width,"height":844}, locale="zh-CN",
+                            has_touch=width < 700, is_mobile=width < 700)
+    page.set_default_timeout(9000)
+    # 先在两个真实题目上答错，再从总导航回来。两题的正确选项分别是A和C。
+    for number in (1, 2):
+        page.goto(links["xiandai"] + "?question=o-ch1-1-q" + str(number))
+        page.click("[data-act=opt][data-v=B]")
+        page.click("[data-act=confirm]")
+        page.wait_for_selector(".fb.no")
+    page.evaluate("localStorage.setItem('reviewhub.notice.seen','27.1.1')")
+    page.goto(url, wait_until="networkidle")
+    assert not page.locator("dialog[open]").count()
+    page.click("[data-news]")
+    assert "GitHub" not in page.locator(".rh-notice").inner_text()
+    assert not page.locator("[data-notice=support]").count()
+    page.click("[data-dismiss]")
+    retry = page.locator("[data-course=xiandai] .rh-retry")
+    assert "2道错题" in retry.inner_text()
+    retry.click()
+    page.wait_for_selector(".qcard")
+    assert page.locator(".sheet-fab b").text_content() == "1/2"
+    assert not page.locator(".fb,.opt.correct,.opt.sel").count()
+    page.goto(url, wait_until="networkidle")
+    # 移到标题上再点，验证悬停时整张卡仍然可点。
+    title = page.locator("[data-course=xiandai] h3")
+    title.scroll_into_view_if_needed()
+    pos = title.bounding_box()
+    x, y = pos["x"] + 12, pos["y"] + 12
+    page.mouse.move(x, y)
+    assert page.evaluate("p=>!!document.elementFromPoint(...p).closest('.btn-accent')", [x, y])
+    page.mouse.click(x, y)
+    page.wait_for_selector(".rh-start")
+    if page.locator(".rh-menu").is_visible():
+        page.click(".rh-menu")
+    page.locator('[data-act="view:wrong"]').first.click()
+    page.wait_for_selector(".book-item")
+    assert page.locator(".book-item").count() == 2
+    assert not page.locator(".book-opt.ok, .rh-solution:visible").count()
+    first = page.locator(".book-item").first
+    first.locator("summary").click()
+    assert first.locator(".rh-solution").is_visible()
+    first.locator(".fav").click()
+    assert first.locator(".fav").get_attribute("aria-pressed") == "true"
+    assert first.locator(".rh-solution").is_visible()
+    first.locator('[data-act="practice:one"]').click()
+    page.wait_for_selector(".qcard")
+    assert not page.locator(".fb,.opt.correct,.opt.sel").count()
+    # 自测的提示和解答独立展开，读完不会改动做题记录。
+    page.goto(links["xiandai"] + "?topic=multiply")
+    quiz = page.locator(".rh-recall")
+    quiz.wait_for()
+    previous = page.evaluate("localStorage['xiandai.v1']")
+    assert not quiz.locator("details p:visible").count()
+    quiz.locator("summary").first.click()
+    assert quiz.locator("details p:visible").count() == 1
+    quiz.locator("summary").last.click()
+    assert quiz.locator("details").last.locator("p").first.is_visible()
+    assert quiz.locator(".katex").count() and not quiz.locator(".katex-error").count()
+    assert quiz.evaluate("e=>e.scrollWidth<=e.clientWidth")
+    assert page.evaluate("localStorage['xiandai.v1']") == previous
+    page.close()
+    print(f"{width}像素通过首页重练两道错题、整卡进入、展开解答、收藏、单题重练和分步自测")
+
+
 def check_tabs(browser, url):
     context = browser.new_context(locale="zh-CN")
     first, second = context.new_page(), context.new_page()
@@ -349,6 +419,7 @@ def run(browser, url, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
     links = check_course(page, url)
+    check_review(browser, url, links, width)
     if width == 1366:
         check_tabs(browser, links["cquiz"])
     check_native(page, links)

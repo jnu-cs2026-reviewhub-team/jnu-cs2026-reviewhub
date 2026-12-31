@@ -153,6 +153,11 @@
       "exampleTitle": "谁有至少两门课达到80分？",
       "exampleCode": "SELECT sno\nFROM sc\nWHERE grade >= 80\nGROUP BY sno\nHAVING COUNT(*) >= 2",
       "example": "看读表题的成绩表。1号的88分和92分都留下了。3号也选了两门课，但76分先被筛掉，只剩82分。最后只查到1号。",
+      "recall": {
+        "prompt": "3号的两门成绩是76分和82分。现在改查“平均分至少80分”的学生。如果保留`WHERE grade >= 80`，会把3号选进来吗？",
+        "hint": "分别算一遍两门课的平均分和先筛掉76分后的平均分。",
+        "answer": "两门课的平均分是79，3号不应入选。先筛掉76分就只剩82分，反而会把3号选进来。\n要让两门成绩都参与计算，去掉原来的`WHERE`，按学号分组后用`HAVING AVG(grade) >= 80`替换原来的计数条件。"
+      },
       "links": [
         {
           "title": "在SQLBolt练SELECT",

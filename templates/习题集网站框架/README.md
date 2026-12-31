@@ -26,6 +26,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - 课程填写`id`、`title`、`summary`和`topics`。`name`是导航短名，`author`、`tags`、`group`、`order`分别控制作者、标签、分组和顺序。
 - 知识点填写`id`、`title`、`note`。用`chapter`分章，`exampleTitle`、`example`和`exampleCode`分别写例题标题、解法和代码。先修知识点填在`requires`数组，外链填在`links`数组。每个外链有`title`和`url`。`optional: true`表示默认不考。
+- 想让学生换个条件再想一遍，可以在知识点里加`recall`，填写问题`prompt`、解答`answer`和可选提示`hint`。提示和解答分别展开，自测不计分。
 - 可以先发讲义。加入练习时，在`questions`中给每题写`id`、`topic`、`type`、`stem`和`explanation`。`topic`引用知识点编号。解析要讲清从哪一步得出答案。`hint`在学生点开后显示。
 - 讲解、题干和答案可用`$...$`或`$$...$$`写公式。JSON中反斜线写两次。`code`放代码，`source`注明来源，`minutes`是预计用时。
 

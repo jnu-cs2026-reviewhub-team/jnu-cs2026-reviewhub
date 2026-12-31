@@ -52,6 +52,11 @@ export function validateCourse(course) {
     check(stableId(topic.id) && !index.has(topic.id), id, '知识点id无效或重复 ' + topic.id);
     check(text(topic.title) && text(topic.note), topic.id, '请填写知识点标题和讲解');
     for (const key of ['example','exampleCode','exampleTitle']) if (topic[key] != null) check(text(topic[key]),topic.id,key+'应为文字');
+    if (topic.recall != null) {
+      const {prompt,hint,answer} = topic.recall;
+      check(text(prompt) && text(answer),topic.id,'自测需要问题和解答');
+      if (hint != null) check(text(hint),topic.id,'自测提示应为文字');
+    }
     check(Array.isArray(topic.requires ?? []), topic.id, 'requires应为先修知识点id列表');
     if (topic.material) check(materialIds.has(topic.material), topic.id, '找不到材料 ' + topic.material);
     for (const link of topic.links || []) {

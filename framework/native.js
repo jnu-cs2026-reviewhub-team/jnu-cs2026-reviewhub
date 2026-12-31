@@ -61,6 +61,12 @@ export function installStudy({id, store, persist, bank, start, format, more}) {
         route.topic = item.topic;
       }
       const begin = (ids, title) => { panel.close(); start(ids, title); };
+      if (route.study === 'mistakes') {
+        const ids = library.questions.filter(q => store.wrong[q.id] > 0).map(q => q.id);
+        if (ids.length) begin(ids, '错题重练');
+        else panel.body.textContent = '这门课已没有需要重练的错题。';
+        return;
+      }
       if (route.question) {
         const q = library.questions.find(q => q.id === route.question);
         if (q) { begin([q.id], library.byTopic.get(q.topic).title); return; }
@@ -83,7 +89,7 @@ export function installStudy({id, store, persist, bank, start, format, more}) {
     if (entry) show({study:entry.dataset.study});
   });
   const route = readRoute();
-  if (route.study === 'resume') {
+  if (route.study === 'resume' || (route.study === 'mistakes' && store.paper)) {
     document.querySelector('.rh-continue [data-resume]')?.click();
     return;
   }

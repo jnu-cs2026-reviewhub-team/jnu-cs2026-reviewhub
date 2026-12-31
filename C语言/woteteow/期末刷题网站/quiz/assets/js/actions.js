@@ -1,4 +1,5 @@
 import {openSheet,syncAnswer,confirmFinish,forward,quizKey} from '../../../../../../framework/quiz.js';
+import {updateStar} from '../../../../../../framework/book.js';
 /* 控制器：把 DOM 事件翻译成领域动作。整个应用只有这一处做事件分发，
    所以"按钮点了干什么"永远只需要看这个文件。 */
 import { state } from './core/state.js';
@@ -180,7 +181,8 @@ document.addEventListener('click', function(e){
     if(store.fav[id]){ delete store.fav[id]; toast('已取消收藏'); }
     else { store.fav[id] = 1; toast('已收藏 ★'); }
     persist();
-    if(state.view==='quiz') emit('render'); else if(state.view==='fav'||state.view==='wrong') viewList(state.view);
+    if(state.view==='quiz') emit('render');
+    else if(state.view==='wrong') updateStar(el, !!store.fav[id]);
     return;
   }
   if(act === 'unwrong'){ delete store.wrong[el.dataset.id]; delete store.streak[el.dataset.id]; persist(); viewList('wrong'); return; }

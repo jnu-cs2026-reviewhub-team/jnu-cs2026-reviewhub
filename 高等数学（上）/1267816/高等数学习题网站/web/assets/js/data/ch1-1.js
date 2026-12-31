@@ -22,7 +22,7 @@ export default {
       ans: String.raw`(1) 由 $3x+2\ge0$ 得 $x\ge-\dfrac{2}{3}$，定义域为 $\left[-\dfrac{2}{3},+\infty\right)$。
 (2) 由 $1-x^2\ne0$ 得 $x\ne\pm1$，定义域为 $(-\infty,-1)\cup(-1,1)\cup(1,+\infty)$。
 (3) 由 $x\ne0$ 且 $1-x^2\ge0$ 得 $-1\le x\le1$ 且 $x\ne0$，定义域为 $[-1,0)\cup(0,1]$。
-(4) 由 $4-x^2>0$ 得 $-2<x<2$，定义域为 $(-2,2)$。
+(4) 当$x=\pm2$时，根号本身有意义，却让分母变成了0。这里要用$4-x^2>0$，解得$-2<x<2$，定义域为$(-2,2)$。
 (5) 由 $x\ge0$ 得定义域为 $[0,+\infty)$。
 (6) 由 $x+1\ne k\pi+\dfrac{\pi}{2}\ (k\in\mathbf{Z})$ 得 $x\ne\left(k+\dfrac{1}{2}\right)\pi-1$，定义域为 $\left\{x\ \middle|\ x\ne\left(k+\dfrac{1}{2}\right)\pi-1,\ k\in\mathbf{Z}\right\}$。
 (7) 由 $|x-3|\le1$ 得 $2\le x\le4$，定义域为 $[2,4]$。

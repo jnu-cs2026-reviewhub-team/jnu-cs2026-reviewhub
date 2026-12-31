@@ -40,7 +40,7 @@ export function launch({title, summary, primary, tools='', progress='', discard=
     </div>
     <div class="rh-actions">${links.map(shortcut).join('')}</div>
     ${tools ? '<div class="rh-tools">'+tools+'</div>' : ''}
-    <div class="rh-progress">${progress}<button data-news>${current} 更新</button></div>
+    <div class="rh-progress">${progress}<button data-news aria-haspopup="dialog" aria-label="查看${current}更新记录">更新记录</button></div>
   </section>`;
 }
 

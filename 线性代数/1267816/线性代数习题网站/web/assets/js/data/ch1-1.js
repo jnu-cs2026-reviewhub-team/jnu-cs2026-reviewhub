@@ -13,7 +13,7 @@ export default {
 (2) $\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}$；
 (3) $\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}$；
 (4) $\begin{vmatrix}x&y&x+y\\y&x+y&x\\x+y&x&y\end{vmatrix}$。`,
-      ans: String.raw`(1)两组三项分别为$-24+0+8=-16$和$4+0-16=-12$，相减得$-4$。
+      ans: String.raw`(1)把前两列抄到右边。沿右下方向，三项之和是$-24+0+8=-16$。沿左下方向，三项之和是$4+0-16=-12$。第二组连同它的负号一起减去，得到$-16-(-12)=-4$。
 (2)沿右下方向每项都是$abc$，另一组分别是三个立方，故得$3abc-a^3-b^3-c^3$。
 (3)展开得$bc^2+ca^2+ab^2-ba^2-ac^2-cb^2$。按$c$的幂次合并为$(b-a)[c^2-(a+b)c+ab]=(b-a)(c-a)(c-b)$。
 (4)在第(2)问令$a=x,b=y,c=x+y$，得$3xy(x+y)-x^3-y^3-(x+y)^3=-2(x^3+y^3)$。`,

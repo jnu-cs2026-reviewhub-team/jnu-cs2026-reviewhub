@@ -47,13 +47,18 @@ export function* formulas(str) {
   }
 }
 
-function rich(s) {
+function rich(s, {prose = false} = {}) {
   const str = String(s ?? '');
   const text = v => esc(v.replaceAll('\\$', '$'));
   let out = '', i = 0;
   for (const {source, display, start, end} of formulas(str)) {
-    out += text(str.slice(i, start)) + tex(source, display);
+    out += text(str.slice(i, start));
+    const formula = tex(source, display);
     i = end;
+    if (prose && !display && /[。，、？！；：]/.test(str[end])) {
+      out += '<span class="rh-math-end">' + formula + str[end] + '</span>';
+      i++;
+    } else out += formula;
   }
   return out + text(str.slice(i));
 }

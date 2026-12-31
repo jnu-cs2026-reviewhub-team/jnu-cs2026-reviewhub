@@ -1,3 +1,4 @@
+import {updateStar} from '../book.js';
 import {openSheet,syncAnswer,confirmFinish,forward,quizKey} from '../quiz.js';
 import { toast, closeModal, copyText, inputValue, blankValues } from './core/dom.js';
 import { fixSymbols, isSelfAssess } from './core/judge.js';
@@ -388,7 +389,7 @@ export function createActions(course) {
         }
         persist();
         if (state.view === 'quiz') emit('render');
-        else if (state.view === 'fav' || state.view === 'wrong') viewList(state.view);
+        else if (state.view === 'wrong') updateStar(el, !!store.fav[id]);
         return;
       }
       if (act === 'unwrong') {

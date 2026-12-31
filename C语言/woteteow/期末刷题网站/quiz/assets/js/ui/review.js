@@ -1,3 +1,4 @@
+import { reviewOptions } from '../../../../../../../framework/book.js';
 import { CIRCLED } from '../config.js';
 import { esc } from '../core/utils.js';
 import { codeBlock } from '../core/highlight.js';
@@ -11,13 +12,19 @@ function solution(q){
   return '<b>'+esc(fmtAns(q))+'</b>';
 }
 
-function reviewBody(q){
-  const opts = q.opts.map((v,i)=>`<div>${'ABCD'[i]}. ${esc(v)}</div>`).join('');
+function reviewQuestion(q){
   return `<div class="qstem">${esc(q.q)}</div>
     ${q.code ? codeBlock(q.code, q.type === 'codefill') : ''}
-    ${opts}
-    <div class="fb-line">答案　${solution(q)}</div>
+    ${reviewOptions(q, esc)}`;
+}
+
+function reviewAnswer(q){
+  return `<div class="fb-line">答案　${solution(q)}</div>
     <div class="exp">${esc(q.exp)}</div>`;
 }
 
-export { solution, reviewBody };
+function reviewBody(q){
+  return reviewQuestion(q) + reviewAnswer(q);
+}
+
+export { solution, reviewBody, reviewQuestion, reviewAnswer };

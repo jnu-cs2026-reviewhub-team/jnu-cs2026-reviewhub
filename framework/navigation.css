@@ -1,25 +1,46 @@
 /* 保留光丝首页的字体、动效和课程卡片，窄屏可以直接从首屏选课。 */
-.rh-shortcuts {margin:12px 0 20px;line-height:1.5;font-size:14px}
-.rh-shortcuts,.rh-shortcuts>div {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-#root .rh-shortcuts {justify-content:center}
-.rh-shortcuts a,.rh-shortcuts button {display:inline-flex;align-items:center;gap:10px;min-height:42px;color:inherit;font:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none}
-.rh-shortcuts button:hover {text-decoration:underline;text-underline-offset:4px}
-.rh-shortcuts button {font-variant-numeric:tabular-nums}
-.rh-shortcuts .rh-resume {font-size:16px;font-weight:600;background:var(--panel,var(--card-bg-top));border:1px solid var(--line);border-radius:12px;padding:8px 18px}
-.rh-shortcuts [data-detail],#sites .rh-name {display:none}
+.rh-catalog-head,.rh-shortcuts,.rh-resume {display:flex;align-items:center;gap:20px;line-height:1.5}
+.rh-catalog-head {justify-content:space-between}
+#root .rh-catalog-head h1 {margin:0;font-size:clamp(21px,2.4vw,30px);line-height:1.35;letter-spacing:-.02em}
+.rh-shortcuts button {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;font:inherit;font-size:14px;background:none;border:0;padding:0;cursor:pointer}
+.rh-shortcuts button:hover {text-decoration:underline;text-underline-offset:5px}
+.rh-shortcuts button span,.rh-resume span {color:var(--muted,var(--txt-2));font-variant-numeric:tabular-nums}
+#resume:empty {display:none}
+.rh-resume {border:1px solid var(--line);border-radius:var(--radius,16px);padding:20px 24px;margin-bottom:32px;line-height:1.5;text-align:left;text-decoration:none;color:inherit;background:var(--panel,var(--card-bg-top));overflow-wrap:anywhere}
+.rh-resume:hover {border-color:var(--line-h,var(--accent))}
+.rh-resume strong {font-size:20px}
+.rh-resume i {margin-left:auto;font-style:normal;font-size:22px}
+#sites:not(.show-details) :is(.meta,.btn-ghost) {display:none}
+#sites [data-course] h3 {overflow-wrap:anywhere}
+#sites .rh-retry {position:relative;z-index:1;display:inline-flex;align-items:center;min-height:42px;font-size:14px;font-weight:600;color:inherit;line-height:1.4;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);padding:0 8px}
+#sites .rh-retry:hover {text-decoration-color:currentColor}
 #sites [data-course] :is(.btn-accent,.btn-row>a:first-child):focus-visible {outline:2px solid currentColor;outline-offset:4px}
 #root .hero-content {padding-block:0}
 html[data-skin=ghostfibers] #root .hero-content {padding-inline:28px}
 @media(max-width:600px){html[data-skin=ghostfibers] #root .hero-content{padding-inline:16px}}
-#root .hero-content .rh-shortcuts {margin:14px auto 0}
-#root .hero {padding:102px 0 18px}
+#root .hero {padding:116px 0 0}
+#root #sites {padding-top:20px}
 #sites {scroll-margin-top:74px}
 #sites .group+.group{margin-top:32px}
 html[data-skin=plain] #top {flex:1;padding-bottom:52px}
 html[data-skin=plain] #root .hero {padding:44px 0 0}
-html[data-skin=plain] #root .rh-shortcuts {justify-content:flex-start}
-html[data-skin=plain] #root .group {margin-top:20px}
-#root .hero-content h1 {margin-bottom:0}
+html[data-skin=plain] #root .group:first-child {margin-top:0}
+#sites:not(.show-details) .card-act {display:contents}
+#sites:not(.show-details) [data-course] {position:relative}
+/* 悬停滤镜会把整卡的点击范围缩到箭头。 */
+#sites:not(.show-details) [data-course] .btn-accent {position:static;display:flex;align-items:center;justify-content:center;padding:0;font-size:0;border:0;gap:0;width:36px;height:42px;background:none;filter:none;transform:none;color:var(--c,var(--accent))}
+#sites:not(.show-details) .btn-accent::before {content:"";width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#sites:not(.show-details) .btn-accent::after {content:"";position:absolute;inset:0}
+#sites:not(.show-details) [data-course]:has(.btn-accent:focus-visible) {outline:2px solid var(--c,var(--accent));outline-offset:3px}
+#sites:not(.show-details) .rh-retry {padding:0;justify-self:start}
+@media(min-width:901px) {
+  #sites:not(.show-details) [data-course] {display:grid;grid-template-columns:minmax(0,1fr) 32px;grid-template-rows:auto 1fr;gap:10px;align-items:center;padding:22px 24px;min-height:156px}
+  #sites:not(.show-details) h3 {margin:0;line-height:1.45;font-size:20px;font-weight:650;min-height:0}
+  #sites:not(.show-details) .tags {display:none}
+  #sites:not(.show-details) .desc {grid-column:1/-1;align-self:start;font-size:15px;line-height:1.7}
+  #sites:not(.show-details) .btn-accent {grid-area:1/2;height:32px;justify-self:end}
+  #sites:not(.show-details) .rh-retry {grid-column:1/-1;min-height:34px}
+}
 dialog.rh-dialog.rh-notice {--bg-soft:#fff;--panel-2:#f6f7f9;--txt:#151a24;--txt-2:#41516a;--cyan:#245dd7;--line:#e2e6ec}
 html[data-theme=dark] dialog.rh-dialog.rh-notice {--bg-soft:#15171f;--panel-2:#21242e;--txt:#f3f4f8;--txt-2:#c5ccd5;--cyan:#9bbcff;--line:#343949}
 .rh-notice .rh-content button.btn {color:var(--bg-soft);background:var(--txt);border:0;padding:10px 20px}
@@ -29,34 +50,31 @@ html[data-theme=dark] dialog.rh-dialog.rh-notice {--bg-soft:#15171f;--panel-2:#2
   .topbar .top-in {gap:8px}
   header.topbar .brand {font-size:16px;gap:8px;white-space:nowrap}
   .topbar .top-act {gap:6px}
-  header.topbar .top-act .nav-btn-solid {display:none}
   header.topbar .top-act .nav-btn {min-height:38px;padding-inline:9px;font-size:13px}
   #root .topbar .rh-appearance button {height:38px}
   #root .topbar .rh-appearance .theme-toggle {width:38px}
   #root .topbar .rh-appearance .skin-toggle {padding-inline:10px}
-  #root .hero h1 {display:none}
-  #root .hero-content .rh-shortcuts, .rh-shortcuts {margin:0;padding:14px 0;justify-content:space-between}
-  .rh-shortcuts>div {justify-content:space-between;flex:1 0 150px}
-  .rh-shortcuts [data-detail] {display:inline-flex}
-  .rh-shortcuts .rh-resume {justify-content:space-between;flex:1 0 100%;padding:12px 18px}
-  #sites.section {padding-top:0}
+  #root .hero-content {padding-top:16px}
+  #root #sites {padding-top:12px}
+  .rh-resume {display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:14px 18px;margin-bottom:12px}
+  .rh-resume strong {font-size:17px}
+  .rh-resume span {font-size:14px}
+  .rh-resume i {grid-area:1/2/3;align-self:center}
+  .rh-catalog-head,.rh-shortcuts {gap:14px}
+  .rh-shortcuts [data-news] span {display:none}
   #sites .group {margin-top:0}
   #sites .group:only-child .group-head {display:none}
   #sites .group+.group {margin-top:24px}
   #sites :is(.grid,.cards) {grid-template-columns:1fr;gap:12px}
   #sites:not(.show-details) [data-course] {position:relative;display:grid;align-items:center;gap:5px 14px;grid-template-columns:minmax(0,1fr) 36px;min-height:90px;padding:15px 18px}
-  #sites:not(.show-details) [data-course] :is(.meta,.desc,h3,.btn-ghost) {display:none}
-  #sites:not(.show-details) .card-top {display:contents}
-  #sites:not(.show-details) .rh-name {display:block;grid-column:1;line-height:1.45;font-size:18px;font-weight:620;align-self:end}
+  #sites:not(.show-details) [data-course] .desc {display:none}
+  #sites:not(.show-details) h3 {margin:0;grid-column:1;line-height:1.45;font-size:18px;font-weight:620;align-self:end}
   #sites:not(.show-details) .tags {grid-column:1;gap:0 12px;margin:0;min-height:0;align-self:start}
   #sites:not(.show-details) .tags:empty {display:none}
   #sites:not(.show-details) .tag {border:0;padding:0;margin:0;background:none;color:var(--muted,var(--txt-2,currentColor));font-size:14px}
-  #sites:not(.show-details) :is(.card-act,.btn-row) {position:static;grid-area:1/2/3/3;margin:0;display:block}
-  #sites:not(.show-details) [data-course] a:first-child {position:static;display:grid;place-items:center;padding:0;font-size:0;border:0;gap:0;width:36px;height:42px;background:none;transform:none;color:var(--c,var(--accent))}
-  #sites:not(.show-details) [data-course] a:first-child::before {content:"";width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
-  #sites:not(.show-details) [data-course] a:first-child::after {content:"";position:absolute;inset:0}
+  #sites:not(.show-details) .rh-retry {grid-column:1/-1}
+  #sites:not(.show-details) [data-course] .btn-accent {grid-area:1/2/3/3}
   #sites:not(.show-details) [data-course]:hover {transform:none}
-  #sites:not(.show-details) [data-course]:focus-within {outline:2px solid var(--c,var(--accent));outline-offset:2px}
   .topbar .topbar-in .brand {white-space:nowrap}
 }
 @media(min-width:601px) and (max-width:900px) {

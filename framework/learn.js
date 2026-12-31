@@ -71,6 +71,7 @@ function launch(course, key, source) {
   const jump = () => window.scrollTo(0,0);
   const answered = s => s.ids.filter(id => hasAnswer(s.answers[id]?.value)).length;
   const draftIds = () => Object.keys(store.drafts || {}).filter(id => map.has(id) && hasAnswer(store.drafts[id].value));
+  const mistakes = () => lib.questions.filter(q => store.wrong[q.id] > 0).map(q => q.id);
 
   function study(route) {
     const panel = popup(course.title, 'rh-study-dialog');
@@ -287,7 +288,7 @@ function launch(course, key, source) {
     if (cmd === 'search' || cmd === 'plan') return study({study:cmd});
     if (cmd === 'mistakes' || cmd === 'stars') {
       const errors = cmd === 'mistakes';
-      return begin(lib.questions.filter(q => (errors ? store.wrong : store.fav)[q.id]).map(q => q.id), errors ? '错题本' : '收藏');
+      return begin(errors ? mistakes() : lib.questions.filter(q => store.fav[q.id]).map(q => q.id), errors ? '错题重练' : '收藏');
     }
     if (cmd === 'prev') return show(current.index-1);
     if (cmd === 'next') return show(current.index+1);
@@ -319,6 +320,11 @@ function launch(course, key, source) {
     app.querySelector(focus)?.scrollIntoView({block:'nearest'});
   });
   if (store.paper && !store.paper.done) resume(store.paper);
+  else if (route.study === 'mistakes') {
+    const ids = mistakes();
+    if (ids.length) begin(ids,'错题重练');
+    else { home(); tell('这门课已没有需要重练的错题。'); }
+  }
   else if (route.question && map.has(route.question)) begin([route.question], lib.byTopic.get(map.get(route.question).topic).title);
   else if (store.session && !store.session.done &&
     (route.study === 'resume' || (store.active === 'practice' && !Object.keys(route).length))) resume(store.session);

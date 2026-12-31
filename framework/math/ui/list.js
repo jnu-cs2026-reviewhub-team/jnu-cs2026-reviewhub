@@ -1,3 +1,4 @@
+import { bookView, reviewOptions } from '../../book.js';
 import { esc } from '../core/utils.js';
 import { rich, figures } from '../core/format.js';
 import { fmtAns } from '../core/judge.js';
@@ -9,7 +10,7 @@ export function createList(course) {
   const {state} = course;
   const { store } = course.local;
   const { QMAP } = course.data;
-  const { SITE, TYPES, CIRCLED } = course.config;
+  const { SITE, CIRCLED } = course.config;
   const { stopTimer } = course.session;
 
   /* 列表视图：错题本 / 收藏夹。 */
@@ -26,15 +27,6 @@ export function createList(course) {
       }).join('；');
     }
     return fmtAns(q);
-  }
-  function optionsHtml(q, showAnswer = true) {
-    if (!(q.type === 'choice' || q.type === 'multi') || !q.opts || !q.opts.length) return '';
-    const keys = Array.isArray(q.ans) ? q.ans : [q.ans];
-    return '<div class="book-opts">' + q.opts.map((o, i) => {
-      const k = 'ABCD'[i];
-      const ok = showAnswer && keys.includes(k);
-      return `<div class="book-opt${ok ? ' ok' : ''}"><span class="key">${k}</span><span class="txt">${rich(o)}</span></div>`;
-    }).join('') + '</div>';
   }
 
   function partButton(q) {
@@ -69,7 +61,7 @@ export function createList(course) {
         next.disabled = n === parts.length;
       }
       body.innerHTML = `<div class="qstem">${rich(part ? part.q : q.q)}</div>
-        ${figures(q.fig)}${optionsHtml(q, false)}
+        ${figures(q.fig)}${reviewOptions(q, rich)}
         <details class="answer-hint">
           <summary class="btn sm ghost">查看解答</summary>
           <div class="calc-ans">${rich(part ? part.ans : answerText(q))}</div>
@@ -89,63 +81,16 @@ export function createList(course) {
   function viewList(kind) {
     stopTimer();
     state.view = kind;
-    const ids = Object.keys(kind === 'wrong' ? store.wrong : store.fav).filter(id => QMAP[id]);
-    const title = kind === 'wrong' ? '错题本' : '收藏夹';
-    const sub = kind === 'wrong' ? '连续2次独立答对后移出错题本' : '你在答题时点星标收藏的题目';
-
-    const items = ids.map(id => {
-      const q = QMAP[id];
-      const wrongCount = store.wrong[id] || 0;
-      return `
-      <div class="card book-item">
-        <div class="qhead" style="margin-bottom:10px">
-          <span class="badge ${q.type}">${TYPES[q.type].name}</span>
-          <span class="idx">${esc(q.sourceLabel)}</span>
-          ${partButton(q)}
-          ${(q.point || []).map((p, i) => `<span class="point-tag${i === 0 ? ' ch' : ''}">${esc(p)}</span>`).join('')}
-          ${kind === 'wrong' && wrongCount ? `<span class="chip">错${wrongCount}次</span>` : ''}
-        </div>
-        <div class="qstem" style="font-size:15px">${rich(q.q)}</div>
-        ${figures(q.fig)}
-        ${optionsHtml(q)}
-        ${q.code ? '<pre class="code plain">' + esc(q.code) + '</pre>' : ''}
-        <div class="fb-line" style="margin-top:14px;font-size:13px;color:var(--txt-2)">
-          参考答案：<b style="color:var(--green);font-family:var(--sans);white-space:pre-wrap">${rich(answerText(q))}</b>
-        </div>
-        ${figures(q.answerFig, '参考图像')}
-        ${q.exp && q.type !== 'calc' ? `<div class="exp" style="font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.85">解析：${rich(q.exp)}</div>` : ''}
-        <div class="ft">
-          <button class="btn sm" data-act="practice:one" data-id="${q.id}">单题重练</button>
-          <button class="btn sm ghost" data-act="${kind === 'wrong' ? 'unwrong' : 'unfav'}" data-id="${q.id}">移出${title}</button>
-          ${kind === 'wrong' ? `<button class="btn sm ghost" data-act="fav" data-id="${q.id}" aria-pressed="${!!store.fav[q.id]}">${store.fav[q.id] ? '★ 已收藏' : '☆ 收藏'}</button>` : ''}
-          <a class="report-link" href="${esc(reportUrl(SITE.title, q))}" target="_blank" rel="noopener">纠错</a>
-        </div>
-      </div>`;
-    }).join('');
-
-    app.innerHTML = `
-    <div class="view">
-      <div class="wrap">
-        <div class="list-head">
-          <h1>${title}</h1>
-          <span class="chip">${ids.length}题</span>
-          <div class="spacer"></div>
-          ${ids.length ? `<button class="btn primary" data-act="practice:list" data-kind="${kind}">重练全部 →</button>` : ''}
-          <button class="btn sm ghost" data-act="view:quickref">考前速查</button>
-          <button class="btn ghost" data-act="home">返回</button>
-        </div>
-        <p style="color:var(--dim);font-size:13px;margin-top:8px">${sub}</p>
-        <div class="book-list">
-          ${ids.length ? items : `
-          <div class="empty">
-            <div class="ico">${kind === 'wrong' ? '✓' : '☆'}</div>
-            <h3>${kind === 'wrong' ? '错题本是空的' : '还没有收藏题目'}</h3>
-            <p>${kind === 'wrong' ? '去练几套题，答错的会自动出现在这里' : '答题时点右上角的☆就能收藏'}</p>
-            <button class="btn primary" style="margin-top:18px" data-act="home">去题库练题</button>
-          </div>`}
-        </div>
-      </div>
-    </div>`;
+    app.innerHTML = bookView(kind, store, QMAP, q => ({
+      source: q.sourceLabel,
+      body: `<div class="qstem">${rich(q.q)}</div>
+        ${figures(q.fig)}${reviewOptions(q, rich)}
+        ${q.code ? '<pre class="code plain">' + esc(q.code) + '</pre>' : ''}`,
+      solution: `${q.exp ? '<div class="exp">'+rich(q.exp)+'</div>' : ''}
+        <div class="calc-ans">${rich(answerText(q))}</div>
+        ${figures(q.answerFig, '参考图像')}`,
+      extra: `${partButton(q)}<a class="report-link" href="${esc(reportUrl(SITE.title, q))}" target="_blank" rel="noopener">纠错</a>`
+    }));
     markNav(kind);
   }
 

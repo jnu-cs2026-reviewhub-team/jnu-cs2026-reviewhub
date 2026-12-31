@@ -48,7 +48,7 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
   const items = new Map(lib.questions.map(q => [q.id, q]));
   const mins = () => settings.minutes || 15;
   const paragraph = s => s.split(/(\x60[^\x60\n]+\x60)/g).map((part, i) =>
-    i % 2 ? '<code>' + esc(part.slice(1,-1)) + '</code>' : format(part)).join('');
+    i % 2 ? '<code>' + esc(part.slice(1,-1)) + '</code>' : format(part,{prose:true})).join('');
 
   function heading() {
     if (mode === 'topic' || mode === 'settings') {
@@ -64,7 +64,7 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
   function list() {
     const term = query.toLowerCase().replace(/\s/g, '');
     if (!term) return groups(topics, topicRow);
-    const hits = topics.filter(t => [t.title,t.chapter,t.note,t.example].some(s => matches(s, term)));
+    const hits = topics.filter(t => [t.title,t.chapter,t.note,t.example,t.exampleCode,t.recall?.prompt].some(s => matches(s, term)));
     const qs = lib.questions.filter(q => [q.stem,q.label,q.id].some(s => matches(s,term)));
     const rows = qs.slice(0,40).map(q => `<button class="rh-item" data-do="question" data-id="${esc(q.id)}">
       <strong>${esc(q.label || byTopic.get(q.topic).title)}</strong>
@@ -87,6 +87,7 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
   }
 
   function topicHTML(t) {
+    const {recall} = t;
     const {read, done, total, wrong, hinted} = topicState(t, store);
     const follow = topics.filter(u => u.requires?.includes(t.id));
     const links = (title, list) => !list.length ? '' :
@@ -101,6 +102,12 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
       ${t.example || t.exampleCode ? `<div class="rh-example"><h3>${esc(t.exampleTitle || '例子')}</h3>
         ${t.exampleCode ? '<pre><code>'+esc(t.exampleCode)+'</code></pre>' : ''}
         ${t.example ? '<p>'+paragraph(t.example)+'</p>' : ''}</div>` : ''}
+      ${recall ? `<div class="rh-recall">
+        <h3>试一试</h3>
+        <p>${paragraph(recall.prompt)}</p>
+        ${recall.hint ? `<details><summary>提示</summary><p>${paragraph(recall.hint)}</p></details>` : ''}
+        <details><summary>核对思路</summary>${recall.answer.split('\n').map(s => '<p>'+paragraph(s)+'</p>').join('')}</details>
+      </div>` : ''}
       ${total && start ? `<section class="rh-drill">
         <div class="rh-row">
           ${button('test','练'+practice.length+'题','',true)}

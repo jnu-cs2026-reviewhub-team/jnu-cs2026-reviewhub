@@ -260,6 +260,8 @@ function invalid(fn,match) {
   assert.throws(() => validateCourse(obj),match);
 }
 invalid(c=>c.topics[0].requires=['bfs'],/成环/);
+invalid(c=>c.topics[0].recall={prompt:'换个条件呢？'},/自测需要问题和解答/);
+invalid(c=>c.topics[0].recall={prompt:'栈顶是谁？',hint:1,answer:'最后入栈的元素。'},/自测提示/);
 invalid(c=>c.questions[1].id=c.questions[0].id,/重复/);
 invalid(c=>c.questions[0].answer='E',/选项字母/);
 invalid(c=>c.questions[0].options[1]=c.questions[0].options[0],/选项重复/);

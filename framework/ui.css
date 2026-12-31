@@ -94,7 +94,13 @@ dialog.rh-dialog::backdrop { background:rgb(9 16 30 / 44%) }
 .rh-reading .rh-example { background:var(--panel-2); border-left:3px solid var(--cyan); padding:14px 20px; margin:18px 0; border-radius:0 10px 10px 0 }
 .rh-reading .rh-example h3 { margin:0 0 6px }
 .rh-reading .rh-example p { margin:0 }
+.rh-recall h3 { margin:0 }
+.rh-reading .rh-recall p { margin:6px 0 10px }
+.rh-recall summary { cursor:pointer; padding:9px 0; font-size:16px; color:var(--cyan); width:fit-content }
+.rh-recall details+details { border-top:1px solid var(--line) }
 .rh-ui .rh-reading .katex, .rh-ui .rh-item .katex { font-size:1.08em; max-width:100%; overflow-x:auto; display:inline-block; vertical-align:middle; padding:.12em 0 }
+.rh-reading .rh-math-end { white-space:nowrap }
+.rh-ui .rh-reading .rh-math-end .katex { max-width:calc(100% - 1em) }
 .rh-reading section>p { color:var(--txt-2); font-size:15px; margin-top:4px }
 .rh-ui .rh-settings { padding-top:14px }
 .rh-ui .rh-settings label { display:flex; gap:12px; align-items:center; cursor:pointer; min-height:44px; padding:6px 0 }
@@ -148,6 +154,9 @@ dialog.rh-dialog.rh-notice {width:min(500px,94vw);font:inherit;text-align:left}
 .rh-notice label {display:flex;gap:9px;align-items:center;min-height:36px;cursor:pointer;font-size:14px}
 .rh-notice [data-dismiss] {display:block;min-width:108px;margin:16px 0 0 auto;cursor:pointer}
 .rh-notice .rh-row {margin-bottom:13px}
+.rh-notice details {border-top:1px solid var(--line)}
+.rh-notice summary {padding:12px 0;cursor:pointer;font-size:15px;line-height:1.6}
+.rh-notice details:last-of-type {border-bottom:1px solid var(--line);margin-bottom:12px}
 .rh-ui.rh-dialog .rh-close {padding:7px;color:var(--txt-2);background:transparent;border:0;font-size:14px}
 .rh-progress [data-news] {margin-left:auto;white-space:nowrap}
 .rh-start .rh-actions button:only-child {grid-column:1/-1}
