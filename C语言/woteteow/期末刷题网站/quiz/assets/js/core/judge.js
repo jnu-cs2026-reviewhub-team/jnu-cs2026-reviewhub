@@ -8,22 +8,30 @@ function fixSymbols(str){
   return String(str==null?'':str).replace(/[≠≥≤＝＊＋－—–％＆｜！／＼＜＞～“”‘’]/g, c=>SYMBOL_FIX[c]||c);
 }
 function normAns(s){
-  return fixSymbols(s)
-    .replace(/[（]/g,'(').replace(/[）]/g,')')
-    .replace(/[“”‘’]/g,'"').replace(/[，]/g,',').replace(/[；]/g,';')
-    .replace(/[＝]/g,'=').replace(/[！]/g,'!').replace(/[\s\u3000]+/g,'')
-    .replace(/[;]+$/,'')
-    .toLowerCase();
+  // 比较C记号，保留引号中的空格、变量名大小写以及++和+ +的区别。
+  const code = fixSymbols(s).replace(/（/g,'(').replace(/）/g,')')
+    .replace(/，/g,',').replace(/；/g,';').trim().replace(/;$/, '');
+  const tokens = code.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[a-zA-Z_]\w*|\d+(?:\.\d*)?f?|\+\+|--|&&|\|\||[!=<>+*/%-]=|->|\S/g) || [];
+  while(tokens[0] === '(' && tokens.at(-1) === ')'){
+    let depth = 0;
+    const end = tokens.findIndex(t => {
+      if(t === '(') depth++;
+      if(t === ')') depth--;
+      return depth === 0;
+    });
+    if(end !== tokens.length - 1) break;
+    tokens.pop();
+    tokens.shift();
+  }
+  return tokens.join(' ');
 }
-/* 程序结果题：保留换行，行内连续空白压成一个空格，忽略每行首尾空白与空行 */
+/* 输出保留大小写和行数，忽略行末空格和最后的换行。 */
 function normOutput(s){
-  return fixSymbols(s)
+  return fixSymbols(s).replace(/，/g,',').trim()
     .replace(/\r\n?/g,'\n')
     .split('\n')
     .map(line=>line.replace(/[ \t\u3000]+/g,' ').trim())
-    .filter((line,i,arr)=>line || (i>0 && i<arr.length-1))
-    .join('\n')
-    .toLowerCase();
+    .join('\n');
 }
 function judgeCodefill(q, vals){
   const arr = Array.isArray(vals) ? vals : [];
@@ -32,7 +40,7 @@ function judgeCodefill(q, vals){
 }
 function isRight(q, val){
   if(q.type==='choice') return val === q.ans;
-  if(q.type==='tf') return (val==='1' || val===true || val===1) === (q.ans===true);
+  if(q.type==='tf') return q.ans ? ['1', 1, true].includes(val) : ['0', 0, false].includes(val);
   if(q.type==='fill') return q.ans.some(a=>normAns(a)===normAns(val));
   if(q.type==='output') return q.ans.some(a=>normOutput(a)===normOutput(val));
   if(q.type==='codefill') return judgeCodefill(q, val).ok;

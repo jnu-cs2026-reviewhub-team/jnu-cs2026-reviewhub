@@ -2,7 +2,7 @@
    题干、参考答案、思路提示与配图均取自原题，不改写题意、不凭空编题；
    短答案且同题有足够互异答案时组选择题（干扰项取自同题其他小题的教材答案），
    二元结论组判断题，其余保持填空题形式（短答案自动判分、长答案自评）。 */
-import { normAns } from '../../高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/judge.js';
+import { normAns } from '../../framework/math/core/judge.js';
 
 function splitParts(s, loose) {
   const re = loose ? /(?:^|(?<=[\s　。：；$]))\((\d+)\)\s*/g : /(?:^|\n)\s*\((\d+)\)\s*/g;

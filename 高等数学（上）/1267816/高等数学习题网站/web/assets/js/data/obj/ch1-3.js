@@ -9,29 +9,25 @@ export default {
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'choice',
       score: 2,
-      q: String.raw`对图 1-8 所示的函数 $f(x)$，求下列极限，如极限不存在，说明理由。
-$\lim\limits_{x\to-2}f(x)$
-（　）`,
-      opts: [String.raw`$\lim\limits_{x\to-1}f(x)=-1$`, String.raw`$\lim\limits_{x\to0^+}x\left[\dfrac{1}{x}\right]=1$`, String.raw`$\lim\limits_{x\to0}f(x)$`, String.raw`$\lim\limits_{x\to-2}f(x)=0$`],
+      q: String.raw`根据图1-26，$\lim_{x\to-2}f(x)$等于（　）。`,
+      opts: [String.raw`$-2$`, String.raw`$-1$`, String.raw`不存在`, String.raw`$0$`],
       ans: 'D',
-      exp: String.raw`从图形读出左右极限；左右极限存在且相等，极限才存在，与函数在该点是否有定义无关。 本题选 D．$\lim\limits_{x\to-2}f(x)=0$。`,
+      exp: String.raw`两条斜线都朝空心点$(-2,0)$靠近，极限取纵坐标0。空心说明函数在那一点没取值，不妨碍附近的高度趋于同一个数。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-8.png'
+      fig: 'assets/img/fig1-26.png'
     },
     {
       id: 'o-ch1-3-q1-s2',
       src: 'ch1-3-q1',
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 2,
-      q: String.raw`对图 1-8 所示的函数 $f(x)$，求下列极限，如极限不存在，说明理由。
-$\lim\limits_{x\to-1}f(x)$
-______`,
-      ans: String.raw`当 $x$ 从两侧趋于 $-1$ 时，函数图形都趋近于点 $(-1,-1)$，所以 $\lim\limits_{x\to-1}f(x)=-1$。`,
-      exp: String.raw`从图形读出左右极限；左右极限存在且相等，极限才存在，与函数在该点是否有定义无关。 本题起手：当 $x$ 从两侧趋于 $-1$ 时，函数图形都趋近于点 $(-1,-1)$，所以 $\lim\limits_{x\to-1}f(x)=-1$。`,
+      q: String.raw`根据图1-26，$\lim_{x\to-1}f(x)=$______。`,
+      ans: String.raw`$-1$`,
+      exp: String.raw`从左边沿下降的线段走，纵坐标趋于$-1$。从右边沿水平线走，高度一直是$-1$。拐弯改变了斜率，没改变两边接上的高度。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-8.png'
+      fig: 'assets/img/fig1-26.png'
     },
     {
       id: 'o-ch1-3-q1-s3',
@@ -39,14 +35,12 @@ ______`,
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'choice',
       score: 2,
-      q: String.raw`对图 1-8 所示的函数 $f(x)$，求下列极限，如极限不存在，说明理由。
-$\lim\limits_{x\to0}f(x)$
-（　）`,
-      opts: [String.raw`$\lim\limits_{x\to-1}f(x)=-1$`, String.raw`$\lim\limits_{x\to0}f(x)$`, String.raw`$\lim\limits_{x\to-2}f(x)=0$`, String.raw`$\dfrac{4+5}{2-3}=-9$`],
+      q: String.raw`根据图1-26，$x\to0$时$f(x)$的双侧极限（　）。`,
+      opts: [String.raw`为$0$`, String.raw`不存在`, String.raw`为$-1$`, String.raw`为$1$`],
       ans: 'B',
-      exp: String.raw`从图形读出左右极限；左右极限存在且相等，极限才存在，与函数在该点是否有定义无关。 本题选 B．$\lim\limits_{x\to0}f(x)$。`,
+      exp: String.raw`0左边的水平线在$y=-1$，右边的在$y=1$。两个单侧极限不同，原点那个实心点只能说明$f(0)=0$。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-8.png'
+      fig: 'assets/img/fig1-26.png'
     },
     {
       id: 'o-ch1-3-q2-s1',
@@ -54,12 +48,11 @@ $\lim\limits_{x\to0}f(x)$
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to0}f(x)$ 不存在（判断对错）`,
+      q: String.raw`根据图1-27判断对错，$\lim_{x\to0}f(x)$不存在。`,
       ans: false,
-      exp: String.raw`逐条对照图形：先看左右两侧是否趋近同一高度，再注意 $x_0$ 处函数值不影响极限。 回看判断点：对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to0}f(x)$ 不存在 → 结论错误。`,
+      exp: String.raw`遮住$(0,1)$这个孤立点，两支斜线仍在原点会合。左右极限都是0，双侧极限存在。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-9.png'
+      fig: 'assets/img/fig1-27.png'
     },
     {
       id: 'o-ch1-3-q2-s2',
@@ -67,12 +60,11 @@ $\lim\limits_{x\to0}f(x)$ 不存在（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to0}f(x)=0$（判断对错）`,
+      q: String.raw`根据图1-27判断对错，$\lim_{x\to0}f(x)=0$。`,
       ans: true,
-      exp: String.raw`逐条对照图形：先看左右两侧是否趋近同一高度，再注意 $x_0$ 处函数值不影响极限。 回看判断点：对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to0}f(x)=0$ → 结论正确。`,
+      exp: String.raw`在0附近且$x\ne0$时，图像是$y=-|x|$，它与横轴的距离为$|x|$，随$x$趋于0而趋于0。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-9.png'
+      fig: 'assets/img/fig1-27.png'
     },
     {
       id: 'o-ch1-3-q2-s3',
@@ -80,12 +72,11 @@ $\lim\limits_{x\to0}f(x)=0$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to0}f(x)=1$（判断对错）`,
+      q: String.raw`根据图1-27判断对错，$\lim_{x\to0}f(x)=1$。`,
       ans: false,
-      exp: String.raw`逐条对照图形：先看左右两侧是否趋近同一高度，再注意 $x_0$ 处函数值不影响极限。 回看判断点：对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to0}f(x)=1$ → 结论错误。`,
+      exp: String.raw`1是实心点的高度，即$f(0)$。求极限时$x$恰好避开0，两侧斜线指向的高度都是0。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-9.png'
+      fig: 'assets/img/fig1-27.png'
     },
     {
       id: 'o-ch1-3-q2-s4',
@@ -93,12 +84,11 @@ $\lim\limits_{x\to0}f(x)=1$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to1}f(x)=0$（判断对错）`,
+      q: String.raw`根据图1-27判断对错，$\lim_{x\to1}f(x)=0$。`,
       ans: false,
-      exp: String.raw`逐条对照图形：先看左右两侧是否趋近同一高度，再注意 $x_0$ 处函数值不影响极限。 回看判断点：对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to1}f(x)=0$ → 结论错误。`,
+      exp: String.raw`从1的右侧出发确实会趋近0。换到左边，沿下降的线段只能走向空心点$(1,-1)$，所以不能把0当作双侧极限。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-9.png'
+      fig: 'assets/img/fig1-27.png'
     },
     {
       id: 'o-ch1-3-q2-s5',
@@ -106,12 +96,11 @@ $\lim\limits_{x\to1}f(x)=0$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to1}f(x)$ 不存在（判断对错）`,
+      q: String.raw`根据图1-27判断对错，$\lim_{x\to1}f(x)$不存在。`,
       ans: true,
-      exp: String.raw`逐条对照图形：先看左右两侧是否趋近同一高度，再注意 $x_0$ 处函数值不影响极限。 回看判断点：对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to1}f(x)$ 不存在 → 结论正确。`,
+      exp: String.raw`在1的两侧分别读图，得到$f(1^-)=-1$，$f(1^+)=0$。跳跃的两端没有接上，极限不存在。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-9.png'
+      fig: 'assets/img/fig1-27.png'
     },
     {
       id: 'o-ch1-3-q2-s6',
@@ -119,12 +108,11 @@ $\lim\limits_{x\to1}f(x)$ 不存在（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？
-对每个 $x_0\in(-1,1)$，$\lim\limits_{x\to x_0}f(x)$ 存在（判断对错）`,
+      q: String.raw`根据图1-27判断对错，对每个$x_0\in(-1,1)$，$\lim_{x\to x_0}f(x)$都存在。`,
       ans: true,
-      exp: String.raw`逐条对照图形：先看左右两侧是否趋近同一高度，再注意 $x_0$ 处函数值不影响极限。 回看判断点：对图 1-9 所示的函数 $f(x)$，下列陈述中哪些是对的，哪些是错的？ 对每个 $x_0\in(-1,1)$，$\lim\limits_{x\to x_0}f(x)$ 存在 → 结论正确。`,
+      exp: String.raw`开区间不含跳点1。区间内部的非零点都在线段上，唯一要另看的0也有共同的左右极限0，尽管函数值不等于它。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-9.png'
+      fig: 'assets/img/fig1-27.png'
     },
     {
       id: 'o-ch1-3-q3-s1',
@@ -132,12 +120,11 @@ $\lim\limits_{x\to1}f(x)$ 不存在（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to-1^+}f(x)=1$（判断对错）`,
+      q: String.raw`根据图1-28判断对错，$\lim_{x\to-1^+}f(x)=1$。`,
       ans: true,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to-1^+}f(x)=1$ → 结论正确。`,
+      exp: String.raw`上标$+$表示从比$-1$大的位置出发。沿弧线左端往上走，纵坐标趋近1，端点空心无妨。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s2',
@@ -145,12 +132,11 @@ $\lim\limits_{x\to-1^+}f(x)=1$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to-1^-}f(x)$ 不存在（判断对错）`,
+      q: String.raw`根据图1-28判断对错，$\lim_{x\to-1^-}f(x)$不存在。`,
       ans: true,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to-1^-}f(x)$ 不存在 → 结论正确。`,
+      exp: String.raw`要取左极限，必须在$-1$左侧找到任意靠近它的定义域内的点。该侧没有图像，右边的弧线帮不上忙。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s3',
@@ -158,12 +144,11 @@ $\lim\limits_{x\to-1^-}f(x)$ 不存在（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to0}f(x)=0$（判断对错）`,
+      q: String.raw`根据图1-28判断对错，$\lim_{x\to0}f(x)=0$。`,
       ans: true,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to0}f(x)=0$ → 结论正确。`,
+      exp: String.raw`沿弧线左右两支向中心靠近，纵坐标一起降到0。实心点在1只会改变$f(0)$。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s4',
@@ -171,12 +156,11 @@ $\lim\limits_{x\to0}f(x)=0$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to0}f(x)=1$（判断对错）`,
+      q: String.raw`根据图1-28判断对错，$\lim_{x\to0}f(x)=1$。`,
       ans: false,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to0}f(x)=1$ → 结论错误。`,
+      exp: String.raw`在图中沿$x=0$向上找到1，读出的是函数值。求极限要沿着弧线走，接近的是空心点$(0,0)$。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s5',
@@ -184,12 +168,11 @@ $\lim\limits_{x\to0}f(x)=1$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to1^-}f(x)=1$（判断对错）`,
+      q: String.raw`根据图1-28判断对错，$\lim_{x\to1^-}f(x)=1$。`,
       ans: true,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to1^-}f(x)=1$ → 结论正确。`,
+      exp: String.raw`左极限只看$x<1$的一侧，弧线的右梢趋于$(1,1)$。位于1右边的水平段不参与。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s6',
@@ -197,12 +180,11 @@ $\lim\limits_{x\to1^-}f(x)=1$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to1^+}f(x)=0$（判断对错）`,
+      q: String.raw`图1-28中$1<x<2$的图像与横轴重合。判断对错，$\lim_{x\to1^+}f(x)=0$。`,
       ans: true,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to1^+}f(x)=0$ → 结论正确。`,
+      exp: String.raw`从1右边向左靠近，函数值沿横轴保持为0。高度为1的空心点属于从左边靠近的弧线。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s7',
@@ -210,12 +192,11 @@ $\lim\limits_{x\to1^+}f(x)=0$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to2^-}f(x)=0$（判断对错）`,
+      q: String.raw`图1-28中$1<x<2$的图像与横轴重合。判断对错，$\lim_{x\to2^-}f(x)=0$。`,
       ans: true,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to2^-}f(x)=0$ → 结论正确。`,
+      exp: String.raw`取$x=2-h$，只要$0<h<1$就位于那条水平线段上。函数值恒为0，所以左极限为0。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q3-s8',
@@ -223,12 +204,11 @@ $\lim\limits_{x\to2^-}f(x)=0$（判断对错）`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'tf',
       score: 1,
-      q: String.raw`对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？
-$\lim\limits_{x\to2}f(x)=0$（判断对错）`,
+      q: String.raw`图1-28中$1<x<2$的图像与横轴重合，$x>2$时无定义。按双侧极限判断对错，$\lim_{x\to2}f(x)=0$。`,
       ans: false,
-      exp: String.raw`单侧极限只看对应一侧；端点处若一侧无定义，则该侧极限不存在。 回看判断点：对图 1-10 所示的函数，下列陈述中哪些是对的，哪些是错的？ $\lim\limits_{x\to2}f(x)=0$ → 结论错误。`,
+      exp: String.raw`能从左得到0，但2的右侧没有函数值可供逼近。把趋向符号改成$x\to2^-$，等式才成立。`,
       rubric: [],
-      fig: 'assets/img/ch1-fig1-10.png'
+      fig: 'assets/img/fig1-28.png'
     },
     {
       id: 'o-ch1-3-q4',
@@ -239,7 +219,7 @@ $\lim\limits_{x\to2}f(x)=0$（判断对错）`,
       q: String.raw`关于 $f(x)=\dfrac{x}{x}$ 与 $\varphi(x)=\dfrac{|x|}{x}$ 当 $x\to0$ 时的极限，正确的是（　）。`,
       opts: [String.raw`$\lim\limits_{x\to0}f(x)=1$，$\lim\limits_{x\to0}\varphi(x)$ 不存在`, String.raw`$\lim\limits_{x\to0}\varphi(x)=1$，$\lim\limits_{x\to0}f(x)$ 不存在`, String.raw`两者的极限都存在且相等`, String.raw`两者的极限都不存在`],
       ans: 'A',
-      exp: String.raw`先去绝对值，再分别求左右极限；左右极限相等则极限存在且等于该值。`,
+      exp: String.raw`$x$只要不等于0就有$x/x=1$。而$|x|/x$在左边为$-1$，右边为1。前者能约成同一个常数，后者必须分两边看。`,
       rubric: []
     },
     {
@@ -249,11 +229,9 @@ $\lim\limits_{x\to2}f(x)=0$（判断对错）`,
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*5. 根据函数极限的定义证明：
-$\lim\limits_{x\to3}(3x-1)=8$
-______`,
-      ans: String.raw`$|(3x-1)-8|=3|x-3|$。对任意 $\varepsilon>0$，取 $\delta=\dfrac{\varepsilon}{3}$，当 $0<|x-3|<\delta$ 时 $|(3x-1)-8|<3\cdot\dfrac{\varepsilon}{3}=\varepsilon$，故极限为 $8$。`,
-      exp: String.raw`把 $|f(x)-A|$ 化简成 $k|x-x_0|$ 的形式，再取 $\delta=\varepsilon/k$。 本题起手：$|(3x-1)-8|=3|x-3|$。`,
+      q: String.raw`要使$0<|x-3|<\delta$时必有$|(3x-1)-8|<\varepsilon$，最大的$\delta$为______。`,
+      ans: String.raw`$\varepsilon/3$`,
+      exp: String.raw`输出误差恰是输入误差的3倍。半径取$\varepsilon/3$时严格小于目标。若再放大，$x=3+\varepsilon/3$将被包含进来，误差恰为$\varepsilon$。`,
       rubric: []
     },
     {
@@ -262,12 +240,10 @@ ______`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`*5. 根据函数极限的定义证明：
-$\lim\limits_{x\to2}(5x+2)=12$
-（　）`,
-      opts: [String.raw`$0$`, String.raw`$20$`, String.raw`$12$`, String.raw`$-4$`],
+      q: String.raw`已知$\varepsilon>0$。要使$0<|x-2|<\delta$时必有$|(5x+2)-12|<\varepsilon$，最大的$\delta$为（　）。`,
+      opts: [String.raw`$5\varepsilon$`, String.raw`$\varepsilon$`, String.raw`$\varepsilon/5$`, String.raw`$\varepsilon/10$`],
       ans: 'C',
-      exp: String.raw`把 $|f(x)-A|$ 化简成 $k|x-x_0|$ 的形式，再取 $\delta=\varepsilon/k$。 本题选 C．$12$。`,
+      exp: String.raw`把$5x+2-12$合并成$5(x-2)$，目标等价于$|x-2|<\varepsilon/5$。选$\varepsilon/10$也够用，但题目问能取多大。`,
       rubric: []
     },
     {
@@ -277,13 +253,9 @@ $\lim\limits_{x\to2}(5x+2)=12$
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*5. 根据函数极限的定义证明：
-$\lim\limits_{x\to-2}\dfrac{x^2-4}{x+2}=-4$
-______`,
-      ans: String.raw`当 $x\ne-2$ 时，
-$$\left|\frac{x^2-4}{x+2}-(-4)\right|=|x-2+4|=|x+2|.$$
-对任意 $\varepsilon>0$，取 $\delta=\varepsilon$，当 $0<|x-(-2)|<\delta$ 时 $\left|\dfrac{x^2-4}{x+2}+4\right|<\varepsilon$，故极限为 $-4$。`,
-      exp: String.raw`把 $|f(x)-A|$ 化简成 $k|x-x_0|$ 的形式，再取 $\delta=\varepsilon/k$。 本题起手：当 $x\ne-2$ 时， $$\left|\frac{x^2-4}{x+2}-(-4)\right|=|x-2+4|=|x+2|.$$ 对任意 $\varepsilon>0$，取。`,
+      q: String.raw`当$x\ne-2$时，$\left|\dfrac{x^2-4}{x+2}-(-4)\right|$化简为______。`,
+      ans: String.raw`$|x+2|$`,
+      exp: String.raw`$x^2-4=(x+2)(x-2)$。去心邻域内能约去$x+2$，于是误差是$|(x-2)+4|$，正好等于$x$到$-2$的距离。`,
       rubric: []
     },
     {
@@ -292,12 +264,10 @@ $$\left|\frac{x^2-4}{x+2}-(-4)\right|=|x-2+4|=|x+2|.$$
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`*5. 根据函数极限的定义证明：
-$\lim\limits_{x\to-\frac{1}{2}}\dfrac{1-4x^2}{2x+1}=2$
-（　）`,
-      opts: [String.raw`$8$`, String.raw`$-4$`, String.raw`$0$`, String.raw`$2$`],
+      q: String.raw`$\displaystyle\lim_{x\to-1/2}\dfrac{1-4x^2}{2x+1}$等于（　）。`,
+      opts: [String.raw`$-2$`, String.raw`$0$`, String.raw`不存在`, String.raw`$2$`],
       ans: 'D',
-      exp: String.raw`把 $|f(x)-A|$ 化简成 $k|x-x_0|$ 的形式，再取 $\delta=\varepsilon/k$。 本题选 D．$2$。`,
+      exp: String.raw`分子是$(1-2x)(1+2x)$。在趋近过程中$x\ne-1/2$，可约成$1-2x$，再令$x$趋近$-1/2$得到2。`,
       rubric: []
     },
     {
@@ -307,13 +277,9 @@ $\lim\limits_{x\to-\frac{1}{2}}\dfrac{1-4x^2}{2x+1}=2$
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*6. 根据函数极限的定义证明：
-$\lim\limits_{x\to\infty}\dfrac{1+x^3}{2x^3}=\dfrac{1}{2}$
-______`,
-      ans: String.raw`因为
-$$\left|\frac{1+x^3}{2x^3}-\frac{1}{2}\right|=\frac{1}{2|x|^3},$$
-对任意 $\varepsilon>0$，要使 $\dfrac{1}{2|x|^3}<\varepsilon$，只要 $|x|>\dfrac{1}{\sqrt[3]{2\varepsilon}}$。取 $X=\dfrac{1}{\sqrt[3]{2\varepsilon}}$，当 $|x|>X$ 时不等式成立，故极限为 $\dfrac{1}{2}$。`,
-      exp: String.raw`$x\to\infty$ 型用 $|x|>X$ 控制；第(2)题用 $|\sin x|\le1$ 放大。 本题起手：因为 $$\left|\frac{1+x^3}{2x^3}-\frac{1}{2}\right|=\frac{1}{2|x|^3},$$ 对任意 $\varepsilon>0$，要使。`,
+      q: String.raw`若$|x|>X$，要保证$\left|\dfrac{1+x^3}{2x^3}-\dfrac12\right|<\varepsilon$，最小的正数$X$为______。`,
+      ans: String.raw`$\sqrt[3]{1/(2\varepsilon)}$`,
+      exp: String.raw`先减去极限，误差是$1/(2|x|^3)$。把这个正数与$\varepsilon$比较，解得$|x|^3>1/(2\varepsilon)$。开立方后是允许的临界值。`,
       rubric: []
     },
     {
@@ -322,12 +288,10 @@ $$\left|\frac{1+x^3}{2x^3}-\frac{1}{2}\right|=\frac{1}{2|x|^3},$$
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`*6. 根据函数极限的定义证明：
-$\lim\limits_{x\to+\infty}\dfrac{\sin x}{\sqrt{x}}=0$
-（　）`,
-      opts: [String.raw`$0$`, String.raw`$2$`, String.raw`$8$`, String.raw`$-4$`],
+      q: String.raw`$\displaystyle\lim_{x\to+\infty}\dfrac{\sin x}{\sqrt{x}}$等于（　）。`,
+      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$+\infty$`, String.raw`不存在`],
       ans: 'A',
-      exp: String.raw`$x\to\infty$ 型用 $|x|>X$ 控制；第(2)题用 $|\sin x|\le1$ 放大。 本题选 A．$0$。`,
+      exp: String.raw`只看分子的振荡容易误判。整个式子的绝对值不超过$1/\sqrt{x}$，它在$x>1/\varepsilon^2$时小于$\varepsilon$。`,
       rubric: []
     },
     {
@@ -336,10 +300,10 @@ $\lim\limits_{x\to+\infty}\dfrac{\sin x}{\sqrt{x}}=0$
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`当 $x\to2$ 时 $y=x^2\to4$，取 $\delta=$______，可使当 $|x-2|<\delta$ 时 $|y-4|<0.001$。`,
-      opts: [String.raw`$0.18k$`, String.raw`$0.0002$`, String.raw`$207360$`, String.raw`$(2,4)$`],
+      q: String.raw`下列哪个$\delta$能保证$|x-2|<\delta$时有$|x^2-4|<0.001$？（　）`,
+      opts: [String.raw`$0.001$`, String.raw`$0.0002$`, String.raw`$0.0005$`, String.raw`$0.0003$`],
       ans: 'B',
-      exp: String.raw`先限定 $|x-2|<1$ 把 $|x+2|$ 放大成 $5$，再解 $5|x-2|<0.001$。`,
+      exp: String.raw`$|x-2|<0.0002$时有$|x+2|<5$，两者相乘便小于$0.001$。其余三个半径都包含$x=2.00025$，此时误差已超过$0.001$。`,
       rubric: []
     },
     {
@@ -348,10 +312,10 @@ $\lim\limits_{x\to+\infty}\dfrac{\sin x}{\sqrt{x}}=0$
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`当 $x\to\infty$ 时 $y=\dfrac{x^2-1}{x^2+3}\to1$，取 $X=$______，可使当 $|x|>X$ 时 $|y-1|<0.01$。`,
-      opts: [String.raw`$12$`, String.raw`$20$`, String.raw`$17$`, String.raw`$-1$`],
+      q: String.raw`使$|x|>X$时必有$\left|\dfrac{x^2-1}{x^2+3}-1\right|<0.01$的最小正整数$X$是（　）。`,
+      opts: [String.raw`$19$`, String.raw`$20$`, String.raw`$21$`, String.raw`$40$`],
       ans: 'B',
-      exp: String.raw`把分式差化简后放大为 $\dfrac{4}{x^2}$，再解不等式。`,
+      exp: String.raw`通分后要解$4/(x^2+3)<0.01$，即$x^2>397$。临界值$\sqrt{397}$在19与20之间，最小可用整数为20。`,
       rubric: []
     }
   ]

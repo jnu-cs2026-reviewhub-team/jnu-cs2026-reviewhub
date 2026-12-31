@@ -47,3 +47,4 @@ html[data-theme="light"] .page-turn-tab.left::before{
   background:linear-gradient(270deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.09) 100%);
 }
 .page-turn-tab.left:hover .cn,.page-turn-tab.left:hover .en,.page-turn-tab.left:hover .arw{transform:translateX(3px)}
+@media(max-width:900px){.page-turn-tab{display:none}}

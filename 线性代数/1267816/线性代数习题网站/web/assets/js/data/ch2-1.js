@@ -14,24 +14,19 @@ export default {
 (3) $\begin{pmatrix}2\\1\\3\end{pmatrix}(-1,2)$；
 (4) $\begin{pmatrix}2&1&4&0\\1&-1&3&4\end{pmatrix}\begin{pmatrix}1&3&1\\0&-1&2\\1&-3&1\\4&0&-2\end{pmatrix}$；
 (5) $(x_1,x_2,x_3)\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{12}&a_{22}&a_{23}\\a_{13}&a_{23}&a_{33}\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$.`,
-      ans: String.raw`(1) 左矩阵第 $i$ 行与右列向量作内积：
-$$(4\times7+3\times2+1\times1,\ 1\times7-2\times2+3\times1,\ 5\times7+7\times2+0\times1)^{\mathrm{T}}=(35,6,49)^{\mathrm{T}}.$$
-(2) 行向量乘列向量是一个数：$1\times3+2\times2+3\times1=10$。
-(3) 列向量乘行向量是 $3\times2$ 矩阵，第 $i$ 行是 $2,1,3$ 中的第 $i$ 个数乘 $(-1,2)$：
-$$\begin{pmatrix}2\cdot(-1)&2\cdot2\\1\cdot(-1)&1\cdot2\\3\cdot(-1)&3\cdot2\end{pmatrix}=\begin{pmatrix}-2&4\\-1&2\\-3&6\end{pmatrix}.$$
-(4) 逐行逐列作内积：
-$$(1,1)\text{元}:2+0+4+0=6,\quad(1,2)\text{元}:6-1-12+0=-7,\quad(1,3)\text{元}:2+2+4+0=8,$$
-$$(2,1)\text{元}:1+0+3+16=20,\quad(2,2)\text{元}:3+1-9+0=-5,\quad(2,3)\text{元}:1-2+3-8=-6,$$
-结果为 $\begin{pmatrix}6&-7&8\\20&-5&-6\end{pmatrix}$。
-(5) 先算行向量乘矩阵得 $(x_1,x_2,x_3)A$，再乘列向量，按 $a_{ij}=a_{ji}$ 合并同类项：
+      ans: String.raw`(1)分别算三行与右侧列的内积，得$(28+6+1,7-4+3,35+14)^T=(35,6,49)^T$。
+(2)$1\times3+2\times2+3\times1=10$。
+(3)把行向量$(-1,2)$依次乘$2,1,3$作为三行，得$\begin{pmatrix}-2&4\\-1&2\\-3&6\end{pmatrix}$。
+(4)结果为$2\times3$矩阵。例如第一行第二列是$2\times3+1\times(-1)+4\times(-3)+0=-7$，六个元素合起来是$\begin{pmatrix}6&-7&8\\20&-5&-6\end{pmatrix}$。
+(5)展开为$\sum_{i,j=1}^3a_{ij}x_ix_j$。对称位置给出相同的交叉项，合并得
 $$a_{11}x_1^2+a_{22}x_2^2+a_{33}x_3^2+2a_{12}x_1x_2+2a_{13}x_1x_3+2a_{23}x_2x_3.$$`,
-      exp: String.raw`按“左行乘右列”的内积规则逐个元素计算；注意行乘列得数、列乘行得矩阵、矩阵乘列得列。`,
+      exp: String.raw`先在纸上写出每个乘积的行数和列数。尤其比较第(2)、(3)问，一行乘一列只得一个数，一列乘一行会得到整张表。`,
       rubric: [
-        {text: String.raw`(1) 结果正确，2分`, score: 2},
-        {text: String.raw`(2) 结果为 $10$，1分`, score: 1},
-        {text: String.raw`(3) 写出 $3\times2$ 矩阵且元素正确，2分`, score: 2},
-        {text: String.raw`(4) 六个元素全部正确，3分`, score: 3},
-        {text: String.raw`(5) 二次型展开系数正确（交叉项系数为 $2a_{ij}$），2分`, score: 2}
+        {text: String.raw`第一问得到三维列向量且分量正确`, score: 2},
+        {text: String.raw`第二问得到标量10`, score: 1},
+        {text: String.raw`第三问写出三行两列的乘积`, score: 2},
+        {text: String.raw`第四问按行乘列算对六个元素`, score: 3},
+        {text: String.raw`第五问正确合并交叉项`, score: 2}
       ]
     },
     {
@@ -40,16 +35,14 @@ $$a_{11}x_1^2+a_{22}x_2^2+a_{33}x_3^2+2a_{12}x_1x_2+2a_{13}x_1x_3+2a_{23}x_2x_3.
       type: 'calc',
       score: 6,
       q: String.raw`2. 设 $A=\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&1\end{pmatrix}$，$B=\begin{pmatrix}1&2&3\\-1&-2&4\\0&5&1\end{pmatrix}$，求 $3AB-2A$ 及 $A^{\mathrm{T}}B$.`,
-      ans: String.raw`先算 $AB$：
-$$AB=\begin{pmatrix}1-1+0&2-2+5&3+4+1\\1-1+0&2-2-5&3+4-1\\1+1+0&2+2+5&3-4+1\end{pmatrix}=\begin{pmatrix}0&5&8\\0&-5&6\\2&9&0\end{pmatrix}.$$
-于是
-$$3AB-2A=\begin{pmatrix}0&15&24\\0&-15&18\\6&27&0\end{pmatrix}-\begin{pmatrix}2&2&2\\2&2&-2\\2&-2&2\end{pmatrix}=\begin{pmatrix}-2&13&22\\-2&-17&20\\4&29&-2\end{pmatrix}.$$
-又 $A^{\mathrm{T}}=A$，故 $A^{\mathrm{T}}B=AB=\begin{pmatrix}0&5&8\\0&-5&6\\2&9&0\end{pmatrix}$。`,
-      exp: String.raw`先算 $AB$，再按数乘与加减逐元素运算；$A$ 是对称矩阵，转置后不变。`,
+      ans: String.raw`$A$关于主对角线对称，所以$A^TB=AB$。记$B$三行为$r_1,r_2,r_3$。乘积三行依次为$r_1+r_2+r_3$、$r_1+r_2-r_3$、$r_1-r_2+r_3$，即
+$$A^TB=AB=\begin{pmatrix}0&5&8\\0&-5&6\\2&9&0\end{pmatrix}.$$
+把这个矩阵的每个元素乘3，再减去$2A$对应位置的元素，得$3AB-2A=\begin{pmatrix}-2&13&22\\-2&-17&20\\4&29&-2\end{pmatrix}$。`,
+      exp: String.raw`两问都用到$B$。先比较$A$和$A^T$，再看$A$每一行里的正负号怎样组合$B$的三行。`,
       rubric: [
-        {text: String.raw`$AB$ 计算正确，2分`, score: 2},
-        {text: String.raw`$3AB-2A$ 计算正确，2分`, score: 2},
-        {text: String.raw`指出 $A^{\mathrm{T}}=A$ 并给出 $A^{\mathrm{T}}B$，2分`, score: 2}
+        {text: String.raw`正确相乘求出$AB$`, score: 2},
+        {text: String.raw`逐项计算$3AB-2A$`, score: 2},
+        {text: String.raw`利用对称性或直接算出$A^TB$`, score: 2}
       ]
     },
     {
@@ -60,17 +53,14 @@ $$3AB-2A=\begin{pmatrix}0&15&24\\0&-15&18\\6&27&0\end{pmatrix}-\begin{pmatrix}2&
       q: String.raw`3. 已知两个线性变换
 $$\begin{cases}x_1=2y_1+y_3,\\x_2=-2y_1+3y_2+2y_3,\\x_3=4y_1+y_2+5y_3,\end{cases}\qquad\qquad\begin{cases}y_1=-3z_1+z_2,\\y_2=2z_1+z_3,\\y_3=-z_2+3z_3,\end{cases}$$
 求从 $z_1,z_2,z_3$ 到 $x_1,x_2,x_3$ 的线性变换.`,
-      ans: String.raw`记 $x=Ay$，$y=Bz$，其中
-$$A=\begin{pmatrix}2&0&1\\-2&3&2\\4&1&5\end{pmatrix},\qquad B=\begin{pmatrix}-3&1&0\\2&0&1\\0&-1&3\end{pmatrix}.$$
-则 $x=Ay=A(Bz)=(AB)z$，而
-$$AB=\begin{pmatrix}-6&1&3\\12&-4&9\\-10&-1&16\end{pmatrix}.$$
-所以所求变换为
-$$\begin{cases}x_1=-6z_1+z_2+3z_3,\\x_2=12z_1-4z_2+9z_3,\\x_3=-10z_1-z_2+16z_3.\end{cases}$$`,
-      exp: String.raw`把两个变换写成 $x=Ay$、$y=Bz$，复合变换的系数矩阵就是乘积 $AB$。`,
+      ans: String.raw`从$z$出发先算$Bz$，再让$A$作用在结果上，所以$x=A(Bz)=(AB)z$。
+$$AB=\begin{pmatrix}2&0&1\\-2&3&2\\4&1&5\end{pmatrix}\begin{pmatrix}-3&1&0\\2&0&1\\0&-1&3\end{pmatrix}=\begin{pmatrix}-6&1&3\\12&-4&9\\-10&-1&16\end{pmatrix}.$$
+所求为$x_1=-6z_1+z_2+3z_3$，$x_2=12z_1-4z_2+9z_3$，$x_3=-10z_1-z_2+16z_3$。其中第一行也可以直接把$y_1,y_3$代入$2y_1+y_3$检验。`,
+      exp: String.raw`每条等式缺的变量要补上系数0。先把两组式子写成$x=Ay$、$y=Bz$，再代入，矩阵顺序就定了。`,
       rubric: [
-        {text: String.raw`写出两个系数矩阵 $A,B$，2分`, score: 2},
-        {text: String.raw`$AB$ 计算正确，2分`, score: 2},
-        {text: String.raw`写出最终线性变换，2分`, score: 2}
+        {text: String.raw`按变量顺序列出两个系数矩阵`, score: 2},
+        {text: String.raw`顺序正确地算出乘积`, score: 2},
+        {text: String.raw`给出从$z$到$x$的完整变换`, score: 2}
       ]
     },
     {
@@ -82,19 +72,14 @@ $$\begin{cases}x_1=-6z_1+z_2+3z_3,\\x_2=12z_1-4z_2+9z_3,\\x_3=-10z_1-z_2+16z_3.\
 (1) $AB=BA$ 吗？
 (2) $(A+B)^2=A^2+2AB+B^2$ 吗？
 (3) $(A+B)(A-B)=A^2-B^2$ 吗？`,
-      ans: String.raw`(1) $AB=\begin{pmatrix}3&4\\4&6\end{pmatrix}$，$BA=\begin{pmatrix}1&2\\3&8\end{pmatrix}$，二者不相等，所以 $AB\ne BA$。
-(2) 因为 $(A+B)^2=A^2+AB+BA+B^2$，而 $AB\ne BA$，所以一般不成立。具体地
-$$(A+B)^2=\begin{pmatrix}2&2\\2&5\end{pmatrix}^2=\begin{pmatrix}8&14\\14&29\end{pmatrix},$$
-$$A^2+2AB+B^2=\begin{pmatrix}3&8\\4&11\end{pmatrix}+\begin{pmatrix}6&8\\8&12\end{pmatrix}+\begin{pmatrix}1&0\\3&4\end{pmatrix}=\begin{pmatrix}10&16\\15&27\end{pmatrix},$$
-两者不等。
-(3) $(A+B)(A-B)=A^2-AB+BA-B^2\ne A^2-B^2$。具体地
-$$(A+B)(A-B)=\begin{pmatrix}2&2\\2&5\end{pmatrix}\begin{pmatrix}0&2\\0&1\end{pmatrix}=\begin{pmatrix}0&6\\0&9\end{pmatrix},$$
-而 $A^2-B^2=\begin{pmatrix}2&8\\1&7\end{pmatrix}$，两者不等。`,
-      exp: String.raw`矩阵乘法一般不满足交换律，展开乘法公式时 $AB$ 与 $BA$ 都要保留；直接算出两边比较即可。`,
+      ans: String.raw`(1)$AB=\begin{pmatrix}3&4\\4&6\end{pmatrix}$，$BA=\begin{pmatrix}1&2\\3&8\end{pmatrix}$。左上角已经不同。
+(2)$(A+B)^2=A^2+AB+BA+B^2$，要写成题中的式子必须有$BA=AB$，所以不成立。
+(3)$(A+B)(A-B)=A^2-B^2+(BA-AB)$，多出的矩阵非零，也不成立。`,
+      exp: String.raw`把后两式原样展开，先不合并$AB$与$BA$。看看两式成立是否都需要同一个条件。`,
       rubric: [
-        {text: String.raw`(1) 算出 $AB\ne BA$，2分`, score: 2},
-        {text: String.raw`(2) 判断不成立并给出计算或理由，2分`, score: 2},
-        {text: String.raw`(3) 判断不成立并给出计算或理由，2分`, score: 2}
+        {text: String.raw`算出能说明不交换的一对元素`, score: 2},
+        {text: String.raw`平方展开保留两个不同的交叉项`, score: 2},
+        {text: String.raw`平方差展开并说明交叉项不能消掉`, score: 2}
       ]
     },
     {
@@ -106,14 +91,14 @@ $$(A+B)(A-B)=\begin{pmatrix}2&2\\2&5\end{pmatrix}\begin{pmatrix}0&2\\0&1\end{pma
 (1) 若 $A^2=O$，则 $A=O$；
 (2) 若 $A^2=A$，则 $A=O$ 或 $A=E$；
 (3) 若 $AX=AY$，且 $A\ne O$，则 $X=Y$.`,
-      ans: String.raw`(1) 取 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，则 $A\ne O$，但 $A^2=O$。
-(2) 取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$，则 $A\ne O$ 且 $A\ne E$，但 $A^2=A$。
-(3) 取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$，$X=\begin{pmatrix}0&0\\0&1\end{pmatrix}$，$Y=O$，则 $AX=AY=O$，但 $X\ne Y$。`,
-      exp: String.raw`$2\times2$ 矩阵里取含零行或零列的简单矩阵，就能让乘积为零而矩阵本身非零。`,
+      ans: String.raw`(1)取$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，它把$(x,y)^T$变成$(y,0)^T$，再做一次便归零。故$A^2=O$而$A\ne O$。
+(2)取$A=\operatorname{diag}(1,0)$。它只保留第一坐标，重复投影没有变化，所以$A^2=A$，但它既非零阵也非单位阵。
+(3)沿用第二问的$A$，取$X=(1,0)^T,Y=(1,1)^T$。两者的差只在第二坐标，故$AX=AY=(1,0)^T$，但$X\ne Y$。`,
+      exp: String.raw`第一问找一个把第二个坐标送到第一个、再把第一个送到零的变换。第二、三问可以共用一个投影矩阵。`,
       rubric: [
-        {text: String.raw`(1) 反例满足 $A\ne O$ 且 $A^2=O$，2分`, score: 2},
-        {text: String.raw`(2) 反例满足 $A\ne O,A\ne E$ 且 $A^2=A$，2分`, score: 2},
-        {text: String.raw`(3) 反例满足 $A\ne O$、$AX=AY$ 且 $X\ne Y$，2分`, score: 2}
+        {text: String.raw`非零矩阵平方为零`, score: 2},
+        {text: String.raw`非零且非单位的幂等矩阵`, score: 2},
+        {text: String.raw`给出$A\ne O,X\ne Y$且$AX=AY$的例子`, score: 2}
       ]
     },
     {
@@ -123,15 +108,16 @@ $$(A+B)(A-B)=\begin{pmatrix}2&2\\2&5\end{pmatrix}\begin{pmatrix}0&2\\0&1\end{pma
       score: 8,
       q: String.raw`6. (1) 设 $A=\begin{pmatrix}1&0\\\lambda&1\end{pmatrix}$，求 $A^2,A^3,\cdots,A^k$；
 (2) 设 $A=\begin{pmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}$，求 $A^4$.`,
-      ans: String.raw`(1) $A^2=\begin{pmatrix}1&0\\2\lambda&1\end{pmatrix}$，$A^3=\begin{pmatrix}1&0\\3\lambda&1\end{pmatrix}$，归纳可得
-$$A^k=\begin{pmatrix}1&0\\k\lambda&1\end{pmatrix}.$$
-(2) 写 $A=\lambda E+N$，其中 $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$，$N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$，$N^3=O$。由于 $\lambda E$ 与 $N$ 可交换，可用二项式定理：
-$$A^4=\lambda^4E+4\lambda^3N+6\lambda^2N^2=\begin{pmatrix}\lambda^4&4\lambda^3&6\lambda^2\\0&\lambda^4&4\lambda^3\\0&0&\lambda^4\end{pmatrix}.$$`,
-      exp: String.raw`把矩阵拆成“数量矩阵加幂零矩阵”，利用 $(\lambda E)$ 与 $N$ 可交换套用二项式定理，高次项为零后截断。`,
+      ans: String.raw`(1)令$N=A-E$，只有左下角为$\lambda$，所以$N^2=O$。$A^2=E+2N$、$A^3=E+3N$，一般地$A^k=E+kN=\begin{pmatrix}1&0\\k\lambda&1\end{pmatrix}$。
+(2)令$N=A-\lambda E$，$N^2$只在右上角有1，$N^3=O$。$\lambda E$与$N$可交换，故
+$$A^4=\lambda^4E+4\lambda^3N+6\lambda^2N^2=\begin{pmatrix}\lambda^4&4\lambda^3&6\lambda^2\\0&\lambda^4&4\lambda^3\\0&0&\lambda^4\end{pmatrix}.$$
+右上角的6来自在四个因子中选择两个$N$的$\binom42$种方式。`,
+      exp: String.raw`把矩阵拆成数量矩阵加一个只在相邻位置有非零元的矩阵$N$。后者乘几次就消失了，二项式展开也会随之截断。`,
       rubric: [
-        {text: String.raw`(1) 算出 $A^2,A^3$ 并归纳出 $A^k$，4分`, score: 4},
-        {text: String.raw`(2) 拆分 $A=\lambda E+N$ 并用二项式定理，2分`, score: 2},
-        {text: String.raw`(2) 结果正确，2分`, score: 2}
+        {text: String.raw`第一问算出平方和立方`, score: 2},
+        {text: String.raw`证明一般幂次的规律`, score: 2},
+        {text: String.raw`第二问说明可交换且$N^3=O$`, score: 2},
+        {text: String.raw`正确写出三条对角线上的系数`, score: 2}
       ]
     },
     {
@@ -141,17 +127,16 @@ $$A^4=\lambda^4E+4\lambda^3N+6\lambda^2N^2=\begin{pmatrix}\lambda^4&4\lambda^3&6
       score: 8,
       q: String.raw`7. (1) 设 $A=\begin{pmatrix}3&1\\1&-3\end{pmatrix}$，求 $A^{50}$ 和 $A^{51}$；
 (2) 设 $\boldsymbol{a}=\begin{pmatrix}2\\1\\-3\end{pmatrix}$，$\boldsymbol{b}=\begin{pmatrix}1\\2\\4\end{pmatrix}$，$A=\boldsymbol{a}\boldsymbol{b}^{\mathrm{T}}$，求 $A^{100}$.`,
-      ans: String.raw`(1) $A^2=\begin{pmatrix}10&0\\0&10\end{pmatrix}=10E$，所以
-$$A^{50}=(A^2)^{25}=10^{25}E=\begin{pmatrix}10^{25}&0\\0&10^{25}\end{pmatrix},\qquad A^{51}=A^{50}A=10^{25}\begin{pmatrix}3&1\\1&-3\end{pmatrix}.$$
-(2) 秩为 $1$ 的矩阵用结合律反复配对：$A^{100}=(\boldsymbol{a}\boldsymbol{b}^{\mathrm{T}})\cdots(\boldsymbol{a}\boldsymbol{b}^{\mathrm{T}})=\boldsymbol{a}(\boldsymbol{b}^{\mathrm{T}}\boldsymbol{a})^{99}\boldsymbol{b}^{\mathrm{T}}$。
-计算内积 $\boldsymbol{b}^{\mathrm{T}}\boldsymbol{a}=2+2-12=-8$，所以
-$$A^{100}=(-8)^{99}\boldsymbol{a}\boldsymbol{b}^{\mathrm{T}}=-8^{99}\begin{pmatrix}2&4&8\\1&2&4\\-3&-6&-12\end{pmatrix}.$$`,
-      exp: String.raw`先算低次幂寻找规律（如 $A^2=10E$）；秩为 $1$ 的矩阵写成列乘行，利用 $\boldsymbol{b}^{\mathrm{T}}\boldsymbol{a}$ 是数把中间括号合并。`,
+      ans: String.raw`(1)$A^2=\begin{pmatrix}9+1&3-3\\3-3&1+9\end{pmatrix}=10E$。每两次相乘给出一个10，故$A^{50}=10^{25}E$，$A^{51}=10^{25}A$。
+(2)$A^2=a(b^Ta)b^T$，其中$b^Ta=2+2-12=-8$。每再乘一个$A$就多出一个$-8$，所以
+$$A^{100}=(-8)^{99}ab^T=(-8)^{99}\begin{pmatrix}2&4&8\\1&2&4\\-3&-6&-12\end{pmatrix}.$$
+100个因子之间只有99个接合位置，指数是99。`,
+      exp: String.raw`幂次很大时先看平方能否简化。第二问把$a$和$b^T$保持分开，观察两个相邻因子的中间部分是矩阵还是数。`,
       rubric: [
-        {text: String.raw`(1) 算出 $A^2=10E$，2分`, score: 2},
-        {text: String.raw`(1) $A^{50}$ 与 $A^{51}$ 正确，3分`, score: 3},
-        {text: String.raw`(2) 写成 $\boldsymbol{a}(\boldsymbol{b}^{\mathrm{T}}\boldsymbol{a})^{99}\boldsymbol{b}^{\mathrm{T}}$ 并算出 $\boldsymbol{b}^{\mathrm{T}}\boldsymbol{a}=-8$，2分`, score: 2},
-        {text: String.raw`(2) $A^{100}$ 结果正确，1分`, score: 1}
+        {text: String.raw`得到$A^2=10E$`, score: 2},
+        {text: String.raw`求出两种相邻幂次`, score: 3},
+        {text: String.raw`由结合律得到$b^Ta=-8$这个因子`, score: 2},
+        {text: String.raw`第二问幂次和符号正确`, score: 1}
       ]
     },
     {
@@ -161,17 +146,13 @@ $$A^{100}=(-8)^{99}\boldsymbol{a}\boldsymbol{b}^{\mathrm{T}}=-8^{99}\begin{pmatr
       score: 6,
       q: String.raw`8. (1) 设 $A,B$ 为 $n$ 阶矩阵，且 $A$ 为对称矩阵，证明 $B^{\mathrm{T}}AB$ 也是对称矩阵；
 (2) 设 $A,B$ 都是 $n$ 阶对称矩阵，证明 $AB$ 是对称矩阵的充分必要条件是 $AB=BA$.`,
-      ans: String.raw`(1) 用 $(\cdot)^{\mathrm{T}}$ 对乘积“逐个转置并倒序”：
-$$(B^{\mathrm{T}}AB)^{\mathrm{T}}=B^{\mathrm{T}}A^{\mathrm{T}}(B^{\mathrm{T}})^{\mathrm{T}}=B^{\mathrm{T}}AB,$$
-所以 $B^{\mathrm{T}}AB$ 是对称矩阵。
-(2) 因为 $A^{\mathrm{T}}=A$，$B^{\mathrm{T}}=B$，所以
-$$(AB)^{\mathrm{T}}=B^{\mathrm{T}}A^{\mathrm{T}}=BA.$$
-于是 $AB$ 对称 $\iff(AB)^{\mathrm{T}}=AB\iff BA=AB$，即 $AB$ 是对称矩阵的充要条件是 $AB=BA$。`,
-      exp: String.raw`验证对称就是验证转置等于自身；$(\cdot)^{\mathrm{T}}$ 对乘积要倒序，再代入 $A^{\mathrm{T}}=A$、$B^{\mathrm{T}}=B$。`,
+      ans: String.raw`(1)$(B^TAB)^T=B^TA^T(B^T)^T=B^TAB$，所以乘积对称。两端本来就是一对互为转置的矩阵，无须假设$B$对称。
+(2)因$A^T=A,B^T=B$，有$(AB)^T=B^TA^T=BA$。因此$AB$对称等价于$AB=(AB)^T$，也就等价于$AB=BA$。`,
+      exp: String.raw`转置会颠倒因子顺序。先只做转置，等所有因子写完，再代入对称条件。`,
       rubric: [
-        {text: String.raw`(1) 正确展开转置并得 $B^{\mathrm{T}}AB$，3分`, score: 3},
-        {text: String.raw`(2) 推出 $(AB)^{\mathrm{T}}=BA$，1分`, score: 1},
-        {text: String.raw`(2) 完成双向等价说明，2分`, score: 2}
+        {text: String.raw`第一问按逆序转置并还原乘积`, score: 3},
+        {text: String.raw`第二问得到$(AB)^T=BA$`, score: 1},
+        {text: String.raw`用对称的定义同时说明充分性和必要性`, score: 2}
       ]
     },
     {
@@ -184,23 +165,18 @@ $$(AB)^{\mathrm{T}}=B^{\mathrm{T}}A^{\mathrm{T}}=BA.$$
 (2) $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$；
 (3) $\begin{pmatrix}1&2&-1\\3&4&-2\\5&-4&1\end{pmatrix}$；
 (4) $\begin{pmatrix}a_1&&&0\\&a_2&&\\&&\ddots&\\0&&&a_n\end{pmatrix}$ $(a_1a_2\cdots a_n\ne0)$.`,
-      ans: String.raw`(1) $|A|=1$，由二阶公式 $A^{-1}=\dfrac{1}{|A|}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ 得 $\begin{pmatrix}5&-2\\-2&1\end{pmatrix}$。
-(2) $|A|=\cos^2\theta+\sin^2\theta=1$，故
-$$A^{-1}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}.$$
-(3) 按第一行展开得 $|A|=1\times(4-8)-2\times(3+10)+(-1)\times(-12-20)=-4-26+32=2$。各代数余子式排列成伴随矩阵：
-$$A^*=\begin{pmatrix}-4&2&0\\-13&6&-1\\-32&14&-2\end{pmatrix},$$
-所以
-$$A^{-1}=\frac{1}{2}A^*=\begin{pmatrix}-2&1&0\\-\frac{13}{2}&3&-\frac{1}{2}\\-16&7&-1\end{pmatrix}.$$
-(4) 对角矩阵的行列式为 $a_1a_2\cdots a_n\ne0$，且
-$$\begin{pmatrix}a_1&&&0\\&a_2&&\\&&\ddots&\\0&&&a_n\end{pmatrix}\begin{pmatrix}\frac{1}{a_1}&&&0\\&\frac{1}{a_2}&&\\&&\ddots&\\0&&&\frac{1}{a_n}\end{pmatrix}=E,$$
-故 $A^{-1}=\operatorname{diag}\left(\dfrac{1}{a_1},\dfrac{1}{a_2},\cdots,\dfrac{1}{a_n}\right)$。`,
-      exp: String.raw`二阶用公式，三阶先算行列式再求伴随矩阵（注意伴随矩阵是代数余子式矩阵的转置），对角矩阵直接取倒数。`,
+      ans: String.raw`(1)行列式为$5-4=1$，交换两个对角元、将两处非对角元变号，得$\begin{pmatrix}5&-2\\-2&1\end{pmatrix}$。
+(2)两列都是单位向量且正交，所以逆矩阵等于转置，即$\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$，也就是转回$-\theta$。
+(3)用第二、三行减去首行的3倍、5倍，得到右下块$\begin{pmatrix}-2&1\\-14&6\end{pmatrix}$，故$|A|=-12+14=2$。把代数余子式按转置位置排列，得
+$$A^{-1}=\frac12\begin{pmatrix}-4&2&0\\-13&6&-1\\-32&14&-2\end{pmatrix}.$$
+(4)第$i$个分量原来乘$a_i$，逆变换逐项除回去，得$\operatorname{diag}(1/a_1,\ldots,1/a_n)$。`,
+      exp: String.raw`先按结构选方法。二阶逆阵可用伴随公式，旋转矩阵可用反向旋转，对角阵逐个分量还原。只有第三问需要较完整的计算。`,
       rubric: [
-        {text: String.raw`(1) 逆矩阵正确，2分`, score: 2},
-        {text: String.raw`(2) 逆矩阵正确，2分`, score: 2},
-        {text: String.raw`(3) 算出 $|A|=2$ 与伴随矩阵，2分`, score: 2},
-        {text: String.raw`(3) 逆矩阵元素全部正确，2分`, score: 2},
-        {text: String.raw`(4) 结论正确，2分`, score: 2}
+        {text: String.raw`第一问二阶矩阵求逆`, score: 2},
+        {text: String.raw`第二问正确处理正弦符号`, score: 2},
+        {text: String.raw`第三问通过消元或行列式验证可逆`, score: 2},
+        {text: String.raw`第三问给出全部逆矩阵元素`, score: 2},
+        {text: String.raw`第四问给出对角阵的逆`, score: 2}
       ]
     },
     {
@@ -211,15 +187,15 @@ $$\begin{pmatrix}a_1&&&0\\&a_2&&\\&&\ddots&\\0&&&a_n\end{pmatrix}\begin{pmatrix}
       q: String.raw`10. 已知线性变换
 $$\begin{cases}x_1=2y_1+2y_2+y_3,\\x_2=3y_1+y_2+5y_3,\\x_3=3y_1+2y_2+3y_3,\end{cases}$$
 求从变量 $x_1,x_2,x_3$ 到变量 $y_1,y_2,y_3$ 的线性变换.`,
-      ans: String.raw`记 $x=Ay$，其中 $A=\begin{pmatrix}2&2&1\\3&1&5\\3&2&3\end{pmatrix}$。$|A|=2(3-10)-2(9-15)+(6-3)=1\ne0$，故 $A$ 可逆。求伴随矩阵得
-$$A^*=\begin{pmatrix}-7&-4&9\\6&3&-7\\3&2&-4\end{pmatrix},$$
-所以 $A^{-1}=A^*$。于是 $y=A^{-1}x$，即
-$$\begin{cases}y_1=-7x_1-4x_2+9x_3,\\y_2=6x_1+3x_2-7x_3,\\y_3=3x_1+2x_2-4x_3.\end{cases}$$`,
-      exp: String.raw`把变换写成 $x=Ay$，反解就是 $y=A^{-1}x$。先算 $|A|\ne0$ 说明可逆，再求逆矩阵。`,
+      ans: String.raw`设$x=Ay$。第二行和第三行相减得$-y_2+2y_3=x_2-x_3$，第三行减第一行得$y_1+2y_3=x_3-x_1$。分别表示$y_2,y_1$，再代回首行得到$y_3=3x_1+2x_2-4x_3$。
+回代整理为
+$$y=A^{-1}x=\begin{pmatrix}-7&-4&9\\6&3&-7\\3&2&-4\end{pmatrix}x.$$
+三个未知量全部唯一确定，反向变换存在。`,
+      exp: String.raw`题目已经给了从$y$到$x$的变换。要从$x$回到$y$，可以直接对增广矩阵消元，把右边的$x_i$保留为符号。`,
       rubric: [
-        {text: String.raw`写出系数矩阵并判断 $|A|=1\ne0$，2分`, score: 2},
-        {text: String.raw`求出 $A^{-1}$，2分`, score: 2},
-        {text: String.raw`写出逆变换，2分`, score: 2}
+        {text: String.raw`由原关系建立求逆或消元方程`, score: 2},
+        {text: String.raw`得到正确的逆矩阵或三个等价表达式`, score: 2},
+        {text: String.raw`按$y_1,y_2,y_3$顺序给出逆变换`, score: 2}
       ]
     },
     {
@@ -228,16 +204,12 @@ $$\begin{cases}y_1=-7x_1-4x_2+9x_3,\\y_2=6x_1+3x_2-7x_3,\\y_3=3x_1+2x_2-4x_3.\en
       type: 'calc',
       score: 5,
       q: String.raw`11. 设 $J$ 是元素全为 $1$ 的 $n$（$\ge2$）阶方阵. 证明 $E-J$ 是可逆方阵，且 $(E-J)^{-1}=E-\dfrac{1}{n-1}J$，这里 $E$ 是与 $J$ 同阶的单位矩阵.`,
-      ans: String.raw`直接验证乘积为单位矩阵。注意 $J^2=nJ$，所以
-$$(E-J)\left(E-\frac{1}{n-1}J\right)=E-J-\frac{1}{n-1}J+\frac{1}{n-1}J^2=E+\left(-1-\frac{1}{n-1}+\frac{n}{n-1}\right)J.$$
-括号内为 $-1+\dfrac{n-1}{n-1}=0$，故
-$$(E-J)\left(E-\frac{1}{n-1}J\right)=E.$$
-同理 $\left(E-\dfrac{1}{n-1}J\right)(E-J)=E$，所以 $E-J$ 可逆，且 $(E-J)^{-1}=E-\dfrac{1}{n-1}J$。`,
-      exp: String.raw`按定义找候选逆矩阵：由 $J^2=nJ$ 凑出 $E-(E-J)\cdot(\cdot)=0$；$J$ 的幂只需算到 $J^2$。`,
+      ans: String.raw`$J^2=nJ$，所以$(E-J)(E+tJ)=E+(t-1-nt)J$。要得到单位阵，只须令$(1-n)t=1$。因$n\ge2$，有$t=-1/(n-1)$。两因子都是$J$的多项式，可以交换，故$E-J$可逆，且$(E-J)^{-1}=E-J/(n-1)$。`,
+      exp: String.raw`乘两个全1矩阵时，每个位置都把$n$个1加起来。利用这个规律，试着用$E+tJ$抵消乘积里的$J$项。`,
       rubric: [
-        {text: String.raw`指出 $J^2=nJ$，1分`, score: 1},
-        {text: String.raw`展开乘积并化简含 $J$ 的系数，2分`, score: 2},
-        {text: String.raw`得到右侧为 $E$ 并说明可逆，2分`, score: 2}
+        {text: String.raw`解释$J^2=nJ$`, score: 1},
+        {text: String.raw`正确合并$J$的系数`, score: 2},
+        {text: String.raw`得到所求逆阵并验证`, score: 2}
       ]
     },
     {
@@ -247,13 +219,11 @@ $$(E-J)\left(E-\frac{1}{n-1}J\right)=E.$$
       score: 5,
       q: String.raw`12. 设 $A^k=O$（$k$ 为正整数），证明
 $$(E-A)^{-1}=E+A+A^2+\cdots+A^{k-1}.$$`,
-      ans: String.raw`记 $B=E+A+A^2+\cdots+A^{k-1}$，则
-$$(E-A)B=(E+A+\cdots+A^{k-1})-(A+A^2+\cdots+A^k)=E-A^k=E,$$
-同理 $B(E-A)=E$。所以 $E-A$ 可逆，且 $(E-A)^{-1}=B$。`,
-      exp: String.raw`把 $E-A$ 与 $E+A+\cdots+A^{k-1}$ 相乘以引出 $E-A^k$，中间项全部相消。`,
+      ans: String.raw`记$S=E+A+\cdots+A^{k-1}$，则$AS=A+\cdots+A^k$。相减得$(E-A)S=S-AS=E-A^k$，由于$A^k=O$，乘积为$E$。又因$S$与$A$可交换，$S(E-A)=E$，所以$S=(E-A)^{-1}$。`,
+      exp: String.raw`回想有限等比数列的求和。把原和式左乘$A$，每个幂次都会向后移一位，中间哪些项能抵消？`,
       rubric: [
-        {text: String.raw`展开乘积得 $E-A^k$，3分`, score: 3},
-        {text: String.raw`利用 $A^k=O$ 得 $E$ 并说明可逆，2分`, score: 2}
+        {text: String.raw`错位相减得到$E-A^k$`, score: 3},
+        {text: String.raw`利用幂零条件并说明得到逆矩阵`, score: 2}
       ]
     },
     {
@@ -262,16 +232,12 @@ $$(E-A)B=(E+A+\cdots+A^{k-1})-(A+A^2+\cdots+A^k)=E-A^k=E,$$
       type: 'calc',
       score: 6,
       q: String.raw`13. 设方阵 $A$ 满足 $A^2-A-2E=O$，证明 $A$ 及 $A+2E$ 都可逆，并求 $A^{-1}$ 及 $(A+2E)^{-1}$.`,
-      ans: String.raw`由 $A^2-A-2E=O$ 得 $A^2-A=2E$，即 $A(A-E)=2E$，所以 $A$ 可逆，且
-$$A^{-1}=\frac{1}{2}(A-E).$$
-再变形：由 $A^2-A-2E=O$ 得 $A^2-A=2E$，从而
-$$(A+2E)(A-3E)=A^2-A-6E=2E-6E=-4E,$$
-所以 $A+2E$ 可逆，且
-$$(A+2E)^{-1}=-\frac{1}{4}(A-3E)=\frac{1}{4}(3E-A).$$`,
-      exp: String.raw`把已知等式写成 $(\cdot)(\cdot)=kE$ 的形式，括号中的因子与 $k$ 的倒数即为逆矩阵组合。`,
+      ans: String.raw`由$A^2-A=2E$得$A(A-E)=2E$，所以$A^{-1}=(A-E)/2$。
+要提出$A+2E$，试乘$A+tE$，一次项系数为$t+2$。为了用上已知的$A^2-A$，令$t+2=-1$，得到$t=-3$。于是$(A+2E)(A-3E)=A^2-A-6E=-4E$，故$(A+2E)^{-1}=(3E-A)/4$。`,
+      exp: String.raw`把多项式关系改成“待求逆矩阵乘另一个矩阵等于非零常数倍单位阵”。第二次配因子时，比较一次项系数即可。`,
       rubric: [
-        {text: String.raw`推出 $A(A-E)=2E$ 并求得 $A^{-1}$，3分`, score: 3},
-        {text: String.raw`推出 $(A+2E)(A-3E)=-4E$ 并求得 $(A+2E)^{-1}$，3分`, score: 3}
+        {text: String.raw`分解$A^2-A$并求出$A^{-1}$`, score: 3},
+        {text: String.raw`配出含$A+2E$的乘积并给出其逆矩阵`, score: 3}
       ]
     },
     {
@@ -283,22 +249,20 @@ $$(A+2E)^{-1}=-\frac{1}{4}(A-3E)=\frac{1}{4}(3E-A).$$`,
 $$(1)\ \begin{pmatrix}2&5\\1&3\end{pmatrix}X=\begin{pmatrix}4&-6\\2&1\end{pmatrix};\qquad (2)\ X\begin{pmatrix}2&1&-1\\2&1&0\\1&-1&1\end{pmatrix}=\begin{pmatrix}1&-1&3\\4&3&2\end{pmatrix};$$
 $$(3)\ \begin{pmatrix}1&4\\-1&2\end{pmatrix}X\begin{pmatrix}2&0\\-1&1\end{pmatrix}=\begin{pmatrix}3&1\\0&-1\end{pmatrix};$$
 $$(4)\ AXB=C,\text{其中 }A=\begin{pmatrix}2&1\\5&4\end{pmatrix},\ B=\begin{pmatrix}1&3&3\\1&4&3\\1&3&4\end{pmatrix},\ C=\begin{pmatrix}1&0&-1\\1&-2&0\end{pmatrix}.$$`,
-      ans: String.raw`(1) $\begin{pmatrix}2&5\\1&3\end{pmatrix}^{-1}=\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$，所以
-$$X=\begin{pmatrix}3&-5\\-1&2\end{pmatrix}\begin{pmatrix}4&-6\\2&1\end{pmatrix}=\begin{pmatrix}2&-23\\0&8\end{pmatrix}.$$
-(2) $B=\begin{pmatrix}2&1&-1\\2&1&0\\1&-1&1\end{pmatrix}$，$|B|=3$，求得 $B^{-1}=\dfrac{1}{3}\begin{pmatrix}1&0&1\\-2&3&-2\\-3&3&0\end{pmatrix}$。于是 $X=CB^{-1}$：
-$$X=\frac{1}{3}\begin{pmatrix}1&-1&3\\4&3&2\end{pmatrix}\begin{pmatrix}1&0&1\\-2&3&-2\\-3&3&0\end{pmatrix}=\begin{pmatrix}-2&2&1\\-\dfrac{8}{3}&5&-\dfrac{2}{3}\end{pmatrix}.$$
-(3) 记左、右矩阵分别为 $A,B$，则 $A^{-1}=\dfrac{1}{6}\begin{pmatrix}2&-4\\1&1\end{pmatrix}$，$B^{-1}=\dfrac{1}{2}\begin{pmatrix}1&0\\1&2\end{pmatrix}$，$X=A^{-1}CB^{-1}$，计算得
-$$X=\begin{pmatrix}1&1\\\dfrac{1}{4}&0\end{pmatrix}.$$
-(4) $X=A^{-1}CB^{-1}$，其中 $A^{-1}=\dfrac{1}{3}\begin{pmatrix}4&-1\\-5&2\end{pmatrix}$，而 $B^{-1}=\begin{pmatrix}7&-3&-3\\-1&1&0\\-1&0&1\end{pmatrix}$，于是
-$$X=\frac{1}{3}\begin{pmatrix}4&-1\\-5&2\end{pmatrix}\begin{pmatrix}1&0&-1\\1&-2&0\end{pmatrix}\begin{pmatrix}7&-3&-3\\-1&1&0\\-1&0&1\end{pmatrix}=\frac{1}{3}\begin{pmatrix}23&-7&-13\\-22&5&14\end{pmatrix}.$$`,
-      exp: String.raw`把方程化成 $AX=B$、$XB=C$ 或 $AXB=C$ 的标准形，再左乘或右乘相应逆矩阵；注意乘在左侧还是右侧由 $X$ 的位置决定。`,
+      ans: String.raw`统一写成$AXB=C$，缺少的因子视作单位阵。左右分别乘$A^{-1},B^{-1}$得$X=A^{-1}CB^{-1}$。
+(1)左乘$\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$，得$X=\begin{pmatrix}2&-23\\0&8\end{pmatrix}$。
+(2)$|B|=3$，右乘$B^{-1}=\tfrac13\begin{pmatrix}1&0&1\\-2&3&-2\\-3&3&0\end{pmatrix}$，得$X=\frac13\begin{pmatrix}-6&6&3\\-8&15&-2\end{pmatrix}$。
+(3)两侧都要消去，故
+$$X=\tfrac16\begin{pmatrix}2&-4\\1&1\end{pmatrix}C\begin{pmatrix}1/2&0\\1/2&1\end{pmatrix}=\begin{pmatrix}1&1\\1/4&0\end{pmatrix}.$$
+(4)$C$有两行三列，左逆因子是二阶，右逆因子是三阶。计算得
+$$X=\tfrac13\begin{pmatrix}4&-1\\-5&2\end{pmatrix}C\begin{pmatrix}7&-3&-3\\-1&1&0\\-1&0&1\end{pmatrix}=\tfrac13\begin{pmatrix}23&-7&-13\\-22&5&14\end{pmatrix}.$$`,
+      exp: String.raw`先圈出$X$左右各有什么因子。要消去左边的矩阵就从左乘它的逆，要消去右边的矩阵就从右乘。第(4)问的矩阵尺寸也能帮你检查次序。`,
       rubric: [
-        {text: String.raw`(1) 逆矩阵与结果 $X$ 正确，2分`, score: 2},
-        {text: String.raw`(2) 求得 $B^{-1}$，2分`, score: 2},
-        {text: String.raw`(2) 结果 $X$ 正确，2分`, score: 2},
-        {text: String.raw`(3) 化成 $A^{-1}CB^{-1}$ 并算对，3分`, score: 3},
-        {text: String.raw`(4) 化成 $A^{-1}CB^{-1}$，1分`, score: 1},
-        {text: String.raw`(4) 结果正确，2分`, score: 2}
+        {text: String.raw`第一问正确左乘并求得$X$`, score: 2},
+        {text: String.raw`第二问求出右侧逆阵或等价地解方程`, score: 2},
+        {text: String.raw`第二问六个元素正确`, score: 2},
+        {text: String.raw`第三问左右相乘顺序与结果正确`, score: 3},
+        {text: String.raw`第四问两个逆矩阵和最终结果正确`, score: 3}
       ]
     },
     {
@@ -308,24 +272,17 @@ $$X=\frac{1}{3}\begin{pmatrix}4&-1\\-5&2\end{pmatrix}\begin{pmatrix}1&0&-1\\1&-2
       score: 8,
       q: String.raw`15. 分别应用克拉默法则和逆矩阵解下列线性方程组：
 $$(1)\ \begin{cases}x_1+2x_2+3x_3=1,\\2x_1+2x_2+5x_3=2,\\3x_1+5x_2+x_3=3;\end{cases}\qquad (2)\ \begin{cases}x_1+x_2+x_3=2,\\x_1+2x_2+4x_3=3,\\x_1+3x_2+9x_3=5.\end{cases}$$`,
-      ans: String.raw`(1) 系数行列式 $D=\begin{vmatrix}1&2&3\\2&2&5\\3&5&1\end{vmatrix}=(2-25)-2(2-15)+3(10-6)=15\ne0$，方程组有唯一解。
-克拉默法则：
-$$D_1=\begin{vmatrix}1&2&3\\2&2&5\\3&5&1\end{vmatrix}=15,\quad D_2=\begin{vmatrix}1&1&3\\2&2&5\\3&3&1\end{vmatrix}=0,\quad D_3=\begin{vmatrix}1&2&1\\2&2&2\\3&5&3\end{vmatrix}=0,$$
-所以 $x_1=D_1/D=1$，$x_2=x_3=0$。
-逆矩阵法：求出 $A^{-1}=\dfrac{1}{15}\begin{pmatrix}-23&13&4\\13&-8&1\\4&1&-2\end{pmatrix}$，于是
-$$x=A^{-1}b=\frac{1}{15}\begin{pmatrix}-23+26+12\\13-16+3\\4+2-6\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix}.$$
-(2) 系数行列式是范德蒙行列式，$D=(2-1)(3-1)(3-2)=2\ne0$。
-$$D_1=\begin{vmatrix}2&1&1\\3&2&4\\5&3&9\end{vmatrix}=2(18-12)-(27-20)+(9-10)=4,\quad D_2=\begin{vmatrix}1&2&1\\1&3&4\\1&5&9\end{vmatrix}=7-10+2=-1,$$
-$$D_3=\begin{vmatrix}1&1&2\\1&2&3\\1&3&5\end{vmatrix}=(10-9)-(5-3)+2(3-2)=1,$$
-所以 $x_1=D_1/D=2$，$x_2=D_2/D=-\dfrac{1}{2}$，$x_3=D_3/D=\dfrac{1}{2}$。
-逆矩阵法：$x=A^{-1}b$，计算得 $A^{-1}=\dfrac{1}{2}\begin{pmatrix}6&-6&2\\-5&8&-3\\1&-2&1\end{pmatrix}$，于是
-$$x=\frac{1}{2}\begin{pmatrix}12-18+10\\-10+24-15\\2-6+5\end{pmatrix}=\begin{pmatrix}2\\-\frac{1}{2}\\\frac{1}{2}\end{pmatrix}.$$`,
-      exp: String.raw`先算系数行列式确认非零；克拉默法则逐个把右端列替换第 $j$ 列算 $D_j$；逆矩阵法求 $A^{-1}$ 后作 $A^{-1}b$。`,
+      ans: String.raw`记$D=|A|$，$D_j$是把第$j$列换成右端$b$后的行列式。克拉默法则给$x_j=D_j/D$，逆阵法给$x=A^{-1}b$。
+(1)$D=15$，而$b$恰为第一列，所以$D_1=15$，$D_2=D_3=0$（有重复列）。解为$(1,0,0)^T$。逆阵法得到
+$$x=\frac1{15}\begin{pmatrix}-23&13&4\\13&-8&1\\4&1&-2\end{pmatrix}\begin{pmatrix}1\\2\\3\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix}.$$
+(2)系数阵是范德蒙德阵的转置，$D=(2-1)(3-1)(3-2)=2$。逐列替换，$D_1=4,D_2=-1,D_3=1$，得$x=(2,-1/2,1/2)^T$。逆阵法为
+$$x=\frac12\begin{pmatrix}6&-6&2\\-5&8&-3\\1&-2&1\end{pmatrix}\begin{pmatrix}2\\3\\5\end{pmatrix}=\frac12\begin{pmatrix}4\\-1\\1\end{pmatrix}.$$`,
+      exp: String.raw`两种方法都要先看系数行列式。第一问的常数列与某个系数列完全相同，能省掉几个行列式的计算。`,
       rubric: [
-        {text: String.raw`(1) 算出 $D=15$ 及各 $D_j$，得 $x=(1,0,0)^{\mathrm{T}}$，2分`, score: 2},
-        {text: String.raw`(1) 用逆矩阵法完成（或验证解），2分`, score: 2},
-        {text: String.raw`(2) 算出 $D=2$ 与 $D_1,D_2,D_3$，得解，2分`, score: 2},
-        {text: String.raw`(2) 写出 $A^{-1}$ 并作 $A^{-1}b$，2分`, score: 2}
+        {text: String.raw`第一问用克拉默法则求解`, score: 2},
+        {text: String.raw`第一问用逆阵相乘求解`, score: 2},
+        {text: String.raw`第二问算出四个行列式并求解`, score: 2},
+        {text: String.raw`第二问算出逆阵并求解`, score: 2}
       ]
     },
     {
@@ -334,14 +291,12 @@ $$x=\frac{1}{2}\begin{pmatrix}12-18+10\\-10+24-15\\2-6+5\end{pmatrix}=\begin{pma
       type: 'calc',
       score: 4,
       q: String.raw`16. 设 $A$ 为 $3$ 阶矩阵，$|A|=\dfrac{1}{2}$，求 $|(2A)^{-1}-5A^*|$.`,
-      ans: String.raw`由 $A^*=|A|A^{-1}=\dfrac{1}{2}A^{-1}$，且 $(2A)^{-1}=\dfrac{1}{2}A^{-1}$，得
-$$(2A)^{-1}-5A^*=\frac{1}{2}A^{-1}-\frac{5}{2}A^{-1}=-2A^{-1}.$$
-于是
-$$|(2A)^{-1}-5A^*|=(-2)^3|A^{-1}|=-8\cdot\frac{1}{|A|}=-8\times2=-16.$$`,
-      exp: String.raw`把 $A^*$ 与 $(2A)^{-1}$ 都化成 $A^{-1}$ 的倍数，再用 $|A^{-1}|=1/|A|$ 与 $|kA|=k^n|A|$。`,
+      ans: String.raw`因$|A|=1/2\ne0$，有$A^*=|A|A^{-1}=A^{-1}/2$，同时$(2A)^{-1}=A^{-1}/2$。括号内合并为$-2A^{-1}$。
+三阶行列式的每一列都提出$-2$，得到$(-2)^3|A^{-1}|=-8/(1/2)=-16$。`,
+      exp: String.raw`行列式不能对减法直接拆开。先把两个矩阵都写成同一个$A^{-1}$的倍数，再考虑阶数。`,
       rubric: [
-        {text: String.raw`化为 $-2A^{-1}$，2分`, score: 2},
-        {text: String.raw`利用 $|A^{-1}|=2$ 算出 $-16$，2分`, score: 2}
+        {text: String.raw`正确化简逆矩阵与伴随矩阵的差`, score: 2},
+        {text: String.raw`按三阶提出因子并算出行列式`, score: 2}
       ]
     },
     {
@@ -350,17 +305,13 @@ $$|(2A)^{-1}-5A^*|=(-2)^3|A^{-1}|=-8\cdot\frac{1}{|A|}=-8\times2=-16.$$`,
       type: 'calc',
       score: 6,
       q: String.raw`17. 设 $A=\begin{pmatrix}0&3&3\\1&1&0\\-1&2&3\end{pmatrix}$，$AB=A+2B$，求 $B$.`,
-      ans: String.raw`由 $AB=A+2B$ 移项得 $AB-2B=A$，即 $(A-2E)B=A$。
-$$A-2E=\begin{pmatrix}-2&3&3\\1&-1&0\\-1&2&1\end{pmatrix},\qquad|A-2E|=2\ne0,$$
-故 $A-2E$ 可逆，$B=(A-2E)^{-1}A$。求得
-$$(A-2E)^{-1}=\frac{1}{2}\begin{pmatrix}-1&3&3\\-1&1&3\\1&1&-1\end{pmatrix},$$
-于是
-$$B=\frac{1}{2}\begin{pmatrix}-1&3&3\\-1&1&3\\1&1&-1\end{pmatrix}\begin{pmatrix}0&3&3\\1&1&0\\-1&2&3\end{pmatrix}=\begin{pmatrix}0&3&3\\-1&2&3\\1&1&0\end{pmatrix}.$$`,
-      exp: String.raw`把含 $B$ 的项移到一边并提取 $B$（注意左提），得到 $(A-2E)B=A$，验证 $A-2E$ 可逆后左乘其逆。`,
+      ans: String.raw`由$AB-2B=A$得$(A-2E)B=A$。令$C=A-2E$，直接算得$|C|=2$，$C^{-1}=\frac12\begin{pmatrix}-1&3&3\\-1&1&3\\1&1&-1\end{pmatrix}$。因此
+$$B=C^{-1}(C+2E)=E+2C^{-1}=\begin{pmatrix}0&3&3\\-1&2&3\\1&1&0\end{pmatrix}.$$`,
+      exp: String.raw`把含$B$的项移到一边。求出$A-2E$的逆后，再把右边的$A$拆成$(A-2E)+2E$，可以省去一次完整乘法。`,
       rubric: [
-        {text: String.raw`化为 $(A-2E)B=A$，2分`, score: 2},
-        {text: String.raw`说明 $A-2E$ 可逆并求逆，2分`, score: 2},
-        {text: String.raw`结果正确，2分`, score: 2}
+        {text: String.raw`把$B$提在正确一侧`, score: 2},
+        {text: String.raw`验证可逆并求出逆或完成等价消元`, score: 2},
+        {text: String.raw`求出$B$并能代回原式`, score: 2}
       ]
     },
     {
@@ -369,15 +320,13 @@ $$B=\frac{1}{2}\begin{pmatrix}-1&3&3\\-1&1&3\\1&1&-1\end{pmatrix}\begin{pmatrix}
       type: 'calc',
       score: 5,
       q: String.raw`18. 设 $A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$，且 $AB+E=A^2+B$，求 $B$.`,
-      ans: String.raw`移项得 $AB-B=A^2-E$，即 $(A-E)B=(A-E)(A+E)$。
-$$A-E=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\qquad|A-E|=-1\ne0,$$
-故 $A-E$ 可逆，两边左乘 $(A-E)^{-1}$ 得
-$$B=A+E=\begin{pmatrix}2&0&1\\0&3&0\\1&0&2\end{pmatrix}.$$`,
-      exp: String.raw`把 $A^2-E$ 因式分解为 $(A-E)(A+E)$，验证 $A-E$ 可逆后左消去。`,
+      ans: String.raw`原式等价于$(A-E)B=A^2-E=(A-E)(A+E)$。这里$A-E=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$，只把首末两个坐标交换。交换两次就还原，所以$(A-E)^2=E$。
+左乘$A-E$后得到$B=A+E=\begin{pmatrix}2&0&1\\0&3&0\\1&0&2\end{pmatrix}$。`,
+      exp: String.raw`移项后右边是平方差，左右会出现同一个因子。先观察这个因子对向量的作用，判断能否消去。`,
       rubric: [
-        {text: String.raw`化为 $(A-E)B=(A-E)(A+E)$，2分`, score: 2},
-        {text: String.raw`说明 $A-E$ 可逆并消去，2分`, score: 2},
-        {text: String.raw`结果正确，1分`, score: 1}
+        {text: String.raw`移项并分解平方差`, score: 2},
+        {text: String.raw`验证$A-E$可逆后消去`, score: 2},
+        {text: String.raw`写出$B$`, score: 1}
       ]
     },
     {
@@ -386,16 +335,13 @@ $$B=A+E=\begin{pmatrix}2&0&1\\0&3&0\\1&0&2\end{pmatrix}.$$`,
       type: 'calc',
       score: 6,
       q: String.raw`19. 设 $A=\operatorname{diag}(1,-2,1)$，$A^*BA=2BA-8E$，求 $B$.`,
-      ans: String.raw`对对角矩阵 $A$ 有 $|A|=-2$，$A^{-1}=\operatorname{diag}(1,-\tfrac{1}{2},1)$，故 $A^*=|A|A^{-1}=\operatorname{diag}(-2,1,-2)$。
-原方程化为 $(A^*-2E)BA=-8E$，而
-$$(A^*-2E)=\operatorname{diag}(-4,-1,-4)$$
-可逆，于是
-$$B=(A^*-2E)^{-1}(-8E)A^{-1}=\operatorname{diag}\left(\frac{-8}{-4\cdot1},\ \frac{-8}{(-1)\cdot(-2)},\ \frac{-8}{-4\cdot1}\right)=\operatorname{diag}(2,-4,2)=2A.$$`,
-      exp: String.raw`对角矩阵的伴随矩阵仍是数量矩阵，可先把 $B$ 提出来得到左右两侧都是数量矩阵，逐对角元相除即可。`,
+      ans: String.raw`$|A|=-2$，故$A^*=|A|A^{-1}=\operatorname{diag}(-2,1,-2)$。移项得$(A^*-2E)BA=-8E$。
+左因子为$\operatorname{diag}(-4,-1,-4)$，左乘其逆得到$BA=\operatorname{diag}(2,8,2)$。再右乘$A^{-1}=\operatorname{diag}(1,-1/2,1)$，得到$B=\operatorname{diag}(2,-4,2)$。`,
+      exp: String.raw`把$BA$暂时当成一个整体。对角阵左乘缩放各行，右乘缩放各列，最后只要处理三个对角位置。`,
       rubric: [
-        {text: String.raw`求出 $A^*=\operatorname{diag}(-2,1,-2)$，2分`, score: 2},
-        {text: String.raw`化简为 $(A^*-2E)BA=-8E$，2分`, score: 2},
-        {text: String.raw`求出 $B=\operatorname{diag}(2,-4,2)$，2分`, score: 2}
+        {text: String.raw`得到伴随矩阵`, score: 2},
+        {text: String.raw`正确整理并求出$BA$`, score: 2},
+        {text: String.raw`从右侧消去$A$得到$B$`, score: 2}
       ]
     },
     {
@@ -404,16 +350,13 @@ $$B=(A^*-2E)^{-1}(-8E)A^{-1}=\operatorname{diag}\left(\frac{-8}{-4\cdot1},\ \fra
       type: 'calc',
       score: 6,
       q: String.raw`20. 已知矩阵 $A$ 的伴随矩阵 $A^*=\operatorname{diag}(1,1,1,8)$，且 $ABA^{-1}=BA^{-1}+3E$，求 $B$.`,
-      ans: String.raw`由 $|A^*|=|A|^{n-1}$（$n=4$）得 $|A|^3=8$，故 $|A|=2$。于是 $A^{-1}=|A|^{-1}A^*=\operatorname{diag}\left(\frac{1}{2},\frac{1}{2},\frac{1}{2},4\right)$，$A=\operatorname{diag}(2,2,2,\frac{1}{4})$。
-原方程两边右乘 $A$：$AB=B+3A$，即 $(A-E)B=3A$，故
-$$B=3(A-E)^{-1}A.$$
-$A-E=\operatorname{diag}(1,1,1,-\tfrac{3}{4})$，其逆为 $\operatorname{diag}(1,1,1,-\tfrac{4}{3})$，所以
-$$B=3\operatorname{diag}\left(2,2,2,-\frac{1}{3}\right)=\operatorname{diag}(6,6,6,-1).$$`,
-      exp: String.raw`先用 $|A^*|=|A|^{n-1}$ 求 $|A|$，再由 $A^*=|A|A^{-1}$ 得 $A$，最后解矩阵方程。`,
+      ans: String.raw`$A$是四阶阵，故$|A|^3=|A^*|=8$，得$|A|=2$。由$AA^*=2E$，$A=2(A^*)^{-1}=\operatorname{diag}(2,2,2,1/4)$。
+原式右乘$A$得$AB=B+3A$，即$(A-E)B=3A$。$A-E$的对角元为$1,1,1,-3/4$，都非零，故$B=3(A-E)^{-1}A=\operatorname{diag}(6,6,6,-1)$。`,
+      exp: String.raw`先由伴随矩阵的行列式还原$|A|$。想消去式子右边反复出现的$A^{-1}$，两边要从哪一侧乘$A$？`,
       rubric: [
-        {text: String.raw`由 $|A^*|=|A|^3$ 求得 $|A|=2$，2分`, score: 2},
-        {text: String.raw`求出 $A$ 并化为 $(A-E)B=3A$，2分`, score: 2},
-        {text: String.raw`求出 $B$，2分`, score: 2}
+        {text: String.raw`从四阶伴随矩阵求得$|A|=2$`, score: 2},
+        {text: String.raw`还原$A$并整理出$(A-E)B=3A$`, score: 2},
+        {text: String.raw`逐行求得$B$`, score: 2}
       ]
     },
     {
@@ -422,18 +365,14 @@ $$B=3\operatorname{diag}\left(2,2,2,-\frac{1}{3}\right)=\operatorname{diag}(6,6,
       type: 'calc',
       score: 6,
       q: String.raw`21. 设 $P^{-1}AP=\Lambda$，其中 $P=\begin{pmatrix}-1&-4\\1&1\end{pmatrix}$，$\Lambda=\begin{pmatrix}1&0\\0&2\end{pmatrix}$，求 $A^{11}$.`,
-      ans: String.raw`由 $P^{-1}AP=\Lambda$ 得 $A=P\Lambda P^{-1}$，从而 $A^{11}=P\Lambda^{11}P^{-1}$。
-$|P|=3$，$P^{-1}=\dfrac{1}{3}\begin{pmatrix}1&4\\-1&-1\end{pmatrix}$，$\Lambda^{11}=\operatorname{diag}(1,2^{11})$。于是
-$$A^{11}=\frac{1}{3}\begin{pmatrix}-1&-4\\1&1\end{pmatrix}\begin{pmatrix}1&0\\0&2^{11}\end{pmatrix}\begin{pmatrix}1&4\\-1&-1\end{pmatrix}
-=\frac{1}{3}\begin{pmatrix}-1&-4\cdot2^{11}\\1&2^{11}\end{pmatrix}\begin{pmatrix}1&4\\-1&-1\end{pmatrix},$$
-$$A^{11}=\frac{1}{3}\begin{pmatrix}2^{13}-1&2^{13}-4\\1-2^{11}&4-2^{11}\end{pmatrix}
-=\frac{1}{3}\begin{pmatrix}8191&8188\\-2047&-2044\end{pmatrix}.$$
-检验：$A^{11}$ 的迹为 $\dfrac{8191-2044}{3}=2049=1+2^{11}$，行列式为 $\dfrac{18432}{9}=2048=2^{11}$，与相似于 $\operatorname{diag}(1,2^{11})$ 一致。`,
-      exp: String.raw`相似分解把高次幂变成对角矩阵的高次幂：$A=P\Lambda P^{-1}\Rightarrow A^k=P\Lambda^kP^{-1}$，中间乘积只需算一次矩阵乘法。`,
+      ans: String.raw`由$P^{-1}AP=\Lambda$得$A=P\Lambda P^{-1}$。算一次平方便有$A^2=P\Lambda(P^{-1}P)\Lambda P^{-1}=P\Lambda^2P^{-1}$，其余幂次同理。
+$|P|=3$，故$P^{-1}=\frac13\begin{pmatrix}1&4\\-1&-1\end{pmatrix}$，$\Lambda^{11}=\operatorname{diag}(1,2048)$。所以
+$$A^{11}=\frac13\begin{pmatrix}-1&-8192\\1&2048\end{pmatrix}\begin{pmatrix}1&4\\-1&-1\end{pmatrix}=\frac13\begin{pmatrix}8191&8188\\-2047&-2044\end{pmatrix}.$$`,
+      exp: String.raw`只要写出$A$的相似分解，连乘时中间相邻的$P^{-1}P$就会消失，11次幂只需在对角线上算。`,
       rubric: [
-        {text: String.raw`写出 $A^{11}=P\Lambda^{11}P^{-1}$ 并求出 $P^{-1}$，2分`, score: 2},
-        {text: String.raw`完成中间计算，2分`, score: 2},
-        {text: String.raw`结果矩阵正确，2分`, score: 2}
+        {text: String.raw`由相似分解推出幂次公式`, score: 2},
+        {text: String.raw`正确求出$P^{-1}$与对角阵的幂`, score: 2},
+        {text: String.raw`乘得最终矩阵`, score: 2}
       ]
     },
     {
@@ -443,20 +382,14 @@ $$A^{11}=\frac{1}{3}\begin{pmatrix}2^{13}-1&2^{13}-4\\1-2^{11}&4-2^{11}\end{pmat
       score: 6,
       q: String.raw`22. 设 $AP=P\Lambda$，其中
 $$P=\begin{pmatrix}1&1&1\\1&0&-2\\1&-1&1\end{pmatrix},\ \Lambda=\begin{pmatrix}-1&&\\&1&\\&&5\end{pmatrix},\text{求 }\varphi(A)=A^8(5E-6A+A^2).$$`,
-      ans: String.raw`由 $AP=P\Lambda$ 得 $A=P\Lambda P^{-1}$。设 $\varphi(x)=x^8(5-6x+x^2)=x^8(x-1)(x-5)$，则
-$$\varphi(A)=P\varphi(\Lambda)P^{-1}.$$
-在 $\Lambda$ 的对角元上计算：
-$$\varphi(-1)=1\times(-2)\times(-6)=12,\qquad \varphi(1)=0,\qquad \varphi(5)=0,$$
-故 $\varphi(\Lambda)=\operatorname{diag}(12,0,0)$。于是
-$$\varphi(A)=12\,\boldsymbol{p}_1\boldsymbol{q}_1^{\mathrm{T}},$$
-其中 $\boldsymbol{p}_1=(1,1,1)^{\mathrm{T}}$ 是 $P$ 的第 $1$ 列，$\boldsymbol{q}_1^{\mathrm{T}}=\left(\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3}\right)$ 是 $P^{-1}$ 的第 $1$ 行（由 $\boldsymbol{q}_1^{\mathrm{T}}P=(1,0,0)$ 解得）。所以
-$$\varphi(A)=12\cdot\frac{1}{3}\begin{pmatrix}1\\1\\1\end{pmatrix}(1,1,1)=4\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}.$$`,
-      exp: String.raw`矩阵多项式跟相似分解相容：先算 $\varphi(\Lambda)$，结果只有第一个对角元非零，代回只涉及 $P$ 的第一列与 $P^{-1}$ 的第一行。`,
+      ans: String.raw`$|P|=-6\ne0$，所以$\varphi(A)=P\varphi(\Lambda)P^{-1}$。因$\varphi(t)=t^8(t-1)(t-5)$，代入$-1,1,5$得到$12,0,0$。
+因此只用$P$的第一列和$P^{-1}$的第一行。第一列是$u=(1,1,1)^T$，另两列的分量和都为0，故$(1,1,1)P/3=(1,0,0)$，这就找到了逆阵的第一行。结果为
+$$\varphi(A)=12u\frac{u^T}3=\begin{pmatrix}4&4&4\\4&4&4\\4&4&4\end{pmatrix}.$$`,
+      exp: String.raw`先算多项式在三个对角元上的值，看看乘上这个对角阵之后，$P$的哪几列还能留下。`,
       rubric: [
-        {text: String.raw`写出 $\varphi(A)=P\varphi(\Lambda)P^{-1}$，1分`, score: 1},
-        {text: String.raw`算出 $\varphi(\Lambda)=\operatorname{diag}(12,0,0)$，2分`, score: 2},
-        {text: String.raw`求出 $P^{-1}$ 第一行并完成外积，2分`, score: 2},
-        {text: String.raw`结果正确，1分`, score: 1}
+        {text: String.raw`利用$AP=P\Lambda$写出矩阵多项式的分解`, score: 2},
+        {text: String.raw`算出三个对角元为$12,0,0$`, score: 2},
+        {text: String.raw`正确相乘或利用保留的一列一行求值`, score: 2}
       ]
     },
     {
@@ -465,15 +398,13 @@ $$\varphi(A)=12\cdot\frac{1}{3}\begin{pmatrix}1\\1\\1\end{pmatrix}(1,1,1)=4\begi
       type: 'calc',
       score: 5,
       q: String.raw`23. 设矩阵 $A$ 可逆，证明其伴随矩阵 $A^*$ 也可逆，且 $(A^*)^{-1}=(A^{-1})^*$.`,
-      ans: String.raw`由 $A$ 可逆知 $|A|\ne0$，而 $|A^*|=|A|^{n-1}\ne0$，所以 $A^*$ 可逆。
-由 $A^*=|A|A^{-1}$ 两边取逆：
-$$(A^*)^{-1}=\left(|A|A^{-1}\right)^{-1}=\frac{1}{|A|}A.$$
-又 $(A^{-1})^*=|A^{-1}|(A^{-1})^{-1}=\dfrac{1}{|A|}A$。两式相等，故 $(A^*)^{-1}=(A^{-1})^*$。`,
-      exp: String.raw`利用核心关系 $A^*=|A|A^{-1}$ 与 $|A^{-1}|=1/|A|$，从两侧分别把逆算出来比较。`,
+      ans: String.raw`$A$可逆，故$|A|\ne0$，$A^*=|A|A^{-1}$也可逆。对右边求逆得$(A^*)^{-1}=A/|A|$。
+另一方面，$(A^{-1})^*=|A^{-1}|(A^{-1})^{-1}=A/|A|$。两式相同，结论成立。`,
+      exp: String.raw`先把伴随矩阵写成行列式乘逆矩阵。再将同一个公式用在$A^{-1}$上，比较两边。`,
       rubric: [
-        {text: String.raw`说明 $|A^*|\ne0$ 从而 $A^*$ 可逆，2分`, score: 2},
-        {text: String.raw`算出 $(A^*)^{-1}=\frac{1}{|A|}A$，1分`, score: 1},
-        {text: String.raw`算出 $(A^{-1})^*=\frac{1}{|A|}A$ 并比较，2分`, score: 2}
+        {text: String.raw`证明伴随矩阵可逆`, score: 2},
+        {text: String.raw`求出伴随矩阵的逆`, score: 1},
+        {text: String.raw`对$A^{-1}$用伴随公式并得到相同结果`, score: 2}
       ]
     },
     {
@@ -481,19 +412,16 @@ $$(A^*)^{-1}=\left(|A|A^{-1}\right)^{-1}=\frac{1}{|A|}A.$$
       point: ['第2章 矩阵及其运算', '逆矩阵与伴随矩阵'],
       type: 'calc',
       score: 6,
-      q: String.raw`24. 设 $n$ 阶矩阵 $A$ 的伴随矩阵为 $A^*$，证明：
-(1) 若 $|A|=0$，则 $|A^*|=0$；
-(2) $|A^*|=|A|^{n-1}$.`,
-      ans: String.raw`由 $AA^*=|A|E$。
-(1) 若 $|A|=0$，则 $AA^*=O$。若 $|A^*|\ne0$，则 $A^*$ 可逆，两边右乘 $(A^*)^{-1}$ 得 $A=O$，于是 $A^*=O$，与 $|A^*|\ne0$ 矛盾。故 $|A^*|=0$。
-(2) 对 $AA^*=|A|E$ 两边取行列式：
-$$|A|\,|A^*|=|A|^n.$$
-当 $|A|\ne0$ 时，两边除以 $|A|$ 得 $|A^*|=|A|^{n-1}$；当 $|A|=0$ 时，左边 $|A||A^*|=0$，右边 $|A|^{n-1}=0$（$n\ge2$；$n=1$ 时 $A^*=(1)$ 也满足 $|A^*|=1=|A|^0$），故等式仍成立。`,
-      exp: String.raw`一切从 $AA^*=|A|E$ 出发：零行列式的情形用反证法，一般情形直接两边取行列式。`,
+      q: String.raw`设$n\ge2$，$A$是$n$阶矩阵，$A^*$为其伴随矩阵。证明
+(1)若$|A|=0$，则$|A^*|=0$。
+(2)$|A^*|=|A|^{n-1}$。`,
+      ans: String.raw`(1)若$|A|=0$，则$AA^*=O$。假设$A^*$可逆，右乘其逆会得到$A=O$。但$n\ge2$时零矩阵的所有$n-1$阶余子式全为零，因而$A^*=O$，矛盾。故$|A^*|=0$。
+(2)对$AA^*=|A|E$取行列式，得到$|A||A^*|=|A|^n$。若$|A|\ne0$，两边约去$|A|$即可。若$|A|=0$，第一问说明左边所求的$|A^*|$为零，右边的$|A|^{n-1}$也为零。`,
+      exp: String.raw`对$AA^*=|A|E$取行列式时会出现一个$|A|$因子。若这个因子为零就不能约掉，第一问正是为处理这种情况准备的。`,
       rubric: [
-        {text: String.raw`(1) 用反证法说明 $|A^*|=0$，3分`, score: 3},
-        {text: String.raw`(2) 对 $AA^*=|A|E$ 取行列式得 $|A||A^*|=|A|^n$，2分`, score: 2},
-        {text: String.raw`(2) 分 $|A|\ne0$ 与 $|A|=0$ 讨论并完成，1分`, score: 1}
+        {text: String.raw`单独证明奇异矩阵的伴随矩阵也奇异`, score: 3},
+        {text: String.raw`正确取得行列式等式`, score: 2},
+        {text: String.raw`在可约去因子时化简并覆盖零行列式情形`, score: 1}
       ]
     },
     {
@@ -503,15 +431,12 @@ $$|A|\,|A^*|=|A|^n.$$
       score: 4,
       q: String.raw`25. 计算
 $$\begin{pmatrix}1&2&1&0\\0&1&0&1\\0&0&2&1\\0&0&0&3\end{pmatrix}\begin{pmatrix}1&0&3&1\\0&1&2&-1\\0&0&-2&3\\0&0&0&-3\end{pmatrix}.$$`,
-      ans: String.raw`两个矩阵都是上三角矩阵，乘积仍为上三角矩阵，逐元素按“行乘列”计算：
-$$(1,1):1,\ (1,2):2,\ (1,3):3+4-2=5,\ (1,4):1-2+3=2,$$
-$$(2,2):1,\ (2,3):2,\ (2,4):-1-3=-4,\ (3,3):-4,\ (3,4):6-3=3,\ (4,4):-9.$$
-所以
+      ans: String.raw`对角元依次是$1,1,2\times(-2),3\times(-3)$。右上方例如第1行第4列为$1-2+3+0=2$，第2行第4列为$-1-3=-4$，第3行第4列为$6-3=3$。其余位置按行乘列，得
 $$\begin{pmatrix}1&2&5&2\\0&1&2&-4\\0&0&-4&3\\0&0&0&-9\end{pmatrix}.$$`,
-      exp: String.raw`利用上三角结构，只需算 $i\le j$ 的元素，对角元直接是两边对角元之积。`,
+      exp: String.raw`两个因子都是上三角阵，积的下三角部分不用算。对角元直接对应相乘，再逐一处理右上方的元素。`,
       rubric: [
-        {text: String.raw`非对角元 $(1,3),(1,4),(2,4),(3,4)$ 正确，2分`, score: 2},
-        {text: String.raw`对角元及其他元素正确，2分`, score: 2}
+        {text: String.raw`对角元及下三角部分正确`, score: 2},
+        {text: String.raw`上三角六个非对角元正确`, score: 2}
       ]
     },
     {
@@ -520,19 +445,15 @@ $$\begin{pmatrix}1&2&5&2\\0&1&2&-4\\0&0&-4&3\\0&0&0&-9\end{pmatrix}.$$`,
       type: 'calc',
       score: 6,
       q: String.raw`26. 设 $A=\begin{pmatrix}3&4&0&0\\4&-3&0&0\\0&0&2&0\\0&0&2&2\end{pmatrix}$，求 $|A^8|$ 及 $A^4$.`,
-      ans: String.raw`把 $A$ 分块为 $A=\begin{pmatrix}B&O\\O&C\end{pmatrix}$，其中 $B=\begin{pmatrix}3&4\\4&-3\end{pmatrix}$，$C=\begin{pmatrix}2&0\\2&2\end{pmatrix}$。
-$|A|=|B|\,|C|=(-9-16)\times4=-100$，所以
-$$|A^8|=|A|^8=(-100)^8=10^{16}.$$
-又 $B^2=\begin{pmatrix}25&0\\0&25\end{pmatrix}=25E$，故 $B^4=625E$；写 $C=2E+N$，$N=\begin{pmatrix}0&0\\2&0\end{pmatrix}$，$N^2=O$，则
-$$C^4=16E+4\cdot8N=\begin{pmatrix}16&0\\64&16\end{pmatrix}.$$
-于是
+      ans: String.raw`记左上和右下两块为$B,C$。$|A|=|B||C|=(-9-16)\times4=-100$，故$|A^8|=|A|^8=10^{16}$。
+$B^2=25E_2$，故$B^4=625E_2$。$C=2(E_2+N)$，其中$N$只有左下角为1，$N^2=O$。所以$C^4=16(E_2+4N)$，拼回得
 $$A^4=\begin{pmatrix}625&0&0&0\\0&625&0&0\\0&0&16&0\\0&0&64&16\end{pmatrix}.$$`,
-      exp: String.raw`准对角矩阵的幂与行列式按块独立计算；$B$ 满足 $B^2=25E$，$C$ 是数量矩阵加幂零矩阵，用二项式定理。`,
+      exp: String.raw`求$|A^8|$只要先求$|A|$。算$A^4$时，把矩阵沿对角切成两个二阶块，分别观察平方。`,
       rubric: [
-        {text: String.raw`分块并算出 $|A|=-100$，2分`, score: 2},
-        {text: String.raw`得出 $|A^8|=10^{16}$，1分`, score: 1},
-        {text: String.raw`算出 $B^4=625E$，1分`, score: 1},
-        {text: String.raw`算出 $C^4$ 并拼出 $A^4$，2分`, score: 2}
+        {text: String.raw`用分块行列式算出$-100$`, score: 2},
+        {text: String.raw`得到$|A^8|$`, score: 1},
+        {text: String.raw`算出左上块的四次幂`, score: 1},
+        {text: String.raw`算出右下块的四次幂并拼回原位置`, score: 2}
       ]
     },
     {
@@ -541,14 +462,13 @@ $$A^4=\begin{pmatrix}625&0&0&0\\0&625&0&0\\0&0&16&0\\0&0&64&16\end{pmatrix}.$$`,
       type: 'calc',
       score: 4,
       q: String.raw`27. 设 $n$ 阶矩阵 $A$ 及 $s$ 阶矩阵 $B$ 都可逆，求 $\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}$.`,
-      ans: String.raw`设所求逆矩阵为 $\begin{pmatrix}X_{s\times s}&Y_{s\times n}\\Z_{n\times s}&W_{n\times n}\end{pmatrix}$，则
-$$\begin{pmatrix}O&A\\B&O\end{pmatrix}\begin{pmatrix}X&Y\\Z&W\end{pmatrix}=\begin{pmatrix}AZ&AW\\BX&BY\end{pmatrix}=\begin{pmatrix}E_s&O\\O&E_n\end{pmatrix}.$$
-由 $AZ=E_s$、$AW=O$、$BX=O$、$BY=E_n$ 及 $A,B$ 可逆得 $Z=A^{-1}$，$W=O$，$X=O$，$Y=B^{-1}$。故
-$$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}.$$`,
-      exp: String.raw`按分块乘法设出逆矩阵，比较各块；副对角块求逆时两个块要交换位置。`,
+      ans: String.raw`设$u$有$s$个分量，$v$有$n$个分量。原矩阵把$(u,v)^T$按块送到$(Av,Bu)^T$。要从结果$(p,q)^T$还原输入，须令$u=B^{-1}q$，$v=A^{-1}p$。所以
+$$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}.$$
+原矩阵乘回去，两个对角块分别是$AA^{-1}=E_n$和$BB^{-1}=E_s$。`,
+      exp: String.raw`把输入列分成长度$s$和$n$的两段。看原矩阵把哪一段移到上面、哪一段移到下面，逆变换就要按相反的步骤还原。`,
       rubric: [
-        {text: String.raw`按分块乘法列出四个方程，2分`, score: 2},
-        {text: String.raw`解出各块并写出结论，2分`, score: 2}
+        {text: String.raw`明确两个非零分块各自作用的方向`, score: 2},
+        {text: String.raw`写出两个逆块的正确位置并验证`, score: 2}
       ]
     },
     {
@@ -558,20 +478,16 @@ $$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\en
       score: 8,
       q: String.raw`28. 求下列矩阵的逆矩阵：
 $$(1)\ \begin{pmatrix}5&2&0&0\\2&1&0&0\\0&0&8&3\\0&0&5&2\end{pmatrix};\qquad (2)\ \begin{pmatrix}0&0&\frac{1}{5}\\2&1&0\\4&3&0\end{pmatrix}.$$`,
-      ans: String.raw`(1) 这是准对角矩阵，两个对角块的逆分别为
-$$\begin{pmatrix}5&2\\2&1\end{pmatrix}^{-1}=\begin{pmatrix}1&-2\\-2&5\end{pmatrix},\qquad \begin{pmatrix}8&3\\5&2\end{pmatrix}^{-1}=\begin{pmatrix}2&-3\\-5&8\end{pmatrix},$$
-故原矩阵的逆为
+      ans: String.raw`(1)两个二阶块的行列式分别为$5-4=1$和$16-15=1$，各自求逆后仍放回原处，得到
 $$\begin{pmatrix}1&-2&0&0\\-2&5&0&0\\0&0&2&-3\\0&0&-5&8\end{pmatrix}.$$
-(2) 记 $A=\begin{pmatrix}O&\frac{1}{5}\\C&O\end{pmatrix}$，其中 $C=\begin{pmatrix}2&1\\4&3\end{pmatrix}$，$|C|=2$，$C^{-1}=\dfrac{1}{2}\begin{pmatrix}3&-1\\-4&2\end{pmatrix}$。按分块求逆公式（位置互换、各自取逆）得
-$$A^{-1}=\begin{pmatrix}O&C^{-1}\\\left(\frac{1}{5}\right)^{-1}&O\end{pmatrix}
-=\begin{pmatrix}0&3/2&-1/2\\0&-2&1\\5&0&0\end{pmatrix}
-=\frac{1}{2}\begin{pmatrix}0&3&-1\\0&-4&2\\10&0&0\end{pmatrix}.$$`,
-      exp: String.raw`准对角矩阵分块取逆；副对角分块矩阵求逆要交换两块的位置再分别取逆。`,
+(2)设$y=Ax$，第一行给出$x_3=5y_1$。其余两行满足$\binom{y_2}{y_3}=\begin{pmatrix}2&1\\4&3\end{pmatrix}\binom{x_1}{x_2}$。二阶块的逆为$\tfrac12\begin{pmatrix}3&-1\\-4&2\end{pmatrix}$，故
+$$A^{-1}=\begin{pmatrix}0&3/2&-1/2\\0&-2&1\\5&0&0\end{pmatrix}.$$`,
+      exp: String.raw`第一问沿主对角分块，第二问沿副对角分块。注意第二问的两块大小不同，可以直接看三个输出分量来自哪里。`,
       rubric: [
-        {text: String.raw`(1) 两个二阶块的逆正确，2分`, score: 2},
-        {text: String.raw`(1) 拼成四阶逆矩阵，2分`, score: 2},
-        {text: String.raw`(2) 按副对角分块公式写出结构，2分`, score: 2},
-        {text: String.raw`(2) 结果正确，2分`, score: 2}
+        {text: String.raw`第一问分别求对两个二阶逆矩阵`, score: 2},
+        {text: String.raw`正确拼回四阶矩阵`, score: 2},
+        {text: String.raw`第二问还原$x_3$并列出其余两元的方程`, score: 2},
+        {text: String.raw`正确排列三阶逆矩阵的各行`, score: 2}
       ]
     }
   ]

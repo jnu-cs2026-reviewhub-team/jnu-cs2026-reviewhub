@@ -1,5 +1,5 @@
 /*
- * GhostFibers 动态光丝背景（四站共用 WebGL2 渲染器）
+ * GhostFibers 动态光丝背景（课程页共用 WebGL2 渲染器）
  *
  * 移植自 React Bits 的 GhostFibers（去掉 React 包装，直接挂载到固定全屏容器）。
  * GhostFibers from React Bits by David Haz
@@ -8,13 +8,11 @@
  * Included as part of this website; not redistributed as a standalone component.
  * Source: https://reactbits.dev/backgrounds/ghost-fibers
  *
- * 用法（由 site-theme.js 在选中「光丝」皮肤时按需加载）：
- *   var fibers = window.ReviewHubGhostFibers.mount(document.body, { mode: 'dark' });
- *   fibers.setMode('light');
- *   fibers.destroy();
+ * 由site-theme.js按需加载。
  */
-(function () {
-  'use strict';
+import {theme} from '../ghostfibers/theme.js';
+
+export const mountFibers = (() => {
 
   /* 性能上限：光丝是柔光背景，1.25 DPR / 1600px 长边已足够细腻，
      相比 2 DPR / 2400px 减少约 55% 像素填充与泛光开销 */
@@ -49,7 +47,6 @@
   const DEG = Math.PI / 180;
   const FOCAL = 1 / (2 * Math.tan(FOV / 2));
 
-  /* 与主导航 skins/ghostfibers/theme.js 的 modes.dark / modes.light 保持一致 */
   const DEFAULTS = {
     glowColor: '#8b5cf6',
     lineColor: '',
@@ -92,55 +89,6 @@
     maxDpr: MAX_DPR,
     bloomLevels: BLOOM_LEVELS,
     maxFps: 60
-  };
-
-  const MODES = {
-    dark: {
-      glowColor: '#3b82f6',
-      lineColor: '#dbe8ff',
-      secondaryColor: '#8b5cf6',
-      gradient: 'depth',
-      layers: 3,
-      twist: 1.2,
-      threads: 72,
-      fiberStyle: 'dots',
-      depthOfField: 0.85,
-      hoverEffect: 'focus',
-      intro: true,
-      mouseInteraction: true,
-      speed: 0.35,
-      flow: 0.25,
-      scale: 1.15,
-      glow: 0.75,
-      brightness: 0.85,
-      vignette: 0.42,
-      grain: 0.04,
-      particles: 0.4,
-      lightMode: false
-    },
-    light: {
-      glowColor: '#3b82f6',
-      lineColor: '#93aee0',
-      secondaryColor: '#8b5cf6',
-      gradient: 'depth',
-      layers: 3,
-      twist: 1.2,
-      threads: 72,
-      fiberStyle: 'dots',
-      depthOfField: 0.85,
-      hoverEffect: 'focus',
-      intro: true,
-      mouseInteraction: true,
-      speed: 0.35,
-      flow: 0.25,
-      scale: 1.15,
-      glow: 0.35,
-      brightness: 0.62,
-      vignette: 0.08,
-      grain: 0.02,
-      particles: 0.25,
-      lightMode: true
-    }
   };
 
   const HEADER = `#version 300 es
@@ -699,7 +647,7 @@ void main() {
   });
 
   const settingsForMode = (mode, options) => {
-    const base = Object.assign({}, DEFAULTS, mode === 'light' ? MODES.light : MODES.dark);
+    const base = {...DEFAULTS, ...theme.modes[mode].fibers};
     if (options && options.preview) Object.assign(base, PREVIEW_OPTIONS);
     if (options) {
       ['maxDim', 'maxDpr', 'bloomLevels', 'maxFps', 'threads', 'dpr', 'mouseInteraction', 'pulseOnClick', 'intro'].forEach(k => {
@@ -1258,5 +1206,5 @@ void main() {
     };
   }
 
-  window.ReviewHubGhostFibers = { mount, modes: MODES };
+  return mount;
 })();

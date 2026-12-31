@@ -17,15 +17,15 @@ export default {
 (6) $\left\{\dfrac{2^n-1}{3^n}\right\}$；
 (7) $\left\{n-\dfrac{1}{n}\right\}$；
 (8) $\left\{[(-1)^n+1]\dfrac{n+1}{n}\right\}$。`,
-      ans: String.raw`(1) 收敛，$\lim\limits_{n\to\infty}\dfrac{1}{2^n}=0$。
-(2) 收敛，$\lim\limits_{n\to\infty}(-1)^n\dfrac{1}{n}=0$。
-(3) 收敛，$\lim\limits_{n\to\infty}\left(2+\dfrac{1}{n^2}\right)=2$。
-(4) 收敛，$\lim\limits_{n\to\infty}\dfrac{n-1}{n+1}=\lim\limits_{n\to\infty}\dfrac{1-\frac{1}{n}}{1+\frac{1}{n}}=1$。
-(5) 发散：$n$ 为偶数时 $n(-1)^n=n\to+\infty$，$n$ 为奇数时 $n(-1)^n=-n\to-\infty$。
-(6) 收敛，$\lim\limits_{n\to\infty}\dfrac{2^n-1}{3^n}=\lim\limits_{n\to\infty}\left[\left(\dfrac{2}{3}\right)^n-\left(\dfrac{1}{3}\right)^n\right]=0$。
-(7) 发散：$n-\dfrac{1}{n}\to+\infty$。
-(8) 发散：$n$ 为奇数时通项为 $0$；$n$ 为偶数时通项为 $2\cdot\dfrac{n+1}{n}\to2$，两个子列极限不同。`,
-      exp: String.raw`先看通项随 $n$ 增大的趋势；含 $(-1)^n$ 时分别考察奇、偶子列，两个子列极限不同则发散。`,
+      ans: String.raw`(1)每项都是前一项的一半，趋于0。
+(2)虽然正负交替，绝对值$1/n\to0$，故也收敛到0。
+(3)与2的距离为$1/n^2$，极限是2。
+(4)改写为$1-\frac2{n+1}$，极限是1。
+(5)偶数项为$n$，奇数项为$-n$，分别趋于正负无穷，发散。
+(6)分开得$(2/3)^n-(1/3)^n$，两项都趋于0，故极限为0。
+(7)$n-1/n\ge n-1\to+\infty$，发散。
+(8)奇数项恒为0，偶数项为$2+2/n\to2$。若整列收敛，两个子列应趋于同一个数，因而它发散。`,
+      exp: String.raw`先圈出$(-1)^n$，比较它前面的量能否趋于0。第(2)问的摆动越摆越小，第(8)问却会分出两列，分别只看奇数项和偶数项就能判断。`,
       rubric: [
         {text: String.raw`(1)(2)(3)(4)(6) 判断收敛且极限正确，每问1分`, score: 5},
         {text: String.raw`(5)(7) 判断发散，每问1分`, score: 2},
@@ -40,10 +40,10 @@ export default {
       q: String.raw`(1) 数列的有界性是数列收敛的什么条件？
 (2) 无界数列是否一定发散？
 (3) 有界数列是否一定收敛？`,
-      ans: String.raw`(1) 必要条件。收敛数列必有界，但有界数列未必收敛。
-(2) 一定发散。因为收敛必有界，所以无界数列不可能收敛。
-(3) 不一定。例如 $\{(-1)^n\}$ 有界，但在 $-1$ 与 $1$ 之间摆动，发散。`,
-      exp: String.raw`收敛 $\Rightarrow$ 有界，反之不成立；举反例用 $(-1)^n$。`,
+      ans: String.raw`(1)有界是必要条件。若$x_n\to a$，取误差1，尾部各项都在$(a-1,a+1)$里。前面仅剩有限项，把它们的绝对值和$|a|+1$一起取最大值，就能管住整列。
+(2)无界数列一定发散，否则就与上面的结论矛盾。
+(3)有界仍可能发散。例如$x_n=(-1)^n$始终在$[-1,1]$中，却有两个极限不同的子列。`,
+      exp: String.raw`先画出“收敛$\Rightarrow$有界”的箭头。反过来问有界能不能保证收敛时，试把数列放在两个固定值之间来回跳。`,
       rubric: [
         {text: String.raw`(1) 答“必要条件”，1分`, score: 1},
         {text: String.raw`(2) 答“一定发散”，1分`, score: 1},
@@ -60,11 +60,11 @@ export default {
 (2) 对于任意给定的 $\varepsilon>0$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，有无穷多项 $x_n$，使不等式 $|x_n-a|<\varepsilon$ 成立；
 (3) 对于任意给定的 $\varepsilon>0$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，不等式 $|x_n-a|<c\varepsilon$ 成立，其中 $c$ 为某个正常数；
 (4) 对于任意给定的 $m\in\mathbf{N}_+$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，不等式 $|x_n-a|<\dfrac{1}{m}$ 成立。`,
-      ans: String.raw`(1) 错。少了绝对值，只限制了 $x_n$ 不超过 $a+\varepsilon$。反例：$x_n=(-1)^n+\dfrac{1}{n}$，取 $a=1$。对任意 $\varepsilon>0$，当 $n$ 充分大时 $x_n-1=(-1)^n+\dfrac{1}{n}-1<\varepsilon$ 总成立，但 $\{x_n\}$ 的极限不存在。
-(2) 错。“有无穷多项”不等于“从某项起所有项”。反例：$x_n=\begin{cases}n, & n\text{为奇数},\\ 1-\dfrac{1}{n}, & n\text{为偶数},\end{cases}$ 取 $a=1$。对任意 $\varepsilon>0$，当 $n$ 为充分大的偶数时 $|x_n-1|=\dfrac{1}{n}<\varepsilon$，这样的项有无穷多项，但奇数项趋于 $+\infty$，数列极限不存在。
-(3) 对。对任意给定的 $\varepsilon_0>0$，取 $\varepsilon=\dfrac{\varepsilon_0}{c}>0$，按假设存在 $N$，当 $n>N$ 时 $|x_n-a|<c\cdot\dfrac{\varepsilon_0}{c}=\varepsilon_0$，符合极限定义。
-(4) 对。对任意给定的 $\varepsilon>0$，取正整数 $m>\dfrac{1}{\varepsilon}$，则 $\dfrac{1}{m}<\varepsilon$。按假设存在 $N$，当 $n>N$ 时 $|x_n-a|<\dfrac{1}{m}<\varepsilon$，符合极限定义。`,
-      exp: String.raw`对照定义：对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时所有项都满足 $|x_n-a|<\varepsilon$。逐条检查“绝对值”“所有项”“任意小”三处。`,
+      ans: String.raw`(1)错。取$x_n=a-1$，则$x_n-a=-1<\varepsilon$对任意正数$\varepsilon$都成立，极限却是$a-1$。
+(2)错。令偶数项都等于$a$，奇数项都等于$a+1$。无论从哪一项开始，都有无穷多项等于$a$，也总有项离$a$的距离为1。
+(3)对。给出目标误差$\eta>0$，把条件中的$\varepsilon$选成$\eta/c$，得到的上界就是$\eta$。反过来$c\varepsilon$本身也可用作误差。
+(4)对。取整数$m>1/\varepsilon$，于是$|x_n-a|<1/m$比目标还严。反过来收敛时对每个$1/m$当然也能找到这样的$N$。`,
+      exp: String.raw`试用最省事的反例。少了绝对值时，让所有项一直比$a$小很多。把“所有项”改成“无穷多项”时，让一半的项达标，另一半始终不达标。`,
       rubric: [
         {text: String.raw`(1) 判断错误并给出有效反例，2分`, score: 2},
         {text: String.raw`(2) 判断错误并给出有效反例，2分`, score: 2},
@@ -78,16 +78,14 @@ export default {
       type: 'calc',
       score: 5,
       q: String.raw`设数列 $\{x_n\}$ 的一般项 $x_n=\dfrac{1}{n}\cos\dfrac{n\pi}{2}$。问 $\lim\limits_{n\to\infty}x_n=$？求出 $N$，使当 $n>N$ 时，$x_n$ 与其极限之差的绝对值小于正数 $\varepsilon$。当 $\varepsilon=0.001$ 时，求出数 $N$。`,
-      ans: String.raw`因为 $\left|\cos\dfrac{n\pi}{2}\right|\le1$，所以
-$$|x_n-0|=\left|\frac{1}{n}\cos\frac{n\pi}{2}\right|\le\frac{1}{n}.$$
-要使 $|x_n-0|<\varepsilon$，只要 $\dfrac{1}{n}<\varepsilon$，即 $n>\dfrac{1}{\varepsilon}$。取 $N=\left[\dfrac{1}{\varepsilon}\right]$，则当 $n>N$ 时 $|x_n-0|<\varepsilon$，故 $\lim\limits_{n\to\infty}x_n=0$。
-当 $\varepsilon=0.001$ 时，$N=\left[\dfrac{1}{0.001}\right]=1000$，即只要 $n>1000$，就有 $|x_n-0|<0.001$。`,
-      exp: String.raw`用 $|\cos|\le1$ 把 $|x_n-0|$ 放大成 $\dfrac{1}{n}$，再由 $\dfrac{1}{n}<\varepsilon$ 解出 $N$。`,
+      ans: String.raw`余弦只改变符号和大小，$|x_n|\le1/n$。要使右边小于$\varepsilon$，倒推得$n>1/\varepsilon$。于是任给$\varepsilon>0$，取$N=\lceil1/\varepsilon\rceil$，当$n>N$时$|x_n-0|\le1/n<\varepsilon$，故极限为0。
+取$\varepsilon=0.001$可用$N=1000$。在$n=1000$时绝对值恰为$0.001$，因此不能把$n>N$换成$n\ge N$。`,
+      exp: String.raw`暂时盖住余弦。它的绝对值最大是多少？找一个不依赖奇偶性的误差上界，就不必逐项追踪正负变化。`,
       rubric: [
-        {text: String.raw`指出极限为 $0$，1分`, score: 1},
-        {text: String.raw`用 $\left|\cos\dfrac{n\pi}{2}\right|\le1$ 放大得到 $|x_n|\le\dfrac{1}{n}$，2分`, score: 2},
-        {text: String.raw`取 $N=\left[\dfrac{1}{\varepsilon}\right]$ 并说明，1分`, score: 1},
-        {text: String.raw`$\varepsilon=0.001$ 时 $N=1000$，1分`, score: 1}
+        {text: String.raw`指出极限为0`, score: 1},
+        {text: String.raw`用余弦的界估计绝对误差`, score: 2},
+        {text: String.raw`给出对任意正误差都有效的正整数$N$`, score: 1},
+        {text: String.raw`给出数值例子并满足严格不等式`, score: 1}
       ]
     },
     {
@@ -100,22 +98,17 @@ $$|x_n-0|=\left|\frac{1}{n}\cos\frac{n\pi}{2}\right|\le\frac{1}{n}.$$
 (2) $\lim\limits_{n\to\infty}\dfrac{3n+1}{2n+1}=\dfrac{3}{2}$；
 (3) $\lim\limits_{n\to\infty}\dfrac{\sqrt{n^2+a^2}}{n}=1$；
 (4) $\lim\limits_{n\to\infty}0.\underbrace{999\cdots9}_{n\text{个}}=1$。`,
-      ans: String.raw`(1) 对任意 $\varepsilon>0$，要使 $\left|\dfrac{1}{n^2}-0\right|=\dfrac{1}{n^2}<\varepsilon$，只要 $n>\dfrac{1}{\sqrt{\varepsilon}}$。取 $N=\left[\dfrac{1}{\sqrt{\varepsilon}}\right]$，则当 $n>N$ 时 $\left|\dfrac{1}{n^2}-0\right|<\varepsilon$，所以 $\lim\limits_{n\to\infty}\dfrac{1}{n^2}=0$。
-(2) 因为
-$$\left|\frac{3n+1}{2n+1}-\frac{3}{2}\right|=\frac{1}{2(2n+1)}<\frac{1}{4n},$$
-对任意 $\varepsilon>0$，只要 $\dfrac{1}{4n}<\varepsilon$，即 $n>\dfrac{1}{4\varepsilon}$。取 $N=\left[\dfrac{1}{4\varepsilon}\right]$，则当 $n>N$ 时 $\left|\dfrac{3n+1}{2n+1}-\dfrac{3}{2}\right|<\varepsilon$，所以极限为 $\dfrac{3}{2}$。
-(3) 当 $a=0$ 时数列为常数列 $1$，结论显然。当 $a\ne0$ 时，
-$$\left|\frac{\sqrt{n^2+a^2}}{n}-1\right|=\frac{\sqrt{n^2+a^2}-n}{n}=\frac{a^2}{n(\sqrt{n^2+a^2}+n)}<\frac{a^2}{2n^2}.$$
-对任意 $\varepsilon>0$，只要 $\dfrac{a^2}{2n^2}<\varepsilon$，即 $n>\dfrac{|a|}{\sqrt{2\varepsilon}}$。取 $N=\left[\dfrac{|a|}{\sqrt{2\varepsilon}}\right]$，则当 $n>N$ 时 $\left|\dfrac{\sqrt{n^2+a^2}}{n}-1\right|<\varepsilon$，所以极限为 $1$。
-(4) 因为 $0.\underbrace{999\cdots9}_{n\text{个}}=1-\dfrac{1}{10^n}$，所以
-$$\left|0.\underbrace{999\cdots9}_{n\text{个}}-1\right|=\frac{1}{10^n}.$$
-对任意 $\varepsilon>0$，要使 $\dfrac{1}{10^n}<\varepsilon$，只要 $n>\lg\dfrac{1}{\varepsilon}$。取 $N=\left[\lg\dfrac{1}{\varepsilon}\right]$，则当 $n>N$ 时不等式成立，所以极限为 $1$。`,
-      exp: String.raw`先化简并适当放大 $|x_n-a|$，再由放大后的式子小于 $\varepsilon$ 解出 $n$ 的范围，最后取 $N$。`,
+      ans: String.raw`任给$\varepsilon>0$。先把误差估成一个容易解的不等式。下列每问只要取正整数$N$不小于相应门槛，便能保证所有$n>N$时误差都小于$\varepsilon$。
+(1)$1/n^2<\varepsilon$等价于$n>1/\sqrt\varepsilon$。
+(2)通分后含$n$的项正好消掉，$$\left|\frac{3n+1}{2n+1}-\frac32\right|=\frac1{4n+2}<\frac1{4n}.$$使$n>1/(4\varepsilon)$即可。
+(3)根号减去$n$不方便估计，乘上共轭式后分子变成常数。利用$\sqrt{n^2+a^2}\ge n$得到$$\left|\frac{\sqrt{n^2+a^2}}n-1\right|=\frac{a^2}{n(\sqrt{n^2+a^2}+n)}\le\frac{a^2}{2n^2}.$$让$n>|a|/\sqrt{2\varepsilon}$即可，$a=0$时误差恒为0。
+(4)在末位再加一个单位就等于1，故误差是$10^{-n}$。解$10^{-n}<\varepsilon$得$n>\lg(1/\varepsilon)$。例如取$N=\max\{1,\lceil\lg(1/\varepsilon)\rceil\}$。`,
+      exp: String.raw`先别猜$N$。把每个式子减掉目标极限，问“误差要小到这个程度，$n$多大就够”。第(3)问乘共轭，第(4)问试试$1-0.999$。`,
       rubric: [
-        {text: String.raw`(1) 取 $N=\left[\dfrac{1}{\sqrt{\varepsilon}}\right]$ 并完成证明，2分`, score: 2},
-        {text: String.raw`(2) 化简为 $\dfrac{1}{2(2n+1)}<\dfrac{1}{4n}$，取 $N=\left[\dfrac{1}{4\varepsilon}\right]$，2分`, score: 2},
-        {text: String.raw`(3) 分子有理化并放大为 $\dfrac{a^2}{2n^2}$，取 $N=\left[\dfrac{|a|}{\sqrt{2\varepsilon}}\right]$（$a=0$ 单独说明），2分`, score: 2},
-        {text: String.raw`(4) 化为 $\dfrac{1}{10^n}<\varepsilon$，取 $N=\left[\lg\dfrac{1}{\varepsilon}\right]$，2分`, score: 2}
+        {text: String.raw`把平方倒数小于误差改写成$n$的下界`, score: 2},
+        {text: String.raw`第二问通分并选出可用的$N$`, score: 2},
+        {text: String.raw`根式有理化后给出统一上界和门槛`, score: 2},
+        {text: String.raw`用末位单位表示误差，解出$n$的范围`, score: 2}
       ]
     },
     {
@@ -124,11 +117,9 @@ $$\left|0.\underbrace{999\cdots9}_{n\text{个}}-1\right|=\frac{1}{10^n}.$$
       type: 'calc',
       score: 5,
       q: String.raw`*6. 若 $\lim\limits_{n\to\infty}u_n=a$，证明 $\lim\limits_{n\to\infty}|u_n|=|a|$。并举例说明：如果数列 $\{|u_n|\}$ 有极限，但数列 $\{u_n\}$ 未必有极限。`,
-      ans: String.raw`因为 $\lim\limits_{n\to\infty}u_n=a$，所以对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时 $|u_n-a|<\varepsilon$。由三角不等式
-$$\big||u_n|-|a|\big|\le|u_n-a|<\varepsilon,$$
-所以 $\lim\limits_{n\to\infty}|u_n|=|a|$。
-反过来不成立。例如 $u_n=(-1)^n$，则 $|u_n|=1$，$\lim\limits_{n\to\infty}|u_n|=1$，但 $\{(-1)^n\}$ 发散，没有极限。`,
-      exp: String.raw`用不等式 $\big||u_n|-|a|\big|\le|u_n-a|$；反例取正负交替的数列。`,
+      ans: String.raw`由$|u_n|\le|u_n-a|+|a|$和$|a|\le|a-u_n|+|u_n|$，相减整理两边得$$- |u_n-a|\le |u_n|-|a|\le |u_n-a|.$$于是只要$|u_n-a|<\varepsilon$，就有$\big||u_n|-|a|\big|<\varepsilon$，原来那个$N$就够用。
+逆命题不成立。取$u_n=(-1)^n$，绝对值恒为1，原数列却在两点间交替。`,
+      exp: String.raw`绝对值把负半轴折到右侧，两点距离只可能缩短或不变。先用三角不等式证明这一点，再想折叠时丢掉了什么信息。`,
       rubric: [
         {text: String.raw`用三角不等式完成证明，3分`, score: 3},
         {text: String.raw`举出 $(-1)^n$ 一类反例并说明，2分`, score: 2}
@@ -144,7 +135,7 @@ $$\big||u_n|-|a|\big|\le|u_n-a|<\varepsilon,$$
 对任意 $\varepsilon>0$，由 $\lim\limits_{n\to\infty}y_n=0$，对 $\varepsilon_1=\dfrac{\varepsilon}{M}>0$，存在 $N$，当 $n>N$ 时 $|y_n|<\dfrac{\varepsilon}{M}$。于是
 $$|x_ny_n-0|=|x_n||y_n|<M\cdot\frac{\varepsilon}{M}=\varepsilon,$$
 所以 $\lim\limits_{n\to\infty}x_ny_n=0$。`,
-      exp: String.raw`有界量乘无穷小仍是无穷小：把 $M$ 提出来，对 $y_n$ 取 $\dfrac{\varepsilon}{M}$。`,
+      exp: String.raw`既然$x_n$的绝对值最多为$M>0$，乘法至多把误差放大$M$倍。要把最后的误差压到$\varepsilon$以内，该先要求$|y_n|$小于多少？`,
       rubric: [
         {text: String.raw`写出 $|x_n|\le M$，1分`, score: 1},
         {text: String.raw`对 $y_n$ 取 $\varepsilon_1=\dfrac{\varepsilon}{M}$ 并得到 $|y_n|<\dfrac{\varepsilon}{M}$，2分`, score: 2},
@@ -162,7 +153,7 @@ $$|x_ny_n-0|=|x_n||y_n|<M\cdot\frac{\varepsilon}{M}=\varepsilon,$$
 若 $n=2k-1$ 为奇数，则 $k>K+\dfrac{1}{2}>k_1$，$|x_n-a|=|x_{2k-1}-a|<\varepsilon$；
 若 $n=2k$ 为偶数，则 $k>K\ge k_2$，$|x_n-a|=|x_{2k}-a|<\varepsilon$。
 所以对一切 $n>N$ 有 $|x_n-a|<\varepsilon$，即 $\lim\limits_{n\to\infty}x_n=a$。`,
-      exp: String.raw`奇数项、偶数项各有一个 $N$，取两者中较大的 $N$ 统一控制。`,
+      exp: String.raw`分别给奇数列和偶数列找门槛。两个门槛用的都是子列下标$k$，合并时记得换回原数列下标$n$。试把奇偶项两两装进同一组。`,
       rubric: [
         {text: String.raw`分别写出两个子列极限的定义，2分`, score: 2},
         {text: String.raw`取 $K=\max\{k_1,k_2\}$、$N=2K$ 并分奇偶验证，2分`, score: 2}

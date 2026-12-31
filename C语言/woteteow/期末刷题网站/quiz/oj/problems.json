@@ -6,10 +6,13 @@
    "printf"
   ],
   "input": "无输入。",
-  "output": "按样例原样输出5行，中间两行均为空行。",
+  "output": "共5行。第1、5行各有29个星号，第2、4行为空行，第3行先输出9个空格，再输出Very good!。",
   "sampleIn": "",
-  "hint": "",
-  "points": [],
+  "hint": "先把第1行的29个星号印出来。星号行和文字行之间要留一整行，因此行尾连续换行两次。文字前的9个空格只用来对齐这一行。",
+  "points": [
+   "换行符",
+   "空格与对齐"
+  ],
   "supplemented": true,
   "setupFiles": null,
   "expectedFiles": null,
@@ -52,7 +55,7 @@
   "input": "一行三个整数$a$、$b$、$c$。",
   "output": "一个整数，即三者最大值。",
   "sampleIn": "1 5 3",
-  "hint": "可先定义求两数较大值的函数，再两次调用。",
+  "hint": "先在b和c之间选出较大者，再让它与a比较。这样只用比较两次，即便三个数都小于0也能得到正确结果。",
   "points": [
    "关系运算",
    "函数定义与调用"
@@ -114,7 +117,7 @@
   "input": "一行两个整数$a$、$b$。",
   "output": "一个整数，即两数中的较大者。",
   "sampleIn": "3 8",
-  "hint": "主调函数读入实参，被调函数通过形返回值传递结果。",
+  "hint": "函数负责比较，main负责读写。把函数的返回值交给printf即可。试一组相等的数，两个分支应给出相同结果。",
   "points": [
    "主函数结构",
    "实参和形参",
@@ -176,9 +179,9 @@
    "格式化输出"
   ],
   "input": "一个实数$r$。",
-  "output": "先输出提示语input r: （不换行），再按$c=%-7.2f,area=%-7.2f$格式输出周长与面积，均保留两位小数、左对齐占7列。",
+  "output": "先输出input r:和一个空格，不换行。周长和面积用格式串\"c=%-7.2f,area=%-7.2f\"输出。",
   "sampleIn": "2",
-  "hint": "注意double变量声明、scanf取地址、乘法运算符与语句末尾分号。",
+  "hint": "从编译器给出的第一个错误往下修。分号提前结束了double声明，p、c和area都没声明。读入半径要把&r交给%lf。数学中的2πr在C里需要两个乘号，给area赋值后也要补分号。",
   "points": [
    "double类型",
    "scanf取地址",
@@ -201,8 +204,8 @@
    },
    {
     "name": "边界测试",
-    "input": "0",
-    "output": "input r: c=0.00   ,area=0.00   "
+    "input": "1",
+    "output": "input r: c=6.28   ,area=3.14   "
    },
    {
     "name": "测试点3",
@@ -245,7 +248,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "$0 < r \\le 100$，圆周率取$3.14$"
+  "range": "$0 < r \\le 100$，圆周率取$3.14$",
+  "starter": "#include <stdio.h>\nint main(void){\n    double r; p=3.14,c,area;\n    printf(\"input r: \");\n    scanf(\"%lf\",r);\n    c=2p*r;\n    area=p*r*r\n    printf(\"c=%-7.2f,area=%-7.2f\",c,area);\n    return 0;\n}\n"
  },
  {
   "difficulty": "基础",
@@ -256,7 +260,7 @@
   "input": "一行三个正实数$a$、$b$、$c$，保证可构成三角形。",
   "output": "一个实数，即三角形面积，保留两位小数。",
   "sampleIn": "3 4 5",
-  "hint": "令$S=\\frac{a+b+c}{2}$，面积$A=\\sqrt{S(S-a)(S-b)(S-c)}$，注意用$0.5$避免整数除法。",
+  "hint": "海伦公式先要半周长。用(a+b+c)/2.0，不要用1/2去乘三边之和，整数除法会先得到0。拿3、4、5试算，根号里应是6×3×2×1。",
   "points": [
    "sqrt函数",
    "实数运算",
@@ -332,9 +336,9 @@
    "转义字符"
   ],
   "input": "无输入。",
-  "output": "按样例格式输出两行字符，含制表符与退格符的效果。",
+  "output": "按程序输出制表符和退格符本身。评测比较字符，不模拟屏幕上光标的移动。",
   "sampleIn": "",
-  "hint": "\\101为八进制转义字符A，\\116为N，\\b使光标回退一格。",
+  "hint": "第一段的字母和%c替换出来的字符都会保留，所以先得到aa、bb、cc。\\101和\\116是八进制转义，分别表示A和N。第二行开头的\\t和\\b各是一个控制字符，不能靠数屏幕上的空格来代替。",
   "points": [
    "字符常量",
    "八进制转义",
@@ -348,7 +352,7 @@
   "title": "字符与转义字符输出",
   "source": "实验2 实验内容3",
   "description": "分析给定程序的运行结果，编写C程序输出与该程序完全相同的文本。",
-  "code": "#include <stdio.h>\nvoid main(){  \nchar c1='a',c2='b',c3='c',c4='\\101',c5='\\116';\n       printf(\"a%c b%c\\tc%c\\tabc\\n\",c1,c2,c3);\n       printf(\"\\t\\b%c %c\",c4,c5);\n}\n\n",
+  "code": "#include <stdio.h>\nint main(void){\nchar c1='a',c2='b',c3='c',c4='\\101',c5='\\116';\n       printf(\"a%c b%c\\tc%c\\tabc\\n\",c1,c2,c3);\n       printf(\"\\t\\b%c %c\",c4,c5);\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -371,7 +375,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "入门",
@@ -382,7 +387,7 @@
   "input": "无输入。",
   "output": "逗号分隔的五个字符。",
   "sampleIn": "",
-  "hint": "字符可先转为整数做加减，再按%c输出。",
+  "hint": "先拿c试，把它的编码加4再按%c输出，就得到g。其余字母同样处理，注意输出格式在两个字母之间还要印逗号。",
   "points": [
    "字符与整数转换",
    "ASCII码"
@@ -429,7 +434,7 @@
   "input": "无输入。",
   "output": "逗号分隔的五个字符。",
   "sampleIn": "",
-  "hint": "减去4后若低于a则需加26回绕到z。",
+  "hint": "把a到z编号为0到25。向前移动4位时，先加26再减4，最后对26取余。例如c的编号2变成24，对应y。",
   "points": [
    "字符回绕",
    "条件判断"
@@ -477,7 +482,7 @@
   "input": "两个字符，中间隔一个任意分隔符，如A B。",
   "output": "先按样例用printf输出两字符及===分隔行，再用putchar输出两字符。",
   "sampleIn": "A B\n",
-  "hint": "getchar会读入分隔符，需多调用一次getchar将其跳过。",
+  "hint": "若输入是A、空格、B，连续两次getchar拿到的是A和空格。中间再读一次丢掉分隔符，第三次才会读到B。用putchar换行时要明确写出'\\n'。",
   "points": [
    "getchar",
    "putchar",
@@ -555,7 +560,7 @@
   "input": "无输入。",
   "output": "按样例输出一行。",
   "sampleIn": "",
-  "hint": "x初值为3，判断x==0不成立，走else分支输出x+1。",
+  "hint": "x初值为3，x==0只做比较，不会把x改成0。程序走else分支，把3+1交给%d，前面的x=会原样输出。",
   "points": [
    "if-else",
    "相等比较"
@@ -568,7 +573,7 @@
   "title": "if分支程序输出",
   "source": "实验3 实验内容2（1）",
   "description": "分析给定if程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint main() {\n\tint x=3;\n\tif (x==0)\n\t{\n\t\tprintf(\"x=%d\\n\",x);\n\t}\n\telse\n\t{\n\t\tprintf(\"x=%d\\n\",x+1);\n\t}\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint main() {\n    int x=3;\n    if (x==0)\n    {\n        printf(\"x=%d\\n\",x);\n    }\n    else\n    {\n        printf(\"x=%d\\n\",x+1);\n    }\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -591,7 +596,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "入门",
@@ -602,7 +608,7 @@
   "input": "一个整数$a$。",
   "output": "$a$为奇数时输出$b=a^2$，偶数时无输出。",
   "sampleIn": "5",
-  "hint": "用$a \\bmod 2 \\ne 0$判断奇数。",
+  "hint": "先试-3。它除以2的余数是-1，写成余数等于1就会漏掉它。只要余数不等于0就求平方。偶数的分支没有输出，连提示文字也不需要。",
   "points": [
    "取余运算",
    "单分支if"
@@ -664,7 +670,7 @@
   "input": "一个字符。",
   "output": "先输出Please input a letter:，再输出The lower letter is:与转换后的小写字母，各占一行。",
   "sampleIn": "G",
-  "hint": "大写字母范围为$A$至$Z$，转换可用$x+32$。",
+  "hint": "把大写字母看作相对'A'的偏移量。'G'-'A'等于6，在'a'上加6就是'g'。已经是小写时直接保留原字母。",
   "points": [
    "字符范围判断",
    "大小写转换"
@@ -691,13 +697,13 @@
    },
    {
     "name": "测试点3",
-    "input": "5",
-    "output": "Please input a letter:\nThe lower letter is:5\n"
+    "input": "A",
+    "output": "Please input a letter:\nThe lower letter is:a\n"
    },
    {
     "name": "测试点4",
-    "input": "2\n",
-    "output": "Please input a letter:\nThe lower letter is:2\n"
+    "input": "Z\n",
+    "output": "Please input a letter:\nThe lower letter is:z\n"
    },
    {
     "name": "测试点5",
@@ -726,7 +732,7 @@
   "input": "一个整数成绩。",
   "output": "一个字符等级。",
   "sampleIn": "85",
-  "hint": "从高到低依次判断分数下界。",
+  "hint": "从最高一档往下判断。执行到score>=80时，前面的条件已排除了90分及以上，因此这一档只剩80到89分。",
   "points": [
    "多分支if",
    "边界值90/80/70/60"
@@ -768,8 +774,8 @@
    },
    {
     "name": "测试点6",
-    "input": "1000\n",
-    "output": "A"
+    "input": "89\n",
+    "output": "B"
    },
    {
     "name": "测试点7",
@@ -778,8 +784,8 @@
    },
    {
     "name": "测试点8",
-    "input": "100\n",
-    "output": "A"
+    "input": "79\n",
+    "output": "C"
    }
   ],
   "sampleOut": "B",
@@ -803,7 +809,7 @@
   "input": "一个整数成绩。",
   "output": "一个字符等级。",
   "sampleIn": "85",
-  "hint": "score/10得到十位数字，100对应10需与9合并。",
+  "hint": "先算整数商score/10。90到99都得到9，100却得到10。让case 10和case 9共用输出A的那段代码，再用break退出。",
   "points": [
    "switch-case",
    "break",
@@ -816,7 +822,7 @@
   "exp": 3,
   "title": "百分制成绩转等级（switch实现）",
   "source": "实验3 实验内容4（1）switch",
-  "description": "输入百分制成绩，用switch语句输出成绩等级A、B、C、D、E，分段规则同上题。",
+  "description": "输入0到100的整数成绩，用switch输出等级。90到100分为A，80到89分为B，70到79分为C，60到69分为D，低于60分为E。",
   "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tscore/=10;\n\tswitch (score) {\n\t\tcase 10:\n\t\tcase 9:\n\t\t\tprintf(\"A\");\n\t\t\tbreak;\n\t\tcase 8:\n\t\t\tprintf(\"B\");\n\t\t\tbreak;\n\t\tcase 7:\n\t\t\tprintf(\"C\");\n\t\t\tbreak;\n\t\tcase 6:\n\t\t\tprintf(\"D\");\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tprintf(\"E\");\n\t\t\tbreak;\n\t}\n\t\n\treturn 0;\n}",
   "tests": [
    {
@@ -851,8 +857,8 @@
    },
    {
     "name": "测试点7",
-    "input": "-100\n",
-    "output": "E"
+    "input": "80\n",
+    "output": "B"
    },
    {
     "name": "测试点8",
@@ -881,7 +887,7 @@
   "input": "一个整数成绩。",
   "output": "合法时输出等级字符，非法时输出输入数据错。",
   "sampleIn": "-70",
-  "hint": "先用score<0||score>100拦截非法输入。",
+  "hint": "先划出有效范围。若把score>=90放在最前面，101也会被误判成A。先排除低于0和超过100的数，剩下的才按分数线分档。",
   "points": [
    "逻辑或",
    "输入合法性",
@@ -894,7 +900,7 @@
   "exp": 3,
   "title": "成绩等级与输入校验（if实现）",
   "source": "实验3 实验内容4（3）if",
-  "description": "输入成绩，先判断是否在$0$至$100$之间，越界输出输入数据错；否则按$90/80/70/60$分段输出$A$至$E$。",
+  "description": "用if把整数成绩转换成等级。90到100分为A，80到89分为B，70到79分为C，60到69分为D，0到59分为E。低于0分或高于100分时输出“输入数据错”。",
   "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tif (score<0||score>100) {\n\t\tprintf(\"输入数据错\");\n\t} else if (score>=90) {\n\t\tprintf(\"A\");\n\t} else if (score>=80) {\n\t\tprintf(\"B\");\n\t} else if (score>=70) {\n\t\tprintf(\"C\");\n\t} else if (score>=60) {\n\t\tprintf(\"D\");\n\t} else if (score>=0){\n\t\tprintf(\"E\");\n\t}\n\t\n\treturn 0;\n}",
   "tests": [
    {
@@ -960,7 +966,7 @@
   "input": "一个整数成绩。",
   "output": "合法时输出等级字符，非法时输出输入数据错。",
   "sampleIn": "-70",
-  "hint": "case 10需区分100与其它三位数，case 0至5需区分负数。",
+  "hint": "只看score/10会丢信息。-7和0的商都是0，101和100的商都是10。先看原分数是否越界，再用switch分档，就能区分这两对输入。",
   "points": [
    "switch嵌套",
    "default分支",
@@ -973,7 +979,7 @@
   "exp": 3,
   "title": "成绩等级与输入校验（switch实现）",
   "source": "实验3 实验内容4（3）switch",
-  "description": "输入成绩，用switch语句实现输入校验与等级划分，越界输出输入数据错。",
+  "description": "用switch把整数成绩转换成等级。90到100分为A，80到89分为B，70到79分为C，60到69分为D，0到59分为E。低于0分或高于100分时输出“输入数据错”。",
   "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tint tens=score/10;\n\tswitch (tens) {\n\t\tcase 10:\n\t\t\tswitch (score==100) {\n\t\t\t\tcase 1:\n\t\t\t\t\tprintf(\"A\");\n\t\t\t\t\tbreak;\n\t\t\t\tcase 0:\n\t\t\t\t\tprintf(\"输入数据错\");\n\t\t\t\t\tbreak;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 9:\n\t\t\tprintf(\"A\");\n\t\t\tbreak;\n\t\tcase 8:\n\t\t\tprintf(\"B\");\n\t\t\tbreak;\n\t\tcase 7:\n\t\t\tprintf(\"C\");\n\t\t\tbreak;\n\t\tcase 6:\n\t\t\tprintf(\"D\");\n\t\t\tbreak;\n\t\tcase 5:\n\t\tcase 4:\n\t\tcase 3:\n\t\tcase 2:\n\t\tcase 1:\n\t\tcase 0:\n\t\t\tswitch (score>=0) {\n\t\t\t\tcase 1:\n\t\t\t\t\tprintf(\"E\");\n\t\t\t\t\tbreak;\n\t\t\t\tcase 0:\n\t\t\t\t\tprintf(\"输入数据错\");\n\t\t\t\t\tbreak;\n\t\t\t}\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tprintf(\"输入数据错\");\n\t\t\tbreak;\n\t}\n\t\n\treturn 0;\n}",
   "tests": [
    {
@@ -1056,9 +1062,9 @@
    "程序阅读"
   ],
   "input": "无输入。",
-  "output": "按样例输出。",
+  "output": "输出等号、x的最终值和换行符。",
   "sampleIn": "",
-  "hint": "$x=-1$执行$x=x^2$后变为$1$，循环条件$!x$为假，循环结束。",
+  "hint": "do先执行一次，-1自乘后变成1。此时!x是0，不会再进循环。格式串中的等号要原样保留，所以输出=1。",
   "points": [
    "do-while至少执行一次",
    "逻辑非"
@@ -1071,7 +1077,7 @@
   "title": "do-while循环程序输出",
   "source": "实验4 实验内容1（1）",
   "description": "分析给定do-while程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\nint main() {\n\tint x=-1;\n\tdo\n\t{\n\t\tx=x*x;\n\t} while (!x);\n\tprintf(\"%=%d\\n\",x);\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\nint main() {\n    int x=-1;\n    do\n    {\n        x=x*x;\n    } while (!x);\n    printf(\"=%d\\n\",x);\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -1094,7 +1100,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "基础",
@@ -1106,7 +1113,7 @@
   "input": "无输入。",
   "output": "按样例输出一个整数。",
   "sampleIn": "",
-  "hint": "跟踪$a$与$b$的变化，注意$b\\ge20$时break、$b\\bmod 3=1$时continue。",
+  "hint": "b从1起，每次加3，除以3的余数始终为1，每轮都跳过b-=5。第7轮结束后b变成22，continue仍会让a加1。到第8轮开头才触发break，此时a是8。",
   "points": [
    "break与continue",
    "循环跟踪"
@@ -1119,7 +1126,7 @@
   "title": "for与break/continue程序输出",
   "source": "实验4 实验内容1（2）",
   "description": "分析给定for循环程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\nint main()\n{\n\tint a,b;\n\tfor (a=1,b=1;a<=100;a++) {\n\t\tif (b>=20) {\n\t\t\tbreak;\n\t\t}\n\t\tif (b%3==1) {\n\t\t\tb+=3;\n\t\t\tcontinue;\n\t\t}\n\t\tb-=5;\n\t}\n\tprintf(\"%d\\n\",a);\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\nint main()\n{\n    int a,b;\n    for (a=1,b=1;a<=100;a++) {\n        if (b>=20) {\n            break;\n        }\n        if (b%3==1) {\n            b+=3;\n            continue;\n        }\n        b-=5;\n    }\n    printf(\"%d\\n\",a);\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -1142,7 +1149,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "基础",
@@ -1151,10 +1159,10 @@
    "极值统计",
    "程序填空"
   ],
-  "input": "若干个非负实数，最后一个为负数作为结束标志。",
+  "input": "至少一个非负成绩，最后输入一个负数结束。",
   "output": "两行，分别为amax=%f与amin=%f。",
   "sampleIn": "78.5 90 65.2 -1",
-  "hint": "while(x>=0)循环，遇到负数停止且该负数不计入极值。",
+  "hint": "第一份成绩既是暂时的最大值，也是最小值。输入80、0、95、-5时，0要把最小值改成0，95要把最大值改成95。只要当前数非负就继续，最后的-5不参与比较。",
   "points": [
    "哨兵循环",
    "极值更新",
@@ -1187,8 +1195,8 @@
    },
    {
     "name": "测试点4",
-    "input": "-5",
-    "output": "amax=-5.000000\namin=-5.000000\n"
+    "input": "80 0 95 -5",
+    "output": "amax=95.000000\namin=0.000000\n"
    },
    {
     "name": "测试点5",
@@ -1221,7 +1229,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "成绩满足$0 \\le x \\le 100$，结束标志$-1$不计入统计"
+  "range": "$0 \\le x \\le 100$，负数仅作结束标志。",
+  "starter": "#include <stdio.h>\nint main()\n{\n    double x,amax,amin;\n    scanf(\"%lf\",&x);\n    amax=x;\n    amin=x;\n    while (/* ① */) {\n        if (x>amax) {\n            amax=x;\n        }\n        if (/* ② */) {\n            amin=x;\n        }\n        scanf(\"%lf\",&x);\n    }\n    printf(\"amax=%f\\namin=%f\\n\",amax,amin);\n    return 0;\n}\n"
  },
  {
   "difficulty": "入门",
@@ -1232,7 +1241,7 @@
   "input": "无输入。",
   "output": "一个整数，即累加和。",
   "sampleIn": "",
-  "hint": "sum初值0，x从1循环到100。",
+  "hint": "把x当成“下一个要加的数”。每轮先加x，再让它增加1。退出时x应为101，最后加入的是100，可用50对首尾和101验算。",
   "points": [
    "while循环",
    "累加器"
@@ -1279,7 +1288,7 @@
   "input": "无输入。",
   "output": "一个整数，即累加和。",
   "sampleIn": "",
-  "hint": "注意循环条件中++x<=100的时机。",
+  "hint": "循环体先累加1，末尾才执行++x并判断。若错写成x++<=100，比较100时条件还成立，下一轮会多加101。",
   "points": [
    "do-while",
    "自增运算"
@@ -1326,7 +1335,7 @@
   "input": "无输入。",
   "output": "一个整数，即累加和。",
   "sampleIn": "",
-  "hint": "for(i=1;i<=100;i++)累加。",
+  "hint": "for头部写清首项1、末项100和每次加1。sum要在循环外初始化，否则每轮都会把前面的累加值清掉。",
   "points": [
    "for循环",
    "累加器"
@@ -1373,7 +1382,7 @@
   "input": "一行字符。",
   "output": "一个整数，即m或M出现的次数。",
   "sampleIn": "Mm123m\n",
-  "hint": "循环条件为(ch=getchar())!=EOF&&ch!=\\n，同时判断大小写。",
+  "hint": "用int保存getchar的结果，读到换行或EOF就停止。只在当前字符是'm'或'M'时计数。空行应该输出0。",
   "points": [
    "字符输入",
    "大小写判断",
@@ -1387,7 +1396,7 @@
   "title": "统计字符m出现次数",
   "source": "实验4 实验内容4",
   "description": "输入一行字符，以回车结束，统计其中字母m或M出现的次数并输出。",
-  "code": "#include <stdio.h>\nint main() {\n\tchar ch;\n\tint cnt=0;\n\twhile ((ch=getchar())!=EOF&&ch!='\\n') {\n\t\tif (ch=='m'||ch=='M') {\n\t\t\tcnt++;\n\t\t}\n\t}\n\tprintf(\"%d\",cnt);\n\t\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\nint main() {\n\tint ch;\n\tint cnt=0;\n\twhile ((ch=getchar())!=EOF&&ch!='\\n') {\n\t\tif (ch=='m'||ch=='M') {\n\t\t\tcnt++;\n\t\t}\n\t}\n\tprintf(\"%d\",cnt);\n\t\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
@@ -1451,7 +1460,7 @@
   "input": "无输入。",
   "output": "每行一个水仙花数，按从小到大排列。",
   "sampleIn": "",
-  "hint": "用$a$、$b$、$c$三位分别枚举$0$至$9$，注意$a$从$1$开始。",
+  "hint": "外层百位从1开始，内两层十位和个位都从0开始。用100*a+10*b+c还原数字，和三个立方的和比较。C中的^表示按位异或，求立方可用a*a*a。",
   "points": [
    "枚举法",
    "数位拆分",
@@ -1464,8 +1473,8 @@
   "exp": 4,
   "title": "水仙花数（三重循环思路）",
   "source": "实验4 实验内容5（思路一）",
-  "description": "输出所有三位水仙花数，即三位数$abc$满足$$abc=a^3+b^3+c^3$$每个数占一行。",
-  "code": "#include <stdio.h>\n\nint main() {\n\tint a=1;\n\tint b=0;\n\tint c=0;\n\t\n\twhile (a<=9) {\n\t\tint a3=a;\n\t\tint b3=b;\n\t\tint c3=c;\n\t\tfor (int i=0;i<2;i++) {\n\t\t\ta3*=a;\n\t\t\tb3*=b;\n\t\t\tc3*=c;\n\t\t}\n\t\tif ((a*100+b*10+c)==(a3+b3+c3)) {\n\t\t\tprintf(\"%d%d%d\\n\",a,b,c);\n\t\t}\n\t\tc++;\n\t\tif (c==10) {\n\t\t\tc=0;\n\t\t\tb++;\n\t\t}\n\t\tif (b==10) {\n\t\t\tb=0;\n\t\t\ta++;\n\t\t}\n\t}\n\t\n\treturn 0;\n}",
+  "description": "分别枚举百位a、十位b、个位c，输出所有满足$100a+10b+c=a^3+b^3+c^3$的三位数，每行一个。",
+  "code": "#include <stdio.h>\nint main(void) {\n    for (int a=1; a<=9; a++)\n        for (int b=0; b<=9; b++)\n            for (int c=0; c<=9; c++) {\n                int n=100*a+10*b+c;\n                if (n==a*a*a+b*b*b+c*c*c) printf(\"%d\\n\",n);\n            }\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -1499,7 +1508,7 @@
   "input": "无输入。",
   "output": "每行一个水仙花数，按从小到大排列。",
   "sampleIn": "",
-  "hint": "直接遍历100至999，用除10与取余拆分三位。",
+  "hint": "用370试拆位。370/100得到3，370/10%10得到7，370%10得到0。算出立方和后要和原数比较，拆位时别把原数除没了。",
   "points": [
    "数位拆分",
    "for循环"
@@ -1511,7 +1520,7 @@
   "exp": 4,
   "title": "水仙花数（遍历三位数思路）",
   "source": "实验4 实验内容5（思路二）",
-  "description": "用另一种思路输出所有三位水仙花数（满足$abc=a^3+b^3+c^3$），每个数占一行。",
+  "description": "从100遍历到999，把每个数拆成百位、十位和个位。若三位数字的立方和等于原数，输出这个数，每行一个。",
   "code": "#include <stdio.h>\nint main() {\n\tfor (int i=100;i<1000;i++) {\n\t\tint a;\n\t\tint b;\n\t\tint c;\n\t\tint temp=i;\n\t\tc=temp%10;\n\t\ttemp/=10;\n\t\tb=temp%10;\n\t\ttemp/=10;\n\t\ta=temp;\n\t\tint a3=a*a*a;\n\t\tint b3=b*b*b;\n\t\tint c3=c*c*c;\n\t\tif (i==a3+b3+c3) {\n\t\t\tprintf(\"%d\\n\",i);\n\t\t}\n\t}\n\t\n\treturn 0;\n}",
   "tests": [
    {
@@ -1546,7 +1555,7 @@
   "input": "无输入。",
   "output": "每行一个满足条件的整数，按升序输出。",
   "sampleIn": "",
-  "hint": "能被3整除时用continue跳过输出。",
+  "hint": "两个端点都要检查。遇到能整除3的数就continue，其余数执行打印。区间内101个整数，有33个3的倍数，应输出68行。",
   "points": [
    "continue",
    "取余判断"
@@ -1593,7 +1602,7 @@
   "input": "无输入。",
   "output": "每行一个素数，按升序输出。",
   "sampleIn": "",
-  "hint": "内层循环用j*j<=i，发现因子即break。",
+  "hint": "若一个数有两个大于1的因子，至少一个不大于它的平方根。每换一个候选数都要重新设置标志。121的因子是11，试除条件要包含平方刚好相等的情况。",
   "points": [
    "素数判定",
    "break",
@@ -1641,7 +1650,7 @@
   "input": "无输入。",
   "output": "一个整数，即阶乘累加和。",
   "sampleIn": "",
-  "hint": "用long long保存累乘product与累加sum，每轮product*=i。",
+  "hint": "第i项只比上一项多一个因子i。令product从1开始，每轮先乘i，再把product加入sum。13!就已经超过32位有符号整数的上限，因此两个变量都要用long long。",
   "points": [
    "long long",
    "阶乘递推",
@@ -1689,7 +1698,7 @@
   "input": "一行字符。",
   "output": "四行，依次为english、space、number、other的计数。",
   "sampleIn": "Hello 123!\n",
-  "hint": "逐字符判断ASCII范围，空格仅指字符空格。",
+  "hint": "用互斥的四个分支，每个字符只计一次。空格专指' '，换行表示结束。验算时四个计数相加应等于这一行除换行符外的字符数。",
   "points": [
    "字符分类",
    "分支判断",
@@ -1767,7 +1776,7 @@
   "input": "一行字符。",
   "output": "五行，依次为upper、lower、space、number、other的计数。",
   "sampleIn": "Hello 123!\n",
-  "hint": "先判断A至Z与a至z，再判断空格、数字，其余归为其他字符。",
+  "hint": "先分别判断'A'到'Z'和'a'到'z'，再判断空格、数字。其他字符留给最后的else。例如Aa 1!这五个字符刚好各落入一个类别。",
   "points": [
    "字符分类",
    "大小写区分"
@@ -1844,7 +1853,7 @@
   "input": "无输入。",
   "output": "先按%5d格式输出3行矩阵，再输出主对角线元素之和。",
   "sampleIn": "",
-  "hint": "主对角线元素满足行下标等于列下标，即a[i][i]。",
+  "hint": "二维数组的主对角线从左上角到右下角，行号和列号始终相等。只要一个i遍历0、1、2，依次把1、9、17加入sum。",
   "points": [
    "二维数组初始化",
    "主对角线",
@@ -1881,7 +1890,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "starter": "#include <stdio.h>\nint main()\n{\n    int a[3][3]={{1,3,6},{7,9,11},{14,15,17}},i,j,sum=0;\n    for(i=0;i<3;i++) {\n        for(j=0;j<3;j++) {\n            printf(\"%5d\",a[i][j]);\n            }\n        printf(\"\\n\");\n    }\n    for(i=0;/* ① */;i++) {\n        sum=sum+/* ② */;\n    }\n    printf(\"主对角线元素之和为%d\\n\",/* ③ */);\n    return 0;\n}\n"
  },
  {
   "difficulty": "基础",
@@ -1893,7 +1903,7 @@
   "input": "无输入。",
   "output": "12个整数，每行4个，用制表符分隔。",
   "sampleIn": "",
-  "hint": "用递推式$f_i=f_{i-1}+f_{i-2}$计算，每输出4个换行。",
+  "hint": "数组已经给出了第0、1项，后面每一项都能从前两项相加得到。打印到下标i时实际已输出i+1个数，所以在i为3、7、11时换行。",
   "points": [
    "数组递推",
    "输出格式控制"
@@ -1929,7 +1939,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "starter": "#include <stdio.h>\nint main()\n{\n    int i;\n    int fib[12] = {1, 1}; /* 数组初始化*/\n    for ( i = 2; i < 12; i++ )\n    {\n        fib[i] = fib[i - 1] +/* ① */;\n    }\n    for ( i = 0;/* ② */; i++ )\n    {\n        printf ( \"%d\\t\", fib[i] );\n        if (/* ③ */ == 0 )       /* 4个数换行*/\n        {\n            printf(\"\\n\");\n        }\n    }\n    return 0;\n}\n"
  },
  {
   "difficulty": "基础",
@@ -1941,7 +1952,7 @@
   "input": "无输入。",
   "output": "按样例输出原矩阵与变换后矩阵。",
   "sampleIn": "",
-  "hint": "逐行扫描记录最小元素列下标k，再交换a[i][0]与a[i][k]。",
+  "hint": "每换一行，把最小值下标重置为0，再扫描剩下的列。找到最小值后只交换一次。第一行由5、2、8、9变为2、5、8、9，后两列保持不动。",
   "points": [
    "二维数组遍历",
    "行最小值",
@@ -1978,7 +1989,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "given": "int a[3][4] = {\n    {5,2,8,9},\n    {4,1,7,3},\n    {6,0,2,1}\n};"
  },
  {
   "difficulty": "基础",
@@ -1989,7 +2001,7 @@
   "input": "一行10个整数。",
   "output": "一行10个排好序的整数，格式为%-4d。",
   "sampleIn": "45 12 89 5 33 77 21 60 8 99",
-  "hint": "每轮在未排序区间找最大值，与区间末尾交换。",
+  "hint": "要按升序排，可以每轮找剩余元素中的最大值，放在尚未排好部分的末端。比较时保存下标，扫完这一轮再交换。输出用%-4d把数字左对齐。",
   "points": [
    "选择排序",
    "数组下标",
@@ -2067,7 +2079,7 @@
   "input": "一个整数n。",
   "output": "找到时输出位置序号，未找到输出不在表中。",
   "sampleIn": "14",
-  "hint": "left与right分别指向区间两端，$mid=(left+right)/2$。",
+  "hint": "维护还没排除的区间[left,right]。若n比中间值大，把左边界移到mid+1，否则向左缩小区间。只剩一个候选时仍要比较。找到后输出下标加1。",
   "points": [
    "二分查找",
    "边界下标",
@@ -2145,7 +2157,7 @@
   "input": "一个整数n，即待插入的数。",
   "output": "第一行输出排序后的10个数，第二行输出插入后的11个数，空格分隔。",
   "sampleIn": "50",
-  "hint": "可把新数放到末尾后再对11个数重新排序。",
+  "hint": "第一行要先打印原来10个数的排序结果。插入时可以从尾部逐个把大于n的元素向右移一格，遇到不大于n的数就停。分别拿比最小值小、与已有数相等的输入试一下。",
   "points": [
    "冒泡排序",
    "数组插入",
@@ -2224,11 +2236,11 @@
   "input": "无输入。",
   "output": "按样例输出The result is 0.536389。",
   "sampleIn": "",
-  "hint": "形参需声明类型，$\\frac{1}{i*i}$为整数除法应写成$1.0/(i*i)$，循环到$i\\le m$，函数应返回$y$。",
+  "hint": "先用m=2检验，函数应该算出0.75。形参m要写类型，循环要包含i=m这一项。把1换成1.0才能保留分数，最后要返回累计结果y。",
   "points": [
    "函数形参",
-   "整数除法陷阱",
-   " double返回值"
+   "整数除法",
+   "返回值类型"
   ],
   "supplemented": true,
   "setupFiles": null,
@@ -2261,7 +2273,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "starter": "#include <stdio.h>\n\ndouble fun(m) {\n    double y=1.0;\n    int i;\n    for (i=2;i<m;i++) {\n        y-=1/(i*i);\n    }\n    return m;\n}\n\nint main() {\n    int n=5;\n    printf(\"\\nThe result is %lf\\n\",fun(n));\n    return 0;\n}\n"
  },
  {
   "difficulty": "入门",
@@ -2272,7 +2285,7 @@
   "input": "无输入。",
   "output": "按样例输出一行，两个整数以英文逗号和空格分隔。",
   "sampleIn": "",
-  "hint": "$s=f(2)$得$5$，$f(s)$得$8$，注意输出格式中的分隔符。",
+  "hint": "f里的k是普通局部变量，每次进入都从2开始，自增后为3。第一次f(2)把5交给s，第二次f(s)算出8。注意逗号后还有一个空格。",
   "points": [
    "函数值传递",
    "printf求值顺序"
@@ -2285,7 +2298,7 @@
   "title": "函数调用顺序程序输出",
   "source": "实验6 实验内容1（2）",
   "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint f(int m) {\n\tint k=2;\n\tk++;\n\treturn k+m;\n}\n\nint main() {\n\tint s;\n\ts=f(2);\n\tprintf(\"%d, %d\\n\", s, f(s));\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint f(int m) {\n    int k=2;\n    k++;\n    return k+m;\n}\n\nint main() {\n    int s;\n    s=f(2);\n    printf(\"%d, %d\\n\", s, f(s));\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -2308,7 +2321,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "基础",
@@ -2319,7 +2333,7 @@
   "input": "无输入。",
   "output": "按样例输出一行。",
   "sampleIn": "",
-  "hint": "static int c只在首次调用时初始化为3，之后在三次调用间保持累加。",
+  "hint": "b在每次调用时重新从0加到1，静态变量c却会保留上一次的值，三次递增后依次为4、5、6。把参数2和b的1加上去，得到7、8、9。",
   "points": [
    "static局部变量",
    "自动变量b",
@@ -2333,7 +2347,7 @@
   "title": "static局部变量程序输出",
   "source": "实验6 实验内容1（3）",
   "description": "分析含static局部变量的程序运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint f(int a) {\n\tint b=0;\n\tstatic int c=3;\n\tb=b+1;\n\tc=c+1;\n\treturn (a+b+c);\n}\n\nint main() {\n\tint a=2,i;\n\tfor (i=0;i<3;i++) {\n\t\tprintf(\"%d  \",f(a));\n\t}\n\tprintf(\"\\n\");\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint f(int a) {\n    int b=0;\n    static int c=3;\n    b=b+1;\n    c=c+1;\n    return (a+b+c);\n}\n\nint main() {\n    int a=2,i;\n    for (i=0;i<3;i++) {\n        printf(\"%d  \",f(a));\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -2356,7 +2370,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "入门",
@@ -2367,7 +2382,7 @@
   "input": "无输入。",
   "output": "按样例输出一行。",
   "sampleIn": "",
-  "hint": "$a+b=3$，$b+c=5$，$c+a=4$，代入$M(x,y,z)=x \\times y+z$。",
+  "hint": "先算三个实参，分别是1+2、2+3、3+1。进入M后，x、y、z拿到3、5、4，再按x*y+z算出19。",
   "points": [
    "表达式作实参",
    "函数调用"
@@ -2380,7 +2395,7 @@
   "title": "函数实参求值程序输出",
   "source": "实验6 实验内容1（4）",
   "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint M(int x,int y,int z)\n{\n\tint p;\n\tp=x*y+z;\n\treturn (p);\n}\n\nint main() {\n\tint a=1,b=2,c=3;\n\tprintf(\"%d\\n\",M(a+b,b+c,c+a));\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint M(int x,int y,int z)\n{\n    int p;\n    p=x*y+z;\n    return (p);\n}\n\nint main() {\n    int a=1,b=2,c=3;\n    printf(\"%d\\n\",M(a+b,b+c,c+a));\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -2403,7 +2418,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "基础",
@@ -2414,7 +2430,7 @@
   "input": "一个整数x。",
   "output": "是素数输出yes，否则输出no。",
   "sampleIn": "7",
-  "hint": "1及非正数不是素数，循环判断到i*i<=x。",
+  "hint": "0、1和负数先排除。对其余整数从2试除到平方根。以49为例，若条件写成i*i<x就会漏掉7。2则根本不用试除，直接通过。",
   "points": [
    "函数封装",
    "素数判定",
@@ -2428,7 +2444,7 @@
   "title": "函数判素数",
   "source": "实验6 实验内容2",
   "description": "编写函数判断整数是否为素数，主函数输入一个整数，是素数输出yes，否则输出no。",
-  "code": "#include <stdio.h>\n\nint isPrime(int x) {\n\tint ret=1;\n\tfor (int i=2;i*i<=x;i++) {\n\t\tif (x%i==0) {\n\t\t\tret=0;\n\t\t\tbreak;\n\t\t}\n\t}\n\tif (x==1) {\n\t\tret=0;\n\t}\n\treturn ret;\n}\n\nint main(void) {\n\tint x;\n\tscanf(\"%d\",&x);\n\t\n\tif (isPrime(x)==1) {\n\t\tprintf(\"yes\\n\");\n\t} else {\n\t\tprintf(\"no\\n\");\n\t}\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint isPrime(int x) {\n    if (x<2) return 0;\n    for (int i=2; i*i<=x; i++) {\n        if (x%i==0) return 0;\n    }\n    return 1;\n}\n\nint main(void) {\n\tint x;\n\tscanf(\"%d\",&x);\n\t\n\tif (isPrime(x)==1) {\n\t\tprintf(\"yes\\n\");\n\t} else {\n\t\tprintf(\"no\\n\");\n\t}\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
@@ -2448,12 +2464,12 @@
    {
     "name": "测试点4",
     "input": "0",
-    "output": "yes\n"
+    "output": "no\n"
    },
    {
     "name": "测试点5",
     "input": "-7",
-    "output": "yes\n"
+    "output": "no\n"
    },
    {
     "name": "测试点6",
@@ -2469,6 +2485,21 @@
     "name": "测试点8",
     "input": "11\n",
     "output": "yes\n"
+   },
+   {
+    "name": "偶合数",
+    "input": "4",
+    "output": "no\n"
+   },
+   {
+    "name": "质数的平方",
+    "input": "49",
+    "output": "no\n"
+   },
+   {
+    "name": "两个不同质数的积",
+    "input": "91",
+    "output": "no\n"
    }
   ],
   "sampleOut": "yes\n",
@@ -2493,7 +2524,7 @@
   "input": "一行字符。",
   "output": "四行，依次为letter、num、space、other的计数。",
   "sampleIn": "ab 12!@\n",
-  "hint": "函数通过指针参数回传四个计数结果，或用结构体返回。",
+  "hint": "读一整行才能保留空格。把字符串和四个计数器的地址传入函数。要增加的是地址指向的数，所以写(*p)++。空行时四个计数器都保持0。",
   "points": [
    "字符串遍历",
    "指针作输出参数",
@@ -2507,7 +2538,7 @@
   "title": "函数统计字符串字符类别",
   "source": "实验6 实验内容3",
   "description": "由实参传入一个字符串，编写函数统计其中字母、数字、空格和其他字符个数，按指定格式输出。",
-  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid f(char* a,int length,int *pletter,int *pnum,int *pspace,int *pother) {\n\tint i=0;\n\tfor (i=0;i<length;i++) {\n\t\tint x=a[i];\n\t\tif ((x>='a'&&x<='z')||(x>='A'&&x<='Z')) {\n\t\t\t(*pletter)++;\n\t\t} else if (x>='0'&&x<='9') {\n\t\t\t(*pnum)++;\n\t\t} else if (x==' ') {\n\t\t\t(*pspace)++;\n\t\t} else {\n\t\t\t(*pother)++;\n\t\t}\n\t}\n}\n\nint main() {\n\tchar a[101]={0};\n\tint i=0;\n\tchar ch;\n\twhile ((ch=getchar())!='\\n'&&ch!=EOF) {\n\t\ta[i]=ch;\n\t\ti++;\n\t}\n\t\n\tint length=strlen(a);\n\tint letter=0,num=0,space=0,other=0;\n\tf(a,length,&letter,&num,&space,&other);\n\tprintf(\"letter=%d\\n\",letter);\n\tprintf(\"num=%d\\n\",num);\n\tprintf(\"space=%d\\n\",space);\n\tprintf(\"other=%d\\n\",other);\n\t\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid f(char* a,int length,int *pletter,int *pnum,int *pspace,int *pother) {\n\tint i=0;\n\tfor (i=0;i<length;i++) {\n\t\tint x=a[i];\n\t\tif ((x>='a'&&x<='z')||(x>='A'&&x<='Z')) {\n\t\t\t(*pletter)++;\n\t\t} else if (x>='0'&&x<='9') {\n\t\t\t(*pnum)++;\n\t\t} else if (x==' ') {\n\t\t\t(*pspace)++;\n\t\t} else {\n\t\t\t(*pother)++;\n\t\t}\n\t}\n}\n\nint main() {\n\tchar a[101]={0};\n\tint i=0;\n\tint ch;\n\twhile ((ch=getchar())!='\\n'&&ch!=EOF) {\n\t\ta[i]=ch;\n\t\ti++;\n\t}\n\t\n\tint length=strlen(a);\n\tint letter=0,num=0,space=0,other=0;\n\tf(a,length,&letter,&num,&space,&other);\n\tprintf(\"letter=%d\\n\",letter);\n\tprintf(\"num=%d\\n\",num);\n\tprintf(\"space=%d\\n\",space);\n\tprintf(\"other=%d\\n\",other);\n\t\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
@@ -2570,9 +2601,9 @@
    "平均分"
   ],
   "input": "50个整数，按行依次为10个学生各5门课成绩。",
-  "output": "先输出10行学生平均分，再输出5行课程平均分，最后输出最高分对应学生和课程序号。",
+  "output": "先输出10行学生平均分，再输出5行课程平均分，最后输出最高分对应学生和课程序号。最高分并列时，先取学生序号较小的，再取课程序号较小的。",
   "sampleIn": "90 85 88 92 90 50 60 40 70 80 85 85 85 85 85 95 92 88 90 95 70 70 70 70 70 60 60 60 60 60 80 80 80 80 80 100 100 100 100 100 55 55 55 55 55 75 75 75 75 75\n",
-  "hint": "定义avg、max等函数，注意输出格式中中文标签与序号从1开始。",
+  "hint": "每个学生对应一行，算行平均时除以5。每门课对应一列，算列平均时除以10。按行扫描最大值，只有遇到严格更高的分数才更新位置，这样相同最高分会保留第一次出现的位置。",
   "points": [
    "二维数组作参数",
    "函数分工",
@@ -2670,7 +2701,7 @@
   "input": "一行两个整数a、b。",
   "output": "两行，分别为交换前与交换后的a、b值。",
   "sampleIn": "3 7",
-  "hint": "宏体用花括号包裹多条语句，避免展开后破坏if结构。",
+  "hint": "先把x保存到临时变量，再用y覆盖x，最后把原来的x交给y。宏会把传入的名字直接替换进这几条语句，前后各打印一次就能看出两数是否真的交换。",
   "points": [
    "#define带参宏",
    "宏展开",
@@ -2749,7 +2780,7 @@
   "input": "两个整数，以英文逗号分隔，如3,4。",
   "output": "三行：提示语与输入内容同一行，随后两行分别输出a,b与*p,*q。",
   "sampleIn": "3,4",
-  "hint": "应写p=&a、q=&b，输出指针所指值用*p、*q而不是p、q。",
+  "hint": "先让p保存&a、q保存&b，再把p和q交给scanf。读入时需要地址，打印整数时才用*p和*q取值。两次printf应输出完全相同的一行。",
   "points": [
    "指针赋值",
    "解引用",
@@ -2816,7 +2847,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "$|a|$、$|b| \\le 1000$"
+  "range": "$|a|$、$|b| \\le 1000$",
+  "starter": "#include <stdio.h>\n\nint main(void) {\n    int a,b;\n    int *p,*q;\n    *p=&a;\n    *q=&b;\n    printf(\"请输入两个整数:\");\n    scanf(\"%d,%d\",p,q);\n    printf(\"%d,%d\\n\",a,b);\n    printf(\"%d,%d\\n\",p,q);\n    return 0;\n}\n"
  },
  {
   "difficulty": "入门",
@@ -2827,7 +2859,7 @@
   "input": "无输入。",
   "output": "按样例输出一行。",
   "sampleIn": "",
-  "hint": "p=&a后a=*p+b即a=a+b=20，*p随a一同变化。",
+  "hint": "p指向a。计算右边时，*p读出旧值15，加5得到20。赋值后a已变为20，p仍指向a，所以两个位置都会打印20。",
   "points": [
    "指针与变量关联",
    "解引用"
@@ -2840,7 +2872,7 @@
   "title": "指针指向变量运算程序输出",
   "source": "实验7 实验1（2）",
   "description": "分析给定指针程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint main(void) {\n\tint *p,a=15,b=5;\n\tp=&a;\n\ta=*p+b;\n\tprintf(\"a=%d,%d\\n\",a,*p);\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint main(void) {\n    int *p,a=15,b=5;\n    p=&a;\n    a=*p+b;\n    printf(\"a=%d,%d\\n\",a,*p);\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -2863,7 +2895,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "基础",
@@ -2874,7 +2907,7 @@
   "input": "无输入。",
   "output": "按样例逐行输出k的值。",
   "sampleIn": "",
-  "hint": "主循环i从0到4，每次把&i传入sub，static t累加*p。",
+  "hint": "把i的每次取值写下来，0、1、2、3、4。sub读到这些数，再把它们累加进静态变量t。每次都返回新的部分和，依次是0、1、3、6、10。",
   "points": [
    "指针形参",
    "static局部变量的持续性"
@@ -2887,7 +2920,7 @@
   "title": "函数内static与指针参数程序输出",
   "source": "实验7 实验1（3）",
   "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint sub(int *p);\n\nint main(void) {\n\tint i,k;\n\tfor (i=0;i<5;i++) {\n\t\tk=sub(&i);\n\t\tprintf(\"k=%d\\n\",k);\n\t}\n\t\n\treturn 0;\n}\n\nint sub(int *p) {\n\tstatic int t=0;\n\tt=*p+t;\n\treturn t;\n}",
+  "code": "#include <stdio.h>\n\nint sub(int *p);\n\nint main(void) {\n    int i,k;\n    for (i=0;i<5;i++) {\n        k=sub(&i);\n        printf(\"k=%d\\n\",k);\n    }\n\n    return 0;\n}\n\nint sub(int *p) {\n    static int t=0;\n    t=*p+t;\n    return t;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -2910,7 +2943,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "入门",
@@ -2921,7 +2955,7 @@
   "input": "无输入。",
   "output": "按样例输出一行。",
   "sampleIn": "",
-  "hint": "*(p+4)+=3修改a[4]，输出*p即a[0]，*(p+3)即a[3]。",
+  "hint": "p+4指向下标4的元素，5被改成了8。printf读的却是下标0和3，仍是1和4。用偏移量计算地址不会顺带移动p。",
   "points": [
    "指针偏移",
    "数组元素访问"
@@ -2934,7 +2968,7 @@
   "title": "数组指针偏移修改程序输出",
   "source": "实验7 实验1（4）",
   "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint main(void) {\n\tint a[]={1,2,3,4,5,6};\n\tint *p;\n\tp=a;\n\t*(p+4)+=3;\n\tprintf(\"n1=%d,n2=%d\\n\",*p,*(p+3));\n\t\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint main(void) {\n    int a[]={1,2,3,4,5,6};\n    int *p;\n    p=a;\n    *(p+4)+=3;\n    printf(\"n1=%d,n2=%d\\n\",*p,*(p+3));\n\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -2957,7 +2991,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "进阶",
@@ -2968,7 +3003,7 @@
   "input": "无输入。",
   "output": "按样例逐行输出4个整数。",
   "sampleIn": "",
-  "hint": "区分*p++、*++p与(*++p)++的求值顺序。",
+  "hint": "第一行先取2，再把p移到4。第二行先移动到6再取值。第三行先移到8，后缀++交出8后把那个元素改为9，指针停在原处。第四行因此读到9。",
   "points": [
    "前缀与后缀自增",
    "运算符优先级"
@@ -2981,7 +3016,7 @@
   "title": "指针自增与后缀自增程序输出",
   "source": "实验7 实验1（5）",
   "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include <stdio.h>\n\nint main() {\n\tint a[]={2,4,6,8,10};\n\tint *p=a;\n\tprintf(\"%d\\n\",(*p++));\n\tprintf(\"%d\\n\",(*++p));\n\tprintf(\"%d\\n\",(*++p)++);\n\tprintf(\"%d\\n\",*p);\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nint main() {\n    int a[]={2,4,6,8,10};\n    int *p=a;\n    printf(\"%d\\n\",(*p++));\n    printf(\"%d\\n\",(*++p));\n    printf(\"%d\\n\",(*++p)++);\n    printf(\"%d\\n\",*p);\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -3004,7 +3039,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "进阶",
@@ -3016,7 +3052,7 @@
   "input": "无输入。",
   "output": "按样例逐行输出字符串与最后的长度。",
   "sampleIn": "",
-  "hint": "pb从b1+4向前移动，依次复制从ef、cdef到abcdef的子串。",
+  "hint": "pb起初指向e，每次复制前先退一格。四次复制从d、c、b、a开始，每次都把后面的字符一直复制到结束符。最后b2是abcdef，strlen返回6。",
   "points": [
    "字符数组与指针",
    "strcpy",
@@ -3031,7 +3067,7 @@
   "title": "字符指针与strcpy程序输出",
   "source": "实验7 实验1（6）",
   "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
-  "code": "#include  <stdio.h>\n#include  <string.h>\nint main()  \n{  \nchar  b1[8]=\"abcdef\",b2[8],*pb=b1+4;\nwhile (--pb>=b1){\n   strcpy(b2,pb);puts(b2);\n}\nprintf(\"%d\\n\",strlen(b2)); \nreturn 0;\n}\n",
+  "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char b1[8]=\"abcdef\", b2[8], *pb=b1+4;\n    while (pb>b1) {\n        --pb;\n        strcpy(b2,pb);\n        puts(b2);\n    }\n    printf(\"%zu\\n\",strlen(b2));\n    return 0;\n}\n",
   "tests": [
    {
     "name": "样例",
@@ -3054,7 +3090,8 @@
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "trace": true
  },
  {
   "difficulty": "基础",
@@ -3066,7 +3103,7 @@
   "input": "一行三个整数x、y、z。",
   "output": "两行，第一行为原x、y、z，第二行为变换后的x、y、z，均以空格分隔。",
   "sampleIn": "1 2 3",
-  "hint": "可借助交换函数swap(int*,int*)完成两次交换。",
+  "hint": "用(1,2,3)跟踪。先交换x和y，得到(2,1,3)，再交换x和z，得到(3,1,2)。在交换函数中修改指针指向的值，才会改变主函数里的三个整数。",
   "points": [
    "指针作函数参数",
    "三次轮换",
@@ -3080,7 +3117,7 @@
   "title": "用指针循环交换三个整数",
   "source": "实验7 实验2",
   "description": "输入三个整数x、y、z，设置三个指针变量p1、p2、p3分别指向它们，通过指针使原来x的值给y、y的值给z、z的值给x，输出变换前后的x、y、z。",
-  "code": "#include <stdio.h>\n\nint swap(int *pa,int *pb) {\n\tint t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main() {\n\tint x,y,z;\n\tint *p1=&x;\n\tint *p2=&y;\n\tint *p3=&z;\n\tscanf(\"%d %d %d\",p1,p2,p3);\n\tprintf(\"%d %d %d\\n\",x,y,z);\n\tswap(p1,p2);\n\tswap(p1,p3);\n\tprintf(\"%d %d %d\\n\",x,y,z);\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n\nvoid swap(int *pa,int *pb) {\n\tint t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main() {\n\tint x,y,z;\n\tint *p1=&x;\n\tint *p2=&y;\n\tint *p3=&z;\n\tscanf(\"%d %d %d\",p1,p2,p3);\n\tprintf(\"%d %d %d\\n\",x,y,z);\n\tswap(p1,p2);\n\tswap(p1,p3);\n\tprintf(\"%d %d %d\\n\",x,y,z);\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
@@ -3144,7 +3181,7 @@
   "input": "一行三个整数。",
   "output": "升序排列的三个整数，空格分隔。",
   "sampleIn": "3 1 2",
-  "hint": "可用指针交换两数完成冒泡比较。",
+  "hint": "先把最小的数换到第一个位置，剩余两个数比较一次就排好了。输入3、3、1时应保留两个3，可用它检查是否在交换中覆盖了原值。",
   "points": [
    "比较交换",
    "指针参数"
@@ -3206,7 +3243,7 @@
   "input": "一行三个不含空格的字符串。",
   "output": "三行，按字典序升序排列。",
   "sampleIn": "banana apple cherry\n",
-  "hint": "用strcmp比较字符串，交换字符指针变量。",
+  "hint": "把三个指针分别指向三行字符数组，用strcmp按内容比较，顺序不对就交换指针。比较\"ab\"和\"abc\"时，前缀相同，较短的字符串排前面。",
   "points": [
    "strcmp",
    "指针数组",
@@ -3220,7 +3257,7 @@
   "title": "三个字符串升序输出",
   "source": "实验7 实验内容3（字符串）",
   "description": "输入3个不含空格的字符串，按字典序升序输出，每行一个。",
-  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid swap(char **pa,char **pb) {\n\tchar *t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main(void) {\n\tchar s[3][101];\n\tchar *str[3];\n\tint i,j;\n\tfor (i=0;i<3;i++) {\n\t\tstr[i]=s[i];\n\t\tscanf(\"%s\",str[i]);\n\t}\n\tfor (i=0;i<2;i++) {\n\t\tfor (j=i+1;j<3;j++) {\n\t\t\tif (strcmp(str[i],str[j])>0) {\n\t\t\t\tswap(&str[i],&str[j]);\n\t\t\t}\n\t\t}\n\t}\n\t\n\tfor (i=0;i<3;i++) {\n\t\tprintf(\"%s\\n\",str[i]);\n\t}\n\t\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid swap(char **pa,char **pb) {\n\tchar *t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main(void) {\n\tchar s[3][101];\n\tchar *str[3];\n\tint i,j;\n\tfor (i=0;i<3;i++) {\n\t\tstr[i]=s[i];\n\t\tscanf(\"%100s\",str[i]);\n\t}\n\tfor (i=0;i<2;i++) {\n\t\tfor (j=i+1;j<3;j++) {\n\t\t\tif (strcmp(str[i],str[j])>0) {\n\t\t\t\tswap(&str[i],&str[j]);\n\t\t\t}\n\t\t}\n\t}\n\t\n\tfor (i=0;i<3;i++) {\n\t\tprintf(\"%s\\n\",str[i]);\n\t}\n\t\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
@@ -3285,7 +3322,7 @@
   "input": "9个整数，按行输入3乘3矩阵。",
   "output": "3行，每行3个整数，空格分隔。",
   "sampleIn": "1 2 3 4 5 6 7 8 9",
-  "hint": "以数组名作函数实参，只交换主对角线一侧的元素。",
+  "hint": "转置只要把a[i][j]与a[j][i]交换。3×3矩阵只有三对不同位置要换。内层只访问j<i，否则同一对会交换两次又复原。",
   "points": [
    "数组名作参数",
    "矩阵转置",
@@ -3364,7 +3401,7 @@
   "input": "无输入。",
   "output": "按样例格式输出第一门课平均分、不及格学生与优秀学生信息。",
   "sampleIn": "",
-  "hint": "用指针处理二维数组，平均分保留一位小数。",
+  "hint": "第0列是学号。第一门课平均分是(90+50+85+95)/4=80。2号有50、40两门不及格，60分及格。3号五门都是85，正好达到每门不低于85的条件，1号和4号也满足。",
   "points": [
    "多函数分工",
    "平均分计算",
@@ -3377,31 +3414,32 @@
   "exp": 7,
   "title": "4名学生5门课成绩分析",
   "source": "实验7 实验内容5",
-  "description": "4个学生各5门课成绩已知（见样例）。分别用3个函数完成：①求第一门课平均分；②找出不及格（成绩$<60$）课程数超过$2$门的学生，输出其学号、全部成绩与平均分；③找出平均分$\\ge90$或全部$5$门课程成绩$>85$的学生，输出其学号。",
-  "code": "#include <stdio.h>\n\ndouble firstavg(int stu[4][6]){\n\tdouble ret=0;\n\tfor (int i=0;i<4;i++) {\n\t\tret+=stu[i][1];\n\t}\n\tret/=4;\n\treturn ret;\n}\n\ndouble stuavg(int stu[4][6],int student) {\n\tdouble ret=0;\n\tfor (int i=1;i<6;i++) {\n\t\tret+=stu[student][i];\n\t}\n\tret/=5;\n\treturn ret;\n}\n\nvoid printstu(int stu[4][6],int i) {\n\tprintf(\"学号：%d，成绩：%d %d %d %d %d，平均分：%.1f\\n\",stu[i][0],\n\tstu[i][1],stu[i][2],stu[i][3],stu[i][4],stu[i][5],stuavg(stu,i));\n}\n\nvoid findtwoF(int stu[4][6]) {\n\tint i,j;\n\tfor (i=0;i<4;i++) {\n\t\tint cnt=0;\n\t\tfor (j=1;j<6;j++) {\n\t\t\tif (stu[i][j]<60) {\n\t\t\t\tcnt++;\n\t\t\t}\n\t\t}\n\t\tif (cnt>2) {\n\t\t\tprintstu(stu,i);\n\t\t}\n\t}\n}\n\nvoid findexcellent(int stu[4][6]) {\n\tint i,j;\n\tfor (i=0;i<4;i++) {\n\t\tif (stuavg(stu,i)>=90) {\n\t\t\tprintf(\"学生：%d\\n\",stu[i][0]);\n\t\t\tcontinue;\n\t\t} else {\n\t\t\tint flag=1;\n\t\t\tfor (j=1;j<6;j++) {\n\t\t\t\tif (stu[i][j]<=85) {\n\t\t\t\t\tflag=0;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (flag) {\n\t\t\t\tprintf(\"学生：%d\\n\",stu[i][0]);\n\t\t\t}\n\t\t}\n\t}\n}\n\nint main() {\n\tint stu[4][6]={{1,90,85,88,92,90},\n\t{2,50,60,40,70,80},{3,85,85,85,85,85},\n\t{4,95,92,88,90,95}};\n\t\n\tprintf(\"第一门课平均分为：%.1f\\n\",firstavg(stu));\n\tprintf(\"大于2门课程不及格的学生：\\n\");\n\tfindtwoF(stu);\n\tprintf(\"平均分大于90或全部成绩大于85的学生：\\n\");\n\tfindexcellent(stu);\n\t\n\treturn 0;\n}",
+  "description": "每行依次是学号和5门成绩。分别用函数求第一门课平均分，列出至少两门低于60分的学生及其全部成绩和平均分，再列出平均分不低于90分或每门均不低于85分的学生。按学号从小到大输出，平均分保留一位小数。",
+  "code": "#include <stdio.h>\n\ndouble firstavg(int stu[4][6]){\n\tdouble ret=0;\n\tfor (int i=0;i<4;i++) {\n\t\tret+=stu[i][1];\n\t}\n\tret/=4;\n\treturn ret;\n}\n\ndouble stuavg(int stu[4][6],int student) {\n\tdouble ret=0;\n\tfor (int i=1;i<6;i++) {\n\t\tret+=stu[student][i];\n\t}\n\tret/=5;\n\treturn ret;\n}\n\nvoid printstu(int stu[4][6],int i) {\n\tprintf(\"学号：%d，成绩：%d %d %d %d %d，平均分：%.1f\\n\",stu[i][0],\n\tstu[i][1],stu[i][2],stu[i][3],stu[i][4],stu[i][5],stuavg(stu,i));\n}\n\nvoid findtwoF(int stu[4][6]) {\n\tint i,j;\n\tfor (i=0;i<4;i++) {\n\t\tint cnt=0;\n\t\tfor (j=1;j<6;j++) {\n\t\t\tif (stu[i][j]<60) {\n\t\t\t\tcnt++;\n\t\t\t}\n\t\t}\n\t\tif (cnt>=2) {\n\t\t\tprintstu(stu,i);\n\t\t}\n\t}\n}\n\nvoid findexcellent(int stu[4][6]) {\n\tint i,j;\n\tfor (i=0;i<4;i++) {\n\t\tif (stuavg(stu,i)>=90) {\n\t\t\tprintf(\"学生：%d\\n\",stu[i][0]);\n\t\t\tcontinue;\n\t\t} else {\n\t\t\tint flag=1;\n\t\t\tfor (j=1;j<6;j++) {\n\t\t\t\tif (stu[i][j]<85) {\n\t\t\t\t\tflag=0;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (flag) {\n\t\t\t\tprintf(\"学生：%d\\n\",stu[i][0]);\n\t\t\t}\n\t\t}\n\t}\n}\n\nint main() {\n\tint stu[4][6]={{1,90,85,88,92,90},\n\t{2,50,60,40,70,80},{3,85,85,85,85,85},\n\t{4,95,92,88,90,95}};\n\t\n\tprintf(\"第一门课平均分为：%.1f\\n\",firstavg(stu));\n\tprintf(\"至少2门课程不及格的学生：\\n\");\n\tfindtwoF(stu);\n\tprintf(\"平均分不低于90或全部成绩不低于85的学生：\\n\");\n\tfindexcellent(stu);\n\t\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
     "input": "",
-    "output": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n"
+    "output": "第一门课平均分为：80.0\n至少2门课程不及格的学生：\n学号：2，成绩：50 60 40 70 80，平均分：60.0\n平均分不低于90或全部成绩不低于85的学生：\n学生：1\n学生：3\n学生：4\n"
    },
    {
     "name": "边界测试",
     "input": "\n",
-    "output": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n"
+    "output": "第一门课平均分为：80.0\n至少2门课程不及格的学生：\n学号：2，成绩：50 60 40 70 80，平均分：60.0\n平均分不低于90或全部成绩不低于85的学生：\n学生：1\n学生：3\n学生：4\n"
    }
   ],
-  "sampleOut": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n",
+  "sampleOut": "第一门课平均分为：80.0\n至少2门课程不及格的学生：\n学号：2，成绩：50 60 40 70 80，平均分：60.0\n平均分不低于90或全部成绩不低于85的学生：\n学生：1\n学生：3\n学生：4\n",
   "samples": [
    {
     "name": "样例",
     "input": "",
-    "output": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n"
+    "output": "第一门课平均分为：80.0\n至少2门课程不及格的学生：\n学号：2，成绩：50 60 40 70 80，平均分：60.0\n平均分不低于90或全部成绩不低于85的学生：\n学生：1\n学生：3\n学生：4\n"
    }
   ],
   "timeLimit": 2,
   "memoryLimit": 128,
-  "range": "固定输出，不涉及外部数据范围"
+  "range": "固定输出，不涉及外部数据范围",
+  "given": "int stu[4][6] = {\n    {1,90,85,88,92,90},\n    {2,50,60,40,70,80},\n    {3,85,85,85,85,85},\n    {4,95,92,88,90,95}\n};"
  },
  {
   "difficulty": "进阶",
@@ -3411,9 +3449,9 @@
    "函数"
   ],
   "input": "5组数据，每组依次为学号、姓名及3门课成绩。",
-  "output": "按样例格式输出每位学生数据、总平均分与最高分学生数据。",
+  "output": "按样例格式输出每位学生数据、总平均分与最高分学生数据。总成绩并列时取最先输入的学生。各人平均分和总平均分保留2位小数，末尾再输出最高分学生时，平均分保留6位小数。",
   "sampleIn": "1 zhang 80 90 70 2 li 95 95 95 3 wang 60 70 65 4 zhao 88 92 90 5 sun 75 80 85\n",
-  "hint": "结构体数组中保存三科成绩，遍历累加求总成绩与总平均分。",
+  "hint": "每个人的三科之和先存起来，除以3.0得到个人平均分。五人的总分相加后除以15.0得到总平均分。找最高分时保留学生下标，才方便把那个人的姓名和三科成绩再次打印出来。",
   "points": [
    "结构体类型定义",
    "结构体数组",
@@ -3512,7 +3550,7 @@
   "input": "第一行学生人数n，随后n行依次为学号、姓名、性别、年龄，最后一行一个待删除年龄。",
   "output": "按样例格式输出删除前后的链表。",
   "sampleIn": "3\n1001 zhang M 18\n1002 li F 20\n1003 wang M 20\n20\n",
-  "hint": "用malloc建结点，删除时注意头结点与中间结点的不同处理并free释放。",
+  "hint": "删除头结点时要更新head，删除中间结点时把前一个结点接到下一个。删除后先检查接上来的结点，不能马上把前驱向前挪，否则相邻的两个同龄学生会漏删一个。",
   "points": [
    "链表建立",
    "指定值删除",
@@ -3611,7 +3649,7 @@
   "input": "一个非负整数b。",
   "output": "一个整数，即所取出的三位二进制值。",
   "sampleIn": "120",
-  "hint": "先右移$3$位，再与$7$（二进制$111$）按位与。",
+  "hint": "从右数第1位是最低位，先右移3位让原第4位移到最低位，再和二进制111按位与。用8试算，只有原第4位为1，结果应为1。",
   "points": [
    "右移运算",
    "按位与",
@@ -3659,8 +3697,8 @@
    },
    {
     "name": "测试点7",
-    "input": "4096\n",
-    "output": "0"
+    "input": "8\n",
+    "output": "1"
    },
    {
     "name": "测试点8",
@@ -3689,7 +3727,7 @@
   "input": "以!结尾的字符串。",
   "output": "无标准输出，评测检查文件test的内容。",
   "sampleIn": "hello world!",
-  "hint": "用fopen(\"test\",\"w+\")写文件，逐字符转换小写字母。",
+  "hint": "逐字符读到!，空格照常保留。只把小写字母按它与'a'的距离换成对应大写字母。最后还要把!写进test，评测读的是文件内容。",
   "points": [
    "文件打开与关闭",
    "fprintf写文件",
@@ -3705,7 +3743,7 @@
   "title": "小写转大写写入文件test",
   "source": "实验9 实验内容2",
   "description": "从键盘输入一个以英文感叹号!结束的字符串，将其中的小写字母全部转为大写，连同结束符!一起写入磁盘文件test。",
-  "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n\tchar a[205];\n\tchar ch;\n\tint i=0;\n\twhile ((ch=getchar())!=EOF&&ch!='!') {\n\t\ta[i]=ch;\n\t\ti++;\n\t}\n\ta[i]='!';\n\ta[i+1]='\\0';\n\t\n\tint len=strlen(a);\n\tfor (i=0;i<len;i++) {\n\t\tif (a[i]>='a'&&a[i]<='z') {\n\t\t\ta[i]+=('A'-'a');\n\t\t}\n\t}\n\t\n\tFILE* fp=fopen(\"test\",\"w+\");\n\tif (fp) {\n\t\tfprintf(fp,\"%s\",a);\n\t\tfclose(fp);\n\t}\n\t\n\treturn 0;\n}",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n\tchar a[205];\n\tint ch;\n\tint i=0;\n\twhile ((ch=getchar())!=EOF&&ch!='!') {\n\t\ta[i]=ch;\n\t\ti++;\n\t}\n\ta[i]='!';\n\ta[i+1]='\\0';\n\t\n\tint len=strlen(a);\n\tfor (i=0;i<len;i++) {\n\t\tif (a[i]>='a'&&a[i]<='z') {\n\t\t\ta[i]+=('A'-'a');\n\t\t}\n\t}\n\t\n\tFILE* fp=fopen(\"test\",\"w+\");\n\tif (fp) {\n\t\tfprintf(fp,\"%s\",a);\n\t\tfclose(fp);\n\t}\n\t\n\treturn 0;\n}",
   "tests": [
    {
     "name": "样例",
@@ -3796,7 +3834,7 @@
   "input": "无标准输入，评测自动提供文件A与B。",
   "output": "无标准输出，评测检查文件C的内容。",
   "sampleIn": "",
-  "hint": "用fopen读A与B，strcat合并后排序，再写入文件C。",
+  "hint": "分别从A和B读到两串小写字母，拼接后排序，再写到C。若用拼接法，需要同时放得下两串字符和末尾的结束符。也可以统计26个字母各出现几次，按顺序输出。",
   "points": [
    "多文件读写",
    "字符串拼接",

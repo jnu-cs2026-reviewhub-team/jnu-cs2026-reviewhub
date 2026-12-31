@@ -10,14 +10,12 @@ export default {
       score: 8,
       q: String.raw`填空：
 设常数 $k>0$，函数 $f(x)=\ln x-\dfrac{x}{\mathrm{e}}+k$ 在 $(0,+\infty)$ 内零点的个数为________。`,
-      ans: String.raw`$f'(x)=\dfrac{1}{x}-\dfrac{1}{\mathrm e}=\dfrac{\mathrm e-x}{x\mathrm e}$，令 $f'(x)=0$，得驻点 $x=\mathrm e$.
-当 $0<x<\mathrm e$ 时，$f'(x)>0$，故函数 $f(x)$ 在 $(0,\mathrm e]$ 上单调增加；当 $\mathrm e<x<+\infty$ 时，$f'(x)<0$，故函数 $f(x)$ 在 $[\mathrm e,+\infty)$ 上单调减少. 从而 $x=\mathrm e$ 为函数 $f(x)$ 的极大值点. 由于驻点惟一，极大值也是最大值且最大值 $f(\mathrm e)=k>0$. 又
-$$\lim_{x\to0^+}f(x)=-\infty,\quad\lim_{x\to+\infty}f(x)=-\infty,$$
-故曲线 $y=\ln x-\dfrac{x}{\mathrm e}+k$ 与 $x$ 轴有两个交点，因此函数 $f(x)=\ln x-\dfrac{x}{\mathrm e}+k$ 在 $(0,+\infty)$ 内的零点的个数为 2.`,
-      exp: String.raw`构造 $f(x)=x-x\ln x+k$（按题面）并求导，讨论单调性与极小值，由极小值的符号判断零点个数。`,
+      ans: String.raw`$f'(x)=1/x-1/e$在$x=e$左侧为正、右侧为负，最高处$f(e)=k>0$。当$x\to0^+$时对数趋于$-\infty$；当$x\to+\infty$时$\ln x/x\to0$，故负的一次项占主导，函数也趋于$-\infty$。连续曲线在最高点两侧各穿过横轴一次，共2个零点。`,
+      exp: String.raw`想象把$y=\ln x-x/e$整体向上平移$k$。看它的最高点原来在哪里，再看两端往哪儿走。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`分析单调区间与最大值`, score: 3},
+        {text: String.raw`确定左右两端的趋势`, score: 3},
+        {text: String.raw`说明两侧恰好各有一个零点`, score: 2}
       ]
     },
     {
@@ -32,16 +30,12 @@ $$\lim_{x\to0^+}f(x)=-\infty,\quad\lim_{x\to+\infty}f(x)=-\infty,$$
 (2) 设 $f'(x_0)=f''(x_0)=0,f'''(x_0)>0$，则（　）。
 (A) $f'(x_0)$ 是 $f'(x)$ 的极大值　　(B) $f(x_0)$ 是 $f(x)$ 的极大值
 (C) $f(x_0)$ 是 $f(x)$ 的极小值　　(D) $(x_0,f(x_0))$ 是曲线 $y=f(x)$ 的拐点`,
-      ans: String.raw`(1) 由拉格朗日中值定理知 $f(1)-f(0)=f'(\xi)$，其中 $\xi\in(0,1)$. 由于 $f''(x)>0$，$f'(x)$ 单调增加，故 $f'(0)<f'(\xi)<f'(1)$. 即
-$$f'(0)<f(1)-f(0)<f'(1).$$
-因此应填(B).
-(2) 解法一　取 $f(x)=x^3$，$f'(x)=3x^2$，$f''(x)=6x$，$f'''(x)=6>0$，$x_0=0$，符合题意，但明显排除(A)、(B)、(C). 因此应填(D).
-解法二　由已知条件及 $f'''(x_0)=\lim\limits_{x\to x_0}\dfrac{f''(x)-f''(x_0)}{x-x_0}=\lim\limits_{x\to x_0}\dfrac{f''(x)}{x-x_0}>0$ 知，在 $x_0$ 某邻域内，当 $x<x_0$ 时，$f''(x)<0$；当 $x>x_0$ 时，$f''(x)>0$，所以 $(x_0,f(x_0))$ 是曲线 $y=f(x)$ 的拐点.
-由此可知，在 $x_0$ 的某去心邻域内有 $f'(x)>f'(x_0)=0$，所以 $f(x)$ 在 $x_0$ 的某邻域内是单调增加的，从而 $f(x_0)$ 不是 $f(x)$ 的极值. 再由已知条件及极值的第二充分判别法知，$f'(x_0)$ 是 $f'(x)$ 的极小值. 综上所述，本题只能选(D).`,
-      exp: String.raw`由 $f''>0$ 知 $f'$ 单调增，再用拉格朗日中值定理比较 $f(1)-f(0)$ 与 $f'(0),f'(1)$。`,
+      ans: String.raw`(1) 平均斜率$f(1)-f(0)=f'(\xi)$，其中$0<\xi<1$。因$f''>0$，$f'$严格递增，这个斜率夹在两端斜率之间，对应B。
+(2) 因$f''(x_0)=0$且$f'''(x_0)>0$，当$x$充分靠近但不等于$x_0$时，$f''(x)/(x-x_0)>0$。所以$f''$左负右正，曲线在这里改变凹凸性，对应D。此时$f'$先减后增，最小值是0，$f$在两侧都递增。`,
+      exp: String.raw`第一个差值恰好是区间长度为1时的割线斜率。第二问先研究$f''$怎样经过0，分清是$f$还是$f'$取极值。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`用中值定理比较割线和两端的切线`, score: 5},
+        {text: String.raw`从三阶导数定义看出二阶导变号`, score: 5}
       ]
     },
     {
@@ -50,11 +44,12 @@ $$f'(0)<f(1)-f(0)<f'(1).$$
       type: 'calc',
       score: 8,
       q: String.raw`列举一个函数 $f(x)$ 满足：$f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内除某一点外处处可导，但在 $(a,b)$ 内不存在点 $\xi$，使 $f(b)-f(a)=f'(\xi)(b-a)$。`,
-      ans: String.raw`取 $f(x)=|x|$，区间为 $[-1,1]$. 函数 $f(x)$ 在 $[-1,1]$ 上连续，在 $(-1,1)$ 内除点 $x=0$ 外处处可导，但 $f(x)$ 在 $(-1,1)$ 内不存在点 $\xi$，使 $f'(\xi)=0$，即不存在 $\xi\in(-1,1)$，使 $f(1)-f(-1)=f'(\xi)[1-(-1)]$.`,
-      exp: String.raw`取在分段点不可导的分段函数（如折线），说明不存在满足结论的 $\xi$。`,
+      ans: String.raw`取$f(x)=|x-(a+b)/2|$。两端函数值相等，割线斜率为0。中点左侧的导数是$-1$，右侧为$1$，中点左右导数不同。这个函数处处连续，只有中点不可导，但没有一个点的导数是0。`,
+      exp: String.raw`让两个端点等高，这样目标导数就是0。想一条由两段斜线拼成的连续折线，让唯一可能的谷底恰好不可导。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`举出只在一点不可导的连续函数`, score: 3},
+        {text: String.raw`求端点割线斜率`, score: 2},
+        {text: String.raw`验证各可导点都取不到这个斜率`, score: 3}
       ]
     },
     {
@@ -63,14 +58,12 @@ $$f'(0)<f(1)-f(0)<f'(1).$$
       type: 'calc',
       score: 8,
       q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，求 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]$。`,
-      ans: String.raw`由拉格朗日中值定理知
-$$f(x+a)-f(x)=f'(\xi)a,$$
-$\xi$ 介于 $x$ 与 $x+a$ 之间，当 $x\to\infty$ 时，$\xi\to\infty$. 故
-$$\lim_{x\to\infty}[f(x+a)-f(x)]=\lim_{\xi\to\infty}f'(\xi)a=ka.$$`,
-      exp: String.raw`由 $f'(x)\to k$ 用拉格朗日中值定理或洛必达法则求差商极限 $\lim[f(x+a)-f(x)]$。`,
+      ans: String.raw`若$a=0$，差恒为0。否则，中值定理给出$f(x+a)-f(x)=af'(x+\theta a)$，其中$0<\theta<1$。即便$\theta$随$x$改变，$|\theta a|\le |a|$，故$|x+\theta a|\ge |x|-|a|\to\infty$。所求极限为$ak$。`,
+      exp: String.raw`两个自变量相差固定长度$a$。中值定理把这个长度显式提了出来，剩下要看中间点会不会也跑到无穷远。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`用中值定理写出函数差`, score: 4},
+        {text: String.raw`说明中间点也趋于无穷`, score: 2},
+        {text: String.raw`求出极限并涵盖零步长`, score: 2}
       ]
     },
     {
@@ -81,10 +74,10 @@ $$\lim_{x\to\infty}[f(x+a)-f(x)]=\lim_{\xi\to\infty}f'(\xi)a=ka.$$`,
       q: String.raw`证明多项式 $f(x)=x^3-3x+a$ 在 $[0,1]$ 上不可能有两个零点。`,
       ans: String.raw`假设多项式 $f(x)=x^3-3x+a$ 在 $[0,1]$ 上有两个零点，即存在 $x_1,x_2\in[0,1]$，使 $f(x_1)=f(x_2)=0$，不妨设 $x_1<x_2$.
 函数 $f(x)$ 在 $[x_1,x_2]$ 上连续，在 $(x_1,x_2)$ 内可导，由罗尔定理知至少存在一点 $\xi\in(x_1,x_2)\subset(0,1)$，使 $f'(\xi)=0$，但 $f'(x)=3x^2-3$ 在 $(0,1)$ 内恒不等于零，故多项式 $f(x)=x^3-3x+a$ 在 $[0,1]$ 上不可能有两个零点.`,
-      exp: String.raw`反证若有两个零点，罗尔定理得 $f'$ 在 $(0,1)$ 内有两零点，而 $f'=3x^2-3$ 在 $(0,1)$ 内恒负矛盾。`,
+      exp: String.raw`常数$a$只会整体平移图像。若有两个零点，罗尔定理给出的水平切线必须在它们之间，端点处导数为0有用吗？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`从两个不同零点推出开区间内有驻点`, score: 3},
+        {text: String.raw`证明导数在开区间内严格为负`, score: 3}
       ]
     },
     {
@@ -96,10 +89,11 @@ $$\lim_{x\to\infty}[f(x+a)-f(x)]=\lim_{\xi\to\infty}f'(\xi)a=ka.$$`,
 $$f(x)=a_0+a_1x+\cdots+a_nx^n$$
 在 $(0,1)$ 内至少有一个零点。`,
       ans: String.raw`取函数 $F(x)=a_0x+\dfrac{a_1}{2}x^2+\cdots+\dfrac{a_n}{n+1}x^{n+1}$. $F(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $F(0)=0$，$F(1)=a_0+\dfrac{a_1}{2}+\cdots+\dfrac{a_n}{n+1}=0$，由罗尔定理知至少存在一点 $\xi\in(0,1)$，使 $F'(\xi)=0$，即多项式 $f(x)=F'(x)=a_0+a_1x+\cdots+a_nx^n$ 在 $(0,1)$ 内至少有一个零点.`,
-      exp: String.raw`构造 $F(x)=a_0x+\dfrac{a_1}{2}x^2+\cdots+\dfrac{a_n}{n+1}x^{n+1}$，验证 $F(0)=F(1)=0$。`,
+      exp: String.raw`系数的分母依次是$1,2,\ldots,n+1$。倒着想幂函数求导，哪个多项式求导恰好得到$f$，在1处又正好是这个和？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`从分母构造原函数`, score: 3},
+        {text: String.raw`用条件比较两端函数值`, score: 2},
+        {text: String.raw`用罗尔定理推出$f$的零点`, score: 3}
       ]
     },
     {
@@ -110,10 +104,11 @@ $$f(x)=a_0+a_1x+\cdots+a_nx^n$$
       q: String.raw`设 $f(x)$ 在 $[0,a]$ 上连续，在 $(0,a)$ 内可导，且 $f(a)=0$，证明存在一点 $\xi\in(0,a)$，使 $f(\xi)+\xi f'(\xi)=0$。`,
       ans: String.raw`取函数 $F(x)=xf(x)$. $F(x)$ 在 $[0,a]$ 上连续，在 $(0,a)$ 内可导，且 $F(0)=0$，$F(a)=af(a)=0$，由罗尔定理知至少存在一点 $\xi\in(0,a)$，使
 $$F'(\xi)=[xf(x)]'\Big|_{x=\xi}=f(\xi)+\xi f'(\xi)=0.$$`,
-      exp: String.raw`设 $F(x)=xf(x)$，在 $[0,a]$ 上用罗尔定理。`,
+      exp: String.raw`把结论中的$\xi$写回$x$，观察$f(x)+xf'(x)$像哪个乘积的导数。乘积的两个因子恰好能各管一个端点。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`识别乘积$xf(x)$的导数`, score: 3},
+        {text: String.raw`分别验证两端为0`, score: 2},
+        {text: String.raw`由罗尔定理在区间内部取点`, score: 3}
       ]
     },
     {
@@ -128,10 +123,11 @@ $$\frac{f(b)-f(a)}{F(b)-F(a)}=\frac{f'(\xi)}{F'(\xi)}.$$
 即
 $$\frac{f(b)-f(a)}{\ln b-\ln a}=\frac{f'(\xi)}{\frac{1}{\xi}},$$
 亦即 $f(b)-f(a)=\xi f'(\xi)\ln\dfrac{b}{a}$.`,
-      exp: String.raw`对 $f(x)$ 与 $\ln x$ 在 $[a,b]$ 上用柯西中值定理。`,
+      exp: String.raw`把$\ln(b/a)$拆成两个端点的函数值之差。柯西中值定理中第二个函数的导数放在分母，恰好能产生因子$\xi$。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`选择$\ln x$并检查其导数`, score: 3},
+        {text: String.raw`把两组增量之比写成同一点处的导数比`, score: 3},
+        {text: String.raw`整理对数与因子$\xi$`, score: 2}
       ]
     },
     {
@@ -140,17 +136,12 @@ $$\frac{f(b)-f(a)}{\ln b-\ln a}=\frac{f'(\xi)}{\frac{1}{\xi}},$$
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$、$g(x)$ 都是可导函数，且 $|f'(x)|<g'(x)$，证明：当 $x>a$ 时，$|f(x)-f(a)|<g(x)-g(a)$。`,
-      ans: String.raw`取 $F(x)=f(x)-g(x),G(x)=f(x)+g(x),x\in(a,+\infty)$. 由 $|f'(x)|<g'(x)$ 知
-$$f'(x)-g'(x)<0,\quad f'(x)+g'(x)>0,$$
-故 $F'(x)=f'(x)-g'(x)<0,G'(x)=f'(x)+g'(x)>0$，即当 $x>a$ 时函数 $F(x)$ 单调减少，$G(x)$ 单调增加. 因此
-$$F(x)<F(a),\quad G(x)>G(a)\ (x>a).$$
-从而
-$$f(x)-g(x)<f(a)-g(a),f(x)+g(x)>f(a)+g(a)\quad(x>a).$$
-即当 $x>a$ 时，$|f(x)-f(a)|<g(x)-g(a)$.`,
-      exp: String.raw`对 $f(x)-f(a)$ 用拉格朗日中值定理并取绝对值，结合 $|f'|<g'$。`,
+      ans: String.raw`由$g'(t)>|f'(t)|\ge0$，$g$严格递增。于是$x>a$时有$g(x)-g(a)>0$。用柯西中值定理在$(a,x)$中找到$\xi$，使$$\frac{|f(x)-f(a)|}{g(x)-g(a)}=\frac{|f'(\xi)|}{g'(\xi)}<1.$$乘回正的分母即可。`,
+      exp: String.raw`拆开绝对值相当于同时控制两种方向的变化，也可以一次用柯西中值定理。为什么能把$g'$放在分母？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`确认$g$的增量为正`, score: 3},
+        {text: String.raw`在同一个中间点比较两导数`, score: 3},
+        {text: String.raw`恢复绝对值不等式`, score: 2}
       ]
     },
     {
@@ -161,31 +152,16 @@ $$f(x)-g(x)<f(a)-g(a),f(x)+g(x)>f(a)+g(a)\quad(x>a).$$
       q: String.raw`求下列极限：
 (1) $\lim\limits_{x\to1}\dfrac{x-x^x}{1-x+\ln x}$；　　(2) $\lim\limits_{x\to0}\left[\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}\right]$；
 (3) $\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x$；　　(4) $\lim\limits_{x\to\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}$（其中 $a_1,a_2,\cdots,a_n>0$）。`,
-      ans: String.raw`(1)
-$$\lim_{x\to1}\frac{x-x^x}{1-x+\ln x}=\lim_{x\to1}\frac{1-x^x(1+\ln x)}{-1+\frac{1}{x}}$$
-$$=\lim_{x\to1}\frac{x^x\ln x+x^x-1}{x-1}\cdot x$$
-$$=\lim_{x\to1}\frac{x^x(\ln x+1)\ln x+x^{x-1}+x^x(\ln x+1)}{1}$$
-$$=2.$$
-(2) $\lim\limits_{x\to0}\left[\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}\right]=\lim\limits_{x\to0}\dfrac{x-\ln(1+x)}{x\ln(1+x)}$
-$$=\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}=\lim_{x\to0}\frac{1-\dfrac{1}{1+x}}{2x}=\lim_{x\to0}\frac{1}{2(1+x)}=\frac{1}{2}.$$
-(3) $\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x=\mathrm{e}^{\lim\limits_{x\to+\infty}x\ln\left(\frac{2}{\pi}\arctan x\right)}$，而
-$$\lim_{x\to+\infty}x\ln\left(\frac{2}{\pi}\arctan x\right)$$
-$$=\lim_{x\to+\infty}\frac{\ln\frac{2}{\pi}+\ln\arctan x}{\frac{1}{x}}$$
-$$=\lim_{x\to+\infty}\left(\frac{1}{\arctan x}\cdot\frac{-x^2}{1+x^2}\right)=-\frac{2}{\pi},$$
-故 $\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x=\mathrm{e}^{-\frac{2}{\pi}}$.
-(4) $\lim\limits_{x\to+\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}=\mathrm{e}^{\lim\limits_{x\to+\infty}nx\left[\ln\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)-\ln n\right]}$，
-而
-$$\lim_{x\to+\infty}nx\left[\ln\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)-\ln n\right]$$
-$$=n\lim_{x\to+\infty}\frac{\ln\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)-\ln n}{\frac{1}{x}}$$
-$$=n\lim_{x\to+\infty}\frac{\dfrac{1}{a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}}\left[a_1^{\frac{1}{x}}\ln a_1+a_2^{\frac{1}{x}}\ln a_2+\cdots+a_n^{\frac{1}{x}}\ln a_n\right]\left(\dfrac{1}{x}\right)'}{\left(\dfrac{1}{x}\right)'}$$
-$$=n\cdot\frac{1}{n}(\ln a_1+\ln a_2+\cdots+\ln a_n)=\ln(a_1a_2\cdots a_n),$$
-故 $\lim\limits_{x\to+\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}=a_1a_2\cdots a_n$.`,
-      exp: String.raw`取对数化为 $\dfrac00$ 或 $\dfrac\infty\infty$，用洛必达法则或等价无穷小。`,
+      ans: String.raw`(1) 令$h=x-1$。因$x\ln x=h+h^2/2+o(h^2)$，再展开指数得$x^x=1+h+h^2+o(h^2)$。分子首项为$-h^2$，分母为$-h^2/2+o(h^2)$，极限为$2$。
+(2) 通分得$\dfrac{x-\ln(1+x)}{x\ln(1+x)}$。上、下分别等价于$x^2/2,x^2$，极限为$1/2$。
+(3) $x>0$时底数为$1-\tfrac2\pi\arctan(1/x)$。取对数后用$\ln(1-u)\sim-u$，得到$-\tfrac2\pi\lim x\arctan(1/x)=-2/\pi$，原极限为$e^{-2/\pi}$。
+(4) 令$t=1/x\to0$。底数为$1+\frac{t}{n}\sum_{i=1}^n\ln a_i+o(t)$，取对数再乘$n/t$得到$\sum_{i=1}^n\ln a_i+o(1)$。两侧都适用，指数还原得$a_1a_2\cdots a_n$。`,
+      exp: String.raw`前两问的低阶项会相消，先通分或展开到二次。后两问都是底数趋于1而指数无界，取对数后只需找底数偏离1的首项。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`在1处展开并比较二次项`, score: 3},
+        {text: String.raw`通分找出对数差的首项`, score: 3},
+        {text: String.raw`用反正切互余关系处理指数`, score: 2},
+        {text: String.raw`从平均值展开式还原乘积`, score: 2}
       ]
     },
     {
@@ -198,34 +174,16 @@ $$=n\cdot\frac{1}{n}(\ln a_1+\ln a_2+\cdots+\ln a_n)=\ln(a_1a_2\cdots a_n),$$
 (2) $f(x)=\arctan x,x_0=0,n=3$，佩亚诺余项；
 (3) $f(x)=\mathrm{e}^{\sin x},x_0=0,n=3$，佩亚诺余项；
 (4) $f(x)=\ln\cos x,x_0=0,n=6$，佩亚诺余项。`,
-      ans: String.raw`(1) $f(1)=0,f'(x)=3x^2\ln x+x^2,f'(1)=1$;
-$f''(x)=6x\ln x+5x,f''(1)=5;f'''(x)=6\ln x+11,f'''(1)=11$;
-$f^{(4)}(x)=\dfrac{6}{x},f^{(4)}(1)=6;f^{(5)}(x)=-\dfrac{6}{x^2},f^{(5)}(\xi)=-\dfrac{6}{\xi^2}$,
-因此，
-$$x^3\ln x=(x-1)+\frac{5}{2!}(x-1)^2+\frac{11}{3!}(x-1)^3+\frac{6}{4!}(x-1)^4-\frac{6}{5!\xi^2}(x-1)^5,$$
-其中 $\xi$ 介于 $1$ 和 $x$ 之间.
-(2) $f(0)=0,f'(x)=\dfrac{1}{1+x^2},f'(0)=1;f''(x)=-\dfrac{2x}{(1+x^2)^2},f''(0)=0;f'''(x)=-\dfrac{2(1-3x^2)}{(1+x^2)^3},f'''(0)=-2$;
-因此，
-$$\arctan x=x-\frac{x^2}{3}+o(x^4).$$
-注：也可用下列方法求 $y=\arctan x$ 在 $x=0$ 处的导数.
-对 $y'=\dfrac{1}{1+x^2}$，即 $(1+x^2)y'=1$，求 $n$ 阶导数：
-$$(1+x^2)y^{(n+1)}+2nxy^{(n)}+n(n-1)y^{(n-1)}=0,$$
-令 $x=0$ 得
-$$y^{(n+1)}(0)=-n(n-1)y^{(n-1)}(0),$$
-由 $y''(0)=0,y'(0)=1$ 得
-$$y^{(2m)}(0)=0,$$
-$$y^{(2m+1)}(0)=-2m(2m-1)y^{(2m-1)}(0)=(-1)(2m)!.$$
-(3) $\mathrm{e}^{\sin x}=1+\sin x+\dfrac{1}{2!}\sin^2 x+\dfrac{1}{3!}\sin^3 x+o(x^3)$，又，$\sin x=x-\dfrac{1}{3!}x^3+o(x^4)$，故
-$$\mathrm{e}^{\sin x}=1+\left(x-\frac{1}{6}x^3\right)+\frac{1}{2}x^2+\frac{1}{6}x^3+o(x^3)=1+x+\frac{1}{2}x^2+o(x^3).$$
-(4) $\ln\cos x=\ln[1+(\cos x-1)]=\cos x-1-\dfrac{1}{2}(\cos x-1)^2+\dfrac{1}{3}(\cos x-1)^3+o(x^6)$，又，$\cos x-1=-\dfrac{1}{2}x^2+\dfrac{1}{4!}x^4-\dfrac{1}{6!}x^6+o(x^7)$，因此，
-$$\ln\cos x=\left(-\frac{1}{2}x^2+\frac{1}{24}x^4-\frac{1}{720}x^6\right)-\frac{1}{2}\left(\frac{1}{4}x^4-\frac{1}{24}x^6\right)+\frac{1}{3}\left(-\frac{1}{8}x^6\right)+o(x^6)$$
-$$=-\frac{1}{2}x^2-\frac{1}{12}x^4-\frac{1}{45}x^6+o(x^6).$$`,
-      exp: String.raw`按题意求导展开到指定阶，拉格朗日余项写含 $\xi$ 的余项，佩亚诺余项写 $o((x-x_0)^n)$。`,
+      ans: String.raw`(1) 记$h=x-1$。从$f'=3x^2\ln x+x^2$逐次求导得$f''=6x\ln x+5x,\ f'''=6\ln x+11,\ f^{(4)}=6/x,\ f^{(5)}=-6/x^2$。除以对应阶乘，得到$$x^3\ln x=h+\tfrac52h^2+\tfrac{11}6h^3+\tfrac14h^4-\frac{h^5}{20\xi^2},$$其中$\xi$介于1与$x$之间。
+(2) $\arctan x$在0处的前三阶导数依次为$1,0,-2$，所以$\arctan x=x-x^3/3+o(x^3)$。
+(3) 将$u=\sin x=x-x^3/6+o(x^3)$代入$1+u+u^2/2+u^3/6+o(u^3)$，$-x^3/6$与$x^3/6$相消，得$e^{\sin x}=1+x+x^2/2+o(x^3)$。
+(4) 令$v=\cos x-1=-x^2/2+x^4/24-x^6/720+o(x^6)$。它从二次开始，故$\ln(1+v)$写到$v^3$即可。代入$v-v^2/2+v^3/3$得$\ln\cos x=-x^2/2-x^4/12-x^6/45+o(x^6)$。`,
+      exp: String.raw`第一问展开中心是1，余项要保留五阶导数取值的位置。后三问可从基本展开式拼出来，尤其注意$e^{\sin x}$的两项三次幂会相消。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`给出1处四阶多项式及拉格朗日余项`, score: 3},
+        {text: String.raw`求出反正切的三次系数并写余项`, score: 3},
+        {text: String.raw`说明复合指数的三次项相消`, score: 2},
+        {text: String.raw`将余弦的对数展开到六次`, score: 2}
       ]
     },
     {
@@ -237,33 +195,14 @@ $$=-\frac{1}{2}x^2-\frac{1}{12}x^4-\frac{1}{45}x^6+o(x^6).$$`,
 (1) 当 $0<x_1<x_2<\dfrac{\pi}{2}$ 时，$\dfrac{\tan x_2}{\tan x_1}>\dfrac{x_2}{x_1}$；
 (2) 当 $x>0$ 时，$\ln(1+x)>\dfrac{\arctan x}{1+x}$；
 (3) 当 $\mathrm{e}<a<b<\mathrm{e}^2$ 时，$\ln^2 b-\ln^2 a>\dfrac{4}{\mathrm{e}^2}(b-a)$。`,
-      ans: String.raw`(1) 取函数 $f(x)=\dfrac{\tan x}{x},0<x<\dfrac{\pi}{2}$.
-当 $0<x<\dfrac{\pi}{2}$ 时，
-$$f'(x)=\frac{x\sec^2 x-\tan x}{x^2}>0\ (x\sec^2 x-\tan x>x-\tan x>0)$$
-故 $f(x)$ 在 $\left(0,\dfrac{\pi}{2}\right)$ 内单调增加，因此，当 $0<x_1<x_2<\dfrac{\pi}{2}$ 时，
-$$f(x_2)>f(x_1),$$
-即
-$$\frac{\tan x_2}{x_2}>\frac{\tan x_1}{x_1},$$
-亦即
-$$\frac{\tan x_2}{\tan x_1}>\frac{x_2}{x_1}.$$
-(2) 取函数 $f(x)=(1+x)\ln(1+x)-\arctan x\ (x>0)$.
-当 $x>0$ 时，
-$$f'(x)=\ln(1+x)+1-\frac{1}{1+x^2}>0,$$
-故 $f(x)$ 在 $(0,+\infty)$ 内单调增加，因此，当 $x>0$ 时，
-$$f(x)>f(0),$$
-即 $(1+x)\ln(1+x)-\arctan x>0$，亦即
-$$\ln(1+x)>\frac{\arctan x}{1+x}.$$
-(3) 设 $f(x)=\ln^2 x\ (\mathrm{e}<a<x<b<\mathrm{e}^2)$.
-$f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，由拉格朗日中值定理知，至少存在一点 $\xi\in(a,b)$，使
-$$\ln^2 b-\ln^2 a=\frac{2\ln \xi}{\xi}(b-a).$$
-设 $\varphi(t)=\dfrac{\ln t}{t}$，则 $\varphi'(t)=\dfrac{1-\ln t}{t^2}$. 当 $t>\mathrm{e}$ 时，$\varphi'(t)<0$，所以 $\varphi(t)$ 在 $[\mathrm{e},+\infty)$ 上单调减少，而 $\mathrm{e}<a<\xi<b<\mathrm{e}^2$，从而 $\varphi(\xi)>\varphi(\mathrm{e}^2)$，即
-$$\frac{\ln \xi}{\xi}>\frac{\ln \mathrm{e}^2}{\mathrm{e}^2}=\frac{2}{\mathrm{e}^2},$$
-因此，$\ln^2 b-\ln^2 a>\dfrac{4}{\mathrm{e}^2}(b-a)$.`,
-      exp: String.raw`移项构造辅助函数求导判单调，或对差式用拉格朗日中值定理。`,
+      ans: String.raw`(1) 对$F(x)=\tan x/x$求导并通分，$$F'(x)=\frac{x-\sin x\cos x}{x^2\cos^2 x}=\frac{2x-\sin 2x}{2x^2\cos^2 x}>0,$$因为$0<2x<\pi$时$\sin 2x<2x$。于是$F(x_2)>F(x_1)$，交叉相乘即得。
+(2) 设$G(x)=(1+x)\ln(1+x)-\arctan x$。$G(0)=0$且$G'(x)=\ln(1+x)+x^2/(1+x^2)>0$，故$G(x)>0$，除以$1+x$即可。
+(3) 令$H(x)=\ln^2x$。在$(e,e^2)$上，$H''(x)=2(1-\ln x)/x^2<0$，所以$H'$递减。中值定理给出$\dfrac{H(b)-H(a)}{b-a}=H'(\xi)>H'(e^2)=4/e^2$。`,
+      exp: String.raw`(1) 把同一个自变量的量移到一边，研究$\tan x/x$。(2) 乘掉正分母再求导。(3) 右端含$b-a$，试着给割线斜率找下界。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`用$\sin2x<2x$确定商的导数符号`, score: 4},
+        {text: String.raw`构造端点值为0且递增的差函数`, score: 3},
+        {text: String.raw`给中值点处的导数找下界`, score: 3}
       ]
     },
     {
@@ -272,17 +211,12 @@ $$\frac{\ln \xi}{\xi}>\frac{\ln \mathrm{e}^2}{\mathrm{e}^2}=\frac{2}{\mathrm{e}^
       type: 'calc',
       score: 8,
       q: String.raw`设 $a>1,f(x)=a^x-ax$ 在 $(-\infty,+\infty)$ 内的驻点为 $x(a)$。问 $a$ 为何值时，$x(a)$ 最小？并求出最小值。`,
-      ans: String.raw`由 $f'(x)=a^x\ln a-a=0$，得惟一驻点
-$$x(a)=1-\frac{\ln\ln a}{\ln a}.$$
-考察函数 $x(a)=1-\dfrac{\ln\ln a}{\ln a}$ 在 $a>1$ 时的最小值. 令
-$$x'(a)=-\frac{\frac{1}{a}-\frac{1}{a}\ln\ln a}{(\ln a)^2}=-\frac{1-\ln\ln a}{a(\ln a)^2}=0,$$
-得惟一驻点，$a=\mathrm{e}^{\mathrm{e}}$. 当 $a>\mathrm{e}^{\mathrm{e}}$ 时，$x'(a)>0$；当 $a<\mathrm{e}^{\mathrm{e}}$ 时，$x'(a)<0$，因此
-$$x(\mathrm{e}^{\mathrm{e}})=1-\frac{1}{\mathrm{e}}$$
-为极小值，也是最小值.`,
-      exp: String.raw`求导得驻点 $x(a)$，再对 $a$ 求导求 $x(a)$ 的最小值。`,
+      ans: String.raw`由$a^x\ln a=a$，两边取对数得$x(a)=1-\ln(\ln a)/\ln a$。令$t=\ln a>0$，求$x(a)$的最小值等价于求$\ln t/t$的最大值。后者的导数为$(1-\ln t)/t^2$，在$t=e$左正右负。因此$a=e^e$时驻点的横坐标最小，为$1-1/e$。`,
+      exp: String.raw`先把驻点从关于$x$的方程里解出来。换元$t=\ln a$后，只需在$t>0$上找一个对数与一次函数之商的最大值。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`解出驻点横坐标`, score: 3},
+        {text: String.raw`确定$\ln t/t$的最大值`, score: 3},
+        {text: String.raw`还原参数和最小值`, score: 2}
       ]
     },
     {
@@ -291,14 +225,11 @@ $$x(\mathrm{e}^{\mathrm{e}})=1-\frac{1}{\mathrm{e}}$$
       type: 'calc',
       score: 6,
       q: String.raw`求椭圆 $x^2-xy+y^2=3$ 上纵坐标最大和最小的点。`,
-      ans: String.raw`在椭圆方程两端分别对 $x$ 求导，得
-$$2x-y-xy'+2yy'=0,$$
-$$y'=\frac{y-2x}{2y-x}.$$
-令 $y'=0$，得 $y=2x$. 将 $y=2x$ 代入椭圆方程后得 $x^2=1$，故 $x=\pm1$. 从而得到椭圆上的点 $(1,2),(-1,-2)$. 根据题意即知点 $(1,2),(-1,-2)$ 为椭圆 $x^2-xy+y^2=3$ 上纵坐标最大和最小的点.`,
-      exp: String.raw`用隐函数求导或拉格朗日乘数法求驻点，再比较纵坐标大小。`,
+      ans: String.raw`配方得$(x-y/2)^2+3y^2/4=3$，因此$y^2\le4$，等号要求$x=y/2$。最大纵坐标为2，在$(1,2)$取得；最小纵坐标为$-2$，在$(-1,-2)$取得。`,
+      exp: String.raw`只关心$y$能取多大、多小，试着把含$x$的项配成一个平方。它最小取多少？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`由椭圆方程给出纵坐标上下界`, score: 3},
+        {text: String.raw`检查等号并给出两个点`, score: 3}
       ]
     },
     {
@@ -307,16 +238,11 @@ $$y'=\frac{y-2x}{2y-x}.$$
       type: 'calc',
       score: 6,
       q: String.raw`求数列 $\{\sqrt[n]{n}\}$ 的最大项。`,
-      ans: String.raw`取函数 $f(x)=x^{\frac{1}{x}}(x>0)$，则
-$$f'(x)=x^{\frac{1}{x}-2}(1-\ln x).$$
-令 $f'(x)=0$，得驻点 $x=\mathrm{e}$. 当 $0<x<\mathrm{e}$ 时，$f'(x)>0$；当 $\mathrm{e}<x<+\infty$ 时，$f'(x)<0$，因此点 $x=\mathrm{e}$ 为 $f(x)$ 的极大值点. 由于驻点惟一，极大值点也是最大值点且最大值为 $f(\mathrm{e})=\mathrm{e}^{\frac{1}{\mathrm{e}}}$.
-由 $1<\sqrt{2}$ 及 $f(x)$ 在 $(\mathrm{e},+\infty)$ 内单调减少，知
-$$\sqrt[3]{3}>\sqrt[4]{4}>\cdots>\sqrt[n]{n}>\cdots$$
-又 $\max\{\sqrt{2},\sqrt[3]{3}\}=\sqrt[3]{3}$，故数列 $\{\sqrt[n]{n}\}$ 的最大项为 $\sqrt[3]{3}$.`,
-      exp: String.raw`考察相邻项之比或函数 $\dfrac{\ln x}{x}$ 的单调性确定最大项。`,
+      ans: String.raw`$\ln(x^{1/x})=\ln x/x$的导数为$(1-\ln x)/x^2$，先正后负，在$e$处变号。整数中只需比较2和3。取六次方，$(\sqrt2)^6=8$，$(\sqrt[3]3)^6=9$，所以最大项为第3项$\sqrt[3]3$。`,
+      exp: String.raw`把$n$暂时当成正实数。连续函数最高点若不落在整数上，就要比较左右相邻的两个整数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`由导数缩小到两个相邻整数`, score: 3},
+        {text: String.raw`准确比较第2、3项`, score: 3}
       ]
     },
     {
@@ -325,16 +251,11 @@ $$\sqrt[3]{3}>\sqrt[4]{4}>\cdots>\sqrt[n]{n}>\cdots$$
       type: 'calc',
       score: 6,
       q: String.raw`曲线弧 $y=\sin x$（$0<x<\pi$）上哪一点处的曲率半径最小？求出该点处的曲率半径。`,
-      ans: String.raw`$y'=\cos x,y''=-\sin x$，曲线 $y=\sin x\ (0<x<\pi)$ 的曲率为
-$$K=\frac{|-\sin x|}{(1+\cos^2 x)^{\frac32}}=\frac{\sin x}{(1+\cos^2 x)^{3/2}},$$
-由 $K'=\dfrac{2\cos x(1+\sin^2 x)}{(1+\cos^2 x)^{\frac52}}=0$ 知 $x=\dfrac{\pi}{2}$.
-当 $0<x<\dfrac{\pi}{2}$ 时，$K'>0$；当 $\dfrac{\pi}{2}<x<\pi$ 时，$K'<0$. 因此 $x=\dfrac{\pi}{2}$ 为 $K$ 的极大值点. 又驻点惟一，故极大值点也是最大值点，且 $K$ 的最大值为
-$$K=\frac{\sin x}{(1+\cos^2 x)^{\frac32}}\bigg|_{x=\frac{\pi}{2}}=1.$$
-此时曲率半径 $\rho=1$ 最小，故曲线弧 $y=\sin x\ (0<x<\pi)$ 上点 $x=\dfrac{\pi}{2}$ 处的曲率半径最小且曲率半径为 $\rho=1$.`,
-      exp: String.raw`写出曲率半径表达式，求导找极小点并求值。`,
+      ans: String.raw`在$(0,\pi)$内$\sin x>0$，故$$\rho=\frac{(1+\cos^2x)^{3/2}}{\sin x}\ge1.$$分子至少是1，分母至多是1，二者都在$x=\pi/2$时取1。因此所求点是$(\pi/2,1)$，最小曲率半径是1。`,
+      exp: String.raw`先写出曲率半径，分子和分母单独估计。检查分子最小和分母最大能否同时发生。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`用导数写出正的曲率半径`, score: 3},
+        {text: String.raw`找到能同时取等的点并算最小值`, score: 3}
       ]
     },
     {
@@ -343,25 +264,11 @@ $$K=\frac{\sin x}{(1+\cos^2 x)^{\frac32}}\bigg|_{x=\frac{\pi}{2}}=1.$$
       type: 'calc',
       score: 6,
       q: String.raw`证明方程 $x^3-5x-2=0$ 只有一个正根，并求此正根的近似值，精确到 $10^{-3}$。`,
-      ans: String.raw`取函数 $f(x)=x^3-5x-2,f'(x)=3x^2-5$.
-令 $f'(x)=0$ 得驻点 $x=\sqrt{\dfrac{5}{3}}$.
-当 $0<x<\sqrt{\dfrac{5}{3}}$ 时，$f'(x)<0$，故 $f(x)$ 在 $\left[0,\sqrt{\dfrac{5}{3}}\right]$ 上单调减少，又
-$$f(0)=-2<0,f\left(\sqrt{\frac{5}{3}}\right)=\left(\frac{5}{3}\right)^{\frac32}-5\sqrt{\frac{5}{3}}-2<0.$$
-因此方程 $f(x)=0$ 即 $x^3-5x-2=0$ 在 $\left(0,\sqrt{\dfrac{5}{3}}\right)$ 内没有实根.
-当 $\sqrt{\dfrac{5}{3}}<x<+\infty$ 时，$f'(x)>0$，故 $f(x)$ 在 $\left[\sqrt{\dfrac{5}{3}},+\infty\right)$ 上单调增加，因此方程 $f(x)=0$ 在 $\left[\sqrt{\dfrac{5}{3}},+\infty\right)$ 上至多有一实根，又 $f(3)=10>0$，由零点定理知至少存在一点 $\xi\in\left(\sqrt{\dfrac{5}{3}},3\right)$，使 $f(\xi)=0$，即方程 $f(x)=0$ 亦即 $x^3-5x-2=0$ 在 $\left(\sqrt{\dfrac{5}{3}},3\right)$ 内至少有一实根，因此方程 $x^3-5x-2=0$ 在 $\left(\sqrt{\dfrac{5}{3}},3\right)$ 内只有一正根.
-综上，方程 $x^3-5x-2=0$ 只有一个正根.
-现在用二分法来求该方程正根的近似值，由 $f(2)=-4<0$，为了方便起见，取区间 $[2,3]$.
-| $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| $a_n$ | $2$ | $2$ | $2.25$ | $2.375$ | $2.375$ | $2.406$ | $2.406$ | $2.414$ | $2.414$ | $2.414$ | $2.414$ |
-| $b_n$ | $3$ | $2.5$ | $2.5$ | $2.5$ | $2.438$ | $2.438$ | $2.422$ | $2.422$ | $2.418$ | $2.416$ | $2.415$ |
-| 中点 $x_n$ | $2.5$ | $2.25$ | $2.375$ | $2.438$ | $2.406$ | $2.422$ | $2.414$ | $2.418$ | $2.416$ | $2.415$ | $2.415$ |
-| $f(x_n)$ 的符号 | $+$ | $-$ | $-$ | $+$ | $-$ | $+$ | $-$ | $+$ | $+$ | $+$ | $+$ |
-故误差不超过 $10^{-3}$ 的正根的近似值为 $\xi=2.415$.`,
-      exp: String.raw`用单调性证唯一正根，再用切线法或二分法求近似值。`,
+      ans: String.raw`代入$x=-2$恰好得0，因此$$x^3-5x-2=(x+2)(x^2-2x-1).$$三个根为$-2,1-\sqrt2,1+\sqrt2$，只有最后一个为正。它约为$2.41421356$，精确到$10^{-3}$为$2.414$。`,
+      exp: String.raw`先试能整除常数项的整数。要求正根，找到一个负根也有用，它能让三次方程降成二次。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`分解多项式或用单调性证明正根唯一`, score: 3},
+        {text: String.raw`求出正根并按千分位取近似值`, score: 3}
       ]
     },
     {
@@ -371,17 +278,12 @@ $$f(0)=-2<0,f\left(\sqrt{\frac{5}{3}}\right)=\left(\frac{5}{3}\right)^{\frac32}-
       score: 8,
       q: String.raw`设 $f''(x_0)$ 存在，证明：
 $$\lim\limits_{h\to0}\frac{f(x_0+h)+f(x_0-h)-2f(x_0)}{h^2}=f''(x_0).$$`,
-      ans: String.raw`$$\begin{aligned}
-\lim_{h\to0}\frac{f(x_0+h)+f(x_0-h)-2f(x_0)}{h^2}
-&=\lim_{h\to0}\frac{f'(x_0+h)-f'(x_0-h)}{2h}\\
-&=\frac{1}{2}\lim_{h\to0}\left[\frac{f'(x_0+h)-f'(x_0)}{h}+\frac{f'(x_0-h)-f'(x_0)}{-h}\right]\\
-&=\frac{1}{2}\left[f''(x_0)+f''(x_0)\right]\\
-&=f''(x_0).
-\end{aligned}$$`,
-      exp: String.raw`用二阶导数定义或洛必达法则对 $h$ 求极限两次。`,
+      ans: String.raw`在$x_0$处作带佩亚诺余项的二阶展开，$$f(x_0\pm h)=f(x_0)\pm hf'(x_0)+\tfrac12 h^2f''(x_0)+o(h^2).$$两式相加再减去$2f(x_0)$，常数项和一次项都消失，余下$h^2f''(x_0)+o(h^2)$。除以$h^2$再令$h\to0$即得。`,
+      exp: String.raw`把$x_0+h$和$x_0-h$处的函数值都在$x_0$处展开。相加后一次项抵消，两个二次项恰好拼成完整的二阶导数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`正确写出两个方向的二阶展开`, score: 4},
+        {text: String.raw`合并偶次项并消去一次项`, score: 2},
+        {text: String.raw`除以$h^2$后处理余项`, score: 2}
       ]
     },
     {
@@ -403,10 +305,11 @@ $$\begin{aligned}
 &=f(x_0)+f'(x_0)\left[(1-t)x_1+tx_2-x_0\right]=f(x_0),
 \end{aligned}$$
 即 $f[(1-t)x_1+tx_2]\leqslant(1-t)f(x_1)+tf(x_2)$.`,
-      exp: String.raw`令 $x_0=(1-t)x_1+tx_2$，用二阶泰勒公式或拉格朗日中值定理估计。`,
+      exp: String.raw`把加权平均点当展开中心。分别写两端的泰勒公式，再按相同权重相加，看看两个一次项为什么消失。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`在加权平均点分别展开两端函数值`, score: 3},
+        {text: String.raw`利用二阶导数非负估计余项`, score: 2},
+        {text: String.raw`按权重合并消去一次项`, score: 3}
       ]
     },
     {
@@ -415,23 +318,12 @@ $$\begin{aligned}
       type: 'calc',
       score: 8,
       q: String.raw`试确定常数 $a$ 和 $b$，使 $f(x)=x-(a+b\cos x)\sin x$ 为当 $x\to0$ 时关于 $x$ 的 5 阶无穷小。`,
-      ans: String.raw`利用泰勒公式
-$$\begin{aligned}
-f(x)&=x-a\sin x-\frac{b}{2}\sin 2x\\
-&=x-a\left[x-\frac{x^3}{3!}+\frac{x^5}{5!}+o(x^5)\right]-\frac{b}{2}\left[2x-\frac{(2x)^3}{3!}+\frac{(2x)^5}{5!}+o(x^5)\right]\\
-&=(1-a-b)x+\left(\frac{a}{6}+\frac{2b}{3}\right)x^3-\left(\frac{a}{120}+\frac{2b}{15}\right)x^5+o(x^5).
-\end{aligned}$$
-按题意，应有
-$$\begin{cases}
-1-a-b=0,\\
-\dfrac{a}{6}+\dfrac{2b}{3}=0,\\
-\dfrac{a}{120}+\dfrac{2b}{15}\neq0,
-\end{cases}$$
-得 $a=\dfrac{4}{3},b=-\dfrac{1}{3}$. 因此，当 $a=\dfrac{4}{3},b=-\dfrac{1}{3}$ 时，$f(x)=x-(a+b\cos x)\sin x$ 是 $x\to0$ 时关于 $x$ 的 5 阶无穷小.`,
-      exp: String.raw`将函数展开到 $x^5$ 项（或多次用洛必达），令低阶项系数为零解 $a,b$。`,
+      ans: String.raw`写成$x-a\sin x-\tfrac b2\sin2x$，它是奇函数，展开到五次得$$(1-a-b)x+\frac{a+4b}{6}x^3-\frac{a+16b}{120}x^5+o(x^5).$$前两项要消失，解$a+b=1,\ a+4b=0$得$a=4/3,\ b=-1/3$。此时五次项系数为$1/30\ne0$，故恰为五阶无穷小。`,
+      exp: String.raw`利用$\sin x\cos x=\tfrac12\sin2x$，只展开正弦就够了。除了消去低阶项，还要检查五次项确实留下来。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`写出一次、三次和五次项系数`, score: 3},
+        {text: String.raw`消去低阶项解出两个参数`, score: 3},
+        {text: String.raw`检查五次项非零`, score: 2}
       ]
     }
   ]

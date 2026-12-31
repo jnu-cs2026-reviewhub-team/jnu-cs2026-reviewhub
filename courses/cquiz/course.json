@@ -1,0 +1,135 @@
+{
+  "id": "cquiz",
+  "title": "C语言期末刷题网站",
+  "name": "C语言",
+  "summary": "按题型练习150道题，或从60道上机题里选一道编译运行。",
+  "order": 1,
+  "author": "woteteow",
+  "entry": "C语言/woteteow/期末刷题网站/quiz/",
+  "repo": "C语言/woteteow",
+  "tags": [
+    "课程练习",
+    "上机OJ"
+  ],
+  "topics": [
+    {
+      "id": "program",
+      "title": "程序设计与C语言基础",
+      "unit": 1,
+      "note": "读一个小程序时，从main的第一条语句开始，按执行顺序记录变量的值。留心它们在哪一行有了初值，以及屏幕上到底打印了哪些字符。",
+      "example": "先执行int x=3;，把x的值赋给y，再令x=5。此时打印y仍得到3，赋值那一刻复制的是值，y不会跟着x变。"
+    },
+    {
+      "id": "algorithm",
+      "title": "算法与控制结构",
+      "unit": 2,
+      "requires": [
+        "program"
+      ],
+      "note": "把题目拆成输入、需要一直记住的量、何时结束和最后输出什么。用一组刚好能让算法犯错的输入，检查初始值和边界。",
+      "example": "求一组非空整数的最大值。若最大值从0开始，输入-5和-2就会输出从未出现的0。从第一个数开始，读完第二个数就得到-2。"
+    },
+    {
+      "id": "types",
+      "title": "数据类型与运算符",
+      "unit": 3,
+      "requires": [
+        "program"
+      ],
+      "note": "每一步运算先看参与运算的类型，最后才看结果存到哪里。两个整数相除会向0截断，之后转成浮点数也找不回小数部分。",
+      "example": "double x=5/2;先算出整数2，再存成2.0。将式子改成5.0/2，其中一个操作数已经是浮点数，结果才是2.5。"
+    },
+    {
+      "id": "branch",
+      "title": "选择结构",
+      "unit": 4,
+      "requires": [
+        "algorithm",
+        "types"
+      ],
+      "note": "条件为0时走假分支，非0时走真分支。连续写if会依次判断，else在没有花括号时与最近的、还没有else的if配对。",
+      "example": "要判断x是否在开区间(0,10)内。写0<x<10时，第一次比较只会得到0或1，它们都小于10。写成0<x && x<10才能同时满足两个条件。"
+    },
+    {
+      "id": "loop",
+      "title": "循环结构",
+      "unit": 5,
+      "requires": [
+        "branch"
+      ],
+      "note": "把循环的一轮拆成检查、执行和更新。for里的continue会先跳到更新表达式。用最后一次成功和第一次失败时的变量值检查循环次数。",
+      "example": "for(i=1;i<=5;i++)的循环体依次看到1、2、3、4、5。第5轮结束后i加到6，判断失败才退出。最后打印i得到6。"
+    },
+    {
+      "id": "array",
+      "title": "数组与字符串",
+      "unit": 6,
+      "requires": [
+        "loop"
+      ],
+      "note": "长度为n的数组下标从0到n-1。作为字符串读时，遇到第一个空字符就停止，因此占用空间、数组长度和字符串长度可能是三个不同的数。",
+      "example": "char s[8]=\"abc\";给数组留了8字节，前三项是字母，第4项已经是'\\0'。sizeof s得到8，strlen(s)只统计结束符之前的3个字符。",
+      "links": [
+        {
+          "title": "Hello算法图解数组",
+          "url": "https://www.hello-algo.com/chapter_array_and_linkedlist/array/"
+        }
+      ]
+    },
+    {
+      "id": "function",
+      "title": "函数",
+      "unit": 7,
+      "requires": [
+        "types",
+        "branch"
+      ],
+      "note": "调用函数时实参的值复制给形参。函数中的局部变量只属于本次调用。跟踪递归时先找到哪一层可以直接返回，再倒推每一层拿回的值。",
+      "example": "若f(0)=1，正整数n满足f(n)=n*f(n-1)，算f(3)要先等f(2)返回。最内层给出1，回到上层依次得到1、2、6。",
+      "links": [
+        {
+          "title": "Hello算法图解迭代和递归",
+          "url": "https://www.hello-algo.com/chapter_computational_complexity/iteration_and_recursion/"
+        }
+      ]
+    },
+    {
+      "id": "pointer",
+      "title": "指针",
+      "unit": 8,
+      "requires": [
+        "array",
+        "function"
+      ],
+      "note": "读指针表达式时，分别问它指向哪里、取的是地址还是地址中的值。指针每加1就跨过一个所指类型的元素。",
+      "example": "int a[]={4,7,9}; int *p=a;此时*p是4，*(p+1)是7，*p+1却是5。后一式先取出4，再对这个整数加1。",
+      "links": [
+        {
+          "title": "在C Tutor逐行看指针变化",
+          "url": "https://pythontutor.com/c.html"
+        }
+      ]
+    },
+    {
+      "id": "struct",
+      "title": "结构体与共用体",
+      "unit": 9,
+      "requires": [
+        "pointer"
+      ],
+      "note": "结构体的每个成员各自保存值，共用体的成员共用一块空间。写成员访问式时，先分清手里是结构体对象还是指向它的指针。",
+      "example": "若p指向学生s，p->score与(*p).score都能改动s.score。去掉括号写成*p.score，会先把p当作对象去找score成员。"
+    },
+    {
+      "id": "files",
+      "title": "预处理与文件",
+      "unit": 10,
+      "requires": [
+        "loop",
+        "pointer"
+      ],
+      "note": "预处理会先展开宏，再交给编译器。读文件时让读取函数的返回值决定本轮是否有数据可处理，尤其留意只读到半条记录的情况。",
+      "example": "每条记录是两个整数。用while(fscanf(fp,\"%d%d\",&a,&b)==2)逐条处理。末尾若只剩一个数，返回1，不能沿用上一轮的b拼一条记录。"
+    }
+  ]
+}

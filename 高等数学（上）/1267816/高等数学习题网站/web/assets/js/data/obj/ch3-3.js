@@ -10,9 +10,9 @@ export default {
       type: 'choice',
       score: 3,
       q: String.raw`$f(x)=\tan x$ 带佩亚诺余项的 3 阶麦克劳林公式为（　）。`,
-      opts: [String.raw`$x+x^3+o(x^3)$`, String.raw`$x+\dfrac{x^3}{6}+o(x^3)$`, String.raw`$x+\dfrac{x^3}{3}+o(x^3)$`, String.raw`$x-\dfrac{x^3}{3}+o(x^3)$`],
+      opts: [String.raw`$x-\frac{x^3}3+o(x^3)$`, String.raw`$x+\frac{x^3}6+o(x^3)$`, String.raw`$x+\frac{x^3}3+o(x^3)$`, String.raw`$x+2x^3+o(x^3)$`],
       ans: 'C',
-      exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。`,
+      exp: String.raw`设$y=\tan x$。由$y'=1+y^2$和$y''=2yy'$得$y'''(0)=2[y'(0)]^2=2$。三次项要用导数值除以$3!$，所以系数是$1/3$。奇函数的偶次项都消失。`,
       rubric: []
     },
     {
@@ -25,20 +25,8 @@ export default {
       q: String.raw`应用 3 阶泰勒公式求下列各数的近似值，并估计误差：
 $\sqrt[3]{30}$
 ______`,
-      ans: String.raw`因为
-$$\begin{aligned}
-f(x)&=\sqrt[3]{1+x}=(1+x)^{\frac{1}{3}}\\
-&\approx1+\frac{1}{3}x+\frac{\frac{1}{3}\left(\frac{1}{3}-1\right)}{2!}x^2+\frac{\frac{1}{3}\left(\frac{1}{3}-1\right)\left(\frac{1}{3}-2\right)}{3!}x^3\\
-&=1+\frac{1}{3}x-\frac{1}{9}x^2+\frac{5}{81}x^3,\\
-R_3(x)&=\frac{\frac{1}{3}\left(\frac{1}{3}-1\right)\left(\frac{1}{3}-2\right)\left(\frac{1}{3}-3\right)}{4!}(1+\xi)^{\frac{1}{3}-4}x^4,
-\end{aligned}$$
-其中 $\xi$ 介于 $0$ 与 $x$ 之间. 故
-$$\sqrt[3]{30}=\sqrt[3]{27+3}=3\sqrt[3]{1+\frac{1}{9}}\approx3\left[1+\frac{1}{3}\cdot\frac{1}{9}-\frac{1}{9}\left(\frac{1}{9}\right)^2+\frac{5}{81}\left(\frac{1}{9}\right)^3\right]\approx3.10724.$$
-误差
-$$|R_3|=3\cdot\left|\frac{\frac{1}{3}\left(\frac{1}{3}-1\right)\left(\frac{1}{3}-2\right)\left(\frac{1}{3}-3\right)}{4!}(1+\xi)^{\frac{1}{3}-4}\left(\frac{1}{9}\right)^4\right|,$$
-$\xi$ 介于 $0$ 与 $\dfrac{1}{9}$ 之间，即 $0<\xi<\dfrac{1}{9}$，因此
-$$|R_3|=\left|\frac{80}{4!\cdot3^{11}}\right|\approx1.88\times10^{-5}.$$`,
-      exp: String.raw`选展开点并确定 $\Delta x$，用三阶泰勒多项式计算，再用余项估计误差。 本题考查：应用 3 阶泰勒公式求下列各数的近似值，并估计误差： $\sqrt[3]{30}$。`,
+      ans: String.raw`设$t=1/9$，三次近似为$3(1+t/3-t^2/9+5t^3/81)\approx3.10724991$，截断误差小于$1.89\times10^{-5}$。`,
+      exp: String.raw`$\sqrt[3]{30}=3(1+1/9)^{1/3}$。在0和$1/9$之间，$(1+t)^{1/3}$的四阶导数绝对值小于$80/81$。余项上界应取$3(80/81)(1/9)^4/4!$，最前面的3和原式一样。`,
       rubric: []
     },
     {
@@ -47,12 +35,10 @@ $$|R_3|=\left|\frac{80}{4!\cdot3^{11}}\right|\approx1.88\times10^{-5}.$$`,
       point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'choice',
       score: 5,
-      q: String.raw`应用 3 阶泰勒公式求下列各数的近似值，并估计误差：
-$\sin18^\circ$
-（　）`,
-      opts: [String.raw`$$\frac{1}{2}(\mathrm{e}^x+\mathrm{e}^y)>\mathrm{e}^{\frac{x+y}{2}}\quad(x\neq y).$$`, String.raw`$$x\ln x+y\ln y>(x+y)\ln\frac{x+y}{2}\quad(x\neq y).$$`, String.raw`$$|R_3|=\left|\frac{80}{4!\cdot3^{11}}\right|\approx1.88\times10^{-5}.$$`, String.raw`$|R_3|\leqslant\dfrac{1}{4!}\left(\dfrac{\pi}{10}\right)^4\approx1.3\times10^{-4}$`],
+      q: String.raw`令$u=\pi/10$，用$u-u^3/6$近似$\sin18^\circ$。四次项为零，利用五阶拉格朗日余项及$|\cos\xi|\le1$直接得到的误差上界是（　）。`,
+      opts: [String.raw`$u^3/6$`, String.raw`$u^4/24$`, String.raw`$u^5/24$`, String.raw`$u^5/120$`],
       ans: 'D',
-      exp: String.raw`选展开点并确定 $\Delta x$，用三阶泰勒多项式计算，再用余项估计误差。 本题选 D．$|R_3|\leqslant\dfrac{1}{4!}\left(\dfrac{\pi}{10}\right)^4\approx1.3\times10^{-4}$。`,
+      exp: String.raw`正弦在0处的四阶导数为0，所以保留到四阶时近似值不变。下一项余项为$\cos\xi\,u^5/5!$，取绝对值后不超过$u^5/120$，约为$2.55\times10^{-5}$。`,
       rubric: []
     },
     {
@@ -60,16 +46,13 @@ $\sin18^\circ$
       src: 'ch3-3-q10',
       point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 3,
       q: String.raw`利用泰勒公式求下列极限：
 $\lim\limits_{x\to+\infty}\left(\sqrt[3]{x^3+3x^2}-\sqrt[4]{x^4-2x^3}\right)$
 ______`,
-      ans: String.raw`$$\lim_{x\to+\infty}\left(\sqrt[3]{x^3+3x^2}-\sqrt[4]{x^4-2x^3}\right)$$
-$$=\lim_{x\to+\infty}x\left[\left(1+\frac{3}{x}\right)^{\frac{1}{3}}-\left(1-\frac{2}{x}\right)^{\frac{1}{4}}\right]$$
-$$=\lim_{x\to+\infty}x\left[1+\frac{1}{3}\cdot\frac{3}{x}+o\left(\frac{1}{x}\right)-1+\frac{1}{4}\cdot\frac{2}{x}+o\left(\frac{1}{x}\right)\right]$$
-$$=\lim_{x\to+\infty}\left[\frac{3}{2}+\frac{o\left(\frac{1}{x}\right)}{\frac{1}{x}}\right]=\frac{3}{2}.$$`,
-      exp: String.raw`将各函数展开到足够阶数使分子分母同阶，再取极限。 本题起手：$$\lim_{x\to+\infty}\left(\sqrt[3]{x^3+3x^2}-\sqrt[4]{x^4-2x^3}\right)$$。`,
+      ans: String.raw`$\frac32$`,
+      exp: String.raw`两个根式提出$x$后，分别是$x(1+1/x+o(1/x))$和$x(1-1/(2x)+o(1/x))$。两项中的$x$相消，常数项相减为$1-(-1/2)$。只用根式都等价于$x$无法算出差。`,
       rubric: []
     },
     {
@@ -81,9 +64,9 @@ $$=\lim_{x\to+\infty}\left[\frac{3}{2}+\frac{o\left(\frac{1}{x}\right)}{\frac{1}
       q: String.raw`利用泰勒公式求下列极限：
 $\lim\limits_{x\to0}\dfrac{\cos x-\mathrm{e}^{-\frac{x^2}{2}}}{x^2[x+\ln(1-x)]}$
 （　）`,
-      opts: [String.raw`$$=\lim_{x\to0}\frac{\left(\frac{1}{4!}-\frac{1}{8}\right)x^4+o(x^4)}{-\frac{1}{2}x^4+o(x^4)}=\lim_{x\to0}\frac{-\frac{1}{12}+\frac{o(x^4)}{x^4}}{-\frac{1}{2}+\frac{o(x^4)}{x^4}}=\frac{-\frac{1}{12}}{-\frac{1}{2}}=\frac{1}{6}.$$`, String.raw`$\lim\limits_{x\to+\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}=a_1a_2\cdots a_n$`, String.raw`$$=\lim_{x\to0}\frac{\frac{1}{8}x^4+o(x^4)}{-\frac{3}{2}x^4+o(x^4)}=\lim_{x\to0}\frac{\frac{1}{8}+\frac{o(x^4)}{x^4}}{-\frac{3}{2}+\frac{o(x^4)}{x^4}}=\frac{\frac{1}{8}}{-\frac{3}{2}}=-\frac{1}{12}.$$`, String.raw`$$=\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}=\lim_{x\to0}\frac{1-\dfrac{1}{1+x}}{2x}=\lim_{x\to0}\frac{1}{2(1+x)}=\frac{1}{2}.$$`],
+      opts: [String.raw`$\frac16$`, String.raw`$-\frac16$`, String.raw`$\frac1{12}$`, String.raw`$0$`],
       ans: 'A',
-      exp: String.raw`将各函数展开到足够阶数使分子分母同阶，再取极限。 正确答案为 A；本题考查：利用泰勒公式求下列极限。`,
+      exp: String.raw`分子中的常数项和二次项相消，四次项系数是$1/24-1/8=-1/12$。分母中$x+\ln(1-x)$先消去一次项，再乘$x^2$，得到$-x^4/2+o(x^4)$。取四次项系数之比。`,
       rubric: []
     },
     {
@@ -91,15 +74,13 @@ $\lim\limits_{x\to0}\dfrac{\cos x-\mathrm{e}^{-\frac{x^2}{2}}}{x^2[x+\ln(1-x)]}$
       src: 'ch3-3-q10',
       point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 3,
       q: String.raw`利用泰勒公式求下列极限：
 $\lim\limits_{x\to0}\dfrac{1+\frac{1}{2}x^2-\sqrt{1+x^2}}{(\cos x-\mathrm{e}^{x^2})\sin x^2}$
 ______`,
-      ans: String.raw`$\lim\limits_{x\to0}\dfrac{1+\frac{1}{2}x^2-\sqrt{1+x^2}}{(\cos x-\mathrm{e}^{x^2})\sin x^2}$
-$$=\lim_{x\to0}\frac{1+\frac{1}{2}x^2-\left(1+\frac{1}{2}x^2-\frac{1}{8}x^4+o(x^4)\right)}{\left[1-\frac{1}{2}x^2+o(x^2)-1-x^2+o(x^2)\right]\left[x^2+o(x^2)\right]}$$
-$$=\lim_{x\to0}\frac{\frac{1}{8}x^4+o(x^4)}{-\frac{3}{2}x^4+o(x^4)}=\lim_{x\to0}\frac{\frac{1}{8}+\frac{o(x^4)}{x^4}}{-\frac{3}{2}+\frac{o(x^4)}{x^4}}=\frac{\frac{1}{8}}{-\frac{3}{2}}=-\frac{1}{12}.$$`,
-      exp: String.raw`将各函数展开到足够阶数使分子分母同阶，再取极限。 本题考查：利用泰勒公式求下列极限。`,
+      ans: String.raw`$-\frac1{12}$`,
+      exp: String.raw`根式展开到$-x^4/8$，外面还有减号，分子首项为正的$x^4/8$。分母中$\cos x-e^{x^2}$从$-3x^2/2$开始，乘上$\sin(x^2)\sim x^2$，得到$-3x^4/2$。相除便得负的极限。`,
       rubric: []
     },
     {
@@ -111,9 +92,9 @@ $$=\lim_{x\to0}\frac{\frac{1}{8}x^4+o(x^4)}{-\frac{3}{2}x^4+o(x^4)}=\lim_{x\to0}
       q: String.raw`利用泰勒公式求下列极限：
 $\lim\limits_{x\to\infty}\left[x-x^2\ln\left(1+\dfrac{1}{x}\right)\right]$
 （　）`,
-      opts: [String.raw`$$|\arctan a-\arctan b|=\frac{1}{1+\xi^2}|a-b|\leqslant|a-b|.$$`, String.raw`$\dfrac{1}{2}(x^n+y^n)>\left(\dfrac{x+y}{2}\right)^n\quad(x>0,y>0,x\neq y,n>1)$`, String.raw`$$=\lim_{x\to\infty}\left[x-x+\frac{1}{2}+\frac{o\left(\frac{1}{x^2}\right)}{\frac{1}{x^2}}\right]=\frac{1}{2}.$$`, String.raw`$$y^{(2m+1)}(0)=-2m(2m-1)y^{(2m-1)}(0)=(-1)(2m)!.$$`],
+      opts: [String.raw`$0$`, String.raw`$-\frac12$`, String.raw`$\frac12$`, String.raw`$1$`],
       ans: 'C',
-      exp: String.raw`将各函数展开到足够阶数使分子分母同阶，再取极限。 本题选 C．$$=\lim_{x\to\infty}\left[x-x+\frac{1}{2}+\frac{o\left(\frac{1}{x^2}\right)}{\frac{1}{x^2}}\right]=\frac{1}{2}.$$。`,
+      exp: String.raw`令$t=1/x$，原式为$[t-\ln(1+t)]/t^2$。将对数展开为$t-t^2/2+o(t^2)$，前面的$t$正好抵消，剩下正的二次项。`,
       rubric: []
     }
   ]

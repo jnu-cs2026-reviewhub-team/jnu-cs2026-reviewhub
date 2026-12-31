@@ -1,12 +1,12 @@
 # 上机模拟OJ
 
-独立分页`quiz/oj.html`，与理论题库`quiz/index.html`物理分离，不嵌入理论题库UI；站点首页与题库页右侧均设「上机OJ」入口，切换无过渡特效。题面公式用本地KaTeX渲染（`vendor/katex/`），不加载外部资源。
+独立分页`quiz/oj.html`，与理论题库`quiz/index.html`物理分离，不嵌入理论题库UI；站点首页与题库页右侧均设「上机OJ」入口，切换无过渡特效。题面公式用本地KaTeX渲染（`framework/vendor/katex/`），不加载外部资源。
 
 ## 题源与依据
 
 - 实验1至实验9的题目纸、实验报告PDF与参考源码（`school-learning/C-language/experiment-report/`），共60题
 - 逐题整理题干、输入输出格式、样例、提示、考点与数据范围；原题缺输入输出描述的按参考代码补齐并标注「整理补充」
-- 每题的前1组为可见样例，其余为隐藏测试点；按难度分层：入门5个、基础8个、进阶12个（无输入题2个），共317个隐藏测试点
+- 自测只跑样例。提交评测共320个测试点，其中60组为可见样例。
 - 所有期望输出由实验参考代码实跑生成，60道参考代码均已验证通过；时间限制2.00s，内存限制128.00MB，数据规模较小，O(n²)与O(n³)算法均可通过
 - 输出比较忽略行末空格与文尾回车
 
@@ -29,7 +29,7 @@
 
 页面提交时先探测同源`/api/status`：
 
-1. **浏览器端评测（默认，GitHub Pages 等静态站点直接可用）**：探测不到 gcc 服务时，在 Web Worker 中用本地`vendor/tinyc/`的 TinyCC WebAssembly 引擎编译并运行 C 代码，一次编译、逐点运行，超时通过终止 Worker 实现。60 道题、377 个测试点（含 2 道文件题，以虚拟文件系统模拟）参考代码全部通过，无外部 CDN。浏览器端无法测真实内存上限，`MLE` 不会触发；编译错误行号与 F8 跳转照常可用。
+1. **浏览器端评测（默认，GitHub Pages 等静态站点直接可用）**：探测不到 gcc 服务时，在 Web Worker 中用本地`vendor/tinyc/`的 TinyCC WebAssembly 引擎编译并运行 C 代码，一次编译、逐点运行，超时通过终止 Worker 实现。60 道题、320个测试点（含 2 道文件题，以虚拟文件系统模拟）参考代码全部通过，无外部 CDN。浏览器端无法测真实内存上限，`MLE` 不会触发；编译错误行号与 F8 跳转照常可用。
 2. **本机 gcc 评测（可选，优先）**：若本机运行了 `server.py` 且同源可访问，则改用真 gcc 编译运行，具备 2 秒 / 128 MB 资源限制。
 
 可选启动本机 gcc 服务（需 MinGW-w64 或 PATH 中的 gcc）：
@@ -45,7 +45,7 @@ python quiz/oj/server.py
 | 文件 | 作用 |
 | --- | --- |
 | `problems.json` | 60道题、样例、隐藏测试点与参考代码（公式用LaTeX标记） |
-| `vendor/katex/` | 本地KaTeX与字体 |
+| `framework/vendor/katex/` | 本地KaTeX与字体 |
 | `vendor/codemirror/` | 本地CodeMirror 5、C语言模式与编辑插件（MIT） |
 | `vendor/tinyc/` | 本地TinyCC WebAssembly 编译器、WASI libc 垫片、C标准头文件（LGPL-2.1-or-later） |
 | `server.py` | 本地HTTP服务与gcc评测 |

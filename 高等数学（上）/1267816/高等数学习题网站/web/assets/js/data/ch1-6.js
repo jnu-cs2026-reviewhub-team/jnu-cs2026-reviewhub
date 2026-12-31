@@ -15,14 +15,13 @@ export default {
 (4) $\lim\limits_{x\to0}x\cot x$；
 (5) $\lim\limits_{x\to0}\dfrac{1-\cos2x}{x\sin x}$；
 (6) $\lim\limits_{n\to\infty}2^n\sin\dfrac{x}{2^n}$（$x$ 为不等于零的常数）。`,
-      ans: String.raw`(1) 当 $\omega\ne0$ 时，$\lim\limits_{x\to0}\dfrac{\sin\omega x}{x}=\omega\lim\limits_{x\to0}\dfrac{\sin\omega x}{\omega x}=\omega$；当 $\omega=0$ 时，原式为 $0$，也等于 $\omega$。故极限为 $\omega$。
-(2) $\lim\limits_{x\to0}\dfrac{\tan3x}{x}=3\lim\limits_{x\to0}\dfrac{\tan3x}{3x}=3$。
-(3) $\lim\limits_{x\to0}\dfrac{\sin2x}{\sin5x}=\lim\limits_{x\to0}\left(\dfrac{\sin2x}{2x}\cdot\dfrac{5x}{\sin5x}\cdot\dfrac{2}{5}\right)=\dfrac{2}{5}$。
-(4) $\lim\limits_{x\to0}x\cot x=\lim\limits_{x\to0}\left(\dfrac{x}{\sin x}\cdot\cos x\right)=1\cdot1=1$。
-(5) 由 $1-\cos2x=2\sin^2x$，原式 $=\lim\limits_{x\to0}\dfrac{2\sin^2x}{x\sin x}=2\lim\limits_{x\to0}\dfrac{\sin x}{x}=2$。
-(6) 令 $t=\dfrac{x}{2^n}$，则
-$$\lim_{n\to\infty}2^n\sin\frac{x}{2^n}=\lim_{n\to\infty}\left(x\cdot\frac{\sin\frac{x}{2^n}}{\frac{x}{2^n}}\right)=x\cdot1=x.$$`,
-      exp: String.raw`凑出 $\dfrac{\sin\Box}{\Box}$ 或 $\dfrac{\tan\Box}{\Box}$ 的形式，使 $\Box\to0$，再用 $\lim\limits_{\Box\to0}\dfrac{\sin\Box}{\Box}=1$。`,
+      ans: String.raw`(1)$\omega\ne0$时，$\frac{\sin(\omega x)}x=\omega\frac{\sin(\omega x)}{\omega x}\to\omega$。$\omega=0$时分子恒为0，结论相同。
+(2)把正切拆开，$\frac{\tan3x}{x}=3\frac{\sin3x}{3x}\frac1{\cos3x}\to3$。
+(3)分子分母各配自己的角，$\frac{\sin2x}{\sin5x}=\frac{\sin2x}{2x}\frac{5x}{\sin5x}\frac25\to\frac25$。
+(4)$x\cot x=\frac{x}{\sin x}\cos x\to1$，第一项取了基本极限的倒数。
+(5)$1-\cos2x=2\sin^2x$，约掉一个$\sin x$便是$2\sin x/x\to2$。
+(6)固定$x$，令$t=x/2^n\to0$。因为$2^n=x/t$，原式等于$x\sin t/t\to x$。`,
+      exp: String.raw`看到$\sin(2x)$就给它配上$2x$，角与分母必须相同。余切可以翻成正弦在分母的分式，$1-\cos2x$可以改成正弦的平方。最后一问究竟是谁在趋于0？`,
       rubric: [
         {text: String.raw`(1) 极限为 $\omega$（含 $\omega=0$ 的情形），1分`, score: 1},
         {text: String.raw`(2) 极限为 $3$，1分`, score: 1},
@@ -46,7 +45,7 @@ $$\lim_{n\to\infty}2^n\sin\frac{x}{2^n}=\lim_{n\to\infty}\left(x\cdot\frac{\sin\
 (2) $\lim\limits_{x\to0}(1+2x)^{\frac{1}{x}}=\lim\limits_{x\to0}\left[(1+2x)^{\frac{1}{2x}}\right]^{2}=e^{2}$。
 (3) $\lim\limits_{x\to\infty}\left(\dfrac{1+x}{x}\right)^{2x}=\lim\limits_{x\to\infty}\left[\left(1+\dfrac{1}{x}\right)^{x}\right]^{2}=e^{2}$。
 (4) $\lim\limits_{x\to\infty}\left(1-\dfrac{1}{x}\right)^{kx}=\lim\limits_{x\to\infty}\left[\left(1+\dfrac{1}{-x}\right)^{-x}\right]^{-k}=e^{-k}$。`,
-      exp: String.raw`把底数写成 $1+\Box$、指数凑成 $\dfrac{1}{\Box}$，再用 $\lim\limits_{\Box\to0}(1+\Box)^{\frac{1}{\Box}}=e$。`,
+      exp: String.raw`先把底数写成$1+u$，再把指数分解为$(1/u)$乘一个系数。成对的部分趋于$e$，剩下的系数决定$e$的幂次，尤其要保留负号。`,
       rubric: [
         {text: String.raw`(1) 极限为 $e^{-1}$，1分`, score: 1},
         {text: String.raw`(2) 极限为 $e^2$，1分`, score: 1},
@@ -71,7 +70,7 @@ $$A-\varepsilon<h(x)<A+\varepsilon.$$
 取 $\delta=\min\{\delta_1,\delta_2,r\}$，当 $0<|x-x_0|<\delta$ 时，条件(1)与上面两式同时成立，从而
 $$A-\varepsilon<g(x)\le f(x)\le h(x)<A+\varepsilon,$$
 即 $|f(x)-A|<\varepsilon$。所以 $\lim\limits_{x\to x_0}f(x)=A$。`,
-      exp: String.raw`分别对 $g$、$h$ 取 $\delta_1,\delta_2$，再与邻域半径 $r$ 一起取最小值，保证三个条件同时成立。`,
+      exp: String.raw`要把$f$关进$(A-\varepsilon,A+\varepsilon)$，下界$g$只需管左端，上界$h$只需管右端。两个误差条件和题设的夹逼关系要在哪里同时成立？`,
       rubric: [
         {text: String.raw`对 $g(x)$ 写出 $\delta_1$ 及 $A-\varepsilon<g(x)<A+\varepsilon$，2分`, score: 2},
         {text: String.raw`对 $h(x)$ 写出 $\delta_2$ 及 $A-\varepsilon<h(x)<A+\varepsilon$，2分`, score: 2},
@@ -93,16 +92,16 @@ $$A-\varepsilon<g(x)\le f(x)\le h(x)<A+\varepsilon,$$
 (2) 括号内共有 $n$ 项，最大项为 $\dfrac{1}{n^2+\pi}$，最小项为 $\dfrac{1}{n^2+n\pi}$，所以
 $$\frac{n}{n+\pi}\le n\left(\frac{1}{n^2+\pi}+\cdots+\frac{1}{n^2+n\pi}\right)\le\frac{n^2}{n^2+\pi}.$$
 而 $\lim\limits_{n\to\infty}\dfrac{n}{n+\pi}=1$，$\lim\limits_{n\to\infty}\dfrac{n^2}{n^2+\pi}=1$，由夹逼准则得极限为 $1$。
-(3) 记 $x_1=\sqrt2$，$x_{n+1}=\sqrt{2+x_n}$。先证有界：$x_1<2$；若 $x_k<2$，则 $x_{k+1}=\sqrt{2+x_k}<\sqrt{4}=2$，故对一切 $n$ 有 $0<x_n<2$。
+(3) 记 $x_1=\sqrt2$，$x_{n+1}=\sqrt{2+x_n}$。若有正极限$L$，递推式会给出$L^2=2+L$，正根2提示我们尝试用2作上界。现在验证：$x_1<2$；若 $x_k<2$，则 $x_{k+1}=\sqrt{2+x_k}<\sqrt{4}=2$，故对一切 $n$ 有 $0<x_n<2$。
 再证单调增加：
 $$x_{n+1}^2-x_n^2=2+x_n-x_n^2=-(x_n-2)(x_n+1)>0,$$
 所以 $x_{n+1}>x_n$，数列单调增加且有上界。由单调有界准则，极限存在。
 设 $\lim\limits_{n\to\infty}x_n=a$，对 $x_{n+1}^2=2+x_n$ 两边取极限得 $a^2=2+a$，解得 $a=2$ 或 $a=-1$（舍去），故极限为 $2$。
-(4) 当 $x>0$ 时，$1<\sqrt[n]{1+x}<1+x$；当 $-1<x<0$ 时，$1+x<\sqrt[n]{1+x}<1$。两种情形都有 $\lim\limits_{x\to0}1=1$，$\lim\limits_{x\to0}(1+x)=1$，由夹逼准则得 $\lim\limits_{x\to0}\sqrt[n]{1+x}=1$。
+(4) 当 $x>0$ 时，$1\le\sqrt[n]{1+x}\le1+x$；当 $-1<x<0$ 时，$1+x\le\sqrt[n]{1+x}\le1$。两种情形都有 $\lim\limits_{x\to0}1=1$，$\lim\limits_{x\to0}(1+x)=1$，由夹逼准则得 $\lim\limits_{x\to0}\sqrt[n]{1+x}=1$。
 (5) 当 $x>0$ 时，$\dfrac{1}{x}-1<\left[\dfrac{1}{x}\right]\le\dfrac{1}{x}$，两边乘 $x$ 得
 $$1-x<x\left[\frac{1}{x}\right]\le1.$$
 而 $\lim\limits_{x\to0^+}(1-x)=1$，$\lim\limits_{x\to0^+}1=1$，由夹逼准则得 $\lim\limits_{x\to0^+}x\left[\dfrac{1}{x}\right]=1$。`,
-      exp: String.raw`(1)(2)(4)(5) 用夹逼准则：把和式或根式夹在两个趋于同一常数的式子之间；(3) 用单调有界准则：先证有界、再证单调，最后对递推式取极限。`,
+      exp: String.raw`第(2)问用最小项和最大项把$n$个分式整批替换。第(3)问可以先猜极限，把猜到的数用作归纳上界，证明收敛后才有资格对递推式取极限。第(5)问取整最多丢掉多少？`,
       rubric: [
         {text: String.raw`(1) 写出 $1<\sqrt{1+\dfrac{1}{n}}<1+\dfrac{1}{n}$ 并用夹逼准则，2分`, score: 2},
         {text: String.raw`(2) 正确写出上下界 $\dfrac{n}{n+\pi}$ 与 $\dfrac{n^2}{n^2+\pi}$，说明极限均为 $1$，2分`, score: 2},

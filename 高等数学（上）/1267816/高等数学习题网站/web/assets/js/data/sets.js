@@ -5,9 +5,10 @@
      q       题干，支持 $...$ 与 $$...$$ 公式
      score   本题满分
      ans     参考答案与解题过程
-     exp     思路提示（可为空）
+     exp     交卷前可单独查看的思路提示
      rubric  评分标准 [{text, score}]，各条分值之和等于 score
-     fig     配图相对路径（可选） */
+     fig     配图相对路径，多张图按顺序写成数组（可选）
+     answerFig  仅在显示答案时加载的作图题参考图 */
 import s1 from './ch1-1.js';
 import s2 from './ch1-2.js';
 import s3 from './ch1-3.js';

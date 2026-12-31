@@ -38,13 +38,5 @@ function inputValue(id){ const el = document.getElementById(id); return el ? el.
 function blankValues(){ return Array.from(document.querySelectorAll('[data-blank]')).map(i=>i.value); }
 function scrollToFeedback(){ const fb = document.querySelector('.fb'); if(fb) fb.scrollIntoView({block:'nearest', behavior:'smooth'}); }
 function setTimerText(text, warn){ const el = document.getElementById('timer'); if(!el) return; el.textContent = text; el.classList.toggle('warn', !!warn); }
-function syncThemeBtn(){
-  const btn = document.querySelector('[data-act="theme"]');
-  if(!btn) return;
-  const next = document.documentElement.dataset.theme === 'dark' ? '浅色' : '深色';
-  btn.setAttribute('aria-label', '切换到' + next + '模式');
-  btn.title = '切换到' + next + '模式';
-}
-
 export { toast, openModal, closeModal, copyText, fallbackCopy,
-         inputValue, blankValues, scrollToFeedback, setTimerText, syncThemeBtn };
+         inputValue, blankValues, scrollToFeedback, setTimerText };

@@ -2,13 +2,12 @@
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
 import { QMAP } from '../data/index.js';
-import { TYPES, CIRCLED } from '../config.js';
+import { TYPES } from '../config.js';
 import { esc } from '../core/utils.js';
-import { codeBlock } from '../core/highlight.js';
-import { fmtAns } from '../core/judge.js';
+import { reviewBody } from './review.js';
 import { stopTimer } from '../domain/session.js';
 import { markNav } from './nav.js';
-import { app } from '../core/dom.js';
+import { app, openModal } from '../core/dom.js';
 
 function viewList(kind){
   stopTimer();
@@ -24,20 +23,11 @@ function viewList(kind){
     <div class="card book-item">
       <div class="qhead" style="margin-bottom:10px">
         <span class="badge ${q.type}">${TYPES[q.type].name}</span>
-        <span class="idx">${q.setLabel} · 第 ${q.num} 题</span>
-        ${kind==='wrong'&&wrongCount?`<span class="chip">错 ${wrongCount} 次</span>`:''}
+        <span class="idx">${q.setLabel}第${q.num}题</span>
+        ${kind==='wrong'&&wrongCount?`<span class="chip">错${wrongCount}次${store.streak[id]?'，再答对1次移出':''}</span>`:''}
       </div>
       ${(q.point||[]).length?`<div class="point-line">${q.point.map(p=>`<span class="point-tag">${esc(p)}</span>`).join('')}</div>`:''}
-      <div class="qstem" style="font-size:15px">${esc(q.q)}</div>
-      ${q.code?codeBlock(q.code, q.type==='codefill'):''}
-      <div class="fb-line" style="margin-top:14px;font-size:13px;color:var(--txt-2)">
-        正确答案：<b style="color:var(--green);font-family:var(--mono)">${
-          q.type==='codefill' ? q.blanks.map((b,i)=>'空'+(CIRCLED[i]||(i+1))+' '+b.a[0]).join('　|　')
-          : q.type==='output' ? '<span style="white-space:pre-wrap">'+esc(q.ans[0])+'</span>'
-          : esc(fmtAns(q))
-        }</b>
-      </div>
-      ${q.exp?`<div class="exp" style="font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.85">解析：${esc(q.exp)}</div>`:''}
+      ${reviewBody(q)}
       <div class="ft">
         <button class="btn sm" data-act="practice:one" data-id="${q.id}">单题重练</button>
         <button class="btn sm ghost" data-act="${kind==='wrong'?'unwrong':'unfav'}" data-id="${q.id}">移出${title}</button>
@@ -71,4 +61,11 @@ function viewList(kind){
   markNav(kind);
 }
 
-export { viewList };
+function openLookup(id){
+  const q = QMAP[id];
+  openModal(`<div class="sp-head"><h3>${q.setLabel}${TYPES[q.type].name}第${q.num}题</h3>
+    <button class="btn sm" data-act="closeModal">关闭</button></div>
+    <div class="book-item">${reviewBody(q)}</div>`);
+}
+
+export { viewList, openLookup };

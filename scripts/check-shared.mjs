@@ -1,50 +1,46 @@
-/* 核对高数/线代两站共享代码与样式逐字节一致。
-   考试模板与站点配置按设计不同，排除 config.js、domain/exam.js、ui/exam.js 与题库数据文件。 */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { collect } from './catalog.mjs';
+import { loadMath } from '../framework/math/course.js';
+import { recordResult } from '../framework/progress.js';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const A = path.join(repoRoot, '高等数学（上）/1267816/高等数学习题网站/web');
-const B = path.join(repoRoot, '线性代数/1267816/线性代数习题网站/web');
-
-const JS_EXCLUDE = new Set([
-  'assets/js/config.js',
-  'assets/js/domain/exam.js',
-  'assets/js/ui/exam.js'
-]);
-const isBankFile = rel => /^assets\/js\/data\/(ch|sets|all|search-index|obj\/)/.test(rel);
-
-function listFiles(base, dir) {
-  const out = [];
-  for (const name of fs.readdirSync(dir, { withFileTypes: true })) {
-    const abs = path.join(dir, name.name);
-    const rel = path.relative(base, abs).replace(/\\/g, '/');
-    if (name.isDirectory()) out.push(...listFiles(base, abs));
-    else if (name.name.endsWith('.js') || name.name.endsWith('.css')) out.push(rel);
+const root = new URL('../', import.meta.url);
+const courses = collect();
+const math = [];
+for (const course of courses.filter(c => c.entry)) {
+  const base = new URL(course.entry, root);
+  const html = fs.readFileSync(new URL('index.html', base), 'utf8');
+  for (const [, path] of html.matchAll(/(?:href|src)="([^"#?:]+)"/g)) {
+    assert(fs.existsSync(new URL(path, base)), course.id + ' 缺文件 ' + path);
   }
-  return out.sort();
+  if (!['xiandai', 'gaoshu'].includes(course.id)) continue;
+  assert(html.includes('framework/math/main.js'));
+  const instance = await loadMath(new URL('assets/js/', base));
+  assert.equal(instance.config.SITE.id, course.id);
+  assert.equal(instance.local.LSKEY, course.id + '.v1');
+  assert.equal(instance.data.EXAM_QUESTIONS.length, 0, '首页不应预载客观题');
+  math.push(instance);
 }
-
-function sharedFiles(base) {
-  return listFiles(base, base).filter(rel => {
-    if (rel.startsWith('assets/css/')) return true;
-    if (!rel.startsWith('assets/js/')) return false;
-    if (JS_EXCLUDE.has(rel) || isBankFile(rel)) return false;
-    return true;
-  });
+assert.equal(math.length, 2);
+const [one, two] = math;
+await one.data.ensureExamData();
+assert(one.data.EXAM_QUESTIONS.length > 0);
+assert.equal(two.data.EXAM_QUESTIONS.length, 0);
+const id = 'ch1-1-q1';
+assert(one.data.QMAP[id] && two.data.QMAP[id]);
+assert.notEqual(one.data.QMAP[id].q, two.data.QMAP[id].q);
+one.progress.record(one.data.QMAP[id], 'no', 0, true);
+assert.equal(one.local.store.wrong[id], 1);
+assert.equal(two.local.store.wrong[id], undefined);
+one.events.on('probe', () => assert.fail('串用了课程事件'));
+two.events.emit('probe');
+for (const m of math) {
+  const store = m.local.store;
+  const answer = {};
+  recordResult(store, 'test', 'no', answer, 0);
+  recordResult(store, 'test', 'ok', answer, 4);
+  assert.equal(store.wrong.test, undefined);
+  assert.equal(store.attempts.test, 1);
+  assert.equal(store.scores.test, 4);
 }
-
-const listA = sharedFiles(A);
-const listB = sharedFiles(B);
-assert.deepEqual(listA, listB, '共享文件清单不一致');
-
-let checked = 0;
-for (const rel of listA) {
-  const a = fs.readFileSync(path.join(A, rel));
-  const b = fs.readFileSync(path.join(B, rel));
-  assert.ok(a.equals(b), '共享文件不一致: ' + rel);
-  checked++;
-}
-console.log('shared files identical:', checked, 'OK');
+console.log('数学站共用一份程序，题目、事件、记录相互独立。');

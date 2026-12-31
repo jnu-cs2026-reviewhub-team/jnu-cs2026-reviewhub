@@ -21,12 +21,13 @@ for (const [label, rel] of banks) {
   const seenExp = new Map();
   let maxLen = 0;
   for (const q of questions) {
+    assert.doesNotMatch(String(q.ans), /(?:^|\n)\s*\\\*\d+[.．]\s/, q.id + ' 答案混入下一道题');
     const e = String(q.exp || '').trim();
+    assert.doesNotMatch(e, /本题起手|本题选\s*[A-D]|本题考查[：:]|正确答案为\s*[A-D]|故选\s*[A-D]/, q.id + ' 解析复述题干或选项');
     assert.ok(e.length > 0, `${label} ${q.id}: 解析为空`);
     const outside = stripMath(e);
     const m = outside.match(ARTIFACT);
     assert.ok(!m, `${label} ${q.id}: 解析含纯文本公式碎片「${m && m[0]}」: ${e.slice(0, 90)}`);
-    assert.ok(!/本题选 [A-D]．.{120,}/.test(e), `${label} ${q.id}: 选择题解析直接塞入超长选项`);
     assert.ok(e.length <= 600, `${label} ${q.id}: 解析过长（${e.length} 字），请精简`);
     maxLen = Math.max(maxLen, e.length);
     assert.ok(!seenExp.has(e), `${label} ${q.id}: 解析与 ${seenExp.get(e)} 完全重复`);

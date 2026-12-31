@@ -9,17 +9,16 @@ export default {
       type: 'calc',
       score: 10,
       q: String.raw`填空：
-(1)曲线 $y=x^5-5x^4+6x$ 与 $x$ 轴所围成的图形的面积 $A=$ ______；
+(1)曲线 $y=x^3-5x^2+6x$ 与 $x$ 轴所围成的图形的面积 $A=$ ______；
 (2)曲线 $y=\dfrac{\sqrt{x}}{3}(3-x)$ 上相应于 $1\leqslant x\leqslant3$ 的一段弧的长度 $s=$ ______.`,
-      ans: String.raw`(1) 令 $x^3-5x^2+6x=0$，解得 $x=0,2,3$.
-当 $0\leqslant x\leqslant2$ 时，$y\geqslant0$；当 $2\leqslant x\leqslant3$ 时，$y\leqslant0$. 故
-$$A=\int_0^2(x^3-5x^2+6x)\mathrm{d}x-\int_2^3(x^3-5x^2+6x)\mathrm{d}x$$
-$$=\left[\frac14x^4-\frac53x^3+3x^2\right]_0^2-\left[\frac14x^4-\frac53x^3+3x^2\right]_2^3=\frac{37}{12}.$$
-(2) $s=\displaystyle\int_1^3\sqrt{1+y'^2}\mathrm{d}x=\int_1^3\frac{1+x}{2\sqrt{x}}\mathrm{d}x=\left[\sqrt{x}+\frac13x^{\frac32}\right]_1^3=2\sqrt3-\frac43$.`,
-      exp: String.raw`用定积分求面积和弧长公式，先确定积分区间与被积式。`,
+      ans: String.raw`(1)$y=x(x-2)(x-3)$，在$(0,2)$上为正，在$(2,3)$上为负。记$F(x)=x^4/4-5x^3/3+3x^2$，面积为$[F]_0^2-[F]_2^3=8/3+5/12=37/12$。
+(2)$y=\sqrt x-x^{3/2}/3$，所以$y'=(1-x)/(2\sqrt x)$。通分后$1+(y')^2=(1+x)^2/(4x)$。区间内$x>0$，故$s=\int_1^3\frac{1+x}{2\sqrt x}\,dx=[\sqrt x+x^{3/2}/3]_1^3=2\sqrt3-4/3$。`,
+      exp: String.raw`第(1)问先因式分解，在变号点拆开积分。第(2)问把$1+(y')^2$通分，分子会成完全平方。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`找出三个零点`, score: 2},
+        {text: String.raw`横轴两侧面积按正值相加`, score: 3},
+        {text: String.raw`化简导数平方加一`, score: 3},
+        {text: String.raw`弧长积分`, score: 2}
       ]
     },
     {
@@ -34,23 +33,15 @@ $$=\left[\frac14x^4-\frac53x^3+3x^2\right]_0^2-\left[\frac14x^4-\frac53x^3+3x^2\
 (2)设在区间 $[a,b]$ 上 $f(x)>0,f'(x)>0,f''(x)<0$. 令 $A_1=\displaystyle\int_a^b f(x)\mathrm{d}x,A_2=f(a)(b-a)$，$A_3=\dfrac{1}{2}[f(a)+f(b)](b-a)$，则有（　　）.
 (A) $A_1<A_2<A_3$　　(B) $A_2<A_1<A_3$
 (C) $A_3<A_1<A_2$　　(D) $A_2<A_3<A_1$`,
-      ans: String.raw`(1) 选 (A).
-(2) 解法一　从几何意义判断：因为 $f'(x)>0$，所以 $f(x)$ 在 $[a,b]$ 上单调增加. 又因 $f''(x)<0$，所以曲线 $y=f(x)$ 在 $[a,b]$ 上向上凸，如图6－23所示，矩形面积＜梯形面积＜曲边梯形面积，故选 (D).
-解法二　证 $A_2<A_3$. 因 $f'(x)>0$，故 $f(x)$ 在 $[a,b]$ 上单调增加，得 $f(b)>f(a)$，从而
-$$A_3-A_2=(b-a)\frac{f(b)-f(a)}2>0,$$
-即 $A_3>A_2$.
-证 $A_1>A_3$. 联结点 $(a,f(a))$ 与点 $(b,f(b))$ 的直线方程为
-$y=f(a)+\dfrac{f(b)-f(a)}{b-a}(x-a).$
-因为 $f''(x)<0$，所以曲线 $y=f(x)$ 是向上凸的，从而有
-$$f(x)>f(a)+\frac{f(b)-f(a)}{b-a}(x-a),\quad x\in(a,b).$$
-两边积分，得
-$$\int_a^bf(x)\mathrm{d}x>\frac12[f(a)+f(b)](b-a),$$
-即 $A_1>A_3$.`,
-      exp: String.raw`按物理模型写微元积分并比较各选项。`,
+      ans: String.raw`(1)选A。细棒在$[-l,0]$上，质点横坐标为$a$。小段质量为$\mu\,dx$，距质点$a-x$，引力同向，可直接积得$\int_{-l}^0\frac{Gm\mu}{(a-x)^2}\,dx$。两半到质点的距离不同，不能取半根再乘二。
+(2)选D。$f'>0$给出$f(b)>f(a)$，故左端矩形面积$A_2$小于梯形面积$A_3$。$f''<0$使图像在两端连线之上，所以梯形面积又小于曲线下的面积$A_1$。`,
+      exp: String.raw`第(1)问先看原点放在哪一端，再写小段到质点的距离。第(2)问分别画出左端矩形、端点连成的梯形和实际曲线。`,
       fig: 'assets/img/fig6-34.png',
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`读出区间和距离`, score: 3},
+        {text: String.raw`由质量元列引力积分`, score: 2},
+        {text: String.raw`递增性比较矩形和梯形`, score: 2},
+        {text: String.raw`弦与曲线的位置决定积分大小`, score: 3}
       ]
     },
     {
@@ -62,10 +53,11 @@ $$\int_a^bf(x)\mathrm{d}x>\frac12[f(a)+f(b)](b-a),$$
       ans: String.raw`$[0,x]$ 一段的质量为
 $$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqrt{1+x}-1),$$
 总质量为 $m(3)=2$，要满足 $m(x)=\dfrac12m(3)$，求得 $x=\dfrac54$ (m).`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：$[0,x]$ 一段的质量为 $$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqrt{1+x}-1),$$。`,
+      exp: String.raw`先判断答案应在中点左边还是右边。线密度沿棒递减，等质量的两段并不等长。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`积分求出前段质量函数`, score: 3},
+        {text: String.raw`求全棒质量并取一半`, score: 2},
+        {text: String.raw`解出分点位置`, score: 3}
       ]
     },
     {
@@ -74,14 +66,13 @@ $$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqr
       type: 'calc',
       score: 8,
       q: String.raw`求由曲线 $\rho=a\sin\theta,\rho=a(\cos\theta+\sin\theta)\ (a>0)$ 所围图形公共部分的面积.`,
-      ans: String.raw`首先求出两曲线的交点，联立方程 $\begin{cases}\rho=a\sin\theta,\\\rho=a(\cos\theta+\sin\theta),\end{cases}$ 解得交点坐标为 $\left(a,\dfrac\pi2\right)$，注意到当 $\theta=0$ 时，$\rho=a\sin\theta=0$，当 $\theta=\dfrac{3\pi}{4}$ 时，$\rho=a(\cos\theta+\sin\theta)=0$，故两曲线分别过 $(0,0)$ 和 $\left(0,\dfrac{3\pi}{4}\right)$，即都过极点(见图6－24)，因此所求面积为
-$$A=\int_{\frac\pi2}^{\frac{3\pi}4}\frac12[a(\cos\theta+\sin\theta)]^2\mathrm{d}\theta+\frac12\pi\left(\frac a2\right)^2$$
-$$=\frac{a^2}{2}\int_{\frac\pi2}^{\frac{3\pi}4}(1+\sin2\theta)\mathrm{d}\theta+\frac{\pi a^2}{8}$$
-$$=\frac{a^2}{4}(\pi-1).$$`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：首先求出两曲线的交点，联立方程 $\begin{cases}\rho=a\sin\theta,\\\rho=a(\cos\theta+\sin\theta),\end{cases}$。`,
+      ans: String.raw`两圆都过极点。取非负半径时，公共角度是$0\le\theta\le3\pi/4$。第二个半径减第一个为$a\cos\theta$，因此前段取$a\sin\theta$，过$\pi/2$后换成$a(\cos\theta+\sin\theta)$。
+由扇形面积得$A=\frac{a^2}2[\int_0^{\pi/2}\sin^2\theta\,d\theta+\int_{\pi/2}^{3\pi/4}(1+\sin2\theta)\,d\theta]=\frac{a^2}2(\frac\pi4+\frac\pi4-\frac12)=\frac{a^2}4(\pi-1)$。`,
+      exp: String.raw`只看两条极径都非负的角度范围。在其中比较半径大小，两式之差只有一个余弦项。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`确定公共角度范围`, score: 2},
+        {text: String.raw`按较小半径分段`, score: 3},
+        {text: String.raw`计算扇形面积积分`, score: 3}
       ]
     },
     {
@@ -90,20 +81,14 @@ $$=\frac{a^2}{4}(\pi-1).$$`,
       type: 'calc',
       score: 8,
       q: String.raw`如图6-35所示，从下到上依次有三条曲线：$y=x^2,y=2x^2$ 和 $C$. 假设对曲线 $y=2x^2$ 上的任一点 $P$，所对应的面积 $A$ 和 $B$ 恒相等，求曲线 $C$ 的方程.`,
-      ans: String.raw`设曲线 $C$ 的方程为 $x=f(y)$，$P$ 点坐标为 $\left(\sqrt{\dfrac y2},y\right)$，则
-$$A=\int_0^y\left[\sqrt{\frac y2}-f(y)\right]\mathrm{d}y,\quad B=\int_0^{\sqrt{\frac y2}}(2x^2-x^2)\mathrm{d}x,$$
-根据条件，对任意 $y\geqslant0$ 都有
-$$\int_0^y\left[\sqrt{\frac y2}-f(y)\right]\mathrm{d}y=\int_0^{\sqrt{\frac y2}}(2x^2-x^2)\mathrm{d}x,$$
-上式对 $y$ 求导，得
-$$\sqrt{\frac y2}-f(y)=\frac y2\cdot\frac{1}{2\sqrt{2y}},$$
-因此
-$$f(y)=\frac{3\sqrt{2y}}{8},$$
-即曲线 $C$ 为 $x=\dfrac{3\sqrt{2y}}{8}$，或 $y=\dfrac{32}{9}x^2\ (x\geqslant0)$.`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：设曲线 $C$ 的方程为 $x=f(y)$，$P$ 点坐标为 $\left(\sqrt{\dfrac y2},y\right)$，则。`,
+      ans: String.raw`取$P=(t,2t^2)$，$t>0$。图中$B=\int_0^t(2x^2-x^2)\,dx=t^3/3$。对$A$用水平条，同一高度$y$的左右端点为$f(y)$和$\sqrt{y/2}$，故$A=\int_0^{2t^2}(\sqrt{y/2}-f(y))\,dy$。
+对恒等式$A=B$关于$t$求导，上限的导数是$4t$，所以$4t[t-f(2t^2)]=t^2$，即$f(2t^2)=3t/4$。消去$t$得$y=32x^2/9\ (x\ge0)$。`,
+      exp: String.raw`用$P=(t,2t^2)$作活动端点。右侧面积适合竖切，左侧面积适合横切，先设未知曲线为$x=f(y)$。`,
       fig: 'assets/img/fig6-35.png',
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`按两个方向表示面积`, score: 3},
+        {text: String.raw`对活动上限求导并解出横坐标`, score: 3},
+        {text: String.raw`消去参数和限定曲线范围`, score: 2}
       ]
     },
     {
@@ -120,10 +105,11 @@ $$V=\int_0^1\pi(ax^2+bx)^2\mathrm{d}x=\pi\left(\frac{a^2}{5}+\frac{ab}{2}+\frac{
 因此当 $b=2$ 时体积为最小，此时 $a=-\dfrac53$，抛物线为
 $$y=-\frac53x^2+2x=\frac x3(6-5x),$$
 在区间 $[0,1]$ 上，此抛物线满足 $y\geqslant0$，故所求解：$a=-\dfrac53,b=2,c=0$ 符合题目要求.`,
-      exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。 本题起手：由已知条件：抛物线 $y=ax^2+bx+c$ 通过点 $(0,0)$，可得 $c=0$。`,
+      exp: String.raw`过原点和面积固定先消掉两个系数。剩下的体积是单变量二次式，配方后再验证最小值点符合非负条件。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`确定常数项和面积约束`, score: 2},
+        {text: String.raw`圆盘体积化成一个参数的二次式`, score: 3},
+        {text: String.raw`配方取最小值并检查非负性`, score: 3}
       ]
     },
     {
@@ -134,22 +120,14 @@ $$y=-\frac53x^2+2x=\frac x3(6-5x),$$
       q: String.raw`过坐标原点作曲线 $y=\ln x$ 的切线，该切线与曲线 $y=\ln x$ 及 $x$ 轴围成平面图形 $D$.
 (1)求平面图形 $D$ 的面积 $A$；
 (2)求平面图形 $D$ 绕直线 $x=\mathrm{e}$ 旋转一周所得旋转体的体积 $V$.`,
-      ans: String.raw`(1) 设切点的横坐标为 $x_0$，则曲线 $y=\ln x$ 在点 $(x_0,\ln x_0)$ 处的切线方程是
-$$y=\ln x_0+\frac1{x_0}(x-x_0).$$
-由该切线过原点知 $y=\ln x_0-1=0$，从而 $x_0=e$，所以该切线的方程是
-$$y=\frac1ex.$$
-平面图形 $D$ 的面积
-$$A=\int_0^1(e^y-ey)\mathrm{d}y=\frac12e-1.$$
-(2) 切线 $y=\dfrac xe$ 与 $x$ 轴及直线 $x=e$ 所围成的三角形绕直线 $x=e$ 旋转所得的圆锥体的体积为
-$$V_1=\frac13\pi e^2.$$
-曲线 $y=\ln x$ 与 $x$ 轴及直线 $x=e$ 所围成的图形绕直线 $x=e$ 旋转所得的旋转体的体积为
-$$V_2=\int_0^1\pi(e-e^y)^2\mathrm{d}y=\frac\pi2(-e^2+4e-1),$$
-因此，所求旋转体的体积为
-$$V=V_1-V_2=\frac\pi6(5e^2-12e+3).$$`,
-      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。 本题起手：(1) 设切点的横坐标为 $x_0$，则曲线 $y=\ln x$ 在点 $(x_0,\ln x_0)$ 处的切线方程是 $$y=\ln x_0+\frac1{x_0}(x-x_0).$$。`,
+      ans: String.raw`(1)设切点横坐标为$t$，切线过原点给出$0=\ln t-1$，故$t=e$，切线为$y=x/e$。在$0\le y\le1$上，区域从$x=ey$到$x=e^y$，面积$A=\int_0^1(e^y-ey)\,dy=e/2-1$。
+(2)绕$x=e$旋转，水平条形成外半径$e-ey$、内半径$e-e^y$的圆环。故$V=\pi\int_0^1[(e-ey)^2-(e-e^y)^2]\,dy$。第一项积分为$e^2/3$，第二项为$e^2-2e(e-1)+(e^2-1)/2$，得$V=\frac\pi6(5e^2-12e+3)$。`,
+      exp: String.raw`先把切线写成过原点的直线，再用水平条同时做两问。旋转时半径要从$x=e$向左量。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`求切点和切线`, score: 2},
+        {text: String.raw`按水平条求面积`, score: 3},
+        {text: String.raw`确定相对竖直轴的内外半径`, score: 3},
+        {text: String.raw`算出圆环积分`, score: 2}
       ]
     },
     {
@@ -158,12 +136,12 @@ $$V=V_1-V_2=\frac\pi6(5e^2-12e+3).$$`,
       type: 'calc',
       score: 8,
       q: String.raw`求由曲线 $y=x^{\frac{3}{2}}$、直线 $x=4$ 及 $x$ 轴所围图形绕 $y$ 轴旋转而成的旋转体的体积.`,
-      ans: String.raw`如图6－26，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,4]$，因此体积为
-$$V=\int_0^4 2\pi xf(x)\mathrm{d}x=\int_0^4 2\pi x^{\frac52}\mathrm{d}x=\frac{512}{7}\pi.$$`,
-      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。 本题起手：如图6－26，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,4]$，因此体积为。`,
+      ans: String.raw`在$x$处柱壳周长为$2\pi x$，高为$x^{3/2}$。曲线与横轴交于原点，所以$V=2\pi\int_0^4x^{5/2}\,dx=\frac{4\pi}7[x^{7/2}]_0^4=512\pi/7$。`,
+      exp: String.raw`竖着取条，绕纵轴旋转后是薄柱壳。把柱壳周长和高度分开写，检查幂次。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`确认半径、高度和区间`, score: 3},
+        {text: String.raw`建立柱壳积分`, score: 3},
+        {text: String.raw`求出体积`, score: 2}
       ]
     },
     {
@@ -172,13 +150,12 @@ $$V=\int_0^4 2\pi xf(x)\mathrm{d}x=\int_0^4 2\pi x^{\frac52}\mathrm{d}x=\frac{51
       type: 'calc',
       score: 6,
       q: String.raw`求圆盘 $(x-2)^2+y^2\leqslant1$ 绕 $y$ 轴旋转而成的旋转体的体积.`,
-      ans: String.raw`这是一个圆环面，可以看作由图形 $\{(x,y)\mid 0\leqslant x\leqslant2+\sqrt{1-y^2},-1\leqslant y\leqslant1\}$ 绕 $y$ 轴旋转所得的立体减去由图形 $\{(x,y)\mid 0\leqslant x\leqslant2-\sqrt{1-y^2},-1\leqslant y\leqslant1\}$ 绕 $y$ 轴旋转所得的立体，因此
-$$V=\int_{-1}^1\pi(2+\sqrt{1-y^2})^2\mathrm{d}y-\int_{-1}^1\pi(2-\sqrt{1-y^2})^2\mathrm{d}y=8\pi\int_{-1}^1\sqrt{1-y^2}\mathrm{d}y$$
-$$=8\pi\left[\frac y2\sqrt{1-y^2}+\frac12\arcsin y\right]_{-1}^1=4\pi^2.$$`,
-      exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。 本题起手：这是一个圆环面，可以看作由图形 $\{(x,y)\mid 0\leqslant x\leqslant2+\sqrt{1-y^2},-1\leqslant y\leqslant1\}$ 绕。`,
+      ans: String.raw`设$h=\sqrt{1-y^2}$，半径分别为$2+h,2-h$，环形截面积$\pi[(2+h)^2-(2-h)^2]=8\pi h$。对$y$从$-1$积到$1$时，$\int_{-1}^1h\,dy$正是单位半圆面积$\pi/2$，所以$V=4\pi^2$。`,
+      exp: String.raw`取高度为$y$的水平弦。旋转出的截面中间有孔，内外半径的和恰好是常数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`两端到纵轴的距离`, score: 2},
+        {text: String.raw`化简截面平方差`, score: 2},
+        {text: String.raw`利用半圆面积积分`, score: 2}
       ]
     },
     {
@@ -192,10 +169,11 @@ $$=8\pi\left[\frac y2\sqrt{1-y^2}+\frac12\arcsin y\right]_{-1}^1=4\pi^2.$$`,
 $$s=\int_{-\sqrt2}^{\sqrt2}\sqrt{1+y'^2}\mathrm{d}x=\int_{-\sqrt2}^{\sqrt2}\sqrt{1+x^2}\mathrm{d}x$$
 $$=\frac12\left[x\sqrt{1+x^2}+\ln(x+\sqrt{1+x^2})\right]_{-\sqrt2}^{\sqrt2}$$
 $$=\sqrt6+\ln(\sqrt2+\sqrt3).$$`,
-      exp: String.raw`用弧长公式，求交点定积分限。`,
+      exp: String.raw`将$x^2=2y$代入圆的方程可以直接求交点的纵坐标。弧长只需要右半段再翻倍。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`求交点`, score: 2},
+        {text: String.raw`建立弧长积分`, score: 2},
+        {text: String.raw`化简根式和对数端点`, score: 2}
       ]
     },
     {
@@ -204,16 +182,12 @@ $$=\sqrt6+\ln(\sqrt2+\sqrt3).$$`,
       type: 'calc',
       score: 6,
       q: String.raw`半径为 $r$ 的球沉入水中，球的上部与水面相切，球的密度与水相同，现将球从水中取出，需作多少功？`,
-      ans: String.raw`取 $x$ 轴的正向铅直向上，沉入水中的球心为原点，并取 $x$ 为积分变量，则 $x$ 的变化范围为 $[-r,r]$. 对应区间 $[x,x+\mathrm{d}x]$ 的球的薄片的体积为
-$$\mathrm{d}V=\pi(\sqrt{r^2-x^2})^2\mathrm{d}x=\pi(r^2-x^2)\mathrm{d}x,$$
-由于该部分在水面以下重力与浮力的合力为零(因为球的密度与水的密度相同)，在水面以上移动距离为 $r+x$，故作功为
-$$W=\int_{-r}^rg\pi(r^2-x^2)(r+x)\mathrm{d}x$$
-$$=\int_{-r}^rg\pi r(r^2-x^2)\mathrm{d}x+\int_{-r}^rg\pi x(r^2-x^2)\mathrm{d}x$$
-$$=2\pi gr\int_0^r(r^2-x^2)\mathrm{d}x=\frac43\pi gr^4.$$`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题起手：取 $x$ 轴的正向铅直向上，沉入水中的球心为原点，并取 $x$ 为积分变量，则 $x$ 的变化范围为 $[-r,r]$。`,
+      ans: String.raw`记共同密度为$\rho$。上提$h$后露出水面的是高为$h$的球缺，体积$\pi h^2(r-h/3)$。球重减去剩余浮力正好是这部分的重量，所以拉力为$\rho g\pi h^2(r-h/3)$。从球顶刚露出到球底刚离开水面，共上移$2r$，故$W=\pi\rho g\int_0^{2r}(rh^2-h^3/3)\,dh=\frac43\pi\rho gr^4$。`,
+      exp: String.raw`球和水密度相同。缓慢上提时，露出水面多少体积，就要额外托住多少体积的重量。可以先写上升$h$时的露出体积。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`露出体积与拉力关系`, score: 2},
+        {text: String.raw`求球缺体积或等价切片`, score: 2},
+        {text: String.raw`完整提升距离和含密度的功`, score: 2}
       ]
     },
     {
@@ -222,12 +196,12 @@ $$=2\pi gr\int_0^r(r^2-x^2)\mathrm{d}x=\frac43\pi gr^4.$$`,
       type: 'calc',
       score: 8,
       q: String.raw`边长为 $a$ 和 $b$ 的矩形薄板，与液面成 $\alpha$ 角斜沉于液体内，长边平行于液面而位于深 $h$ 处，设 $a>b$，液体的密度为 $\rho$，试求薄板每面所受的压力.`,
-      ans: String.raw`如图6－27，记 $x$ 为薄板上点到近水面的长边的距离，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,b]$，对应小区间 $[x,x+\mathrm{d}x]$，压强为 $\rho g(h+x\sin\alpha)$，面积为 $a\mathrm{d}x$，因此压力为
-$$F=\int_0^b\rho ga(h+x\sin\alpha)\mathrm{d}x=\frac12\rho gab(2h+b\sin\alpha).$$`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题起手：如图6－27，记 $x$ 为薄板上点到近水面的长边的距离，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,b]$，对应小区间 $[x,x+\mathrm{d}x]$，压强为。`,
+      ans: String.raw`从较浅的长边起，沿板面向下量$x$，该处水深为$h+x\sin\alpha$。平行长边的窄条面积为$a\,dx$，所以每面所受压力$F=\rho ga\int_0^b(h+x\sin\alpha)\,dx=\rho gab(h+\frac b2\sin\alpha)$。括号内正是板中心的深度。`,
+      exp: String.raw`在板面上沿短边量距离$x$。面积微元用板面长度，压强要用这个距离在竖直方向的投影。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`将板上距离换为竖直深度`, score: 3},
+        {text: String.raw`面积元用板面实际宽度`, score: 2},
+        {text: String.raw`积分得单面压力`, score: 3}
       ]
     },
     {
@@ -236,20 +210,12 @@ $$F=\int_0^b\rho ga(h+x\sin\alpha)\mathrm{d}x=\frac12\rho gab(2h+b\sin\alpha).$$
       type: 'calc',
       score: 8,
       q: String.raw`设星形线 $x=a\cos^3 t,y=a\sin^3 t$ 上每一点处的线密度的大小等于该点到原点距离的立方，在原点 $O$ 处有一单位质点，求星形线在第一象限的弧段对这质点的引力.`,
-      ans: String.raw`取参数 $t$ 为积分变量，变化范围为 $\left[0,\dfrac\pi2\right]$，对应区间 $[t,t+\mathrm{d}t]$ 的弧长为
-$$\mathrm{d}s=\sqrt{\left(\frac{\mathrm{d}x}{\mathrm{d}t}\right)^2+\left(\frac{\mathrm{d}y}{\mathrm{d}t}\right)^2}\mathrm{d}t=3a\cos t\sin t\mathrm{d}t,$$
-该弧段质量为 $(a^2\cos^6t+a^2\sin^6t)^{\frac32}\mathrm{d}s=3a^4\cos t\sin t(\cos^6t+\sin^6t)^{\frac32}\mathrm{d}t$，该弧段与质点的引力大小为
-$$G\frac{3a^4\cos t\sin t(\cos^6t+\sin^6t)^{\frac32}\mathrm{d}t}{a^2\cos^6t+a^2\sin^6t}=3Ga^2\cos t\sin t(\cos^6t+\sin^6t)^{\frac12}\mathrm{d}t,$$
-因此曲线弧对这质点引力的水平方向分量、铅直方向分量分别为
-$$F_x=\int_0^{\frac\pi2}\frac{a\cos^3t}{\sqrt{a^2\cos^6t+a^2\sin^6t}}3Ga^2\cos t\sin t(\cos^6t+\sin^6t)^{\frac12}\mathrm{d}t$$
-$$=\int_0^{\frac\pi2}3Ga^2\cos^4t\sin t\mathrm{d}t=3Ga^2\left[-\frac{\cos^5t}{5}\right]_0^{\frac\pi2}=\frac35Ga^2,$$
-$$F_y=\int_0^{\frac\pi2}\frac{a\sin^3t}{\sqrt{a^2\cos^6t+a^2\sin^6t}}3Ga^2\cos t\sin t(\cos^6t+\sin^6t)^{\frac12}\mathrm{d}t$$
-$$=\int_0^{\frac\pi2}3Ga^2\cos t\sin^4t\mathrm{d}t=3Ga^2\left[\frac{\sin^5t}{5}\right]_0^{\frac\pi2}=\frac35Ga^2,$$
-因此所求引力 $F=\left(\dfrac35Ga^2,\dfrac35Ga^2\right)$，即大小为 $\dfrac{3\sqrt2}{5}Ga^2$，方向角为 $\dfrac\pi4$.`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题考查：设星形线 $x=a\cos^3 t,y=a\sin^3 t$ 上每一点处的线密度的大小等于该点到原点距离的立方，在原点 $O$ 处有一单位质点。`,
+      ans: String.raw`记$r=\sqrt{x^2+y^2}$。弧段质量为$r^3\,ds$，对原点单位质量的引力为$d\boldsymbol F=G\frac{r^3\,ds}{r^2}\frac{(x,y)}r=G(x,y)\,ds$。第一象限内$ds=3a\sin t\cos t\,dt$。所以$F_x=3Ga^2\int_0^{\pi/2}\cos^4t\sin t\,dt=3Ga^2/5$。由对称性$F_y=F_x$，故合力大小为$3\sqrt2Ga^2/5$，方向沿第一象限角平分线。`,
+      exp: String.raw`把万有引力大小乘单位方向向量后，分母总共有三个距离因子。题给的线密度正好能把它们约掉。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`用质量元和单位方向约去距离`, score: 3},
+        {text: String.raw`求参数弧长元`, score: 2},
+        {text: String.raw`分量积分及合力大小方向`, score: 3}
       ]
     },
     {
@@ -260,29 +226,15 @@ $$=\int_0^{\frac\pi2}3Ga^2\cos t\sin^4t\mathrm{d}t=3Ga^2\left[\frac{\sin^5t}{5}\
       q: String.raw`某建筑工程打地基时，需用汽锤将桩打进土层. 汽锤每次击打，都要克服土层对桩的阻力作功. 设土层对桩的阻力的大小与桩被打进地下的深度成正比（比例系数为 $k,k>0$）. 汽锤第一次击打将桩打进地下 $a\ \mathrm{m}$. 根据设计方案，要求汽锤每次击打桩时所作的功与前一次击打时所作的功之比为常数 $r$（$0<r<1$）. 问
 (1)汽锤击打桩 3 次后，可将桩打进地下多深？
 (2)若击打次数不限，则汽锤至多能将桩打进地下多深？`,
-      ans: String.raw`(1) 设第 $n$ 次击打后，桩被打进地下 $x_n$，第 $n$ 次击打时，汽锤克服阻力所作的功为 $W_n(n\in\mathbf{N}^*)$. 由题设，当桩被打进地下的深度为 $x$ 时，土层对桩的阻力的大小为 $kx$，所以
-$$W_1=\int_0^{x_1}kx\mathrm{d}x=\frac k2x_1^2=\frac k2a^2,$$
-$$W_2=\int_{x_1}^{x_2}kx\mathrm{d}x=\frac k2(x_2^2-x_1^2)=\frac k2(x_2^2-a^2).$$
-由 $W_2=rW_1$，可得
-$$x_2^2-a^2=ra^2,$$
-即 $x_2^2=(1+r)a^2$.
-$$W_3=\int_{x_2}^{x_3}kx\mathrm{d}x=\frac k2(x_3^2-x_2^2)=\frac k2\left[x_3^2-(1+r)a^2\right],$$
-由 $W_3=rW_2=r^2W_1$，可得
-$$x_3^2-(1+r)a^2=r^2a^2,$$
-从而
-$$x_3=\sqrt{1+r+r^2}a\ \mathrm{m}.$$
-即汽锤击打桩3次后，可将桩打进地下 $\sqrt{1+r+r^2}a$ m.
-(2) $W_n=\displaystyle\int_{x_{n-1}}^{x_n}kx\mathrm{d}x=\frac k2(x_n^2-x_{n-1}^2)$，由 $W_n=rW_{n-1}$，可得
-$$x_n^2-x_{n-1}^2=r(x_{n-1}^2-x_{n-2}^2),$$
-由(1)知 $x_2^2-x_1^2=ra^2$，因此 $x_n^2-x_{n-1}^2=r^{n-1}a^2$，从而由归纳法，可得
-$$x_n=\sqrt{1+r+\cdots+r^{n-1}}a,$$
-故
-$$\lim_{n\to\infty}x_n=\lim_{n\to\infty}a\sqrt{\frac{1-r^n}{1-r}}=\frac{a}{\sqrt{1-r}},$$
-即若击打次数不限，汽锤至多能将桩打进地下 $\dfrac{a}{\sqrt{1-r}}$ m.`,
-      exp: String.raw`取微元，写微元功、压力或引力，注意坐标选取与积分限。 本题起手：(1) 设第 $n$ 次击打后，桩被打进地下 $x_n$，第 $n$ 次击打时，汽锤克服阻力所作的功为 $W_n(n\in\mathbf{N}^*)$。`,
+      ans: String.raw`设前$n$锤总深度为$x_n$。阻力为$kx$，所以累计功为$\int_0^{x_n}kx\,dx=kx_n^2/2$。第一锤做功$ka^2/2$，此后每锤是前一锤的$r$倍，故$x_n^2=a^2(1+r+\cdots+r^{n-1})$。
+(1)取正根得$x_3=a\sqrt{1+r+r^2}\,\mathrm m$。
+(2)因$0<r<1$，$x_n=a\sqrt{(1-r^n)/(1-r)}$递增趋向$a/\sqrt{1-r}$。极限深度为$\frac a{\sqrt{1-r}}\,\mathrm m$。`,
+      exp: String.raw`把前几锤做的功先加起来，直接和从零打到总深度的功比较。成等比数列的是功，要换回深度还得解一个方程。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`总功与深度平方关系`, score: 3},
+        {text: String.raw`前三锤等比和及深度`, score: 3},
+        {text: String.raw`前$n$锤的累计功`, score: 2},
+        {text: String.raw`极限深度`, score: 2}
       ]
     }
   ]

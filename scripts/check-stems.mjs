@@ -1,6 +1,7 @@
 /* 题面完整性校验：拦截题干为空、悬空结尾（逗号/分号后直接结束）、$ 不配对与 \begin/\end 不配对。
    覆盖高数、线代（章节题 + 客观题）、计算机导论、区域国别与跨文化沟通、C语言题库。 */
 import path from 'node:path';
+import {collect} from './catalog.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,9 +48,13 @@ for (const [label, base] of [
 
 // 区域国别
 {
-  const bank = (await import(url('区域国别与跨文化沟通/1267816/区域国别与跨文化沟通习题网站/web/assets/js/data.js'))).BANK;
+  const bank = (await import(url('区域国别与跨文化沟通/1267816/区域国别与跨文化沟通习题网站/web/assets/js/bank.js'))).BANK;
   for (const key of ['choices', 'tfs', 'readingQuestions']) {
     for (const q of bank[key] || []) checkStem('quyu', q.id, q.q);
+  }
+  for (const c of bank.cases) {
+    checkStem('quyu', c.id, c.background);
+    if (!c.title || !c.requirements?.length) problems.push('quyu ' + c.id + ': 案例缺标题或作答要求');
   }
   for (const r of bank.readings || []) {
     const txt = Array.isArray(r.text) ? r.text.join('\n') : String(r.text || '');
@@ -62,6 +67,10 @@ for (const [label, base] of [
 {
   const mod = await import(url('C语言/woteteow/期末刷题网站/quiz/assets/js/data/index.js'));
   for (const q of mod.QUESTIONS || []) checkStem('C语言', q.id, q.q);
+}
+
+for (const c of collect()) {
+  for (const q of c.questions || []) checkStem(c.id, q.id, q.stem);
 }
 
 if (problems.length) {

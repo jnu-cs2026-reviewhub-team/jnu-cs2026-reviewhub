@@ -1,93 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>复习资料导航</title>
-  <link rel="icon" href="data:,">
-  <script>try{var q=new URLSearchParams(location.search).get('theme');var m=(q==='light'||q==='dark')?q:(localStorage.getItem('reviewhub-theme')==='light'?'light':'dark');document.documentElement.setAttribute('data-theme',m)}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
-  <script type="module" crossorigin src="./assets/index-0ab64db6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dm5Xp7Rt.css">
-</head>
-<body>
-  <div id="root"></div>
+<meta charset="UTF-8">
+<title>复习资料导航</title>
 <script>
-(function(){
-  function ensureTop(){
-    if (document.getElementById('ghost-back-top')) return;
-    var b = document.createElement('button');
-    b.id = 'ghost-back-top';
-    b.type = 'button';
-    b.setAttribute('aria-label', '回到顶部');
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>回到顶部</span>';
-    b.addEventListener('click', function(){
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-    });
-    document.body.appendChild(b);
-    function upd(){
-      var y = window.scrollY || document.documentElement.scrollTop || 0;
-      b.classList.toggle('show', y > 240);
-    }
-    window.addEventListener('scroll', upd, { passive: true });
-    window.addEventListener('resize', upd);
-    upd();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureTop);
-  else ensureTop();
-  setTimeout(ensureTop, 800);
-})();
+const url = new URL('../../', location.href);
+url.search = location.search;
+url.searchParams.set('skin','ghostfibers');
+url.hash = location.hash;
+location.replace(url);
 </script>
-<style>
-/* 深浅切换：沿用「小花园」的平滑颜色过渡，点击即刻渐变、无遮罩 */
-@property --bg{syntax:'<color>';inherits:true;initial-value:#000000}
-@property --topbar-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.42)}
-@property --navbtn-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.25)}
-@property --btn-outline-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.3)}
-@property --btn-ghost-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.24)}
-@property --card-bg-top{syntax:'<color>';inherits:true;initial-value:rgba(16,16,22,.58)}
-@property --card-bg-bottom{syntax:'<color>';inherits:true;initial-value:rgba(8,8,12,.48)}
-@property --card-bg-hover-top{syntax:'<color>';inherits:true;initial-value:rgba(24,24,32,.66)}
-@property --card-bg-hover-bottom{syntax:'<color>';inherits:true;initial-value:rgba(12,12,18,.56)}
-@property --footer-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.28)}
-@property --shade-radial{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.30)}
-@property --shade-top{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.28)}
-@property --shade-mid{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.04)}
-@property --shade-bottom{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.24)}
-@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.10)}
-@property --topbar-line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.07)}
-html{
-  transition:--bg .32s ease,--topbar-bg .32s ease,--navbtn-bg .32s ease,
-    --btn-outline-bg .32s ease,--btn-ghost-bg .32s ease,
-    --card-bg-top .32s ease,--card-bg-bottom .32s ease,
-    --card-bg-hover-top .32s ease,--card-bg-hover-bottom .32s ease,
-    --footer-bg .32s ease,--shade-radial .32s ease,--shade-top .32s ease,
-    --shade-mid .32s ease,--shade-bottom .32s ease,--line .32s ease,--topbar-line .32s ease;
-}
-html,body,.page-shade,.topbar,.course-card,.btn,.nav-btn,.theme-toggle,.skin-toggle,.tag,footer,#ghost-back-top,
-.mark svg,.hero-title,.hero-lead,.foot-links a,.course-card::before,
-.target-cursor__corner,.target-cursor__dot,.target-cursor__label{
-  transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease,opacity .32s ease;
-}
-.course-card{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .32s ease,box-shadow .32s ease,opacity .32s ease}
-.btn{transition:background-color .32s ease,border-color .32s ease,color .32s ease,transform .18s}
-/* 窄屏顶栏：嵌入主导航时多出「主题」按钮，收紧间距并保持单行，避免品牌与按钮逐字折行 */
-@media(max-width:600px){
-  .top-in{gap:8px}
-  .brand{font-size:15px;gap:8px;letter-spacing:0;white-space:nowrap;flex:0 0 auto}
-  .top-act{gap:4px;flex:0 0 auto}
-  header.topbar .top-act .nav-btn-solid{display:none}
-  header.topbar .top-act .nav-btn{height:30px;min-height:30px;padding:0 9px;font-size:12px;flex:0 0 auto;white-space:nowrap}
-  header.topbar .top-act .skin-toggle{height:30px;padding:0 8px;font-size:12px;flex:0 0 auto;white-space:nowrap}
-  header.topbar .top-act .theme-toggle{width:30px;height:30px;flex:0 0 auto}
-}
-@media(max-width:340px){
-  header.topbar .top-act .skin-toggle{padding:0 6px}
-  header.topbar .top-act .nav-btn{padding:0 7px}
-  .brand{font-size:14px;gap:6px}
-}
-@media(prefers-reduced-motion:reduce){
-  html,html *{transition:none!important}
-}
-</style>
-</body>
+</head>
+<body><a href="../../">返回课程导航</a></body>
 </html>

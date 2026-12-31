@@ -1,0 +1,10 @@
+{
+  "minutes": 110,
+  "layout": "page",
+  "sections": [
+    {"kind": "简答题", "count": 3, "total": 18},
+    {"kind": "论述题", "count": 2, "total": 30},
+    {"kind": "材料分析题", "count": 2, "total": 30},
+    {"kind": "拓展题", "count": 1, "total": 22}
+  ]
+}

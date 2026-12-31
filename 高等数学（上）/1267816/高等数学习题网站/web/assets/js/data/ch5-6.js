@@ -14,20 +14,18 @@ export default {
 *（3）绝对收敛的反常积分 $\displaystyle\int_a^{+\infty}f(x)\mathrm{d}x$ 一定______；
 (4)函数 $f(x)$ 在 $[a,b]$ 上有定义且 $|f(x)|$ 在 $[a,b]$ 上可积，此时积分 $\displaystyle\int_a^bf(x)\mathrm{d}x$ ______存在.
 (5)设函数 $f(x)$ 连续，则 $\dfrac{\mathrm{d}}{\mathrm{d}x}\displaystyle\int_0^xtf(t^2-x^2)\mathrm{d}t=$______.`,
-      ans: String.raw`(1) 必要，充分.　(2) 充分必要.　(3) 收敛.
-(4) 不一定. 例如 $f(x)=\begin{cases}1, & x 为有理数,\\-1, & x 为无理数,\end{cases}$ 则 $|f(x)|=1$ 在 $[a,b]$ 上可积，而 $\displaystyle\int_a^bf(x)\mathrm{d}x$ 不存在.
-(5) $xf(-x^2)$. 作换元 $u=t^2-x^2$，则
-$$\int_0^xtf(t^2-x^2)\mathrm{d}t=\frac12\int_0^xf(t^2-x^2)\mathrm{d}(t^2-x^2)=\frac12\int_{-x^2}^0f(u)\mathrm{d}u$$
-$$=-\frac12\int_0^{-x^2}f(u)\mathrm{d}u,$$
-因此
-$$\frac{\mathrm{d}}{\mathrm{d}x}\int_0^xtf(t^2-x^2)\mathrm{d}t=-\frac12f(-x^2)(-2x)=xf(-x^2).$$`,
-      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。 本题起手：(1) 必要，充分。`,
+      ans: String.raw`(1)有界是必要条件，连续是充分条件。有界的狄利克雷函数不可积，而只有一个跳跃点的阶梯函数可积。
+(2)充要条件。非负性使变上限积分单调不减，单调函数有上界就有有限极限，反过来也成立。
+(3)收敛。任意一段尾积分的绝对值不超过同一段$|f|$的积分，后者可任意小。
+(4)不一定。取有理点上$f=1$，无理点上$f=-1$，则$|f|\equiv1$可积，但每个小区间上$f$的上下确界相差$2$，上下和之差始终为$2(b-a)$。
+(5)令$u=t^2-x^2$，则$t\,dt=du/2$，原积分为$\frac12\int_{-x^2}^0f(u)\,du$。求导时下限带一个负号，得$-\frac12f(-x^2)(-2x)=xf(-x^2)$。`,
+      exp: String.raw`先分清区间有限时的黎曼可积和反常积分的收敛。第(4)问想想取绝对值抹掉了什么信息。第(5)问的$f$只保证连续，先换元消掉被积函数里的$x$。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
+        {text: String.raw`必要与充分的方向`, score: 2},
+        {text: String.raw`单调有界判收敛`, score: 2},
+        {text: String.raw`绝对收敛的含义`, score: 1},
+        {text: String.raw`给出绝对值可积的反例`, score: 2},
+        {text: String.raw`换元后对下限求导`, score: 3}
       ]
     },
     {
@@ -44,17 +42,13 @@ $$\frac{\mathrm{d}}{\mathrm{d}x}\int_0^xtf(t^2-x^2)\mathrm{d}t=-\frac12f(-x^2)(-
 (B) $F(x)$ 是奇函数 $\Longleftrightarrow$ $f(x)$ 是偶函数
 (C) $F(x)$ 是周期函数 $\Longleftrightarrow$ $f(x)$ 是周期函数
 (D) $F(x)$ 是单调函数 $\Longleftrightarrow$ $f(x)$ 是单调函数`,
-      ans: String.raw`(1) 当 $0\leqslant x\leqslant1$ 时，$\dfrac{1}{\sqrt2}x^4\leqslant\dfrac{x^4}{\sqrt{1+x}}\leqslant x^4$，因此
-$$\frac{\sqrt2}{10}=\int_0^1\frac{1}{\sqrt2}x^4\mathrm{d}x\leqslant\int_0^1\frac{x^4}{\sqrt{1+x}}\mathrm{d}x\leqslant\int_0^1x^4\mathrm{d}x=\frac15,$$
-故选(B).
-(2) 记 $G(x)=\displaystyle\int_0^xf(t)\mathrm{d}t$，则 $G(x)$ 是 $f(x)$ 的一个原函数，且
-$G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
-又 $F(x)=G(x)+C$，其中 $C$ 是一常数，而常数是偶函数，故由奇、偶函数的性质知应选(A).
-取周期函数 $f(x)=\cos x+1$，则 $F(x)=\sin x+x+C$ 不是周期函数，故(C)不成立；取单调增加函数 $f(x)=2x,x\in\mathbf{R}$，则 $F(x)=x^2+C$ 在 $\mathbf{R}$ 上不是单调函数，故(D)不成立.`,
-      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。 本题起手：(1) 当 $0\leqslant x\leqslant1$ 时。`,
+      ans: String.raw`(1)选B。在$0<x<1$上有$x^4/\sqrt2<x^4/\sqrt{1+x}<x^4$，积分后得到$\sqrt2/10<I<1/5$。
+(2)选A。若$F$偶，对$F(-x)=F(x)$求导得$-f(-x)=f(x)$。反过来，若$f$奇，则$F(x)-F(0)=\int_0^xf(t)\,dt$是偶函数，加回常数仍然是偶函数。B中$f=1$有原函数$x+1$，它不是奇函数。C中$f=1+\cos x$的原函数$x+\sin x$每过一个周期增加$2\pi$。D中$f=2x$递增，但$x^2$先减后增。`,
+      exp: String.raw`估值时只放缩分母，保留容易积分的$x^4$。判断原函数性质时，别忘了原函数还能加任意常数。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`保留四次幂估出上下界`, score: 4},
+        {text: String.raw`证明奇偶关系的两个方向`, score: 3},
+        {text: String.raw`用常数项、周期增量和单调性排除其余选项`, score: 3}
       ]
     },
     {
@@ -68,18 +62,18 @@ $G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
 (3)如果在时刻 $t$ 以 $\varphi(t)$ 的流量（单位时间内流过的流体的体积或质量）向一水池注水，那么 $\displaystyle\int_{t_1}^{t_2}\varphi(t)\mathrm{d}t$ 表示什么？
 (4)如果某国人口增长的速率为 $u(t)$，那么 $\displaystyle\int_{T_1}^{T_2}u(t)\mathrm{d}t$ 表示什么？
 (5)如果一公司经营某种产品的边际利润函数为 $P'(x)$，那么 $\displaystyle\int_{1000}^{2000}P'(x)\mathrm{d}x$ 表示什么？`,
-      ans: String.raw`(1) $\displaystyle\int_a^b[f(x)-g(x)]\mathrm{d}x$ 表示由曲线 $y=f(x),y=g(x)$ 以及直线 $x=a$，$x=b$ 所围成的图形的面积.
-(2) $\displaystyle\int_a^b\pi f^2(x)\mathrm{d}x$ 表示 $xOy$ 面上，由曲线 $y=f(x),x=a,x=b$ 以及 $x$ 轴所围成的图形绕 $x$ 轴旋转一周而得到的旋转体的体积.
-(3) $\displaystyle\int_{t_1}^{t_2}\varphi(t)\mathrm{d}t$ 表示在时间段 $[t_1,t_2]$ 内向水池注入的水的总量.
-(4) $\displaystyle\int_{T_1}^{T_2}u(t)\mathrm{d}t$ 表示该国在 $[T_1,T_2]$ 时间段内增加的人口总量.
-(5) $\displaystyle\int_{1000}^{2000}P'(x)\mathrm{d}x$ 表示从经营第 1 000 个产品起一直到第 2 000 个产品的利润总量.`,
-      exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。 本题起手：(1) $\displaystyle\int_a^b[f(x)-g(x)]\mathrm{d}x$ 表示由曲线 $y=f(x),y=g(x)$ 以及直线 $x=a$，$x=b$ 所围成的图形的面积。`,
+      ans: String.raw`(1)竖条的高是$f(x)-g(x)$，宽是$dx$。把它们相加得到$x=a$到$x=b$间两曲线所夹的面积。
+(2)绕$x$轴转一周，截面是半径$f(x)$的圆盘，面积为$\pi f^2(x)$，沿$x$轴累加得到旋转体体积。
+(3)在短时间$dt$里注入约$\varphi(t)\,dt$，积分是$t_1$到$t_2$的总注水量，按流量单位计体积或质量。
+(4)若人口为$N(t)$，则$u=N'$，积分给出$N(T_2)-N(T_1)$，即净增人口，下降时可为负。
+(5)由牛顿莱布尼茨公式得$P(2000)-P(1000)$，即经营量从1000增加到2000时利润的变化量。`,
+      exp: String.raw`想象只截取很窄的一小段。函数值乘这段宽度后，单位变成面积、体积、人数还是钱？`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
+        {text: String.raw`竖条面积`, score: 2},
+        {text: String.raw`圆盘体积`, score: 2},
+        {text: String.raw`流量累加`, score: 2},
+        {text: String.raw`人口净变化`, score: 2},
+        {text: String.raw`利润差的起止数量`, score: 2}
       ]
     },
     {
@@ -91,10 +85,10 @@ $G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
 (1)$\lim\limits_{n\to\infty}\dfrac{1}{n}\displaystyle\sum\limits_{i=1}^n\sqrt{1+\dfrac{i}{n}}$；　（2）$\lim\limits_{n\to\infty}\dfrac{1^p+2^p+\cdots+n^p}{n^{p+1}}\ (p>0)$.`,
       ans: String.raw`(1) $\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^n\sqrt{1+\frac{i}{n}}=\int_0^1\sqrt{1+x}\mathrm{d}x=\left[\frac23(1+x)^{\frac32}\right]_0^1=\frac23(2\sqrt2-1).$
 (2) $\displaystyle\lim_{n\to\infty}\frac{1^p+2^p+\ldots+n^p}{n^{p+1}}=\lim_{n\to\infty}\frac1n\sum_{i=1}^n\left(\frac{i}{n}\right)^p=\int_0^1x^p\mathrm{d}x=\frac{1}{p+1}.$`,
-      exp: String.raw`把和式写成 $\dfrac1n\sum f\!\left(\dfrac in\right)$ 的黎曼和，转化为定积分。`,
+      exp: String.raw`两式都能用$[0,1]$上的等分。先从和式中提出宽度$1/n$，再看剩下的$i/n$代进了什么函数。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`识别平方根函数的右端点和并积分`, score: 5},
+        {text: String.raw`分配分母的幂次得到幂函数积分`, score: 5}
       ]
     },
     {
@@ -104,17 +98,13 @@ $G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
       score: 10,
       q: String.raw`求下列极限：
 (1)$\lim\limits_{x\to a}\dfrac{x}{x-a}\displaystyle\int_a^xf(t)\mathrm{d}t$，其中 $f(x)$ 连续；　（2）$\lim\limits_{x\to+\infty}\dfrac{\displaystyle\int_0^x(\arctan t)^2\mathrm{d}t}{\sqrt{x^2+1}}$.`,
-      ans: String.raw`(1) 记 $F(x)=x\displaystyle\int_a^xf(t)\mathrm{d}t$，
-$$\lim_{x\to a}\frac{x}{x-a}\int_a^xf(t)\mathrm{d}t=\lim_{x\to a}\frac{F(x)-F(a)}{x-a}=F'(a)=af(a).$$
-(2) 先证明所求极限为未定式 $\dfrac{\infty}{\infty}$. 由于当 $x>\tan 1$ 时，$\arctan x>1$，记
-$c=\displaystyle\int_0^{\tan 1}(\arctan t)^2\mathrm{d}t$，则当 $x>\tan 1$ 时，有
-$$\int_0^x(\arctan t)^2\mathrm{d}t=c+\int_{\tan 1}^x(\arctan t)^2\mathrm{d}t>c+\int_{\tan 1}^x\mathrm{d}t=c+x-\tan 1;$$
-故有 $\displaystyle\lim_{x\to+\infty}\int_0^x(\arctan t)^2\mathrm{d}t=+\infty$，从而利用洛必达法则有
-$$\lim_{x\to+\infty}\frac{\int_0^x(\arctan t)^2\mathrm{d}t}{\sqrt{x^2+1}}=\lim_{x\to+\infty}\frac{(\arctan x)^2}{\frac{x}{\sqrt{x^2+1}}}=\frac{\pi^2}{4}.$$`,
-      exp: String.raw`对 $\dfrac00$ 或 $\dfrac\infty\infty$ 型用洛必达法则，结合变上限求导与积分中值定理。`,
+      ans: String.raw`(1)由积分中值定理，$\frac1{x-a}\int_a^xf(t)\,dt=f(\xi)$，其中$\xi$在$a$与$x$之间。$x\to a$时$\xi\to a$，由连续性得原极限$af(a)$。
+(2)当$t\ge1$，$(\arctan t)^2\ge\pi^2/16$，故分子至少按$(x-1)\pi^2/16$增长，原式为$\infty/\infty$型。分子分母分别求导，得$\lim_{x\to\infty}(\arctan x)^2\frac{\sqrt{x^2+1}}x=\pi^2/4$。`,
+      exp: String.raw`第(1)问先把外面的$x$留着，剩下的是短区间上的平均值。第(2)问用洛必达法则前，先在$t\ge1$上给分子找一个下界。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`平均值和连续性`, score: 4},
+        {text: String.raw`说明无穷比无穷`, score: 3},
+        {text: String.raw`变上限求导取极限`, score: 3}
       ]
     },
     {
@@ -127,17 +117,14 @@ $$\lim_{x\to+\infty}\frac{\int_0^x(\arctan t)^2\mathrm{d}t}{\sqrt{x^2+1}}=\lim_{
 (2)因为 $\displaystyle\int_{-1}^1\frac{\mathrm{d}x}{x^2+x+1}\xlongequal{x=\frac{1}{t}}-\int_{-1}^1\frac{\mathrm{d}t}{t^2+t+1}$，所以
 $$\int_{-1}^1\frac{\mathrm{d}x}{x^2+x+1}=0;$$
 (3)$\displaystyle\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\mathrm{d}x=\lim\limits_{A\to+\infty}\int_{-A}^A\frac{x}{1+x^2}\mathrm{d}x=0$.`,
-      ans: String.raw`(1) 不对. 因为 $u=\dfrac1x$ 在 $[-1,1]$ 上有间断点 $x=0$，不符合换元法的要求. 而由习题 5-1 的第 12 题可知该积分一定为正，因此该积分计算不对. 事实上，
-$$\int_{-1}^1\frac{\mathrm{d}x}{1+x^2}=\left[\arctan x\right]_{-1}^1=\frac{\pi}{2}.$$
-(2) 不对. 原因与(1)相同. 事实上，
-$$\int_{-1}^1\frac{\mathrm{d}x}{x^2+x+1}=\int_{-1}^1\frac{1}{\left(x+\frac12\right)^2+\left(\frac{\sqrt3}{2}\right)^2}\mathrm{d}\left(x+\frac12\right)$$
-$$=\left[\frac{2}{\sqrt3}\arctan\frac{2x+1}{\sqrt3}\right]_{-1}^1=\frac{\pi}{\sqrt3}.$$
-(3) 不对. 因为 $\displaystyle\int_0^A\frac{x}{1+x^2}\mathrm{d}x=\frac12\ln(1+A^2)$，当 $A\to+\infty$ 时极限不存在，故 $\displaystyle\int_0^{+\infty}\frac{x}{1+x^2}\mathrm{d}x$ 发散，也就得到 $\displaystyle\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\mathrm{d}x$ 发散.`,
-      exp: String.raw`检查换元时是否同时换上下限、被积函数是否连续、是否忽略绝对值。`,
+      ans: String.raw`(1)错误。$-\arctan(1/x)$在零点两侧的极限分别为$\pi/2$和$-\pi/2$，不能跨过跳跃点直接代上下限。用处处连续的原函数得$[\arctan x]_{-1}^1=\pi/2$。
+(2)错误。$x=1/t$把$[-1,0)$和$(0,1]$分别送到$(-\infty,-1]$和$[1,\infty)$，新积分的区间已变。配方得原积分为$\frac2{\sqrt3}[\arctan\frac{2x+1}{\sqrt3}]_{-1}^1=\pi/\sqrt3$。
+(3)错误。$\int_0^A\frac{x}{1+x^2}\,dx=\frac12\ln(1+A^2)\to+\infty$，右半边已发散。对称截取所得的$0$只是柯西主值，原反常积分发散。`,
+      exp: String.raw`先看被积函数的正负。前两问的倒数换元把靠近零的点送去了哪里？第三问分别让左右端点趋向无穷，结果还会抵消吗？`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`指出原函数在零点跳跃`, score: 3},
+        {text: String.raw`确定倒数换元后两段区间`, score: 3},
+        {text: String.raw`区分主值与反常积分`, score: 4}
       ]
     },
     {
@@ -152,10 +139,10 @@ $$f'(x)=\frac{1}{1+x^2}+\frac{1}{1+\frac{1}{x^2}}\cdot\left(-\frac{1}{x^2}\right
 由拉格朗日中值定理的推论，得
 $$f(x)\equiv C\quad(x>0).$$
 而 $f(1)=\displaystyle\int_0^1\frac{1}{1+t^2}\mathrm{d}t+\int_0^1\frac{1}{1+t^2}\mathrm{d}t=\frac{\pi}{2}$，故 $C=\dfrac{\pi}{2}$，从而结论成立.`,
-      exp: String.raw`对第二个积分令 $t=\dfrac1x$，化回 $\int_0^x\dfrac{\mathrm{d}t}{1+t^2}$ 后相加。`,
+      exp: String.raw`把两个积分的和看成$x$的函数。上限互为倒数，求导后看两项能否抵消，再选两个上限相同的点定常数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`上限求导后相消并判为常数`, score: 5},
+        {text: String.raw`代入$x=1$确定常数`, score: 3}
       ]
     },
     {
@@ -168,10 +155,11 @@ $$\frac{p}{p+1}<\int_0^1\frac{\mathrm{d}x}{1+x^p}<1.$$`,
       ans: String.raw`由于当 $p>0,0<x<1$ 时，$0<\dfrac{1}{1+x^p}<1$，因此有 $\displaystyle\int_0^1\frac{\mathrm{d}x}{1+x^p}<1$. 又
 $$1-\int_0^1\frac{\mathrm{d}x}{1+x^p}=\int_0^1\frac{x^p\mathrm{d}x}{1+x^p}<\int_0^1x^p\mathrm{d}x=\frac{1}{1+p},$$
 故有 $\displaystyle\int_0^1\frac{\mathrm{d}x}{1+x^p}>\frac{p}{1+p}$，原题得证.`,
-      exp: String.raw`用被积函数在 $[0,1]$ 上的界或比较法估计积分范围。`,
+      exp: String.raw`上界直接看分母。下界$p/(p+1)$很像$1-\int_0^1x^p\,dx$，所以先估计原积分和$1$的差。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`严格上界`, score: 3},
+        {text: String.raw`用幂函数控制与上界的差`, score: 3},
+        {text: String.raw`积分得到严格下界`, score: 2}
       ]
     },
     {
@@ -182,20 +170,14 @@ $$1-\int_0^1\frac{\mathrm{d}x}{1+x^p}=\int_0^1\frac{x^p\mathrm{d}x}{1+x^p}<\int_
       q: String.raw`设 $f(x),g(x)$ 在区间 $[a,b]$ 上均连续，证明：
 (1)$\left(\displaystyle\int_a^bf(x)g(x)\mathrm{d}x\right)^2\leqslant\displaystyle\int_a^bf^2(x)\mathrm{d}x\cdot\int_a^bg^2(x)\mathrm{d}x$（柯西—施瓦茨不等式）；
 (2)$\left(\displaystyle\int_a^b[f(x)+g(x)]^2\mathrm{d}x\right)^{\frac{1}{2}}\leqslant\left(\displaystyle\int_a^bf^2(x)\mathrm{d}x\right)^{\frac{1}{2}}+\left(\displaystyle\int_a^bg^2(x)\mathrm{d}x\right)^{\frac{1}{2}}$（闵可夫斯基不等式）.`,
-      ans: String.raw`(1) 对任意实数 $\lambda$，有 $\displaystyle\int_a^b[f(x)+\lambda g(x)]^2\mathrm{d}x\geqslant0$，即
-$$\int_a^b f^2(x)\mathrm{d}x+2\lambda\int_a^b f(x)g(x)\mathrm{d}x+\lambda^2\int_a^b g^2(x)\mathrm{d}x\geqslant0,$$
-上式左边是一个关于 $\lambda$ 的二次三项式，它非负的条件是其系数判别式非正，即有
-$$4\left(\int_a^b f(x)g(x)\mathrm{d}x\right)^2-4\int_a^b f^2(x)\mathrm{d}x\cdot\int_a^b g^2(x)\mathrm{d}x\leqslant0,$$
-从而本题得证.
-(2) $\displaystyle\int_a^b[f(x)+g(x)]^2\mathrm{d}x=\int_a^b[f^2(x)+2f(x)g(x)+g^2(x)]\mathrm{d}x$
-$$=\int_a^b f^2(x)\mathrm{d}x+2\int_a^b f(x)g(x)\mathrm{d}x+\int_a^b g^2(x)\mathrm{d}x$$
-$$\leqslant\int_a^b f^2(x)\mathrm{d}x+2\left(\int_a^b f^2(x)\mathrm{d}x\int_a^b g^2(x)\mathrm{d}x\right)^{\frac12}+\int_a^b g^2(x)\mathrm{d}x$$
-$$=\left[\left(\int_a^b f^2(x)\mathrm{d}x\right)^{\frac12}+\left(\int_a^b g^2(x)\mathrm{d}x\right)^{\frac12}\right]^2,$$
-从而本题得证.`,
-      exp: String.raw`利用 $\int_a^b(f-tg)^2\mathrm{d}x\ge0$ 或对 $f\cdot\dfrac1f$ 用柯西不等式。 本题起手：(1) 对任意实数 $\lambda$，有 $\displaystyle\int_a^b[f(x)+\lambda g(x)]^2\mathrm{d}x\geqslant0$，即。`,
+      ans: String.raw`记$A=\int_a^bf^2\,dx$，$B=\int_a^bg^2\,dx$，$C=\int_a^bfg\,dx$。
+(1)对任意实数$t$，$\int_a^b(f-tg)^2\,dx=A-2tC+t^2B\ge0$。若$B>0$，取使右边最小的$t=C/B$，得$A-C^2/B\ge0$，即$C^2\le AB$。若$B=0$，由连续性知$g\equiv0$，故$C=0$，结论仍成立。
+(2)展开左边的平方，得$\int_a^b(f+g)^2\,dx=A+2C+B$。由第(1)问$C\le\sqrt{AB}$，上式不超过$(\sqrt A+\sqrt B)^2$，两边非负，开方即得。`,
+      exp: String.raw`三个积分分别是平方项、交叉项、平方项。给其中一个函数乘上任意实数再凑平方，就能把它们放进同一个关于参数的不等式里。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`引入参数构造非负平方积分`, score: 3},
+        {text: String.raw`求最小值并处理平方积分为零的情形`, score: 3},
+        {text: String.raw`展开和的平方并估计交叉项`, score: 4}
       ]
     },
     {
@@ -205,14 +187,12 @@ $$=\left[\left(\int_a^b f^2(x)\mathrm{d}x\right)^{\frac12}+\left(\int_a^b g^2(x)
       score: 8,
       q: String.raw`设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)>0$. 证明：
 $$\int_a^bf(x)\mathrm{d}x\cdot\int_a^b\frac{\mathrm{d}x}{f(x)}\geqslant(b-a)^2.$$`,
-      ans: String.raw`根据上一题所证的柯西－施瓦茨不等式，有
-$$\left(\int_a^b\sqrt{f(x)}\cdot\frac{1}{\sqrt{f(x)}}\mathrm{d}x\right)^2\leqslant\int_a^b(\sqrt{f(x)})^2\mathrm{d}x\cdot\int_a^b\left(\frac{1}{\sqrt{f(x)}}\right)^2\mathrm{d}x,$$
-即得
-$$\int_a^b f(x)\mathrm{d}x\cdot\int_a^b\frac{1}{f(x)}\mathrm{d}x\geqslant(b-a)^2.$$`,
-      exp: String.raw`利用 $\int_a^b(f-tg)^2\mathrm{d}x\ge0$ 或对 $f\cdot\dfrac1f$ 用柯西不等式。 本题考查：设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)>0$. 证明。`,
+      ans: String.raw`$f>0$使$\sqrt f$和$1/\sqrt f$都连续。对它们用柯西施瓦茨不等式，得$(b-a)^2=(\int_a^b\sqrt f\,\frac1{\sqrt f}\,dx)^2\le\int_a^bf\,dx\int_a^b\frac{dx}{f}$。等号要求两函数成比例，即$f$为正常数。`,
+      exp: String.raw`把$b-a$写成常数$1$的积分。哪两个函数乘积为$1$，平方后又恰好是左边的两个被积函数？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`选择互为倒数的平方根`, score: 3},
+        {text: String.raw`应用积分形式的柯西不等式`, score: 3},
+        {text: String.raw`化简为区间长度的平方`, score: 2}
       ]
     },
     {
@@ -225,66 +205,24 @@ $$\int_a^b f(x)\mathrm{d}x\cdot\int_a^b\frac{1}{f(x)}\mathrm{d}x\geqslant(b-a)^2
 (3)$\displaystyle\int_0^a\frac{\mathrm{d}x}{x+\sqrt{a^2-x^2}}\ (a>0)$；　（4）$\displaystyle\int_0^{\frac{\pi}{2}}\sqrt{1-\sin 2x}\mathrm{d}x$；
 (5)$\displaystyle\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}x}{1+\cos^2x}$；　（6）$\displaystyle\int_0^\pi x\sqrt{\cos^2x-\cos^4x}\mathrm{d}x$；
 (7)$\displaystyle\int_0^\pi x^2|\cos x|\mathrm{d}x$；　（8）$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{\mathrm{e}^{x+1}+\mathrm{e}^{3-x}}$；
-(9)$\displaystyle\int_{\frac{1}{2}}^{\frac{3}{2}}\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}$；　（10）$\displaystyle\int_0^{\mathrm{e}}\max\{t^3,t^2,1\}\mathrm{d}t$.`,
-      ans: String.raw`(1) $\displaystyle\int_0^{\frac{\pi}{2}}\frac{x+\sin x}{1+\cos x}\mathrm{d}x=\int_0^{\frac{\pi}{2}}\frac{x}{1+\cos x}\mathrm{d}x+\int_0^{\frac{\pi}{2}}\frac{\sin x}{1+\cos x}\mathrm{d}x$
-$$=\int_0^{\frac{\pi}{2}}\frac{x}{2}\sec^2\frac{x}{2}\mathrm{d}x-\int_0^{\frac{\pi}{2}}\frac{1}{1+\cos x}\mathrm{d}(1+\cos x)$$
-$$=\left[x\tan\frac{x}{2}\right]_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\tan\frac{x}{2}\mathrm{d}x-\left[\ln(1+\cos x)\right]_0^{\frac{\pi}{2}}$$
-$$=\frac{\pi}{2}+\left[2\ln\cos\frac{x}{2}\right]_0^{\frac{\pi}{2}}+\ln 2=\frac{\pi}{2}.$$
-(2) $\displaystyle\int_0^{\frac{\pi}{4}}\ln(1+\tan x)\mathrm{d}x=\int_0^{\frac{\pi}{4}}\ln\frac{\cos x+\sin x}{\cos x}\mathrm{d}x$
-$$=\int_0^{\frac{\pi}{4}}\ln(\cos x+\sin x)\mathrm{d}x-\int_0^{\frac{\pi}{4}}\ln\cos x\mathrm{d}x,$$
-而
-$$\int_0^{\frac{\pi}{4}}\ln(\cos x+\sin x)\mathrm{d}x=\int_0^{\frac{\pi}{4}}\ln\left[\sqrt2\cos\left(\frac{\pi}{4}-x\right)\right]\mathrm{d}x$$
-$$\xlongequal{x=\frac{\pi}{4}-u}-\int_{\frac{\pi}{4}}^0(\ln\sqrt2+\ln\cos u)\mathrm{d}u$$
-$$=\frac{\pi\ln 2}{8}+\int_0^{\frac{\pi}{4}}\ln\cos x\mathrm{d}x,$$
-故
-$$\int_0^{\frac{\pi}{4}}\ln(1+\tan x)\mathrm{d}x=\frac{\pi\ln 2}{8}.$$
-(3) $\displaystyle\int_0^a\frac{\mathrm{d}x}{x+\sqrt{a^2-x^2}}\xlongequal{x=a\sin u}\int_0^{\frac{\pi}{2}}\frac{\cos u\mathrm{d}u}{\sin u+\cos u}=\int_0^{\frac{\pi}{2}}\frac{\sin u\mathrm{d}u}{\cos u+\sin u}$
-$$=\frac12\left(\int_0^{\frac{\pi}{2}}\frac{\cos u\mathrm{d}u}{\sin u+\cos u}+\int_0^{\frac{\pi}{2}}\frac{\sin u\mathrm{d}u}{\cos u+\sin u}\right)$$
-$$=\frac12\int_0^{\frac{\pi}{2}}\mathrm{d}u=\frac{\pi}{4}.$$
-(4) $\displaystyle\int_0^{\frac{\pi}{2}}\sqrt{1-\sin 2x}\mathrm{d}x=\int_0^{\frac{\pi}{2}}\sqrt{\sin^2x+\cos^2x-2\sin x\cos x}\mathrm{d}x$
-$$=\int_0^{\frac{\pi}{2}}|\sin x-\cos x|\mathrm{d}x$$
-$$=\int_0^{\frac{\pi}{4}}(\cos x-\sin x)\mathrm{d}x+\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}(\sin x-\cos x)\mathrm{d}x$$
-$$=\left[\sin x+\cos x\right]_0^{\frac{\pi}{4}}+\left[-\cos x-\sin x\right]_{\frac{\pi}{4}}^{\frac{\pi}{2}}$$
-$$=2(\sqrt2-1).$$
-(5) 注意到 $\displaystyle\lim_{x\to\frac{\pi}{2}^-}\arctan\frac{\tan x}{\sqrt2}=\frac{\pi}{2}$，因此有
-$$\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}x}{1+\cos^2x}=\int_0^{\frac{\pi}{2}}\frac{\sec^2x\mathrm{d}x}{\sec^2x+1}=\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}(\tan x)}{\tan^2x+2}$$
-$$=\left[\frac{1}{\sqrt2}\arctan\frac{\tan x}{\sqrt2}\right]_0^{\frac{\pi}{2}}=\frac{\pi}{2\sqrt2}.$$
-(6) $\displaystyle\int_0^\pi x\sqrt{\cos^2x-\cos^4x}\mathrm{d}x=\int_0^\pi x|\cos x|\sin x\mathrm{d}x$
-$$=\frac{\pi}{2}\int_0^\pi|\cos x|\sin x\mathrm{d}x$$
-$$=\frac{\pi}{2}\left[\int_0^{\frac{\pi}{2}}\cos x\sin x\mathrm{d}x-\int_{\frac{\pi}{2}}^\pi\cos x\sin x\mathrm{d}x\right]$$
-$$=\frac{\pi}{2}\left[\frac12\sin^2x\right]_0^{\frac{\pi}{2}}-\frac{\pi}{2}\left[\frac12\sin^2x\right]_{\frac{\pi}{2}}^\pi=\frac{\pi}{2}.$$
-(7) $\displaystyle\int_0^\pi x^2|\cos x|\mathrm{d}x=\int_0^{\frac{\pi}{2}}x^2\cos x\mathrm{d}x-\int_{\frac{\pi}{2}}^\pi x^2\cos x\mathrm{d}x$
-$$=\left[x^2\sin x+2x\cos x-2\sin x\right]_0^{\frac{\pi}{2}}-\left[x^2\sin x+2x\cos x-2\sin x\right]_{\frac{\pi}{2}}^\pi$$
-$$=\frac{\pi^2}{2}+2\pi-4.$$
-(8) $\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{\mathrm{e}^{x+1}+\mathrm{e}^{3-x}}=\frac{1}{\mathrm{e}^2}\int_0^{+\infty}\frac{\mathrm{d}(\mathrm{e}^{x-1})}{\mathrm{e}^{2x-2}+1}=\frac{1}{\mathrm{e}^2}\left[\arctan(\mathrm{e}^{x-1})\right]_0^{+\infty}$
-$$=\frac{1}{\mathrm{e}^2}\left(\frac{\pi}{2}-\arctan\frac{1}{\mathrm{e}}\right).$$
-(9) $\displaystyle\int_{\frac12}^1\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}=\int_{\frac12}^1\frac{\mathrm{d}x}{\sqrt{x-x^2}}=\int_{\frac12}^1\frac{\mathrm{d}(2x-1)}{\sqrt{1-(2x-1)^2}}$；
-$$=\left[\arcsin(2x-1)\right]_{\frac12}^1=\frac{\pi}{2}；$$
-$$\int_1^{\frac32}\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}=\int_1^{\frac32}\frac{\mathrm{d}x}{\sqrt{x^2-x}}=\int_1^{\frac32}\frac{\mathrm{d}(2x-1)}{\sqrt{(2x-1)^2-1}}$$
-$$=\left[\ln(2x-1+\sqrt{(2x-1)^2-1})\right]_1^{\frac32}=\ln(2+\sqrt3),$$
-因此
-$$\int_{\frac12}^{\frac32}\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}=\int_{\frac12}^1\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}+\int_1^{\frac32}\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}$$
-$$=\frac{\pi}{2}+\ln(2+\sqrt3).$$
-(10) 当 $x<-1$ 时，
-$$\int_0^x\max\{t^3,t^2,1\}\mathrm{d}t=\int_0^{-1}\mathrm{d}t+\int_{-1}^x t^2\mathrm{d}t=\frac13x^3-\frac23;$$
-当 $-1\leqslant x\leqslant1$ 时，
-$$\int_0^x\max\{t^3,t^2,1\}\mathrm{d}t=\int_0^x\mathrm{d}t=x;$$
-当 $x>1$ 时，
-$$\int_0^x\max\{t^3,t^2,1\}\mathrm{d}t=\int_0^1\mathrm{d}t+\int_1^x t^3\mathrm{d}t=\frac14x^4+\frac34.$$
-因此
-$$\int_0^x\max\{|t^3|,t^2,1\}\mathrm{d}t=\begin{cases}\dfrac13x^3-\dfrac23, & x<-1,\\x, & -1\leqslant x\leqslant1,\\\dfrac14x^4+\dfrac34, & x>1.\end{cases}$$`,
-      exp: String.raw`三角换元或半角公式化简，再逐项积分。`,
+(9)$\displaystyle\int_{\frac{1}{2}}^{\frac{3}{2}}\frac{\mathrm{d}x}{\sqrt{|x^2-x|}}$；　（10）$\displaystyle\int_0^x\max\{t^3,t^2,1\}\mathrm{d}t$.`,
+      ans: String.raw`(1)注意$(\tan\frac x2)'=\frac1{1+\cos x}$，且$\frac{\sin x}{1+\cos x}=\tan\frac x2$。两项正好是乘积的导数，得$[x\tan\frac x2]_0^{\pi/2}=\pi/2$。
+(2)记原积分为$I$。令$x=\pi/4-u$，则$1+\tan x=2/(1+\tan u)$，故$I=\frac\pi4\ln2-I$，得到$I=\frac\pi8\ln2$。
+(3)令$x=a\sin u$，得$\int_0^{\pi/2}\frac{\cos u}{\sin u+\cos u}\,du$。用余角代换得到分子为$\sin u$的同值积分，两式相加为$\pi/2$，原值$\pi/4$。
+(4)根号为$|\cos x-\sin x|$，在$\pi/4$两侧对称，得$2\int_0^{\pi/4}(\cos x-\sin x)\,dx=2(\sqrt2-1)$。
+(5)令$t=\tan x$，有$\cos^2x=1/(1+t^2)$，因此得$\int_0^\infty\frac{dt}{2+t^2}=\pi/(2\sqrt2)$。
+(6)根号为$|\cos x|\sin x$，关于$\pi/2$对称。用$x\mapsto\pi-x$后与原式相加，得$2I=\pi\int_0^\pi|\cos x|\sin x\,dx=\pi$，故$I=\pi/2$。
+(7)两次分部积分得$x^2\cos x$的原函数$F(x)=(x^2-2)\sin x+2x\cos x$。余弦在$\pi/2$处变号，所以结果为$2F(\pi/2)-F(0)-F(\pi)=\pi^2/2+2\pi-4$。
+(8)令$u=e^{x-1}$，分母为$e^2(u+1/u)$，$dx=du/u$，得$e^{-2}\int_{1/e}^\infty\frac{du}{1+u^2}=e^{-2}\arctan e$。
+(9)令$u=2x-1$，在$u=1$处分段，得$\int_0^1\frac{du}{\sqrt{1-u^2}}+\int_1^2\frac{du}{\sqrt{u^2-1}}=[\arcsin u]_0^1+[\ln(u+\sqrt{u^2-1})]_1^2=\frac\pi2+\ln(2+\sqrt3)$。
+(10)当$t<-1$时最大的是$t^2$，在$[-1,1]$上是$1$，当$t>1$时是$t^3$。上限为负时积分反向，例如$x<-1$时先从$0$走到$-1$，再加$\int_{-1}^x t^2\,dt$。因此结果为$$\begin{cases}x^3/3-2/3,&x<-1,\\ x,&-1\le x\le1,\\ x^4/4+3/4,&x>1.\end{cases}$$`,
+      exp: String.raw`先看对称性。第(2)(3)(6)问把区间左右反过来再和原式相加。遇到根号、绝对值或最大值，要先标出表达式改变的分界点。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 1},
-        {text: String.raw`第(2)小题正确`, score: 1},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1},
-        {text: String.raw`第(9)小题正确`, score: 1},
-        {text: String.raw`第(10)小题正确`, score: 1}
+        {text: String.raw`半角与对称换元(1)至(3)`, score: 2},
+        {text: String.raw`根号绝对值与正切代换(4)至(6)`, score: 2},
+        {text: String.raw`分部积分和指数代换(7)(8)`, score: 2},
+        {text: String.raw`瑕点分段(9)`, score: 2},
+        {text: String.raw`确定最大项与分段常数(10)`, score: 2}
       ]
     },
     {
@@ -294,17 +232,12 @@ $$\int_0^x\max\{|t^3|,t^2,1\}\mathrm{d}t=\begin{cases}\dfrac13x^3-\dfrac23, & x<
       score: 8,
       q: String.raw`设 $f(x)$ 为连续函数，证明：
 $$\int_0^xf(t)(x-t)\mathrm{d}t=\int_0^x\left(\int_0^tf(u)\mathrm{d}u\right)\mathrm{d}t.$$`,
-      ans: String.raw`$\displaystyle\int_0^x\left(\int_0^tf(u)\mathrm{d}u\right)\mathrm{d}t=\left[t\int_0^tf(u)\mathrm{d}u\right]_0^x-\int_0^xtf(t)\mathrm{d}t$
-$$=x\int_0^xf(u)\mathrm{d}u-\int_0^xtf(t)\mathrm{d}t$$
-$$=x\int_0^xf(t)\mathrm{d}t-\int_0^xtf(t)\mathrm{d}t=\int_0^x(x-t)f(t)\mathrm{d}t.$$
-本题也可利用原函数性质来证明，记等式左端的函数为 $F(x)$、右端的函数为 $G(x)$，则
-$$F'(x)=\left(x\int_0^xf(t)\mathrm{d}t-\int_0^xtf(t)\mathrm{d}t\right)'=\int_0^xf(t)\mathrm{d}t,$$
-$$G'(x)=\int_0^xf(u)\mathrm{d}u=\int_0^xf(t)\mathrm{d}t,$$
-即 $F(x)$、$G(x)$ 都为函数 $\displaystyle\int_0^xf(t)\mathrm{d}t$ 的原函数，因此它们至多只差一个常数，但由于 $F(0)=G(0)=0$，因此必有 $F(x)=G(x)$.`,
-      exp: String.raw`交换积分次序或两边对 $x$ 求导验证导数相等，再比较 $x=0$。`,
+      ans: String.raw`令$H(t)=\int_0^tf(u)\,du$，由连续性得$H'(t)=f(t)$。右边分部积分，$\int_0^xH(t)\,dt=[tH(t)]_0^x-\int_0^xtf(t)\,dt=x\int_0^xf(t)\,dt-\int_0^xtf(t)\,dt$。这里$x$对积分变量$t$是常数，合并便得到左边。`,
+      exp: String.raw`右边嵌套了两次积分。先给内层起个名字，对它求导就只剩$f$，因此可以对外层做分部积分。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`求出内层积分的导数`, score: 3},
+        {text: String.raw`外层分部积分`, score: 3},
+        {text: String.raw`合并得到权重$x-t$`, score: 2}
       ]
     },
     {
@@ -317,13 +250,13 @@ $$F(x)=\int_a^xf(t)\mathrm{d}t+\int_b^x\frac{\mathrm{d}t}{f(t)},\ x\in[a,b].$$
 证明：
 (1)$F'(x)\geqslant2$；
 (2)方程 $F(x)=0$ 在区间 $(a,b)$ 内有且仅有一个根.`,
-      ans: String.raw`(1) $F'(x)\geqslant2$；(2) 方程 $F(x)=0$ 在区间 $(a,b)$ 内有且仅有一个根.
-证　(1) $F'(x)=f(x)+\dfrac{1}{f(x)}\geqslant2\sqrt{f(x)\cdot\dfrac{1}{f(x)}}=2$.
-(2) $F(a)=\displaystyle\int_b^a\frac{\mathrm{d}t}{f(t)}=-\int_a^b\frac{\mathrm{d}t}{f(t)}<0,F(b)=\int_a^bf(t)\mathrm{d}t>0$，由闭区间上连续函数性质可知 $F(x)$ 在区间 $(a,b)$ 内必有零点，根据(1)可知函数 $F(x)$ 在区间 $[a,b]$ 上单调增加，从而零点唯一，即方程 $F(x)=0$ 在区间 $(a,b)$ 内有且仅有一个根.`,
-      exp: String.raw`求导判断 $F'(x)$ 符号与单调性，结合端点值判断根的个数。`,
+      ans: String.raw`(1)$F'(x)=f(x)+1/f(x)$。由于$f(x)>0$，有$F'(x)-2=(f(x)-1)^2/f(x)\ge0$。
+(2)$F(a)=-\int_a^b1/f(t)\,dt<0$，$F(b)=\int_a^bf(t)\,dt>0$。连续性和端点异号保证开区间内至少一个零点。又因$F'\ge2$，$F$严格递增，至多有一个零点。`,
+      exp: String.raw`两个下限不同，但求导都只取上限的值。两个下限的作用留到判断端点符号时再看。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`求导并证明下界`, score: 4},
+        {text: String.raw`端点异号保证存在`, score: 3},
+        {text: String.raw`导数严格为正保证唯一`, score: 3}
       ]
     },
     {
@@ -331,18 +264,17 @@ $$F(x)=\int_a^xf(t)\mathrm{d}t+\int_b^x\frac{\mathrm{d}t}{f(t)},\ x\in[a,b].$$
       point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
-      q: String.raw`求 $\displaystyle\int_0^1f(x-1)\mathrm{d}x$，其中
+      q: String.raw`求 $\displaystyle\int_0^2f(x-1)\mathrm{d}x$，其中
 $$f(x)=\begin{cases}
 \dfrac{1}{1+\mathrm{e}^x},&x<0,\\[4pt]
 \dfrac{1}{1+x},&x\geqslant0.
 \end{cases}$$`,
-      ans: String.raw`$\displaystyle\int_0^2f(x-1)\mathrm{d}x\stackrel{x=u+1}{=}\int_{-1}^1f(u)\mathrm{d}u=\int_{-1}^0\frac{\mathrm{d}u}{1+\mathrm{e}^u}+\int_0^1\frac{\mathrm{d}u}{1+u}$
-$$=\int_{-1}^0\frac{\mathrm{e}^{-u}\mathrm{d}u}{1+\mathrm{e}^{-u}}+\left[\ln(1+u)\right]_0^1$$
-$$=\left[-\ln(1+\mathrm{e}^{-u})\right]_{-1}^0+\ln2=\ln(1+\mathrm{e}).$$`,
-      exp: String.raw`令 $t=x-1$，按分段点把积分区间分开计算。`,
+      ans: String.raw`令$u=x-1$，原式为$\int_{-1}^0\frac{du}{1+e^u}+\int_0^1\frac{du}{1+u}$。第一段分子分母同乘$e^{-u}$，得到$[-\ln(1+e^{-u})]_{-1}^0=\ln(1+e)-\ln2$。第二段为$\ln2$，合计$\ln(1+e)$。`,
+      exp: String.raw`先找出$f$的自变量什么时候等于零。把$x-1$整体换成$u$，就能直接读出两段积分的范围。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`平移后在零点拆分`, score: 3},
+        {text: String.raw`指数分母配出对数微分`, score: 3},
+        {text: String.raw`相加消去对数项`, score: 2}
       ]
     },
     {
@@ -352,21 +284,12 @@ $$=\left[-\ln(1+\mathrm{e}^{-u})\right]_{-1}^0+\ln2=\ln(1+\mathrm{e}).$$`,
       score: 8,
       q: String.raw`设 $f(x)$ 在区间 $[a,b]$ 上连续，$g(x)$ 在区间 $[a,b]$ 上连续且不变号. 证明至少存在一点 $\xi\in[a,b]$，使下式成立
 $$\int_a^bf(x)g(x)\mathrm{d}x=f(\xi)\int_a^bg(x)\mathrm{d}x$$（积分第一中值定理）.`,
-      ans: String.raw`不妨设 $g(x)\geqslant0$，由定积分性质可知 $\displaystyle\int_a^bg(x)\mathrm{d}x\geqslant0$. 记 $f(x)$ 在 $[a,b]$ 上的最大值为 $M$、最小值为 $m$，则有
-$$mg(x)\leqslant f(x)g(x)\leqslant Mg(x),$$
-故有
-$$m\int_a^bg(x)\mathrm{d}x=\int_a^bmg(x)\mathrm{d}x\leqslant\int_a^bf(x)g(x)\mathrm{d}x$$
-$$\leqslant\int_a^bMg(x)\mathrm{d}x=M\int_a^bg(x)\mathrm{d}x.$$
-当 $\displaystyle\int_a^bg(x)\mathrm{d}x=0$ 时，由上述不等式可知 $\displaystyle\int_a^bf(x)g(x)\mathrm{d}x=0$，故结论成立.
-当 $\displaystyle\int_a^bg(x)\mathrm{d}x>0$ 时，有
-$$m\leqslant\frac{\displaystyle\int_a^bf(x)g(x)\mathrm{d}x}{\displaystyle\int_a^bg(x)\mathrm{d}x}\leqslant M,$$
-由闭区间上连续函数性质，知存在 $\xi\in[a,b]$，使得
-$$f(\xi)=\frac{\displaystyle\int_a^bf(x)g(x)\mathrm{d}x}{\displaystyle\int_a^bg(x)\mathrm{d}x},$$
-从而结论成立.`,
-      exp: String.raw`把 $f(\xi)$ 提到积分外，把不变号的 $g$ 作为权重，用连续函数介值定理。`,
+      ans: String.raw`若$g\le0$，把$g$换成$-g$后等式两端同时变号，因此只需看$g\ge0$。设$m,M$是$f$的最小值、最大值，$G=\int_a^bg(x)\,dx$。对$mg\le fg\le Mg$积分，得$mG\le\int_a^bfg\,dx\le MG$。若$G=0$，中间也等于零，任取$\xi$即可。若$G>0$，除以$G$后所得数在$[m,M]$内，连续函数$f$必在某点$\xi$取到这个值。`,
+      exp: String.raw`把目标中的$f(\xi)$看成一个加权平均值。先用$f$的最小值、最大值夹住它，再考虑权重总和为零的情况。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`统一权重符号`, score: 2},
+        {text: String.raw`以最值夹住积分并处理零权重`, score: 3},
+        {text: String.raw`用介值定理找到取值点`, score: 3}
       ]
     },
     {
@@ -386,10 +309,11 @@ $$=n\int_0^{+\infty}x^{2n-1}\mathrm{e}^{-x^2}\mathrm{d}x=nI_{n-1},$$
 因此有
 $$I_n=n!I_0=n!\int_0^{+\infty}x\mathrm{e}^{-x^2}\mathrm{d}x=n!\left[-\frac12\mathrm{e}^{-x^2}\right]_0^{+\infty}$$
 $$=\frac12n!=\frac12\Gamma(n+1).$$`,
-      exp: String.raw`分部积分建立 $I_n=\dfrac{n-1}{2}I_{n-2}$，反复递推到 $I_0$ 或 $I_1$。`,
+      exp: String.raw`从$x^n$中匀出一个$x$和指数一起积分，剩下的幂再求一次导数，恰好降低两次。第二问从奇次幂一直降到一次。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`分部积分并检查两端边界项`, score: 4},
+        {text: String.raw`写出降两阶的递推式`, score: 2},
+        {text: String.raw`计算一次幂初值并化成伽马函数`, score: 2}
       ]
     },
     {
@@ -400,22 +324,16 @@ $$=\frac12n!=\frac12\Gamma(n+1).$$`,
       q: String.raw`判定下列反常积分的收敛性：
 (1)$\displaystyle\int_0^{+\infty}\frac{\sin x}{\sqrt{x^3}}\mathrm{d}x$；　（2）$\displaystyle\int_2^{+\infty}\frac{\mathrm{d}x}{x\cdot\sqrt[3]{x^2-3x+2}}$；
 (3)$\displaystyle\int_2^{+\infty}\frac{\cos x}{\ln x}\mathrm{d}x$；　（4）$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{\sqrt[3]{x^2(x-1)(x-2)}}$.`,
-      ans: String.raw`(1) $x=0$ 为被积函数 $f(x)=\dfrac{\sin x}{\sqrt{x^3}}$ 的瑕点，而 $\displaystyle\lim_{x\to0^+}x^{\frac12}\cdot f(x)=1$，因此 $\displaystyle\int_0^1f(x)\mathrm{d}x$ 收敛；又由于 $|f(x)|\leqslant\dfrac{1}{\sqrt{x^3}}$，而 $\displaystyle\int_1^{+\infty}\frac{1}{\sqrt{x^3}}\mathrm{d}x$ 收敛，故 $\displaystyle\int_1^{+\infty}f(x)\mathrm{d}x$ 收敛，因此 $\displaystyle\int_0^{+\infty}\frac{\sin x}{\sqrt{x^3}}\mathrm{d}x$ 收敛.
-(2) $x=2$ 为被积函数 $f(x)=\dfrac{1}{x\cdot\sqrt[3]{x^2-3x+2}}$ 的瑕点，而
-$$\lim_{x\to2^+}(x-2)^{\frac13}\cdot f(x)=\frac12,$$
-因此 $\displaystyle\int_2^3f(x)\mathrm{d}x$ 收敛；又由于 $\displaystyle\lim_{x\to+\infty}x^{\frac53}\cdot f(x)=1$，因此 $\displaystyle\int_3^{+\infty}\frac{\mathrm{d}x}{x\cdot\sqrt[3]{x^2-3x+2}}$ 收敛，故 $\displaystyle\int_2^{+\infty}\frac{\mathrm{d}x}{x\cdot\sqrt[3]{x^2-3x+2}}$ 收敛.
-(3) $\displaystyle\int_2^{+\infty}\frac{\cos x}{\ln x}\mathrm{d}x=\int_2^{+\infty}\frac{1}{\ln x}\mathrm{d}(\sin x)=\left[\frac{\sin x}{\ln x}\right]_2^{+\infty}+\int_2^{+\infty}\frac{\sin x}{x\ln^2x}\mathrm{d}x$
-$$=\int_2^{+\infty}\frac{\sin x}{x\ln^2x}\mathrm{d}x-\frac{\sin2}{\ln2}.$$
-又由于 $\left|\dfrac{\sin x}{x\ln^2x}\right|\leqslant\dfrac{1}{x\ln^2x}$，而 $\displaystyle\int_2^{+\infty}\frac{1}{x\ln^2x}\mathrm{d}x$ 收敛，故 $\displaystyle\int_2^{+\infty}\left|\frac{\sin x}{x\ln^2x}\right|\mathrm{d}x$ 收敛，即 $\displaystyle\int_2^{+\infty}\frac{\sin x}{x\ln^2x}\mathrm{d}x$ 绝对收敛，因此 $\displaystyle\int_2^{+\infty}\frac{\cos x}{\ln x}\mathrm{d}x$ 收敛.
-(4) $x=0,x=1,x=2$ 为被积函数 $f(x)=\dfrac{1}{\sqrt[3]{x^2(x-1)(x-2)}}$ 的瑕点，
-$$\lim_{x\to0^+}x^{\frac23}f(x)=\frac{1}{\sqrt[3]{2}},\lim_{x\to1}(x-1)^{\frac13}f(x)=-1,\lim_{x\to2}(x-2)^{\frac13}f(x)=\frac{\sqrt[3]{2}}{2},$$
-故 $\displaystyle\int_0^3f(x)\mathrm{d}x$ 收敛；又由于 $\displaystyle\lim_{x\to+\infty}x^{\frac43}\cdot f(x)=1$，因此 $\displaystyle\int_3^{+\infty}\frac{\mathrm{d}x}{\sqrt[3]{x^2(x-1)(x-2)}}$ 收敛，故 $\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{\sqrt[3]{x^2(x-1)(x-2)}}$ 收敛.`,
-      exp: String.raw`判断瑕点与无穷限，与 $p$ 积分比较或用极限比较判别法。`,
+      ans: String.raw`(1)零点附近$\sin x\sim x$，故被积函数与$x^{-1/2}$等价。在无穷远绝对值不超过$x^{-3/2}$，两端都可积，绝对收敛。
+(2)根号内为$(x-1)(x-2)$。在$2$右侧与$\frac12(x-2)^{-1/3}$等价，无穷远与$x^{-5/3}$等价，收敛。
+(3)分部积分得$[\frac{\sin x}{\ln x}]_2^R+\int_2^R\frac{\sin x}{x\ln^2x}\,dx$。边界项有极限，余项由$\int_2^\infty\frac{dx}{x\ln^2x}=1/\ln2$控制，故收敛。它不绝对收敛，因为每段$[k\pi,(k+1)\pi]$的绝对值积分至少为$2/\ln((k+1)\pi)$，这些下界之和发散。
+(4)在$0,1,2$附近，绝对值分别与到该点距离的$-2/3,-1/3,-1/3$次幂同阶，均可积。无穷远与$x^{-4/3}$等价，故绝对收敛。`,
+      exp: String.raw`把每个有限瑕点和无穷远分开看。第(3)问分部积分，让缓慢下降的$1/\ln x$求导，看看剩下的积分能不能绝对收敛。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`正弦在零点与无穷远的不同估计`, score: 2},
+        {text: String.raw`二次多项式因式分解后判两端`, score: 2},
+        {text: String.raw`分部积分处理振荡`, score: 3},
+        {text: String.raw`检查三个瑕点和无穷远`, score: 3}
       ]
     },
     {
@@ -425,30 +343,13 @@ $$\lim_{x\to0^+}x^{\frac23}f(x)=\frac{1}{\sqrt[3]{2}},\lim_{x\to1}(x-1)^{\frac13
       score: 10,
       q: String.raw`计算下列反常积分：
 (1)$\displaystyle\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x$；　（2）$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{(1+x^2)(1+x^\alpha)}\ (\alpha\geqslant0)$.`,
-      ans: String.raw`(1) $x=0$ 为被积函数 $f(x)=\ln\sin x$ 的瑕点，而
-$$\lim_{x\to0^+}\sqrt{x}\cdot f(x)=\lim_{x\to0^+}\frac{\ln\sin x}{x^{-\frac12}}=\lim_{x\to0^+}\frac{\cot x}{-\frac12x^{-\frac32}}$$
-$$=\lim_{x\to0^+}\frac{-2x^{\frac32}}{\tan x}=0,$$
-故 $\displaystyle\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x$ 收敛.
-又 $\displaystyle\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x=\int_0^{\frac{\pi}{4}}\ln\sin x\mathrm{d}x+\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x$，而
-$$\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x\stackrel{x=\frac{\pi}{2}-u}{=}\int_{\frac{\pi}{4}}^0-\ln\cos u\mathrm{d}u=\int_0^{\frac{\pi}{4}}\ln\cos u\mathrm{d}u,$$
-因此
-$$\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x=\int_0^{\frac{\pi}{4}}\ln\sin x\mathrm{d}x+\int_0^{\frac{\pi}{4}}\ln\cos x\mathrm{d}x$$
-$$=\int_0^{\frac{\pi}{4}}\ln(\sin x\cos x)\mathrm{d}x=\int_0^{\frac{\pi}{4}}(\ln\sin2x-\ln2)\mathrm{d}x$$
-$$=\int_0^{\frac{\pi}{4}}\ln\sin2x\mathrm{d}x-\int_0^{\frac{\pi}{4}}\ln2\mathrm{d}x$$
-$$\stackrel{u=2x}{=}\frac12\int_0^{\frac{\pi}{2}}\ln\sin u\mathrm{d}u-\frac{\pi}{4}\ln2,$$
-故
-$$\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x=-\frac{\pi}{2}\ln2.$$
-(2) 记被积函数为 $f(x)=\dfrac{1}{(1+x^2)(1+x^\alpha)}$，则当 $\alpha=0$ 时，$\displaystyle\lim_{x\to+\infty}x^2\cdot f(x)=\dfrac12$，当 $\alpha>0$ 时，$\displaystyle\lim_{x\to+\infty}x^2\cdot f(x)=0$，因此当 $\alpha\geqslant0$ 时，$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{(1+x^2)(1+x^\alpha)}$ 收敛.
-令 $x=\dfrac1t$，得到 $\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{(1+x^2)(1+x^\alpha)}=\int_{+\infty}^0\frac{-t^\alpha\mathrm{d}t}{(1+t^2)(1+t^\alpha)}$，又
-$$\int_{+\infty}^0\frac{-t^\alpha\mathrm{d}t}{(1+t^2)(1+t^\alpha)}=\int_0^{+\infty}\frac{x^\alpha\mathrm{d}x}{(1+x^2)(1+x^\alpha)},$$
-故
-$$\int_0^{+\infty}\frac{\mathrm{d}x}{(1+x^2)(1+x^\alpha)}=\int_0^{+\infty}\frac{x^\alpha\mathrm{d}x}{(1+x^2)(1+x^\alpha)}$$
-$$=\frac12\left[\int_0^{+\infty}\frac{\mathrm{d}x}{(1+x^2)(1+x^\alpha)}+\int_0^{+\infty}\frac{x^\alpha\mathrm{d}x}{(1+x^2)(1+x^\alpha)}\right]$$
-$$=\frac12\int_0^{+\infty}\frac{\mathrm{d}x}{1+x^2}=\frac12\left[\arctan x\right]_0^{+\infty}=\frac{\pi}{4}.$$`,
-      exp: String.raw`找出瑕点，用换元或分部积分后取极限。`,
+      ans: String.raw`(1)零点附近$\ln\sin x=\ln x+\ln(\sin x/x)$，后一项趋于$0$，而$\ln x$可积。记原积分为$I$，用余角换元得$I=\int_0^{\pi/2}\ln\cos x\,dx$。相加后$2I=\int_0^{\pi/2}\ln\sin2x\,dx-\frac\pi2\ln2$。令$u=2x$，前一项为$\frac12\int_0^\pi\ln\sin u\,du=I$，故$I=-\frac\pi2\ln2$。
+(2)被积函数介于$0$与$1/(1+x^2)$之间，积分收敛。令$x=1/t$，得$I=\int_0^\infty\frac{t^\alpha}{(1+t^2)(1+t^\alpha)}\,dt$。与原式相加正好约掉$1+t^\alpha$，所以$2I=\int_0^\infty\frac{dt}{1+t^2}=\pi/2$，即$I=\pi/4$。`,
+      exp: String.raw`两个积分都可以通过换元制造另一份同值的积分。第(1)问想怎样把对数内的乘积化成两倍角，第(2)问想怎样凑出分母中的$1+x^\alpha$。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`判断两个反常积分收敛`, score: 2},
+        {text: String.raw`余角、倍角与对称性求对数积分`, score: 4},
+        {text: String.raw`倒数代换消去参数因子`, score: 4}
       ]
     }
   ]

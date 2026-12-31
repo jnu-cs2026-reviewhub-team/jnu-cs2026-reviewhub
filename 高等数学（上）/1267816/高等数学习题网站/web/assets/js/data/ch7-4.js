@@ -14,50 +14,23 @@ export default {
 (5)$(x^2-1)y'+2xy-\cos x=0$；　　　　（6）$\dfrac{\mathrm{d}\rho}{\mathrm{d}\theta}+3\rho=2$；
 (7)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+2xy=4x$；　　　　（8）$y\ln y\mathrm{d}x+(x-\ln y)\mathrm{d}y=0$；
 (9)$(x-2)\dfrac{\mathrm{d}y}{\mathrm{d}x}=y+2(x-2)^3$；　　　　（10）$(y^2-6x)\dfrac{\mathrm{d}y}{\mathrm{d}x}+2y=0$.`,
-      ans: String.raw`(1) $y=\mathrm{e}^{-\int\mathrm{d}x}\left[\int\mathrm{e}^{-x}\cdot\mathrm{e}^{\int\mathrm{d}x}\mathrm{d}x+C\right]=\mathrm{e}^{-x}\left(\int\mathrm{e}^{-x}\cdot\mathrm{e}^x\mathrm{d}x+C\right)$
-$$=\mathrm{e}^{-x}(x+C).$$
-(2) 将方程改写成 $y'+\dfrac1xy=x+3+\dfrac2x$，则
-$$y=\mathrm{e}^{-\int\frac1x\mathrm{d}x}\left[\int\left(x+3+\frac2x\right)\mathrm{e}^{\int\frac1x\mathrm{d}x}\mathrm{d}x+C\right]=\frac1x\left[\int\left(x+3+\frac2x\right)x\mathrm{d}x+C\right]$$
-$$=\frac1x\left[\int(x^2+3x+2)\mathrm{d}x+C\right]=\frac1x\left(\frac{x^3}{3}+\frac32x^2+2x+C\right)$$
-$$=\frac{x^2}{3}+\frac{3x}{2}+2+\frac{C}{x}.$$
-(3) $y=\mathrm{e}^{-\int\cos x\mathrm{d}x}\left(\int\mathrm{e}^{-\sin x}\cdot\mathrm{e}^{\int\cos x\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^{-\sin x}\left(\int\mathrm{e}^{-\sin x}\cdot\mathrm{e}^{\sin x}\mathrm{d}x+C\right)$
-$$=\mathrm{e}^{-\sin x}(x+C).$$
-(4) $y=\mathrm{e}^{-\int\tan x\mathrm{d}x}\left(\int\sin2x\mathrm{e}^{\int\tan x\mathrm{d}x}\mathrm{d}x+C\right)$
-$$=\cos x\left(\int\frac{\sin2x}{\cos x}\mathrm{d}x+C\right)=\cos x\left(\int2\sin x\mathrm{d}x+C\right)$$
-$$=C\cos x-2\cos^2x.$$
-(5) 将原方程写成 $y'+\dfrac{2x}{x^2-1}y=\dfrac{\cos x}{x^2-1}$，则
-$$y=\mathrm{e}^{-\int\frac{2x}{x^2-1}\mathrm{d}x}\left(\int\frac{\cos x}{x^2-1}\mathrm{e}^{\int\frac{2x}{x^2-1}\mathrm{d}x}\mathrm{d}x+C\right)$$
-$$=\frac1{x^2-1}\left[\int\frac{\cos x}{x^2-1}(x^2-1)\mathrm{d}x+C\right]=\frac1{x^2-1}\left(\int\cos x\mathrm{d}x+C\right)$$
-$$=\frac{\sin x+C}{x^2-1}.$$
-(6) $\rho=\mathrm{e}^{-\int3\mathrm{d}\theta}\left(\int2\mathrm{e}^{\int3\mathrm{d}\theta}\mathrm{d}\theta+C\right)=\mathrm{e}^{-3\theta}\left(\int2\mathrm{e}^{3\theta}\mathrm{d}\theta+C\right)$
-$$=\mathrm{e}^{-3\theta}\left(\frac23\mathrm{e}^{3\theta}+C\right)=\frac23+C\mathrm{e}^{-3\theta}.$$
-(7) $y=\mathrm{e}^{-\int2x\mathrm{d}x}\left(\int4x\mathrm{e}^{\int2x\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^{-x^2}\left(\int4x\mathrm{e}^{x^2}\mathrm{d}x+C\right)$
-$$=\mathrm{e}^{-x^2}\left(2\mathrm{e}^{x^2}+C\right)=2+C\mathrm{e}^{-x^2}.$$
-(8) 将原方程写成 $\dfrac{\mathrm{d}x}{\mathrm{d}y}+\dfrac1{y\ln y}x=\dfrac1y$，则
-$$x=\mathrm{e}^{-\int\frac{\mathrm{d}y}{y\ln y}}\left(\int\frac1y\mathrm{e}^{\int\frac{\mathrm{d}y}{y\ln y}}\mathrm{d}y+C_1\right)=\mathrm{e}^{-\ln|\ln y|}\left[\int\frac1y\mathrm{e}^{\ln|\ln y|}\mathrm{d}y+C_1\right]$$
-$$=\frac1{\ln y}\left(\int\frac{\ln y}{y}\mathrm{d}y+C_1\right)=\frac1{\ln y}\left(\frac12\ln^2y+C_1\right),$$
-即 $2x\ln y=\ln^2y+C\ (C=2C_1)$.
-(9) 将原方程写成 $\dfrac{\mathrm{d}y}{\mathrm{d}x}-\dfrac1{x-2}y=2(x-2)^2$，则
-$$y=\mathrm{e}^{\int\frac1{x-2}\mathrm{d}x}\left[\int2(x-2)^2\cdot\mathrm{e}^{-\int\frac1{x-2}\mathrm{d}x}\mathrm{d}x+C\right]$$
-$$=(x-2)\left[\int2(x-2)^2\cdot\frac1{x-2}\mathrm{d}x+C\right]$$
-$$=(x-2)\left[\int2(x-2)\mathrm{d}x+C\right]$$
-$$=(x-2)[(x-2)^2+C]=(x-2)^3+C(x-2).$$
-(10) 将原方程改写成 $\dfrac{\mathrm{d}x}{\mathrm{d}y}-\dfrac3yx=-\dfrac y2$，则
-$$x=\mathrm{e}^{\int\frac3y\mathrm{d}y}\left(\int-\frac y2\mathrm{e}^{-\int\frac3y\mathrm{d}y}\mathrm{d}y+C\right)$$
-$$=y^3\left(\int-\frac y2\cdot\frac1{y^3}\mathrm{d}y+C\right)=y^3\left(\int-\frac1{2y^2}\mathrm{d}y+C\right)$$
-$$=y^3\left(\frac1{2y}+C\right)=\frac{y^2}{2}+Cy^3.$$`,
-      exp: String.raw`用通解公式 $y=e^{-\int P\mathrm{d}x}\left(\int Qe^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$ 或常数变易法。 本题考查：求下列微分方程的通解： (1)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+y=\mathrm{e}^{-x}$。`,
+      ans: String.raw`(1)乘$e^x$得$(e^xy)'=1$，故$y=(x+C)e^{-x}$。
+(2)左边已是$(xy)'$，积分得$xy=x^3/3+3x^2/2+2x+C$。
+(3)因$(\sin x)'=\cos x$，乘$e^{\sin x}$得$(ye^{\sin x})'=1$，故$y=(x+C)e^{-\sin x}$。
+(4)乘$\sec x$，得$(y\sec x)'=2\sin x$，故$y=C\cos x-2\cos^2x$。
+(5)$2x$正是$x^2-1$的导数，故$[(x^2-1)y]'=\cos x$，得$(x^2-1)y=\sin x+C$。
+(6)先减常数解$2/3$，得$(\rho-2/3)'=-3(\rho-2/3)$，所以$\rho=2/3+Ce^{-3\theta}$。
+(7)右边是$2x$的两倍，令$u=y-2$，得$u'=-2xu$，所以$y=2+Ce^{-x^2}$。
+(8)除以$y>0$，用$dy/y=d\ln y$得到$d(x\ln y)=\ln y\,d\ln y$，故$2x\ln y=(\ln y)^2+C$。
+(9)把$y$移到左边，除以$(x-2)^2$得$[y/(x-2)]'=2(x-2)$，所以$y=(x-2)^3+C(x-2)$。
+(10)令$x$是$y$的函数，得$\frac{dx}{dy}-3x/y=-y/2$。乘$y^{-3}$得$\frac{d}{dy}(x/y^3)=-1/(2y^2)$，故$x=y^2/2+Cy^3$。另有$y\equiv0$。`,
+      exp: String.raw`先看左边能否直接读成某个乘积的导数。凑不齐时再找积分因子。若把$x$当未知函数更像线性方程，就换过来做。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 1},
-        {text: String.raw`第(2)小题正确`, score: 1},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1},
-        {text: String.raw`第(9)小题正确`, score: 1},
-        {text: String.raw`第(10)小题正确`, score: 1}
+        {text: String.raw`识别指数因子和乘积导数(1)至(3)`, score: 2},
+        {text: String.raw`正割和多项式因子(4)(5)`, score: 2},
+        {text: String.raw`利用常值特解(6)(7)`, score: 2},
+        {text: String.raw`对数或商的微分(8)(9)`, score: 2},
+        {text: String.raw`交换变量并检查零解(10)`, score: 2}
       ]
     },
     {
@@ -69,36 +42,18 @@ $$=y^3\left(\frac1{2y}+C\right)=\frac{y^2}{2}+Cy^3.$$`,
 (1)$\dfrac{\mathrm{d}y}{\mathrm{d}x}-y\tan x=\sec x,y|_{x=0}=0$；　　　　（2）$\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{y}{x}=\dfrac{\sin x}{x},y|_{x=\pi}=1$；
 (3)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+y\cot x=5\mathrm{e}^{\cos x},y|_{x=\frac{\pi}{2}}=-4$；　　　　（4）$\dfrac{\mathrm{d}y}{\mathrm{d}x}+3y=8,y|_{x=0}=2$；
 (5)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{2-3x^2}{x^3}y=1,y|_{x=1}=0$.`,
-      ans: String.raw`(1) $y=\mathrm{e}^{\int\tan x\mathrm{d}x}\left(\int\sec x\mathrm{e}^{-\int\tan x\mathrm{d}x}\mathrm{d}x+C\right)$
-$$=\mathrm{e}^{-\ln|\cos x|}\left(\int\sec x\mathrm{e}^{\ln|\cos x|}\mathrm{d}x+C\right)=\frac1{\cos x}\left(\int\sec x\cdot\cos x\mathrm{d}x+C\right)$$
-$$=\frac{x+C}{\cos x},$$
-代入初值条件 $x=0,y=0$，得 $C=0$. 故所求特解为
-$$y=\frac{x}{\cos x}.$$
-(2) $y=\mathrm{e}^{-\int\frac1x\mathrm{d}x}\left(\int\dfrac{\sin x}{x}\mathrm{e}^{\int\frac1x\mathrm{d}x}\mathrm{d}x+C\right)=\dfrac1x\left(\int\dfrac{\sin x}{x}\cdot x\mathrm{d}x+C\right)$
-$$=\frac1x(-\cos x+C),$$
-代入初值条件 $x=\pi,y=1$，得 $C=\pi-1$，故所求特解为
-$$y=\frac1x(\pi-1-\cos x).$$
-(3) $y=\mathrm{e}^{-\int\cot x\mathrm{d}x}\left(\int5\mathrm{e}^{\cos x}\mathrm{e}^{\int\cot x\mathrm{d}x}\mathrm{d}x+C\right)$
-$$=\frac1{\sin x}\left(\int5\mathrm{e}^{\cos x}\cdot\sin x\mathrm{d}x+C\right)=\frac1{\sin x}\left(-5\mathrm{e}^{\cos x}+C\right),$$
-代入初值条件 $x=\dfrac\pi2,y=-4$，得 $C=1$，故所求特解为 $y=\dfrac{1-5\mathrm{e}^{\cos x}}{\sin x}$，即
-$$y\sin x+5\mathrm{e}^{\cos x}=1.$$
-(4) $y=\mathrm{e}^{-\int3\mathrm{d}x}\left(\int8\mathrm{e}^{\int3\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^{-3x}\left(\int8\mathrm{e}^{3x}\mathrm{d}x+C\right)$
-$$=\mathrm{e}^{-3x}\left(\frac83\mathrm{e}^{3x}+C\right)=\frac83+C\mathrm{e}^{-3x},$$
-代入初值条件 $x=0,y=2$，得 $C=-\dfrac23$，故所求特解为
-$$y=\frac23(4-\mathrm{e}^{-3x}).$$
-(5) $y=\mathrm{e}^{-\int\left(\frac2{x^3}-\frac3x\right)\mathrm{d}x}\left[\int\mathrm{e}^{\int\left(\frac2{x^3}-\frac3x\right)\mathrm{d}x}\mathrm{d}x+C\right]$
-$$=\mathrm{e}^{\frac1{x^2}+3\ln x}\left(\int\mathrm{e}^{-\left(\frac1{x^2}+3\ln x\right)}\mathrm{d}x+C\right)$$
-$$=x^3\mathrm{e}^{\frac1{x^2}}\left(\int\frac{\mathrm{e}^{-\frac1{x^2}}}{x^3}\mathrm{d}x+C\right)=x^3\mathrm{e}^{\frac1{x^2}}\left[\frac12\int\mathrm{e}^{-\frac1{x^2}}\mathrm{d}\left(-\frac1{x^2}\right)+C\right]$$
-$$=x^3\mathrm{e}^{\frac1{x^2}}\left(\frac12\mathrm{e}^{-\frac1{x^2}}+C\right)=\frac{x^3}{2}+Cx^3\mathrm{e}^{\frac1{x^2}},$$
-代入初值条件 $x=1,y=0$，得 $C=-\dfrac1{2\mathrm{e}}$，故所求特解为
-$$y=\frac{x^3}{2}\left(1-\mathrm{e}^{\frac1{x^2}-1}\right).$$`,
-      exp: String.raw`用通解公式 $y=e^{-\int P\mathrm{d}x}\left(\int Qe^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$ 或常数变易法。 本题起手：(1) $y=\mathrm{e}^{\int\tan x\mathrm{d}x}\left(\int\sec x\mathrm{e}^{-\int\tan x\mathrm{d}x}\mathrm{d}x+C\right)$。`,
+      ans: String.raw`(1)乘$\cos x$得$(y\cos x)'=1$。由$y(0)=0$得$y=x/\cos x$。
+(2)乘$x$得$(xy)'=\sin x$，从$\pi$积到$x$，$xy-\pi=-\cos x-1$，所以$y=(\pi-1-\cos x)/x$。
+(3)乘$\sin x$得$(y\sin x)'=5\sin x\,e^{\cos x}=(-5e^{\cos x})'$。代入$\pi/2$得$y\sin x+5e^{\cos x}=1$。
+(4)常数$8/3$是特解，故$y=8/3+Ce^{-3x}$。由$y(0)=2$得$y=(8-2e^{-3x})/3$。
+(5)先拆系数为$2/x^3-3/x$，积分因子$\mu=x^{-3}e^{-1/x^2}$。因$(\mu y)'=\mu=\frac12(e^{-1/x^2})'$，由$y(1)=0$知$\mu y=(e^{-1/x^2}-e^{-1})/2$，即$y=\frac{x^3}2(1-e^{1/x^2-1})$。`,
+      exp: String.raw`找一个因子$\mu$使左边变成$(\mu y)'$。有初值时可以直接从给定点积分，常数和正负号都容易检查。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
+        {text: String.raw`余弦因子与零初值`, score: 2},
+        {text: String.raw`从$x=\pi$起积分`, score: 2},
+        {text: String.raw`正弦因子与指数微分`, score: 2},
+        {text: String.raw`常数特解和初值`, score: 2},
+        {text: String.raw`负幂系数与积分因子`, score: 2}
       ]
     },
     {
@@ -107,16 +62,12 @@ $$y=\frac{x^3}{2}\left(1-\mathrm{e}^{\frac1{x^2}-1}\right).$$`,
       type: 'calc',
       score: 6,
       q: String.raw`求一曲线的方程，这曲线通过原点，并且它在点 $(x,y)$ 处的切线斜率等于 $2x+y$.`,
-      ans: String.raw`设曲线方程为 $y=y(x)$，依题意有 $y'=2x+y$，即
-$$y'-y=2x,\left.y\right|_{x=0}=0.$$
-$$y=\mathrm{e}^{\int\mathrm{d}x}\left(\int2x\mathrm{e}^{-\int\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^x\left(\int2x\mathrm{e}^{-x}\mathrm{d}x+C\right)$$
-$$=\mathrm{e}^x\left(-2x\mathrm{e}^{-x}-2\mathrm{e}^{-x}+C\right)=-2x-2+C\mathrm{e}^x.$$
-由 $x=0,y=0$，得 $C=2$. 故所求曲线的方程为
-$$y=2(\mathrm{e}^x-x-1).$$`,
-      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。 本题考查：求一曲线的方程，这曲线通过原点，并且它在点 $(x,y)$ 处的切线斜率等于 $2x+y$.。`,
+      ans: String.raw`由切线斜率得$y'-y=2x$。乘$e^{-x}$后，$(ye^{-x})'=2xe^{-x}$，积分得$ye^{-x}=-2(x+1)e^{-x}+C$。曲线过原点，故$C=2$，即$y=2(e^x-x-1)$。`,
+      exp: String.raw`把“斜率等于”译成一阶方程，移到左边的$y$前带负号。用过原点的条件确定常数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`斜率方程和初值`, score: 2},
+        {text: String.raw`积分因子与分部积分`, score: 2},
+        {text: String.raw`利用原点定常数`, score: 2}
       ]
     },
     {
@@ -125,19 +76,12 @@ $$y=2(\mathrm{e}^x-x-1).$$`,
       type: 'calc',
       score: 8,
       q: String.raw`设有一质量为 $m$ 的质点做直线运动. 从速度等于零的时刻起，有一个与运动方向一致、大小与时间成正比（比例系数为 $k_1$）的力作用于它，此外还受一与速度成正比（比例系数为 $k_2$）的阻力作用. 求质点运动的速度与时间的函数关系.`,
-      ans: String.raw`依题意，有 $ma=k_1t-k_2v,a=\dfrac{\mathrm{d}v}{\mathrm{d}t}$，即
-$$m\frac{\mathrm{d}v}{\mathrm{d}t}=k_1t-k_2v,\left.v\right|_{t=0}=0.$$
-将方程改写成 $\dfrac{\mathrm{d}v}{\mathrm{d}t}+\dfrac{k_2}{m}v=\dfrac{k_1}{m}t$，则
-$$v=\mathrm{e}^{-\int\frac{k_2}{m}\mathrm{d}t}\left(\int\frac{k_1}{m}t\cdot\mathrm{e}^{\int\frac{k_2}{m}\mathrm{d}t}\mathrm{d}t+C\right)$$
-$$=\mathrm{e}^{-\frac{k_2}{m}t}\left(\frac{k_1}{m}\int t\mathrm{e}^{\frac{k_2}{m}t}\mathrm{d}t+C\right)=\mathrm{e}^{-\frac{k_2}{m}t}\left(\frac{k_1}{k_2}t\mathrm{e}^{\frac{k_2}{m}t}-\frac{k_1}{k_2}\int\mathrm{e}^{\frac{k_2}{m}t}\mathrm{d}t+C\right)$$
-$$=\mathrm{e}^{-\frac{k_2}{m}t}\left(\frac{k_1}{k_2}t\mathrm{e}^{\frac{k_2}{m}t}-\frac{k_1m}{k_2^2}\mathrm{e}^{\frac{k_2}{m}t}+C\right)$$
-$$=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}+C\mathrm{e}^{-\frac{k_2}{m}t}.$$
-由 $t=0,v=0$，得 $C=\dfrac{k_1m}{k_2^2}$，故速度与时间的关系为
-$$v=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}\left(1-\mathrm{e}^{-\frac{k_2}{m}t}\right).$$`,
-      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。 本题起手：依题意，有 $ma=k_1t-k_2v,a=\dfrac{\mathrm{d}v}{\mathrm{d}t}$，即。`,
+      ans: String.raw`由$mv'=k_1t-k_2v$，$v(0)=0$。先试$v_p=At+B$，比较$mv_p'+k_2v_p=k_1t$的系数，得$k_2A=k_1,\ mA+k_2B=0$。齐次解为$Ce^{-k_2t/m}$。由初速为零知$C=-B$，故$v(t)=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}(1-e^{-k_2t/m})$。`,
+      exp: String.raw`沿着运动方向列合力。右端的外力随时间线性增长，先试一次多项式作特解，常数项留给阻力和加速度平衡。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`合力方向和初始速度`, score: 3},
+        {text: String.raw`求出一次特解和齐次解`, score: 3},
+        {text: String.raw`代零初值`, score: 2}
       ]
     },
     {
@@ -145,27 +89,13 @@ $$v=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}\left(1-\mathrm{e}^{-\frac{k_2}{m}t}\righ
       point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
-      q: String.raw`设有一个由电阻 $R=10\ \Omega$、电感 $L=2\ \mathrm{H}$ 和电源电压 $E=20\sin 5t\ \mathrm{V}$ 串联组成的电路. 开
-关 S 合上后，电路中有电流通过. 求电流 $i$ 与时间 $t$ 的函数关系.`,
-      ans: String.raw`依题意，有 $20\sin5t=10i+2\dfrac{\mathrm{d}i}{\mathrm{d}t}$，即
-$$\frac{\mathrm{d}i}{\mathrm{d}t}+5i=10\sin5t,\left.i\right|_{t=0}=0.$$
-$$i=\mathrm{e}^{-\int5\mathrm{d}t}\left(\int10\sin5t\mathrm{e}^{\int5\mathrm{d}t}\mathrm{d}t+C_1\right)=\mathrm{e}^{-5t}\left(\int10\sin5t\mathrm{e}^{5t}\mathrm{d}t+C_1\right),$$
-其中，记 $I=\int10\sin5t\mathrm{e}^{5t}\mathrm{d}t$，则
-$$I=2\int\sin5t\mathrm{d}(\mathrm{e}^{5t})=2\sin5t\mathrm{e}^{5t}-2\int\mathrm{e}^{5t}\cos5t\cdot5\mathrm{d}t$$
-$$=2\sin5t\mathrm{e}^{5t}-2\int\cos5t\mathrm{d}(\mathrm{e}^{5t})$$
-$$=2\sin5t\mathrm{e}^{5t}-2\cos5t\mathrm{e}^{5t}-10\int\sin5t\mathrm{e}^{5t}\mathrm{d}t$$
-$$=2\mathrm{e}^{5t}(\sin5t-\cos5t)-I,$$
-故 $I=\mathrm{e}^{5t}(\sin5t-\cos5t)+C_2$，于是
-$$i=\mathrm{e}^{-5t}\left[\mathrm{e}^{5t}(\sin5t-\cos5t)+C\right]\quad(C=C_1+C_2)$$
-$= \sin 5t-\cos 5t+C\mathrm{e}^{-5t}$.
-代入初值条件 $t=0,i=0$，得 $C=1$，故电流 $i$ 与时间 $t$ 的函数关系为
-$$i=\mathrm{e}^{-5t}+\sin 5t-\cos 5t,$$
-按电学的习惯，可写成
-$$i=\mathrm{e}^{-5t}+\sqrt2\sin\left(5t-\frac\pi4\right).$$`,
-      exp: String.raw`由几何、运动学或电路条件建立 $y'+P(x)y=Q(x)$ 形式，套通解公式并用初值定常数。 本题起手：依题意，有 $20\sin5t=10i+2\dfrac{\mathrm{d}i}{\mathrm{d}t}$，即。`,
+      q: String.raw`设有一个由电阻 $R=10\ \Omega$、电感 $L=2\ \mathrm{H}$ 和电源电压 $E=20\sin 5t\ \mathrm{V}$ 串联组成的电路. 开关$S$ 合上后，电路中有电流通过. 求电流 $i$ 与时间 $t$ 的函数关系.`,
+      ans: String.raw`从合闸时刻计时，$i(0)=0$。回路方程$2i'+10i=20\sin5t$，即$i'+5i=10\sin5t$。令$i_p=A\sin5t+B\cos5t$，比较系数得$A-B=2,A+B=0$，故$i_p=\sin5t-\cos5t$。再加齐次解$Ce^{-5t}$，初值给出$C=1$，所以$i(t)=(e^{-5t}+\sin5t-\cos5t)\,\mathrm A$。`,
+      exp: String.raw`电阻压降与电流成正比，电感压降与电流变化率成正比。正弦求导会带出余弦，所以特解把这两项一起设进去。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`电感和电阻的回路方程`, score: 3},
+        {text: String.raw`比较正弦余弦系数求特解`, score: 3},
+        {text: String.raw`用初始电流定常数`, score: 2}
       ]
     },
     {
@@ -174,17 +104,12 @@ $$i=\mathrm{e}^{-5t}+\sqrt2\sin\left(5t-\frac\pi4\right).$$`,
       type: 'calc',
       score: 8,
       q: String.raw`验证形如 $yf(xy)\mathrm{d}x+xg(xy)\mathrm{d}y=0$ 的微分方程可经变量代换 $v=xy$ 化为可分离变量的方程，并求其通解.`,
-      ans: String.raw`由 $v=xy$，即 $y=\dfrac v x$，得 $\mathrm{d}y=\dfrac{x\mathrm{d}v-v\mathrm{d}x}{x^2}$. 又原方程改写成 $xyf(xy)\mathrm{d}x+x^2g(xy)\mathrm{d}y=0$，并将 $v=xy$，$\mathrm{d}y=\dfrac{x\mathrm{d}v-v\mathrm{d}x}{x^2}$ 代入上式，得
-$$vf(v)\mathrm{d}x+g(v)(x\mathrm{d}v-v\mathrm{d}x)=0,$$
-可分离变量，得
-$$\frac{g(v)\mathrm{d}v}{v[f(v)-g(v)]}+\frac{\mathrm{d}x}{x}=0.$$
-积分得
-$$\int\frac{g(v)\mathrm{d}v}{v[f(v)-g(v)]}+\ln|x|=C,$$
-代入 $v=xy$ 后，便是原方程的通解.`,
-      exp: String.raw`令 $v=xy$ 或作适当代换（如 $u=x+y$、$u=x-y$ 等），求导后化为可分离或线性方程。 本题起手：由 $v=xy$，即 $y=\dfrac v x$，得 $\mathrm{d}y=\dfrac{x\mathrm{d}v-v\mathrm{d}x}{x^2}$。`,
+      ans: String.raw`由$dv=y\,dx+x\,dy$，以$dv-y\,dx$代替$x\,dy$，原式化为$g(v)\,dv+y[f(v)-g(v)]\,dx=0$。再用$y=v/x$，可分离成$\frac{g(v)}{v[f(v)-g(v)]}\,dv=-dx/x$。故$\ln|x|+\int\frac{g(v)}{v[f(v)-g(v)]}\,dv=C$，积完代回$v=xy$。另检查常数支，若$v_0[f(v_0)-g(v_0)]=0$且两函数有定义，$xy=v_0$也满足原式。`,
+      exp: String.raw`对$v=xy$取微分，得到$y\,dx+x\,dy$。原式中的两个微分项正好是这两部分，保留一个，替换另一个即可。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`利用积的微分消去一项`, score: 3},
+        {text: String.raw`分离变量写出积分`, score: 3},
+        {text: String.raw`代回并检查常数支`, score: 2}
       ]
     },
     {
@@ -197,33 +122,18 @@ $$\int\frac{g(v)\mathrm{d}v}{v[f(v)-g(v)]}+\ln|x|=C,$$
 (3)$xy'+y=y(\ln x+\ln y)$；
 (4)$y'=y^2+2(\sin x-1)y+\sin^2x-2\sin x-\cos x+1$；
 (5)$y(xy+1)\mathrm{d}x+x(1+xy+x^2y^2)\mathrm{d}y=0$.`,
-      ans: String.raw`(1) 令 $u=x+y$，则 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=1+\dfrac{\mathrm{d}y}{\mathrm{d}x}$，且原方程变为 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=u^2+1$，分离变量，得
-$$\frac{\mathrm{d}u}{1+u^2}=\mathrm{d}x.$$
-积分得 $\arctan u=x+C$，即 $u=\tan(x+C)$，代入 $u=x+y$，得原方程的通解
-$$y=-x+\tan(x+C).$$
-(2) 令 $u=x-y$，则 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=1-\dfrac{\mathrm{d}y}{\mathrm{d}x}$，且原方程变为 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=-\dfrac1u$，即
-$$u\mathrm{d}u+\mathrm{d}x=0.$$
-积分得 $\dfrac{u^2}{2}+x=C_1$，
-代入 $u=x-y$，得原方程的通解 $(x-y)^2+2x=C\ (C=2C_1)$.
-(3) 令 $u=xy$，则 $u'=y+xy'$，且原方程变为 $u'=\dfrac u x\ln u$，即
-$$\frac{\mathrm{d}u}{u\ln u}=\frac{\mathrm{d}x}{x}.$$
-积分得 $\ln|\ln u|=\ln|x|+\ln C_1$，即 $u=\mathrm{e}^{Cx}$. 代入 $u=xy$，得原方程的通解 $xy=\mathrm{e}^{Cx}$，即 $y=\dfrac{\mathrm{e}^{Cx}}x$.
-(4) 将原方程写成 $y'=(y+\sin x-1)^2-\cos x$，令 $u=y+\sin x-1$，则 $u'=y'+\cos x$，且原方程变为 $u'=u^2$，即 $\dfrac{\mathrm{d}u}{u^2}=\mathrm{d}x$.
-积分得 $-\dfrac1u=x+C$，即 $u=-\dfrac1{x+C}$. 代入 $u=y+\sin x-1$，得原方程的通解
-$$y=1-\sin x-\frac1{x+C}.$$
-(5) 原方程改写成 $xy(xy+1)+x^2(1+xy+x^2y^2)\dfrac{\mathrm{d}y}{\mathrm{d}x}=0$. 令 $u=xy$，即 $y=\dfrac ux$，则
-$$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{x\dfrac{\mathrm{d}u}{\mathrm{d}x}-u}{x^2},$$
-且原方程变为
-$$u(u+1)+(1+u+u^2)\left(x\frac{\mathrm{d}u}{\mathrm{d}x}-u\right)=0,$$
-整理并分离变量，得 $\dfrac{1+u+u^2}{u^3}\mathrm{d}u=\dfrac{\mathrm{d}x}{x}$. 积分得 $-\dfrac1{2u^2}-\dfrac1u+\ln|u|=\ln|x|+C_1$，代入 $u=xy$，并整理，得原方程的通解为
-$$2x^2y^2\ln|y|-2xy-1=Cx^2y^2\ (C=2C_1).$$`,
-      exp: String.raw`令 $v=xy$ 或作适当代换（如 $u=x+y$、$u=x-y$ 等），求导后化为可分离或线性方程。 本题起手：(1) 令 $u=x+y$，则 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=1+\dfrac{\mathrm{d}y}{\mathrm{d}x}$，且原方程变为。`,
+      ans: String.raw`(1)取$u=x+y$，得$u'=1+u^2$，所以$\arctan u=x+C$，即$y=\tan(x+C)-x$。
+(2)取$u=x-y$，得$u'=-1/u$，所以$(x-y)^2+2x=C$，且$x\ne y$。
+(3)令$u=xy>0$，则$u'=u\ln u/x$，即$(\ln u)'=\ln u/x$，于是$\ln u=Cx$，故$y=e^{Cx}/x\ (x>0)$。
+(4)原式为$y'=(y+\sin x-1)^2-\cos x$，令$u=y+\sin x-1$，有$u'=u^2$，故$y=1-\sin x-1/(x+C)$，另有$y=1-\sin x$。
+(5)令$u=xy$，把$y\,dx+x\,dy$合成$du$，得$(1+u)\,du+u^3\,dy/y=0$。积分$(u^{-3}+u^{-2})\,du=-dy/y$，得$\ln|y|-1/(xy)-1/(2x^2y^2)=C$。另有$y=0$。`,
+      exp: String.raw`前两问盯住和或差。第(3)(5)问找$xy$的微分。第(4)问先把关于$y$的二次式配方，剩下的一项会帮你凑出新变量的导数。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
+        {text: String.raw`和的导数与反正切`, score: 2},
+        {text: String.raw`差的导数与平方`, score: 2},
+        {text: String.raw`合并两个对数`, score: 2},
+        {text: String.raw`配方代换并保留零支`, score: 2},
+        {text: String.raw`乘积代换和幂积分`, score: 2}
       ]
     },
     {
@@ -235,51 +145,19 @@ $$2x^2y^2\ln|y|-2xy-1=Cx^2y^2\ (C=2C_1).$$`,
 (1)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+y=y^2(\cos x-\sin x)$；　　　　（2）$\dfrac{\mathrm{d}y}{\mathrm{d}x}-3xy=xy^2$；
 (3)$\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{1}{3}y=\dfrac{1}{3}(1-2x)y^4$；　　　　（4）$\dfrac{\mathrm{d}y}{\mathrm{d}x}-y=xy^5$；
 (5)$x\mathrm{d}y-[y+xy^3(1+\ln x)]\mathrm{d}x=0$.`,
-      ans: String.raw`(1) 将原方程改写成 $\dfrac1{y^2}y'+\dfrac1y=\cos x-\sin x$，并令 $z=\dfrac1y$，则 $z'=-\dfrac1{y^2}y'$，且原方程化为
-$$z'-z=\sin x-\cos x.$$
-$$z=\mathrm{e}^{\int\mathrm{d}x}\left[\int(\sin x-\cos x)\mathrm{e}^{-\int\mathrm{d}x}\mathrm{d}x+C\right]$$
-$$=\mathrm{e}^x\left[\int(\sin x-\cos x)\mathrm{e}^{-x}\mathrm{d}x+C\right]$$
-$$=\mathrm{e}^x\left(\int\sin x\mathrm{e}^{-x}\mathrm{d}x-\int\cos x\mathrm{e}^{-x}\mathrm{d}x+C\right),$$
-其中 $\displaystyle\int\sin x\mathrm{e}^{-x}\mathrm{d}x=-\int\sin x\mathrm{d}(\mathrm{e}^{-x})=-\sin x\mathrm{e}^{-x}+\int\mathrm{e}^{-x}\cos x\mathrm{d}x$，故
-$$z=\mathrm{e}^x(-\sin x\mathrm{e}^{-x}+C)=C\mathrm{e}^x-\sin x,$$
-即 $\dfrac1y=C\mathrm{e}^x-\sin x$ 为所求通解.
-(2) 将原方程改写成 $y^{-2}y'-3xy^{-1}=x$，并令 $z=y^{-1}$，则 $z'=-y^{-2}y'$，且原方程化为
-$$z'+3xz=-x,$$
-$$z=\mathrm{e}^{-\int 3x\mathrm{d}x}\left(\int -x\mathrm{e}^{\int 3x\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^{-\frac32x^2}\left(\int -x\mathrm{e}^{\frac32x^2}\mathrm{d}x+C\right)$$
-$$=\mathrm{e}^{-\frac32x^2}\left(-\frac13\mathrm{e}^{\frac32x^2}+C\right)=-\frac13+C\mathrm{e}^{-\frac32x^2},$$
-故原方程的通解为
-$$y^{-1}=-\frac13+C\mathrm{e}^{-\frac32x^2},$$
-或写成
-$$\frac32x^2+\ln\left(1+\frac3y\right)=C_1\quad (C_1=\ln 3C).$$
-(3) 将原方程改写成 $y^{-4}y'+\dfrac13y^{-3}=\dfrac13(1-2x)$，并令 $z=y^{-3}$，则 $z'=-3y^{-4}y'$，于是原方程化为
-$$z'-z=1-2x.$$
-$$z=\mathrm{e}^{\int\mathrm{d}x}\left[\int(1-2x)\mathrm{e}^{-\int\mathrm{d}x}\mathrm{d}x+C\right]=\mathrm{e}^x\left[\int(1-2x)\mathrm{e}^{-x}\mathrm{d}x+C\right]$$
-$$=\mathrm{e}^x[(-2x-1)\mathrm{e}^{-x}+C]=-2x-1+C\mathrm{e}^x,$$
-即 $y^{-3}=-2x-1+C\mathrm{e}^x$ 为所求通解.
-(4) 将原方程改写成 $y^{-5}y'-y^{-4}=x$，并令 $z=y^{-4}$，则 $z'=-4y^{-5}y'$，且原方程化为
-$$z'+4z=-4x.$$
-$$z=\mathrm{e}^{-\int 4\mathrm{d}x}\left(\int -4x\mathrm{e}^{\int 4\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^{-4x}\left(\int -4x\mathrm{e}^{4x}\mathrm{d}x+C\right)$$
-$$=\mathrm{e}^{-4x}\left(-x\mathrm{e}^{4x}+\frac14\mathrm{e}^{4x}+C\right)=-x+\frac14+C\mathrm{e}^{-4x}.$$
-故原方程的通解为
-$$y^{-4}=-x+\frac14+C\mathrm{e}^{-4x}.$$
-(5) 原方程可写成 $y'-\dfrac1x y=(1+\ln x)y^3$，即 $y^{-3}y'-\dfrac1x y^{-2}=1+\ln x$，令 $z=y^{-2}$，则 $z'=-2y^{-3}y'$，且原方程化为
-$$z'+\frac2x z=-2(1+\ln x).$$
-$$z=\mathrm{e}^{-\int\frac2x\mathrm{d}x}\left[\int-2(1+\ln x)\mathrm{e}^{\int\frac2x\mathrm{d}x}\mathrm{d}x+C\right]$$
-$$=x^{-2}\left[\int-2(1+\ln x)x^2\mathrm{d}x+C\right]$$
-$$=x^{-2}\left[-\frac23x^3(1+\ln x)+\frac23\int x^3\cdot\frac1x\mathrm{d}x+C\right]$$
-$$=x^{-2}\left[-\frac23x^3(1+\ln x)+\frac29x^3+C\right]$$
-$$=-\frac23x(1+\ln x)+\frac29x+Cx^{-2}.$$
-故原方程通解为
-$$y^{-2}=-\frac23x(1+\ln x)+\frac29x+Cx^{-2},$$
-或写成
-$$\frac{x^2}{y^2}=-\frac49x^3-\frac23x^3\ln x+C.$$`,
-      exp: String.raw`两边除以 $y^n$，令 $z=y^{1-n}$ 化为一阶线性方程。`,
+      ans: String.raw`五问都有$y=0$。对非零解，$y'+Py=Qy^n$令$z=y^{1-n}$后有$z'+(1-n)Pz=(1-n)Q$，下面各式代回$z$即可。
+(1)$z=1/y$，$z'-z=\sin x-\cos x$。观察到$-\sin x$正好是特解，故$1/y=-\sin x+Ce^x$。
+(2)$z=1/y$，$z'+3xz=-x$。常数特解为$-1/3$，齐次解为$Ce^{-3x^2/2}$，故$1/y=Ce^{-3x^2/2}-1/3$。
+(3)$z=1/y^3$，$z'-z=2x-1$。试一次特解$Ax+B$，比较系数得$A=-2,B=-1$，故$1/y^3=Ce^x-2x-1$。
+(4)$z=1/y^4$，$z'+4z=-4x$。一次特解$-x+1/4$，故$1/y^4=-x+1/4+Ce^{-4x}$，右边为正时取实根的正、负两支。
+(5)$z=1/y^2$，$z'+2z/x=-2(1+\ln x)$。乘$x^2$得$(x^2z)'=-2x^2(1+\ln x)$。对含对数的一项分部积分得$x^2/y^2=C-\frac23x^3(\ln x+\frac23)$，取$x>0$且右边为正的区间。`,
+      exp: String.raw`伯努利方程里先看$y$的最高次幂$n$。除以$y^n$后，$y^{-n}y'$能凑成哪个幂的导数？先记下被除去的零解。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
+        {text: String.raw`倒数代换与三角特解`, score: 2},
+        {text: String.raw`常值特解和高斯指数`, score: 2},
+        {text: String.raw`负三次幂代换`, score: 2},
+        {text: String.raw`负四次幂与实根分支`, score: 2},
+        {text: String.raw`负二次幂和对数积分`, score: 2}
       ]
     }
   ]

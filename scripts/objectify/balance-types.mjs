@@ -1,7 +1,7 @@
 /* 平衡客观题库题型比例：把部分短答案填空题改造成选择题。
    干扰项只取自同一核心考点下其它教材题的真实答案，不凭空编造选项；
    每道选择题的四个选项归一化后互异，答案字母按序号轮转。 */
-import { normAns } from '../../高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/judge.js';
+import { normAns } from '../../framework/math/core/judge.js';
 
 const rawCode = s => 'String.raw`' + s + '`';
 

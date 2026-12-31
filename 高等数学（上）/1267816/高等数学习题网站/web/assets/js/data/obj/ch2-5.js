@@ -12,9 +12,9 @@ export default {
       q: String.raw`求下列函数的微分：
 $y=\dfrac{1}{x}+2\sqrt{x}$
 （　）`,
-      opts: [String.raw`$y'=f'(x^2)2x=2xf'(x^2)$`, String.raw`$y'=\dfrac{2x\cos 2x-\sin 2x}{x^2}$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left(-\dfrac{1}{x^2}+\dfrac{1}{\sqrt{x}}\right)\mathrm{d}x$`, String.raw`$y'=\dfrac{1}{\ln\ln x}\cdot\dfrac{1}{\ln x}\cdot\dfrac{1}{x}=\dfrac{1}{x\ln x\ln\ln x}$`],
+      opts: [String.raw`$(\frac1{x^2}+\frac1{\sqrt x})\,dx$`, String.raw`$(-\frac1{x^2}+\frac1{2\sqrt x})\,dx$`, String.raw`$(-\frac1{x^2}+\frac1{\sqrt x})\,dx$`, String.raw`$(-\frac1x+\frac1{\sqrt x})\,dx$`],
       ans: 'C',
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题选 C．$\mathrm{d}y=y'\mathrm{d}x=\left(-\dfrac{1}{x^2}+\dfrac{1}{\sqrt{x}}\right)\mathrm{d}x$。`,
+      exp: String.raw`$x^{-1}$求导得到$-x^{-2}$。$2\sqrt x$里的2和求导出现的$1/2$抵消，故根式项为$1/\sqrt x$。两项相加后乘$dx$。`,
       rubric: []
     },
     {
@@ -26,9 +26,9 @@ $y=\dfrac{1}{x}+2\sqrt{x}$
       q: String.raw`求下列函数的微分：
 $y=x\sin 2x$
 （　）`,
-      opts: [String.raw`$\tan x\approx\tan 0+(\tan x)'\big|_{x=0}\cdot x=0+\sec^2 0\cdot x=x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=(2x\mathrm{e}^{2x}+x^2\mathrm{e}^{2x}\cdot2)\mathrm{d}x=2x(1+x)\mathrm{e}^{2x}\mathrm{d}x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=(\sin 2x+x\cos 2x\cdot2)\mathrm{d}x=(\sin 2x+2x\cos 2x)\mathrm{d}x$`, String.raw`$\tan 45'=\tan 0.01309\approx0.01309,\ln(1.002)\approx0.002$`],
+      opts: [String.raw`$2x\cos 2x\,dx$`, String.raw`$(\sin 2x+x\cos 2x)\,dx$`, String.raw`$(\sin 2x+2x\cos 2x)\,dx$`, String.raw`$(2\sin 2x+x\cos 2x)\,dx$`],
       ans: 'C',
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题选 C．$\mathrm{d}y=y'\mathrm{d}x=(\sin 2x+x\cos 2x\cdot2)\mathrm{d}x=(\sin 2x+2x\cos 2x)\mathrm{d}x$。`,
+      exp: String.raw`对$x$求导留下$\sin 2x$，对$\sin 2x$求导留下$2x\cos 2x$，两项都要乘$dx$。这里的2来自角度的变化。`,
       rubric: []
     },
     {
@@ -37,11 +37,9 @@ $y=x\sin 2x$
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'fill',
       score: 1,
-      q: String.raw`求下列函数的微分：
-$y=\dfrac{x}{\sqrt{x^2+1}}$
-______`,
-      ans: String.raw`$\mathrm{d}y=y'\mathrm{d}x=\dfrac{\sqrt{x^2+1}-x\dfrac{x}{\sqrt{1+x^2}}}{(\sqrt{x^2+1})^2}\mathrm{d}x=\dfrac{\mathrm{d}x}{(x^2+1)^{3/2}}$`,
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题考查：求下列函数的微分： $y=\dfrac{x}{\sqrt{x^2+1}}$。`,
+      q: String.raw`设$y=x/\sqrt{1+x^2}$，若$dy=(1+x^2)^p\,dx$，则$p=$______。`,
+      ans: String.raw`$-\frac32$`,
+      exp: String.raw`写成$x(1+x^2)^{-1/2}$。求导后提出$(1+x^2)^{-3/2}$，括号中为$1+x^2-x^2=1$，故最终的幂次是$-3/2$。`,
       rubric: []
     },
     {
@@ -53,9 +51,9 @@ ______`,
       q: String.raw`求下列函数的微分：
 $y=\ln^2(1-x)$
 （　）`,
-      opts: [String.raw`$\ln(1+x)\approx\ln(1+0)+[\ln(1+x)]'\big|_{x=0}\cdot x=0+\dfrac{1}{1+0}x=x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=2\ln(1-x)\cdot\dfrac{(-1)}{1-x}\mathrm{d}x=\dfrac{2}{x-1}\ln(1-x)\mathrm{d}x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=(2x\mathrm{e}^{2x}+x^2\mathrm{e}^{2x}\cdot2)\mathrm{d}x=2x(1+x)\mathrm{e}^{2x}\mathrm{d}x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=(\sin 2x+x\cos 2x\cdot2)\mathrm{d}x=(\sin 2x+2x\cos 2x)\mathrm{d}x$`],
+      opts: [String.raw`$\frac{2\ln(1-x)}{1-x}\,dx$`, String.raw`$-\frac{2\ln(1-x)}{1-x}\,dx$`, String.raw`$-\frac{2}{1-x}\,dx$`, String.raw`$\frac{2\ln(1-x)}x\,dx$`],
       ans: 'B',
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题选 B．$\mathrm{d}y=y'\mathrm{d}x=2\ln(1-x)\cdot\dfrac{(-1)}{1-x}\mathrm{d}x=\dfrac{2}{x-1}\ln(1-x)\mathrm{d}x$。`,
+      exp: String.raw`从外层开始，平方给出$2\ln(1-x)$，对数给出$1/(1-x)$，最内层$1-x$再给出$-1$。微分的负号正是最后这一步产生的。`,
       rubric: []
     },
     {
@@ -64,11 +62,9 @@ $y=\ln^2(1-x)$
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'fill',
       score: 1,
-      q: String.raw`求下列函数的微分：
-$y=x^2\mathrm{e}^{2x}$
-______`,
-      ans: String.raw`$\mathrm{d}y=y'\mathrm{d}x=(2x\mathrm{e}^{2x}+x^2\mathrm{e}^{2x}\cdot2)\mathrm{d}x=2x(1+x)\mathrm{e}^{2x}\mathrm{d}x$`,
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题考查：求下列函数的微分： $y=x^2\mathrm{e}^{2x}$。`,
+      q: String.raw`设$y=x^2e^{2x}$，在$x=1$处有$dy=k e^2\,dx$，则$k=$______。`,
+      ans: String.raw`$4$`,
+      exp: String.raw`两个因子各求一次导数，$dy=(2xe^{2x}+2x^2e^{2x})\,dx$。在$x=1$时，两项各给出$2e^2$。`,
       rubric: []
     },
     {
@@ -77,12 +73,10 @@ ______`,
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的微分：
-$y=\mathrm{e}^{-x}\cos(3-x)$
-（　）`,
-      opts: [String.raw`$\sqrt[6]{65}=\sqrt[6]{64+1}=2\sqrt[6]{1+\dfrac{1}{64}}\approx2\left(1+\dfrac{1}{6}\cdot\dfrac{1}{64}\right)\approx2.0052$`, String.raw`$\mathrm{d}s=s'\mathrm{d}t=\left[A\cos(\omega t+\varphi)\cdot\omega\right]\mathrm{d}t=A\omega\cos(\omega t+\varphi)\mathrm{d}t$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[-\mathrm{e}^{-x}\cos(3-x)+\mathrm{e}^{-x}\sin(3-x)\right]\mathrm{d}x=\mathrm{e}^{-x}[\sin(3-x)-\cos(3-x)]\mathrm{d}x$`, String.raw`$$\tan 136^\circ\approx\tan\dfrac{3}{4}\pi+\sec^2 x\big|_{x=\frac{3}{4}\pi}\cdot\dfrac{\pi}{180}\approx-0.96509.$$`],
+      q: String.raw`设$y=e^{-x}\cos(3-x)$，记$u=3-x$，则$dy=$（　）。`,
+      opts: [String.raw`$e^{-x}(\cos u+\sin u)\,dx$`, String.raw`$-e^{-x}(\cos u+\sin u)\,dx$`, String.raw`$e^{-x}(\sin u-\cos u)\,dx$`, String.raw`$e^{-x}(\cos u-\sin u)\,dx$`],
       ans: 'C',
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 正确答案为 C；本题考查：求下列函数的微分： $y=\mathrm{e}^{-x}\cos(3-x)$。`,
+      exp: String.raw`指数函数求导带一个负号，给出$-e^{-x}\cos u$。余弦求导带负号，但$u'=-1$，因此另一项是正的$e^{-x}\sin u$。`,
       rubric: []
     },
     {
@@ -95,9 +89,8 @@ $y=\mathrm{e}^{-x}\cos(3-x)$
       q: String.raw`求下列函数的微分：
 $y=\arcsin\sqrt{1-x^2}$
 ______`,
-      ans: String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[\dfrac{1}{\sqrt{1-\left(\sqrt{1-x^2}\right)^2}}\cdot\dfrac{-2x}{2\sqrt{1-x^2}}\right]\mathrm{d}x=-\dfrac{x}{|x|\sqrt{1-x^2}}\mathrm{d}x$
-$$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},0<x<1.\end{cases}$$`,
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题考查：求下列函数的微分： $y=\arcsin\sqrt{1-x^2}$。`,
+      ans: String.raw`当$0<|x|<1$时，$dy=-\frac{x}{|x|\sqrt{1-x^2}}\,dx$。零点不可微。`,
+      exp: String.raw`原函数等于$\arccos|x|$。在$x>0$时求$\arccos x$的导数，在$x<0$时求$\arccos(-x)$的导数。两边分别趋向$-1$和1，所以零点不能套用同一个微分公式。`,
       rubric: []
     },
     {
@@ -106,12 +99,10 @@ $$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的微分：
-$y=\tan^2(1+2x^2)$
-（　）`,
-      opts: [String.raw`$$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},0<x<1.\end{cases}$$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[2\tan(1+2x^2)\cdot\sec^2(1+2x^2)\cdot4x\right]\mathrm{d}x=8x\tan(1+2x^2)\sec^2(1+2x^2)\mathrm{d}x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\dfrac{\sqrt{x^2+1}-x\dfrac{x}{\sqrt{1+x^2}}}{(\sqrt{x^2+1})^2}\mathrm{d}x=\dfrac{\mathrm{d}x}{(x^2+1)^{3/2}}$`, String.raw`$\mathrm{d}s=s'\mathrm{d}t=\left[A\cos(\omega t+\varphi)\cdot\omega\right]\mathrm{d}t=A\omega\cos(\omega t+\varphi)\mathrm{d}t$`],
+      q: String.raw`设$u=1+2x^2$，$y=\tan^2u$，则$dy=$（　）。`,
+      opts: [String.raw`$4x\tan u\sec^2u\,dx$`, String.raw`$8x\tan u\sec^2u\,dx$`, String.raw`$8x\sec^2u\,dx$`, String.raw`$2\tan u\sec^2u\,dx$`],
       ans: 'B',
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 正确答案为 B；本题考查：求下列函数的微分： $y=\tan^2(1+2x^2)$。`,
+      exp: String.raw`沿$y=(\tan u)^2$向内，依次乘上$2\tan u$、$\sec^2u$和$u'=4x$。系数为$8x$，还须保留$\tan u$。`,
       rubric: []
     },
     {
@@ -120,11 +111,9 @@ $y=\tan^2(1+2x^2)$
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'fill',
       score: 1,
-      q: String.raw`求下列函数的微分：
-$y=\arctan\dfrac{1-x^2}{1+x^2}$
-______`,
-      ans: String.raw`$\mathrm{d}y=y'\mathrm{d}x=\dfrac{1}{1+\left(\dfrac{1-x^2}{1+x^2}\right)^2}\cdot\dfrac{(-2x)(1+x^2)-(1-x^2)\cdot2x}{(1+x^2)^2}\mathrm{d}x=-\dfrac{2x}{1+x^4}\mathrm{d}x$`,
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 本题考查：求下列函数的微分： $y=\arctan\dfrac{1-x^2}{1+x^2}$。`,
+      q: String.raw`设$y=\arctan\frac{1-x^2}{1+x^2}$，若$dy=\frac{kx}{1+x^4}\,dx$，则$k=$______。`,
+      ans: String.raw`$-2$`,
+      exp: String.raw`内层分式求导得$-4x/(1+x^2)^2$。应用反正切的导数，分母变成$(1+x^2)^2+(1-x^2)^2=2(1+x^4)$，分子里的$-4$便约成$-2$。`,
       rubric: []
     },
     {
@@ -136,9 +125,9 @@ ______`,
       q: String.raw`求下列函数的微分：
 $s=A\sin(\omega t+\varphi)$（$A,\omega,\varphi$ 是常数）
 （　）`,
-      opts: [String.raw`$\mathrm{d}s=s'\mathrm{d}t=\left[A\cos(\omega t+\varphi)\cdot\omega\right]\mathrm{d}t=A\omega\cos(\omega t+\varphi)\mathrm{d}t$`, String.raw`$$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},0<x<1.\end{cases}$$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\dfrac{\sqrt{x^2+1}-x\dfrac{x}{\sqrt{1+x^2}}}{(\sqrt{x^2+1})^2}\mathrm{d}x=\dfrac{\mathrm{d}x}{(x^2+1)^{3/2}}$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[2\tan(1+2x^2)\cdot\sec^2(1+2x^2)\cdot4x\right]\mathrm{d}x=8x\tan(1+2x^2)\sec^2(1+2x^2)\mathrm{d}x$`],
+      opts: [String.raw`$A\omega\cos(\omega t+\varphi)\,dt$`, String.raw`$A\cos(\omega t+\varphi)\,dt$`, String.raw`$-A\omega\cos(\omega t+\varphi)\,dt$`, String.raw`$A\omega\sin(\omega t+\varphi)\,dt$`],
       ans: 'A',
-      exp: String.raw`先求导再乘 $\mathrm{d}x$；也可直接使用微分运算法则。 正确答案为 A；本题考查：求下列函数的微分： $s=A\sin(\omega t+\varphi)$（$A,\omega,\varphi$ 是常数）。`,
+      exp: String.raw`自变量是$t$。相位$\omega t+\varphi$的微分是$\omega\,dt$，常数$\varphi$仍留在余弦里。乘上外层的$A\cos(\omega t+\varphi)$就是$ds$。`,
       rubric: []
     },
     {
@@ -148,9 +137,9 @@ $s=A\sin(\omega t+\varphi)$（$A,\omega,\varphi$ 是常数）
       type: 'choice',
       score: 3,
       q: String.raw`使 $\mathrm{d}(\quad)=3x\mathrm{d}x$ 成立的是（　）。`,
-      opts: [String.raw`$x^2+C$`, String.raw`$\dfrac{3}{2}x^2+C$`, String.raw`$\dfrac{3}{2}x+C$`, String.raw`$3x^2+C$`],
+      opts: [String.raw`$3x^2+C$`, String.raw`$\frac32x^2+C$`, String.raw`$\frac32x+C$`, String.raw`$x^3+C$`],
       ans: 'B',
-      exp: String.raw`把 $\mathrm{d}(\cdot)$ 内的函数求导与左边比较系数，凑成 $f'(x)\mathrm{d}x=\mathrm{d}f(x)$。`,
+      exp: String.raw`要求括号中的函数导数为$3x$。给$x^2$求导会带出系数2，因此要先乘$3/2$。常数$C$求微分后为0，不影响等式。`,
       rubric: []
     },
     {
@@ -160,13 +149,9 @@ $s=A\sin(\omega t+\varphi)$（$A,\omega,\varphi$ 是常数）
       type: 'fill',
       auto: false,
       score: 5,
-      q: String.raw`计算下列三角函数值的近似值：
-$\cos 29^\circ$
-______`,
-      ans: String.raw`由 $\cos x\approx\cos x_0+(\cos x)'\big|_{x=x_0}\cdot(x-x_0)$，取 $x_0=30^\circ=\dfrac{\pi}{6}$ 得
-$$\cos 29^\circ=\cos\left(\dfrac{\pi}{6}-\dfrac{\pi}{180}\right)\approx\cos\dfrac{\pi}{6}+(-\sin x)\big|_{x=\frac{\pi}{6}}\cdot\left(-\dfrac{\pi}{180}\right)$$
-$$\approx\dfrac{\sqrt3}{2}+\dfrac{\pi}{360}\approx0.87475.$$`,
-      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。 本题考查：计算下列三角函数值的近似值： $\cos 29^\circ$。`,
+      q: String.raw`在$30^\circ$处用微分估算$\cos 29^\circ$，结果约为______。`,
+      ans: String.raw`$\sqrt3/2+\pi/360\approx0.87475$`,
+      exp: String.raw`向左走一度意味着$\Delta x=-\pi/180$。余弦在$30^\circ$处的斜率为$-1/2$，函数值应比$\sqrt3/2$大约$\pi/360$。若变小了，就要检查增量的符号。`,
       rubric: []
     },
     {
@@ -175,12 +160,10 @@ $$\approx\dfrac{\sqrt3}{2}+\dfrac{\pi}{360}\approx0.87475.$$`,
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 5,
-      q: String.raw`计算下列三角函数值的近似值：
-$\tan 136^\circ$
-（　）`,
-      opts: [String.raw`$\ln(1+x)\approx\ln(1+0)+[\ln(1+x)]'\big|_{x=0}\cdot x=0+\dfrac{1}{1+0}x=x$`, String.raw`$$\tan 136^\circ\approx\tan\dfrac{3}{4}\pi+\sec^2 x\big|_{x=\frac{3}{4}\pi}\cdot\dfrac{\pi}{180}\approx-0.96509.$$`, String.raw`$\sqrt[6]{65}=\sqrt[6]{64+1}=2\sqrt[6]{1+\dfrac{1}{64}}\approx2\left(1+\dfrac{1}{6}\cdot\dfrac{1}{64}\right)\approx2.0052$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[-\mathrm{e}^{-x}\cos(3-x)+\mathrm{e}^{-x}\sin(3-x)\right]\mathrm{d}x=\mathrm{e}^{-x}[\sin(3-x)-\cos(3-x)]\mathrm{d}x$`],
+      q: String.raw`在$135^\circ$处作一次近似，$\tan136^\circ$约为（　）。`,
+      opts: [String.raw`$-1.03491$`, String.raw`$-0.96509$`, String.raw`$-0.98255$`, String.raw`$0.96509$`],
       ans: 'B',
-      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。 本题选 B．$$\tan 136^\circ\approx\tan\dfrac{3}{4}\pi+\sec^2 x\big|_{x=\frac{3}{4}\pi}\cdot\dfrac{\pi}{180}\approx-0.96509.$$。`,
+      exp: String.raw`$\tan135^\circ=-1$，斜率是$1+\tan^2135^\circ=2$。向右增加$\pi/180$弧度，近似值增加$\pi/90$，所以仍为负但更接近0。`,
       rubric: []
     },
     {
@@ -190,13 +173,9 @@ $\tan 136^\circ$
       type: 'fill',
       auto: false,
       score: 5,
-      q: String.raw`计算下列反三角函数值的近似值：
-$\arcsin 0.500\ 2$
-______`,
-      ans: String.raw`由 $\arcsin x\approx\arcsin x_0+(\arcsin x)'\big|_{x=x_0}\cdot(x-x_0)$，取 $x_0=0.5$ 得
-$$\arcsin 0.5002\approx\arcsin 0.5+\left.\dfrac{1}{\sqrt{1-x^2}}\right|_{x=0.5}\cdot0.0002$$
-$$\approx30^\circ47''.$$`,
-      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。 本题起手：由 $\arcsin x\approx\arcsin x_0+(\arcsin x)'\big|_{x=x_0}\cdot(x-x_0)$，取 $x_0=0.5$ 得。`,
+      q: String.raw`在$x=0.5$处用微分估算$\arcsin0.5002$，精确到角秒约为______。`,
+      ans: String.raw`$30^\circ 0'48''$`,
+      exp: String.raw`基准角是$30^\circ$。增量约为$0.0002/\sqrt{1-0.5^2}=0.0004/\sqrt3$弧度，乘$180\times3600/\pi$得到$47.63''$。取最接近的整数是48角秒。`,
       rubric: []
     },
     {
@@ -205,12 +184,10 @@ $$\approx30^\circ47''.$$`,
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 5,
-      q: String.raw`计算下列反三角函数值的近似值：
-$\arccos 0.499\ 5$
-（　）`,
-      opts: [String.raw`$$\approx60^\circ2'.$$`, String.raw`$$\approx30^\circ47''.$$`, String.raw`$$\approx\dfrac{\sqrt3}{2}+\dfrac{\pi}{360}\approx0.87475.$$`, String.raw`$1.007$`],
+      q: String.raw`在$x=0.5$处用微分估算$\arccos0.4995$，取到角分约为（　）。`,
+      opts: [String.raw`$60^\circ2'$`, String.raw`$59^\circ58'$`, String.raw`$60^\circ1'$`, String.raw`$30^\circ2'$`],
       ans: 'A',
-      exp: String.raw`选接近的特殊角作 $x_0$，$\Delta x$ 用弧度，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。 本题选 A．$$\approx60^\circ2'.$$。`,
+      exp: String.raw`反余弦的斜率为$-2/\sqrt3$，自变量减少$0.0005$，角度反而增大。$0.001/\sqrt3$弧度约为$1.985'$，应在$60^\circ$上加约2角分。`,
       rubric: []
     },
     {
@@ -219,11 +196,9 @@ $\arccos 0.499\ 5$
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'fill',
       score: 3,
-      q: String.raw`当 $|x|$ 较小时，证明下列近似公式：
-$\tan x\approx x$（$x$ 是角的弧度值）
-______`,
-      ans: String.raw`$\tan x\approx\tan 0+(\tan x)'\big|_{x=0}\cdot x=0+\sec^2 0\cdot x=x$`,
-      exp: String.raw`令 $f(x)$ 为对应函数，在 $x=0$ 处用一阶微分近似，再代值计算。 本题对应：tan x x （ x 是角的弧度值）；按上面的公式逐项算完，核对符号与常数。`,
+      q: String.raw`在0处用一次近似$\tan x\approx kx$，其中$x$用弧度表示，则$k=$______。`,
+      ans: String.raw`$1$`,
+      exp: String.raw`近似式用的是原点的切线。$\tan0=0$确定截距，$(\tan x)'|_{x=0}=\sec^20=1$确定斜率。角度若用度数，需要先换成弧度。`,
       rubric: []
     },
     {
@@ -232,12 +207,10 @@ ______`,
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 3,
-      q: String.raw`当 $|x|$ 较小时，证明下列近似公式：
-$\ln(1+x)\approx x$
-（　）`,
-      opts: [String.raw`$\ln(1+x)\approx\ln(1+0)+[\ln(1+x)]'\big|_{x=0}\cdot x=0+\dfrac{1}{1+0}x=x$`, String.raw`$$\tan 136^\circ\approx\tan\dfrac{3}{4}\pi+\sec^2 x\big|_{x=\frac{3}{4}\pi}\cdot\dfrac{\pi}{180}\approx-0.96509.$$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=(\sin 2x+x\cos 2x\cdot2)\mathrm{d}x=(\sin 2x+2x\cos 2x)\mathrm{d}x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=2\ln(1-x)\cdot\dfrac{(-1)}{1-x}\mathrm{d}x=\dfrac{2}{x-1}\ln(1-x)\mathrm{d}x$`],
+      q: String.raw`$\ln(1+x)$在$x=0$处的切线方程为（　）。`,
+      opts: [String.raw`$y=x$`, String.raw`$y=1+x$`, String.raw`$y=-x$`, String.raw`$y=1-x$`],
       ans: 'A',
-      exp: String.raw`令 $f(x)$ 为对应函数，在 $x=0$ 处用一阶微分近似，再代值计算。 本题选 A．$\ln(1+x)\approx\ln(1+0)+[\ln(1+x)]'\big|_{x=0}\cdot x=0+\dfrac{1}{1+0}x=x$。`,
+      exp: String.raw`把$1+x$代入对数后，零点函数值为$\ln1=0$。斜率$1/(1+x)$在0处为1。切线过原点，截距为1的式子可直接排除。`,
       rubric: []
     },
     {
@@ -246,11 +219,9 @@ $\ln(1+x)\approx x$
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'fill',
       score: 3,
-      q: String.raw`当 $|x|$ 较小时，证明下列近似公式：
-$\sqrt[n]{1+x}\approx1+\dfrac{1}{n}x$
-______`,
-      ans: String.raw`$\sqrt[n]{1+x}\approx\sqrt[n]{1+0}+(\sqrt[n]{1+x})'\big|_{x=0}\cdot x=1+\dfrac{1}{n}(1+0)^{\frac{1}{n}-1}\cdot x=1+\dfrac{1}{n}x$`,
-      exp: String.raw`令 $f(x)$ 为对应函数，在 $x=0$ 处用一阶微分近似，再代值计算。 本题考查：当 $|x|$ 较小时，证明下列近似公式： $\sqrt[n]{1+x}\approx1+\dfrac{1}{n}x$。`,
+      q: String.raw`利用$x=0$处的一次近似，$\sqrt[5]{1+x}\approx1+kx$，则$k=$______。`,
+      ans: String.raw`$\frac15$`,
+      exp: String.raw`把五次根写成$(1+x)^{1/5}$，导数为$\frac15(1+x)^{-4/5}$。在0处第二个因子为1，所以一次项的系数等于指数$1/5$。`,
       rubric: []
     },
     {
@@ -259,13 +230,10 @@ ______`,
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 3,
-      q: String.raw`当 $|x|$ 较小时，证明下列近似公式：
-$\mathrm{e}^x\approx1+x$。
-并计算 $\tan 45'$ 和 $\ln 1.002$ 的近似值
-（　）`,
-      opts: [String.raw`$\mathrm{d}y=y'\mathrm{d}x=(\sin 2x+x\cos 2x\cdot2)\mathrm{d}x=(\sin 2x+2x\cos 2x)\mathrm{d}x$`, String.raw`$\tan 45'=\tan 0.01309\approx0.01309,\ln(1.002)\approx0.002$`, String.raw`$\tan x\approx\tan 0+(\tan x)'\big|_{x=0}\cdot x=0+\sec^2 0\cdot x=x$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=(2x\mathrm{e}^{2x}+x^2\mathrm{e}^{2x}\cdot2)\mathrm{d}x=2x(1+x)\mathrm{e}^{2x}\mathrm{d}x$`],
+      q: String.raw`用零点处的一次近似估算$e^{0.002}$、$\tan45'$和$\ln1.002$，依次得到（　）。`,
+      opts: [String.raw`$(1.002,0.75,0.002)$`, String.raw`$(1.002,0.01309,0.002)$`, String.raw`$(0.002,0.01309,1.002)$`, String.raw`$(1.002,0.01309,1.002)$`],
       ans: 'B',
-      exp: String.raw`令 $f(x)$ 为对应函数，在 $x=0$ 处用一阶微分近似，再代值计算。 本题选 B．$\tan 45'=\tan 0.01309\approx0.01309,\ln(1.002)\approx0.002$。`,
+      exp: String.raw`$e^x$在0处的截距和斜率都为1，用$1+x$。$\tan x$和$\ln(1+x)$都过原点且斜率为1，用$x$。$45'$是0.75度，换成弧度才是$\pi/240\approx0.01309$。`,
       rubric: []
     },
     {
@@ -274,11 +242,9 @@ $\mathrm{e}^x\approx1+x$。
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'fill',
       score: 5,
-      q: String.raw`计算下列各根式的近似值：
-$\sqrt[3]{996}$
-______`,
-      ans: String.raw`$\sqrt[3]{996}=\sqrt[3]{1000-4}=10\sqrt[3]{1-\dfrac{4}{1000}}\approx10\left[1+\dfrac{1}{3}\left(-\dfrac{4}{1000}\right)\right]\approx9.987$`,
-      exp: String.raw`选邻近的完全 $n$ 次方数作 $x_0$，用一阶微分近似 $\sqrt[n]{x_0+\Delta x}\approx\sqrt[n]{x_0}+\dfrac{\Delta x}{n\sqrt[n]{x_0^{n-1}}}$。 本题考查：计算下列各根式的近似值： $\sqrt[3]{996}$。`,
+      q: String.raw`用$x=1000$处的切线估算$\sqrt[3]{996}$，四舍五入保留三位小数，得______。`,
+      ans: String.raw`$9.987$`,
+      exp: String.raw`立方根在1000处为10，导数为$1/(3\times10^2)=1/300$。自变量减少4，切线给出的值是$10-4/300=9.98666\ldots$。`,
       rubric: []
     },
     {
@@ -287,12 +253,10 @@ ______`,
       point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'choice',
       score: 5,
-      q: String.raw`计算下列各根式的近似值：
-$\sqrt[6]{65}$
-（　）`,
-      opts: [String.raw`$\mathrm{d}s=s'\mathrm{d}t=\left[A\cos(\omega t+\varphi)\cdot\omega\right]\mathrm{d}t=A\omega\cos(\omega t+\varphi)\mathrm{d}t$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[-\mathrm{e}^{-x}\cos(3-x)+\mathrm{e}^{-x}\sin(3-x)\right]\mathrm{d}x=\mathrm{e}^{-x}[\sin(3-x)-\cos(3-x)]\mathrm{d}x$`, String.raw`$\sqrt[6]{65}=\sqrt[6]{64+1}=2\sqrt[6]{1+\dfrac{1}{64}}\approx2\left(1+\dfrac{1}{6}\cdot\dfrac{1}{64}\right)\approx2.0052$`, String.raw`$\mathrm{d}y=y'\mathrm{d}x=\left[2\tan(1+2x^2)\cdot\sec^2(1+2x^2)\cdot4x\right]\mathrm{d}x=8x\tan(1+2x^2)\sec^2(1+2x^2)\mathrm{d}x$`],
+      q: String.raw`用微分估算$\sqrt[6]{65}$，保留四位小数，得到（　）。`,
+      opts: [String.raw`$2.0026$`, String.raw`$2.0104$`, String.raw`$2.0052$`, String.raw`$2.1667$`],
       ans: 'C',
-      exp: String.raw`选邻近的完全 $n$ 次方数作 $x_0$，用一阶微分近似 $\sqrt[n]{x_0+\Delta x}\approx\sqrt[n]{x_0}+\dfrac{\Delta x}{n\sqrt[n]{x_0^{n-1}}}$。 正确答案为 C；本题考查：计算下列各根式的近似值： $\sqrt[6]{65}$。`,
+      exp: String.raw`离65最近的六次方数是$2^6=64$。由$x=y^6$得$dx=6y^5\,dy$，取$y=2$、$dx=1$，有$dy=1/192\approx0.00521$。加回原值2。`,
       rubric: []
     }
   ]

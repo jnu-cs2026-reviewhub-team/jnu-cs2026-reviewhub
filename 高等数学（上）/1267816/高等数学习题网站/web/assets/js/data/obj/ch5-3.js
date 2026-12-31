@@ -11,7 +11,7 @@ export default {
       score: 2,
       q: String.raw`判断：设 $f(x)$ 在 $[a,b]$ 上连续，则 $\displaystyle\int_a^b f(x)\mathrm{d}x=\int_a^b f(a+b-x)\mathrm{d}x$。`,
       ans: true,
-      exp: String.raw`令 $t=a+b-x$，则 $\mathrm{d}t=-\mathrm{d}x$，换限后整理。`,
+      exp: String.raw`每个$x$都能配到关于中点对称的$a+b-x$。严格地说，令$u=a+b-x$，则$dx=-du$，端点$a,b$变为$b,a$。互换端点把负号消掉，积分值不变。`,
       rubric: []
     }
   ]

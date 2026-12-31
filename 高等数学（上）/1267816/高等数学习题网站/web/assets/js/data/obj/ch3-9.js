@@ -12,7 +12,7 @@ export default {
       q: String.raw`设在 $[0,1]$ 上 $f''(x)>0$，则（　）。`,
       opts: [String.raw`$f'(1)>f'(0)>f(1)-f(0)$`, String.raw`$f'(1)>f(0)-f(1)>f'(0)$`, String.raw`$f'(1)>f(1)-f(0)>f'(0)$`, String.raw`$f(1)-f(0)>f'(1)>f'(0)$`],
       ans: 'C',
-      exp: String.raw`由 $f''>0$ 知 $f'$ 单调增，再用拉格朗日中值定理比较 $f(1)-f(0)$ 与 $f'(0),f'(1)$。`,
+      exp: String.raw`把$f(1)-f(0)$写成割线斜率，中值定理说明它等于某个内点的$f'(\xi)$。二阶导数为正，切线斜率从左到右增大，所以该值严格夹在$f'(0)$与$f'(1)$之间。倒过来相减会改变增量的符号。`,
       rubric: []
     },
     {
@@ -23,7 +23,7 @@ export default {
       score: 2,
       q: String.raw`判断：$f(x)=|x|$ 在 $[-1,1]$ 上连续、在 $(-1,1)$ 内除 $x=0$ 外处处可导，且存在 $\xi\in(-1,1)$ 使 $f(1)-f(-1)=f'(\xi)\cdot2$。`,
       ans: false,
-      exp: String.raw`取在分段点不可导的分段函数（如折线），说明不存在满足结论的 $\xi$。`,
+      exp: String.raw`两端函数值同为1，题目要求一条水平切线。可左段斜率为$-1$，右段为$1$，唯一的转折点又不可导，因而找不到这样的$\xi$。`,
       rubric: []
     },
     {
@@ -32,10 +32,10 @@ export default {
       point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'choice',
       score: 2,
-      q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，则 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]=$______。`,
-      opts: [String.raw`$12$`, String.raw`$-1$`, String.raw`$ka$`, String.raw`$17$`],
+      q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，则 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]=$（　）。`,
+      opts: [String.raw`$k$`, String.raw`$k+a$`, String.raw`$ka$`, String.raw`$0$`],
       ans: 'C',
-      exp: String.raw`由 $f'(x)\to k$ 用拉格朗日中值定理或洛必达法则求差商极限 $\lim[f(x+a)-f(x)]$。`,
+      exp: String.raw`用中值定理把函数差写为$af'(x+\theta a)$，其中$0<\theta<1$。自变量只挪动了有限距离，导数仍趋于$k$。别丢掉横向距离$a$，取$f(x)=kx$便能看出来。`,
       rubric: []
     },
     {
@@ -47,9 +47,9 @@ export default {
       q: String.raw`求下列极限：
 $\lim\limits_{x\to1}\dfrac{x-x^x}{1-x+\ln x}$
 （　）`,
-      opts: [String.raw`$$=2.$$`, String.raw`$x_0$`, String.raw`$-29$`, String.raw`$17$`],
+      opts: [String.raw`$2$`, String.raw`$1$`, String.raw`$-2$`, String.raw`$1/2$`],
       ans: 'A',
-      exp: String.raw`取对数化为 $\dfrac00$ 或 $\dfrac\infty\infty$，用洛必达法则或等价无穷小。 本题选 A．$$=2.$$。`,
+      exp: String.raw`分子分母在1处都为0，一阶导数也都为0。再求一次导数，分子的二阶导数为$-x^x[(1+\ln x)^2+1/x]$，分母的为$-1/x^2$。在1处相除得到$(-2)/(-1)=2$。`,
       rubric: []
     },
     {
@@ -57,14 +57,13 @@ $\lim\limits_{x\to1}\dfrac{x-x^x}{1-x+\ln x}$
       src: 'ch3-9-q10',
       point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 3,
       q: String.raw`求下列极限：
 $\lim\limits_{x\to0}\left[\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}\right]$
 ______`,
-      ans: String.raw`$\lim\limits_{x\to0}\left[\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}\right]=\lim\limits_{x\to0}\dfrac{x-\ln(1+x)}{x\ln(1+x)}$
-$$=\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}=\lim_{x\to0}\frac{1-\dfrac{1}{1+x}}{2x}=\lim_{x\to0}\frac{1}{2(1+x)}=\frac{1}{2}.$$`,
-      exp: String.raw`取对数化为 $\dfrac00$ 或 $\dfrac\infty\infty$，用洛必达法则或等价无穷小。 本题起手：$\lim\limits_{x\to0}\left[\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}\right]=\lim\limits_{x\to0}\dfrac{x-\ln(1+x)}{x\ln(1+x)}$。`,
+      ans: String.raw`$\frac12$`,
+      exp: String.raw`通分后分子是$x-\ln(1+x)$，要保留对数展开的二次项才能看到差为$x^2/2+o(x^2)$。分母$x\ln(1+x)\sim x^2$，约去同阶小量即可。`,
       rubric: []
     },
     {
@@ -76,9 +75,9 @@ $$=\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}=\lim_{x\to0}\frac{1-\dfrac{1}{1+x}}{2x}=\l
       q: String.raw`求下列极限：
 $\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x$
 （　）`,
-      opts: [String.raw`$$y^{(2m+1)}(0)=-2m(2m-1)y^{(2m-1)}(0)=(-1)(2m)!.$$`, String.raw`$\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x=\mathrm{e}^{-\frac{2}{\pi}}$`, String.raw`$$|\arctan a-\arctan b|=\frac{1}{1+\xi^2}|a-b|\leqslant|a-b|.$$`, String.raw`$\dfrac{1}{2}(x^n+y^n)>\left(\dfrac{x+y}{2}\right)^n\quad(x>0,y>0,x\neq y,n>1)$`],
+      opts: [String.raw`$1$`, String.raw`$e^{-2/\pi}$`, String.raw`$e^{2/\pi}$`, String.raw`$e^{-\pi/2}$`],
       ans: 'B',
-      exp: String.raw`取对数化为 $\dfrac00$ 或 $\dfrac\infty\infty$，用洛必达法则或等价无穷小。 本题选 B．$\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x=\mathrm{e}^{-\frac{2}{\pi}}$。`,
+      exp: String.raw`先看底数比1小多少。用$\pi/2-\arctan x=\arctan(1/x)$，得到这个差约为$2/(\pi x)$。取对数后乘$x$，极限为$-2/\pi$。原式小于1，指数的符号也能据此检查。`,
       rubric: []
     },
     {
@@ -91,14 +90,8 @@ $\lim\limits_{x\to+\infty}\left(\dfrac{2}{\pi}\arctan x\right)^x$
       q: String.raw`求下列极限：
 $\lim\limits_{x\to\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}$（其中 $a_1,a_2,\cdots,a_n>0$）
 ______`,
-      ans: String.raw`$\lim\limits_{x\to+\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}=\mathrm{e}^{\lim\limits_{x\to+\infty}nx\left[\ln\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)-\ln n\right]}$，
-而
-$$\lim_{x\to+\infty}nx\left[\ln\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)-\ln n\right]$$
-$$=n\lim_{x\to+\infty}\frac{\ln\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)-\ln n}{\frac{1}{x}}$$
-$$=n\lim_{x\to+\infty}\frac{\dfrac{1}{a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}}\left[a_1^{\frac{1}{x}}\ln a_1+a_2^{\frac{1}{x}}\ln a_2+\cdots+a_n^{\frac{1}{x}}\ln a_n\right]\left(\dfrac{1}{x}\right)'}{\left(\dfrac{1}{x}\right)'}$$
-$$=n\cdot\frac{1}{n}(\ln a_1+\ln a_2+\cdots+\ln a_n)=\ln(a_1a_2\cdots a_n),$$
-故 $\lim\limits_{x\to+\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}=a_1a_2\cdots a_n$.`,
-      exp: String.raw`取对数化为 $\dfrac00$ 或 $\dfrac\infty\infty$，用洛必达法则或等价无穷小。 本题考查：第10题第4小问。`,
+      ans: String.raw`$a_1a_2\cdots a_n$`,
+      exp: String.raw`令$t=1/x$。底数是$n$个$e^{t\ln a_i}$的平均值，展开后为$1+(t/n)\sum_i\ln a_i+o(t)$。取对数再乘$n/t$，剩下$\sum_i\ln a_i$。还原指数时，对数的和变为乘积。`,
       rubric: []
     },
     {
@@ -107,12 +100,10 @@ $$=n\cdot\frac{1}{n}(\ln a_1+\ln a_2+\cdots+\ln a_n)=\ln(a_1a_2\cdots a_n),$$
       point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'choice',
       score: 3,
-      q: String.raw`求下列函数在指定点 $x_0$ 处具有指定阶数及余项的泰勒公式：
-$f(x)=x^3\ln x,x_0=1,n=4$，拉格朗日余项
-（　）`,
-      opts: [String.raw`$17$`, String.raw`$1$`, String.raw`$x$`, String.raw`$2$`],
+      q: String.raw`令$h=x-1$。$x^3\ln x$在1处的四阶泰勒公式为$h+\tfrac52h^2+\tfrac{11}6h^3+\tfrac14h^4+R_4$，其中$\xi$介于1与$x$之间。拉格朗日余项$R_4$为（　）。`,
+      opts: [String.raw`$\frac{h^5}{20\xi^2}$`, String.raw`$-\frac{h^4}{4\xi^2}$`, String.raw`$-\frac{h^5}{20\xi^2}$`, String.raw`$-\frac{h^5}{20}$`],
       ans: 'C',
-      exp: String.raw`按题意求导展开到指定阶，拉格朗日余项写含 $\xi$ 的余项，佩亚诺余项写 $o((x-x_0)^n)$。 本题选 C．$x$。`,
+      exp: String.raw`四阶公式的余项要用五阶导数。求导到$f'''(x)=6\ln x+11$，再求两次得到$6/x,-6/x^2$。代入$f^{(5)}(\xi)h^5/5!$，得到$-h^5/(20\xi^2)$。直接取$\xi=1$会丢掉精确的余项。`,
       rubric: []
     },
     {
@@ -125,18 +116,8 @@ $f(x)=x^3\ln x,x_0=1,n=4$，拉格朗日余项
       q: String.raw`求下列函数在指定点 $x_0$ 处具有指定阶数及余项的泰勒公式：
 $f(x)=\arctan x,x_0=0,n=3$，佩亚诺余项
 ______`,
-      ans: String.raw`$f(0)=0,f'(x)=\dfrac{1}{1+x^2},f'(0)=1;f''(x)=-\dfrac{2x}{(1+x^2)^2},f''(0)=0;f'''(x)=-\dfrac{2(1-3x^2)}{(1+x^2)^3},f'''(0)=-2$;
-因此，
-$$\arctan x=x-\frac{x^2}{3}+o(x^4).$$
-注：也可用下列方法求 $y=\arctan x$ 在 $x=0$ 处的导数.
-对 $y'=\dfrac{1}{1+x^2}$，即 $(1+x^2)y'=1$，求 $n$ 阶导数：
-$$(1+x^2)y^{(n+1)}+2nxy^{(n)}+n(n-1)y^{(n-1)}=0,$$
-令 $x=0$ 得
-$$y^{(n+1)}(0)=-n(n-1)y^{(n-1)}(0),$$
-由 $y''(0)=0,y'(0)=1$ 得
-$$y^{(2m)}(0)=0,$$
-$$y^{(2m+1)}(0)=-2m(2m-1)y^{(2m-1)}(0)=(-1)(2m)!.$$`,
-      exp: String.raw`按题意求导展开到指定阶，拉格朗日余项写含 $\xi$ 的余项，佩亚诺余项写 $o((x-x_0)^n)$。 本题起手：$f(0)=0,f'(x)=\dfrac{1}{1+x^2},f'(0)=1;f''(x)=-\dfrac{2x}{(1+x^2)^2},f''(0)=0;f'''(x)=-\dfrac{2(1-3x^2)}{(1+x^2)^3},f'''(0)=-2$。`,
+      ans: String.raw`$x-\tfrac13x^3+o(x^3)$`,
+      exp: String.raw`由$(\arctan x)'=1/(1+x^2)=1-x^2+O(x^4)$，从0到$x$逐项积分，$-x^2$给出$-x^3/3$。偶次项为0也符合反正切的奇性。`,
       rubric: []
     },
     {
@@ -148,9 +129,9 @@ $$y^{(2m+1)}(0)=-2m(2m-1)y^{(2m-1)}(0)=(-1)(2m)!.$$`,
       q: String.raw`求下列函数在指定点 $x_0$ 处具有指定阶数及余项的泰勒公式：
 $f(x)=\mathrm{e}^{\sin x},x_0=0,n=3$，佩亚诺余项
 （　）`,
-      opts: [String.raw`$$\mathrm{e}^{\sin x}=1+\left(x-\frac{1}{6}x^3\right)+\frac{1}{2}x^2+\frac{1}{6}x^3+o(x^3)=1+x+\frac{1}{2}x^2+o(x^3).$$`, String.raw`$$=\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}=\lim_{x\to0}\frac{1-\dfrac{1}{1+x}}{2x}=\lim_{x\to0}\frac{1}{2(1+x)}=\frac{1}{2}.$$`, String.raw`$\lim\limits_{x\to+\infty}\left[\left(a_1^{\frac{1}{x}}+a_2^{\frac{1}{x}}+\cdots+a_n^{\frac{1}{x}}\right)/n\right]^{nx}=a_1a_2\cdots a_n$`, String.raw`$$=\lim_{x\to\infty}\left[x-x+\frac{1}{2}+\frac{o\left(\frac{1}{x^2}\right)}{\frac{1}{x^2}}\right]=\frac{1}{2}.$$`],
+      opts: [String.raw`$1+x+\frac{x^2}2+o(x^3)$`, String.raw`$1+x+\frac{x^2}2+\frac{x^3}6+o(x^3)$`, String.raw`$1+x+\frac{x^2}2-\frac{x^3}6+o(x^3)$`, String.raw`$1+x-\frac{x^2}2+o(x^3)$`],
       ans: 'A',
-      exp: String.raw`按题意求导展开到指定阶，拉格朗日余项写含 $\xi$ 的余项，佩亚诺余项写 $o((x-x_0)^n)$。 正确答案为 A；本题考查：求下列函数在指定点 $x_0$ 处具有指定阶数及余项的泰勒公式： $f(x)=\mathrm{e}^{\sin x},x_0=0,n=3$，佩亚诺余项。`,
+      exp: String.raw`$\sin x=x-x^3/6+o(x^3)$。代入$e^u$，一次项$u$贡献$-x^3/6$，三次项$u^3/6$贡献$x^3/6$，两者正好抵消。二次项$u^2/2$只留下$x^2/2$。`,
       rubric: []
     },
     {
@@ -163,10 +144,8 @@ $f(x)=\mathrm{e}^{\sin x},x_0=0,n=3$，佩亚诺余项
       q: String.raw`求下列函数在指定点 $x_0$ 处具有指定阶数及余项的泰勒公式：
 $f(x)=\ln\cos x,x_0=0,n=6$，佩亚诺余项
 ______`,
-      ans: String.raw`$\ln\cos x=\ln[1+(\cos x-1)]=\cos x-1-\dfrac{1}{2}(\cos x-1)^2+\dfrac{1}{3}(\cos x-1)^3+o(x^6)$，又，$\cos x-1=-\dfrac{1}{2}x^2+\dfrac{1}{4!}x^4-\dfrac{1}{6!}x^6+o(x^7)$，因此，
-$$\ln\cos x=\left(-\frac{1}{2}x^2+\frac{1}{24}x^4-\frac{1}{720}x^6\right)-\frac{1}{2}\left(\frac{1}{4}x^4-\frac{1}{24}x^6\right)+\frac{1}{3}\left(-\frac{1}{8}x^6\right)+o(x^6)$$
-$$=-\frac{1}{2}x^2-\frac{1}{12}x^4-\frac{1}{45}x^6+o(x^6).$$`,
-      exp: String.raw`按题意求导展开到指定阶，拉格朗日余项写含 $\xi$ 的余项，佩亚诺余项写 $o((x-x_0)^n)$。 本题起手：$\ln\cos x=\ln[1+(\cos x-1)]=\cos x-1-\dfrac{1}{2}(\cos x-1)^2+\dfrac{1}{3}(\cos x-1)^3+o(x^6)$。`,
+      ans: String.raw`$-\tfrac12x^2-\tfrac1{12}x^4-\tfrac1{45}x^6+o(x^6)$`,
+      exp: String.raw`把$\cos x-1$记作$u$，从二次项开始，故只需算$u-u^2/2+u^3/3$。六次项的三个来源分别是$-1/720,1/48,-1/24$，相加才是$-1/45$。`,
       rubric: []
     },
     {
@@ -175,12 +154,10 @@ $$=-\frac{1}{2}x^2-\frac{1}{12}x^4-\frac{1}{45}x^6+o(x^6).$$`,
       point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'choice',
       score: 3,
-      q: String.raw`证明下列不等式：
-当 $0<x_1<x_2<\dfrac{\pi}{2}$ 时，$\dfrac{\tan x_2}{\tan x_1}>\dfrac{x_2}{x_1}$
-（　）`,
-      opts: [String.raw`$$\frac{\tan x_2}{\tan x_1}>\frac{x_2}{x_1}.$$`, String.raw`$$\tan x>x+\frac{1}{3}x^3\quad\left(0<x<\frac{\pi}{2}\right).$$`, String.raw`$$\ln(1+x)>\frac{\arctan x}{1+x}.$$`, String.raw`$\ln^2 b-\ln^2 a>\dfrac{4}{\mathrm{e}^2}(b-a)$`],
+      q: String.raw`要证$0<x_1<x_2<\pi/2$时$\tan x_2/\tan x_1>x_2/x_1$，以下哪条单调性可以直接推出结论（　）。`,
+      opts: [String.raw`$\tan x/x$严格递增`, String.raw`$\tan x$严格递增`, String.raw`$x/\tan x$严格递增`, String.raw`$x\tan x$严格递增`],
       ans: 'A',
-      exp: String.raw`移项构造辅助函数求导判单调，或对差式用拉格朗日中值定理。 本题选 A．$$\frac{\tan x_2}{\tan x_1}>\frac{x_2}{x_1}.$$。`,
+      exp: String.raw`把同一个下标移到同一边，目标变成$\tan x_2/x_2>\tan x_1/x_1$。该商的导数为$(2x-\sin2x)/(2x^2\cos^2x)>0$。只知道$\tan x$递增，还不能比较它与$x$的增长比例。`,
       rubric: []
     },
     {
@@ -190,17 +167,9 @@ $$=-\frac{1}{2}x^2-\frac{1}{12}x^4-\frac{1}{45}x^6+o(x^6).$$`,
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`证明下列不等式：
-当 $x>0$ 时，$\ln(1+x)>\dfrac{\arctan x}{1+x}$
-______`,
-      ans: String.raw`取函数 $f(x)=(1+x)\ln(1+x)-\arctan x\ (x>0)$.
-当 $x>0$ 时，
-$$f'(x)=\ln(1+x)+1-\frac{1}{1+x^2}>0,$$
-故 $f(x)$ 在 $(0,+\infty)$ 内单调增加，因此，当 $x>0$ 时，
-$$f(x)>f(0),$$
-即 $(1+x)\ln(1+x)-\arctan x>0$，亦即
-$$\ln(1+x)>\frac{\arctan x}{1+x}.$$`,
-      exp: String.raw`移项构造辅助函数求导判单调，或对差式用拉格朗日中值定理。 本题起手：取函数 $f(x)=(1+x)\ln(1+x)-\arctan x\ (x>0)$。`,
+      q: String.raw`为证$x>0$时$\ln(1+x)>\arctan x/(1+x)$，取$F(x)=(1+x)\ln(1+x)-\arctan x$。则$F'(x)=$______。`,
+      ans: String.raw`$\ln(1+x)+\frac{x^2}{1+x^2}$`,
+      exp: String.raw`乘积求导得$\ln(1+x)+1$。减去反正切的导数后，$1-1/(1+x^2)$合成一个正分式。$F$从$F(0)=0$严格增加，所以原不等式成立。`,
       rubric: []
     },
     {
@@ -209,12 +178,10 @@ $$\ln(1+x)>\frac{\arctan x}{1+x}.$$`,
       point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'choice',
       score: 3,
-      q: String.raw`证明下列不等式：
-当 $\mathrm{e}<a<b<\mathrm{e}^2$ 时，$\ln^2 b-\ln^2 a>\dfrac{4}{\mathrm{e}^2}(b-a)$
-（　）`,
-      opts: [String.raw`$$\ln(1+x)>\frac{\arctan x}{1+x}.$$`, String.raw`$$\frac{\tan x_2}{\tan x_1}>\frac{x_2}{x_1}.$$`, String.raw`$$\tan x>x+\frac{1}{3}x^3\quad\left(0<x<\frac{\pi}{2}\right).$$`, String.raw`$\ln^2 b-\ln^2 a>\dfrac{4}{\mathrm{e}^2}(b-a)$`],
+      q: String.raw`当$e<a<b<e^2$时，以下哪个数是$\dfrac{\ln^2 b-\ln^2 a}{b-a}$的最大下界（　）。`,
+      opts: [String.raw`$0$`, String.raw`$2/e$`, String.raw`$2/e^2$`, String.raw`$4/e^2$`],
       ans: 'D',
-      exp: String.raw`移项构造辅助函数求导判单调，或对差式用拉格朗日中值定理。 本题选 D．$\ln^2 b-\ln^2 a>\dfrac{4}{\mathrm{e}^2}(b-a)$。`,
+      exp: String.raw`中值定理把割线斜率写成$2\ln\xi/\xi$。它在$(e,e^2)$上严格递减，因为导数为$2(1-\ln\xi)/\xi^2<0$。让两端都逼近$e^2$，斜率便从上方逼近$4/e^2$，故下界不能再提高。`,
       rubric: []
     }
   ]

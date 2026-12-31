@@ -25,38 +25,29 @@ export default {
 (14) $\lim\limits_{x\to\infty}\left(1+\dfrac{a}{x}\right)^x$；
 (15) $\lim\limits_{x\to0^+}x^{\sin x}$；
 (16) $\lim\limits_{x\to0^+}\left(\dfrac{1}{x}\right)^{\tan x}$.`,
-      ans: String.raw`(1) $\lim\limits_{x\to0}\dfrac{\ln(1+x)}{x}=\lim\limits_{x\to0}\dfrac{\frac{1}{1+x}}{1}=1$.
-(2) $\lim\limits_{x\to0}\dfrac{\mathrm{e}^x-\mathrm{e}^{-x}}{\sin x}=\lim\limits_{x\to0}\dfrac{\mathrm{e}^x+\mathrm{e}^{-x}}{\cos x}=\dfrac{2}{1}=2$.
-(3) $\lim\limits_{x\to0}\dfrac{\tan x-x}{x-\sin x}=\lim\limits_{x\to0}\dfrac{\sec^2 x-1}{1-\cos x}=\lim\limits_{x\to0}\dfrac{\tan^2 x}{1-\cos x}=\lim\limits_{x\to0}\dfrac{x^2}{\frac{1}{2}x^2}=2$.
-(4) $\lim\limits_{x\to\pi}\dfrac{\sin 3x}{\tan 5x}=\lim\limits_{x\to\pi}\dfrac{3\cos 3x}{5\sec^2 5x}=-\dfrac{3}{5}$.
-(5) $\lim\limits_{x\to\frac{\pi}{2}}\dfrac{\ln\sin x}{(\pi-2x)^2}=\lim\limits_{x\to\frac{\pi}{2}}\dfrac{\frac{1}{\sin x}\cos x}{2(\pi-2x)\cdot(-2)}=-\lim\limits_{x\to\frac{\pi}{2}}\dfrac{\cot x}{4(\pi-2x)}$
-$$=-\lim_{x\to\frac{\pi}{2}}\frac{-\csc^2 x}{-8}=-\frac{1}{8}.$$
-(6) $\lim\limits_{x\to a}\dfrac{x^m-a^m}{x^n-a^n}=\lim\limits_{x\to a}\dfrac{mx^{m-1}}{nx^{n-1}}=\dfrac{m}{n}a^{m-n}\ (a\neq0)$.
-(7) $\lim\limits_{x\to0^+}\dfrac{\ln\tan 7x}{\ln\tan 2x}=\lim\limits_{x\to0^+}\dfrac{\frac{1}{\tan 7x}\cdot\sec^2 7x\cdot 7}{\frac{1}{\tan 2x}\sec^2 2x\cdot 2}=\lim\limits_{x\to0^+}\dfrac{\tan 2x}{\tan 7x}\cdot\dfrac{\sec^2 7x}{\sec^2 2x}\cdot\dfrac{7}{2}$
-$$=\lim_{x\to0^+}\frac{2x}{7x}\cdot\frac{\sec^2 7x}{\sec^2 2x}\cdot\frac{7}{2}=1.$$
-(8) $\lim\limits_{x\to\frac{\pi}{2}}\dfrac{\tan x}{\tan 3x}=\lim\limits_{x\to\frac{\pi}{2}}\dfrac{\sec^2 x}{3\sec^2 3x}=\lim\limits_{x\to\frac{\pi}{2}}\dfrac{\cos^2 3x}{3\cos^2 x}=\lim\limits_{x\to\frac{\pi}{2}}\dfrac{-6\cos 3x\sin 3x}{-6\cos x\sin x}$
-$$=-\lim_{x\to\frac{\pi}{2}}\frac{\cos 3x}{\cos x}=\lim_{x\to\frac{\pi}{2}}\frac{-3\sin 3x}{\sin x}=3.$$
-(9) $\lim\limits_{x\to+\infty}\dfrac{\ln\left(1+\frac{1}{x}\right)}{\operatorname{arccot} x}=\lim\limits_{x\to+\infty}\dfrac{\frac{1}{1+\frac{1}{x}}\left(-\frac{1}{x^2}\right)}{-\frac{1}{1+x^2}}=\lim\limits_{x\to+\infty}\dfrac{1+x^2}{x+x^2}=\lim\limits_{x\to+\infty}\dfrac{\frac{1}{x^2}+1}{\frac{1}{x}+1}=1$.
-(10) $\lim\limits_{x\to0}\dfrac{\ln(1+x^2)}{\sec x-\cos x}=\lim\limits_{x\to0}\dfrac{\frac{2x}{1+x^2}}{\sec x\tan x+\sin x}$
-$$=\lim_{x\to0}\frac{x}{\sin x}\cdot\frac{\cos^2 x}{1+\cos^2 x}\cdot\frac{2}{1+x^2}=1.$$
-(11) $\lim\limits_{x\to0}x\cot 2x=\lim\limits_{x\to0}\dfrac{x}{\tan 2x}=\lim\limits_{x\to0}\dfrac{1}{2\sec^2 2x}=\dfrac{1}{2}$.
-(12) $\lim\limits_{x\to0}x^2\mathrm{e}^{1/x^2}=\lim\limits_{x\to0}\dfrac{\mathrm{e}^{1/x^2}}{\frac{1}{x^2}}=\lim\limits_{x\to0}\dfrac{\mathrm{e}^{1/x^2}\left(\frac{1}{x^2}\right)'}{\left(\frac{1}{x^2}\right)'}=\lim\limits_{x\to0}\mathrm{e}^{1/x^2}=+\infty$.
-(13) $\lim\limits_{x\to1}\left(\dfrac{2}{x^2-1}-\dfrac{1}{x-1}\right)=\lim\limits_{x\to1}\dfrac{-x+1}{x^2-1}=\lim\limits_{x\to1}\dfrac{-1}{2x}=-\dfrac{1}{2}$.
-(14) $\lim\limits_{x\to\infty}\left(1+\dfrac{a}{x}\right)^x=\mathrm{e}^{\lim\limits_{x\to\infty}x\ln\left(1+\frac{a}{x}\right)}$，而
-$$\lim_{x\to\infty}x\ln\left(1+\frac{a}{x}\right)=\lim_{x\to\infty}\frac{\ln\left(1+\frac{a}{x}\right)}{\frac{1}{x}}=\lim_{x\to\infty}\frac{\frac{1}{1+\frac{a}{x}}\cdot\left(-\frac{a}{x^2}\right)}{-\frac{1}{x^2}}=\lim_{x\to\infty}\frac{a}{1+\frac{a}{x}}=a,$$
-故 $\lim\limits_{x\to\infty}\left(1+\dfrac{a}{x}\right)^x=\mathrm{e}^a$.
-(15) $\lim\limits_{x\to0^+}x^{\sin x}=\mathrm{e}^{\lim\limits_{x\to0^+}\sin x\ln x}$，而
-$$\lim_{x\to0^+}\sin x\ln x=\lim_{x\to0^+}\frac{\sin x}{x}\cdot\frac{\ln x}{\frac{1}{x}}=\lim_{x\to0^+}\frac{\frac{1}{x}}{-\frac{1}{x^2}}=\lim_{x\to0^+}(-x)=0,$$
-故 $\lim\limits_{x\to0^+}x^{\sin x}=\mathrm{e}^0=1$.
-(16) $\lim\limits_{x\to0^+}\left(\dfrac{1}{x}\right)^{\tan x}=\mathrm{e}^{\lim\limits_{x\to0^+}\tan x\ln\frac{1}{x}}=\mathrm{e}^{\lim\limits_{x\to0^+}\frac{\tan x}{x}\cdot(-\ln x)}=\mathrm{e}^{\lim\limits_{x\to0^+}\frac{-\frac{1}{x}}{-\frac{1}{x^2}}}=\mathrm{e}^{\lim\limits_{x\to0^+}x}=\mathrm{e}^0=1$.
-注　在用洛必达法则求极限时，除了注意用洛必达法则对极限类型等的要求以外，还要注意求极限的过程中合理地应用重要极限、等价无穷小、初等变换等方法，以使运算过程更快捷、简洁.`,
-      exp: String.raw`先判断是否为 $\dfrac00$ 或 $\dfrac\infty\infty$ 型，分子分母分别求导后化简，必要时连续使用。`,
+      ans: String.raw`(1)分子分母都趋于0，分别求导得到$1/(1+x)\to1$。
+(2)同为$0/0$，导数之比是$(e^x+e^{-x})/\cos x\to2$。注意第二个指数项求导后变成加号。
+(3)求一次导数后得$\tan^2x/(1-\cos x)$。用$\sin^2x=(1-\cos x)(1+\cos x)$约掉零因子，得到$(1+\cos x)/\cos^2x\to2$。
+(4)求导后是$3\cos3x/(5\sec^25x)$，代入$\pi$得$-3/5$。
+(5)第一次求导得到$\cot x/[-4(\pi-2x)]$，仍是$0/0$。再求导得$-\csc^2x/8\to-1/8$。
+(6)分别求导得$mx^{m-1}/(nx^{n-1})$，令$x\to a$得$(m/n)a^{m-n}$。这里取使原式有定义的幂次，$n\ne0$。
+(7)两个对数都趋于负无穷。由$(\ln\tan kx)'=2k/\sin(2kx)$，导数之比为$7\sin4x/(2\sin14x)\to1$。
+(8)改写成$\cot3x/\cot x$，现在是$0/0$。导数之比为$3\csc^2(3x)/\csc^2x\to3$。
+(9)两项都趋于0。对数项等于$\ln(x+1)-\ln x$，导数为$-1/[x(x+1)]$。除以$-1/(1+x^2)$得到$(1+x^2)/[x(x+1)]\to1$。
+(10)利用$\sec x-\cos x=\sin^2x/\cos x$，把原式写成$\frac{\ln(1+x^2)}{x^2}\frac{x^2}{\sin^2x}\cos x$。第一项用洛必达得$1/(1+x^2)\to1$，后两项也趋于1，结果为1。
+(11)写成$x/\tan2x$，导数之比为$1/(2\sec^22x)\to1/2$。
+(12)令$t=1/x^2\to+\infty$，原式变成$e^t/t$，导数之比为$e^t\to+\infty$，所以极限为正无穷。
+(13)通分为$(1-x)/(x^2-1)$，分别求导得$-1/(2x)\to-1/2$。
+(14)先取对数，得到$\ln(1+a/x)/(1/x)$，导数之比为$a/(1+a/x)\to a$，故原极限为$e^a$。
+(15)对数为$\sin x\ln x=(\sin x/x)\frac{\ln x}{1/x}$。后一项用洛必达得$-x\to0$，前一项趋于1，故原极限为$e^0=1$。
+(16)对数为$-(\tan x/x)\frac{\ln x}{1/x}$，第一因子趋于$-1$，后一因子用洛必达法则得$-x\to0$。对数趋于0，原极限为1。`,
+      exp: String.raw`先分类。分式检查是否为$0/0$或$\infty/\infty$，乘积把一个因子移到分母，差先通分，变指数幂先取对数。(8)把正切都换成余切再求导会更短。`,
       rubric: [
-        {text: String.raw`第(1)–(4)小题正确`, score: 2},
-        {text: String.raw`第(5)–(7)小题正确`, score: 2},
-        {text: String.raw`第(8)–(10)小题正确`, score: 2},
-        {text: String.raw`第(11)–(13)小题正确`, score: 2},
-        {text: String.raw`第(14)–(16)小题正确`, score: 2}
+        {text: String.raw`(1)到(4)求导后处理符号、约去公共因子`, score: 2},
+        {text: String.raw`(5)到(7)识别再次求导与对数求导中的倍数`, score: 2},
+        {text: String.raw`(8)到(10)三角与对数变形后比较阶数`, score: 2},
+        {text: String.raw`(11)到(13)把乘积或差化成商再求极限`, score: 2},
+        {text: String.raw`(14)到(16)求对数极限后还原指数`, score: 2}
       ]
     },
     {
@@ -65,12 +56,12 @@ $$\lim_{x\to0^+}\sin x\ln x=\lim_{x\to0^+}\frac{\sin x}{x}\cdot\frac{\ln x}{\fra
       type: 'calc',
       score: 8,
       q: String.raw`验证极限 $\lim\limits_{x\to\infty}\dfrac{x+\sin x}{x}$ 存在，但不能用洛必达法则得出.`,
-      ans: String.raw`由于 $\lim\limits_{x\to\infty}\dfrac{(x+\sin x)'}{(x)'}=\lim\limits_{x\to\infty}\dfrac{1+\cos x}{1}$ 不存在，故不能使用洛必达法则来求此极限，但并不表明此极限不存在，此极限可用以下方法求得：
-$$\lim_{x\to\infty}\frac{x+\sin x}{x}=\lim_{x\to\infty}\left(1+\frac{\sin x}{x}\right)=1+0=1.$$`,
-      exp: String.raw`用有界量与无穷小之积求原极限；再说明求导后极限不存在，故不能用洛必达法则。`,
+      ans: String.raw`原式为$1+\sin x/x$，后项绝对值不超过$1/|x|$，所以极限为1。若直接对原来分子、分母分别求导，得到$1+\cos x$。沿$x=2n\pi$为2，沿$x=(2n+1)\pi$为0，导数之比没有极限。洛必达法则不能据此判断原式，原式里的$x$本可以压住振荡，求导后这一点消失了。`,
+      exp: String.raw`先把分子拆开，看看有界振荡项除以$x$还剩多少。再和分子、分母各求一次导数后的结果比较。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`拆分后用有界性求原极限`, score: 3},
+        {text: String.raw`算出导数比`, score: 2},
+        {text: String.raw`说明导数比无极限不能反推原商无极限`, score: 3}
       ]
     },
     {
@@ -79,12 +70,13 @@ $$\lim_{x\to\infty}\frac{x+\sin x}{x}=\lim_{x\to\infty}\left(1+\frac{\sin x}{x}\
       type: 'calc',
       score: 8,
       q: String.raw`验证极限 $\lim\limits_{x\to0}\dfrac{x^2\sin\frac{1}{x}}{\sin x}$ 存在，但不能用洛必达法则得出.`,
-      ans: String.raw`由于 $\lim\limits_{x\to0}\dfrac{\left(x^2\sin\frac{1}{x}\right)'}{(\sin x)'}=\lim\limits_{x\to0}\dfrac{2x\sin\frac{1}{x}-\cos\frac{1}{x}}{\cos x}$ 不存在，故不能使用洛必达法则来求此极限，但可用以下方法求此极限：
-$$\lim_{x\to0}\frac{x^2\sin\frac{1}{x}}{\sin x}=\lim_{x\to0}\left(\frac{x}{\sin x}\cdot x\sin\frac{1}{x}\right)=\lim_{x\to0}\frac{x}{\sin x}\cdot\lim_{x\to0}x\sin\frac{1}{x}=1\cdot0=0.$$`,
-      exp: String.raw`用夹逼或有界性先求原极限；说明求导后极限不存在。`,
+      ans: String.raw`原式为$(x/\sin x)\,x\sin(1/x)$。第一因子趋于1，第二因子绝对值不超过$|x|$，故极限为0。
+若直接用洛必达，得到的导数比为$$\frac{2x\sin(1/x)-\cos(1/x)}{\cos x}.$$链式法则里$(1/x)'=-1/x^2$把原本抑制振荡的$x^2$消掉了。取$1/x=2n\pi$或$(2n+1)\pi$，导数比分别趋于$-1$和1，因此这条路得不到极限。`,
+      exp: String.raw`从$x^2$里拿一个$x$和$\sin x$配对。再对分子求导，看看$1/x$的导数会抵消多少个$x$。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`拆成基本极限与可夹逼的因子`, score: 3},
+        {text: String.raw`得到原极限为0`, score: 2},
+        {text: String.raw`说明求导后的余弦振荡没有极限`, score: 3}
       ]
     },
     {
@@ -104,10 +96,12 @@ $$\lim_{x\to0^+}f(x)=\mathrm{e}^{-\frac{1}{2}},$$
 又
 $$\lim_{x\to0^-}f(x)=\lim_{x\to0^-}\mathrm{e}^{-\frac{1}{2}}=\mathrm{e}^{-\frac{1}{2}}, f(0)=\mathrm{e}^{-\frac{1}{2}}.$$
 因为 $\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^-}f(x)=f(0)$，故函数 $f(x)$ 在 $x=0$ 处连续.`,
-      exp: String.raw`分左右两侧求极限，用洛必达或泰勒展开求 $x\to0^+$ 的极限，再讨论 $f'(x)$ 与 $f'(0)$。`,
+      exp: String.raw`右边是$1^\infty$型，把整个式子取对数。化简时先把$\ln(1+x)/x-1$通分，再判断该用几次洛必达。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`读出左极限和点值`, score: 2},
+        {text: String.raw`把右侧对数化成$(\ln(1+x)-x)/x^2$`, score: 2},
+        {text: String.raw`算出对数极限$-1/2$`, score: 2},
+        {text: String.raw`还原右极限并判断连续`, score: 2}
       ]
     }
   ]

@@ -9,13 +9,9 @@ export default {
       type: 'calc',
       score: 6,
       q: String.raw`1. 求函数 $f(x)=\dfrac{x^3+3x^2-x-3}{x^2+x-6}$ 的连续区间，并求极限 $\lim\limits_{x\to0}f(x)$，$\lim\limits_{x\to-3}f(x)$ 及 $\lim\limits_{x\to2}f(x)$。`,
-      ans: String.raw`分母 $x^2+x-6=(x+3)(x-2)$，函数在 $x=-3$ 与 $x=2$ 处无定义，其余点处由初等函数的连续性知连续。所以连续区间为 $(-\infty,-3)$、$(-3,2)$、$(2,+\infty)$。
-又
-$$f(x)=\frac{(x+3)(x^2-1)}{(x+3)(x-2)}=\frac{x^2-1}{x-2}\quad(x\ne-3,2),$$
-所以
-$$\lim_{x\to0}f(x)=\frac{0-1}{0-2}=\frac{1}{2},\quad \lim_{x\to-3}f(x)=\frac{9-1}{-3-2}=-\frac{8}{5}.$$
-当 $x\to2$ 时分子 $x^2-1\to3\ne0$，分母 $x-2\to0$，所以 $\lim\limits_{x\to2}f(x)=\infty$。`,
-      exp: String.raw`初等函数在定义区间内连续，间断点就是分母为零的点；求极限前先约去公因式 $(x+3)$。`,
+      ans: String.raw`分母$(x+3)(x-2)$在$-3,2$为0。连续区间是$(-\infty,-3),(-3,2),(2,+\infty)$。
+分子前两项和后两项分别分组，得到$x^2(x+3)-(x+3)$。在定义域内可约成$f(x)=(x^2-1)/(x-2)$。因此$$\lim_{x\to0}f(x)=\frac{-1}{-2}=\frac12,\qquad\lim_{x\to-3}f(x)=\frac8{-5}=-\frac85.$$靠近2时，分子趋于3，分母从左为负、从右为正。左极限为$-\infty$，右极限为$+\infty$。教材把这类绝对值无限增大的情形记为$f(x)\to\infty$，这里不能写成双侧都趋于正无穷。`,
+      exp: String.raw`先按分母的零点切开定义域，再考虑约分。约掉的因子能帮你求极限，却不能替原函数把那个点补回来。`,
       rubric: [
         {text: String.raw`求出连续区间 $(-\infty,-3)$、$(-3,2)$、$(2,+\infty)$，2分`, score: 2},
         {text: String.raw`约分化简为 $\dfrac{x^2-1}{x-2}$，1分`, score: 1},
@@ -32,11 +28,8 @@ $$\lim_{x\to0}f(x)=\frac{0-1}{0-2}=\frac{1}{2},\quad \lim_{x\to-3}f(x)=\frac{9-1
       q: String.raw`2. 设函数 $f(x)$ 与 $g(x)$ 在点 $x_0$ 连续，证明函数
 $$\varphi(x)=\max\{f(x),g(x)\},\quad \psi(x)=\min\{f(x),g(x)\}$$
 在点 $x_0$ 也连续。`,
-      ans: String.raw`因为
-$$\varphi(x)=\max\{f(x),g(x)\}=\frac{1}{2}\left[f(x)+g(x)+|f(x)-g(x)|\right],$$
-$$\psi(x)=\min\{f(x),g(x)\}=\frac{1}{2}\left[f(x)+g(x)-|f(x)-g(x)|\right].$$
-$f,g$ 在 $x_0$ 连续，所以 $f+g$ 与 $f-g$ 在 $x_0$ 连续；又 $|f-g|$ 在 $x_0$ 连续（连续函数的绝对值仍连续），由连续函数的和、差及数乘仍连续，得 $\varphi(x)$、$\psi(x)$ 在 $x_0$ 也连续。`,
-      exp: String.raw`把 $\max$、$\min$ 用 $\dfrac{u+v\pm|u-v|}{2}$ 表示，再用连续函数的四则运算与绝对值运算。`,
+      ans: String.raw`两个数的平均值正好在中点，从中点走半个间距就能到较大的那个数。对任意实数$u,v$，两数间距为$|u-v|$，所以$$\max\{u,v\}=\frac{u+v+|u-v|}{2},\qquad\min\{u,v\}=\frac{u+v-|u-v|}{2}.$$代入$u=f(x),v=g(x)$。由于$f,g$在$x_0$连续，和、差以及差的绝对值都连续，两个式子也在$x_0$连续。特别是$f(x_0)=g(x_0)$时也无需判断哪一个在附近更大。`,
+      exp: String.raw`先拿5和9试一试。知道它们的平均数和两数之间的距离，怎么恢复较大数和较小数？距离写成绝对值后，公式不再要求事先知道大小顺序。`,
       rubric: [
         {text: String.raw`写出 $\max$ 的表达式 $\dfrac{1}{2}[f+g+|f-g|]$，1.5分`, score: 1.5},
         {text: String.raw`写出 $\min$ 的表达式 $\dfrac{1}{2}[f+g-|f-g|]$，1.5分`, score: 1.5},
@@ -68,7 +61,7 @@ $$\lim_{x\to\alpha}\frac{2\sin\frac{x-\alpha}{2}\cos\frac{x+\alpha}{2}}{x-\alpha
 (7) 分子有理化：
 $$\lim_{x\to+\infty}\frac{(x^2+x)-(x^2-x)}{\sqrt{x^2+x}+\sqrt{x^2-x}}=\lim_{x\to+\infty}\frac{2x}{\sqrt{x^2+x}+\sqrt{x^2-x}}=\lim_{x\to+\infty}\frac{2}{\sqrt{1+\frac{1}{x}}+\sqrt{1-\frac{1}{x}}}=1.$$
 (8) 当 $x\to0$ 时，$\left(1-\dfrac{1}{2}x^2\right)^{\frac{2}{3}}-1\sim\dfrac{2}{3}\cdot\left(-\dfrac{1}{2}x^2\right)=-\dfrac{1}{3}x^2$，$\ln(1+x)\sim x$，所以原式 $=\lim\limits_{x\to0}\dfrac{-\frac{1}{3}x^2}{x\cdot x}=-\dfrac{1}{3}$。`,
-      exp: String.raw`先判断类型：能直接代入的用连续性；$\dfrac{0}{0}$ 型用有理化、和差化积或等价无穷小。`,
+      exp: String.raw`前几问能用连续性直接代入。遇到根式相减先乘共轭，遇到正弦相减用和差化积。第(8)问要把$(1+u)^{2/3}-1$作为整体，先找出$u$。`,
       rubric: [
         {text: String.raw`(1) 极限为 $\sqrt5$，1分`, score: 1},
         {text: String.raw`(2) 极限为 $1$，1分`, score: 1},
@@ -107,7 +100,7 @@ $$\lim_{x\to0}\frac{\tan x-\sin x}{x(\sqrt{1+\sin^2x}-1)(\sqrt{1+\tan x}+\sqrt{1
 $$\lim_{x\to e}\frac{\ln x-1}{x-e}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{e}\right)}{t}=\frac{1}{e}\lim_{t\to0}\ln\left(1+\frac{t}{e}\right)^{\frac{e}{t}}=\frac{1}{e}.$$
 (8) 分子分解因式：$e^{3x}-e^{2x}-e^x+1=(e^{2x}-1)(e^x-1)\sim2x\cdot x=2x^2$；
 分母 $\sqrt[3]{1-x^2}-1\sim-\dfrac{1}{3}x^2$。所以原式 $=\lim\limits_{x\to0}\dfrac{2x^2}{-\frac{1}{3}x^2}=-6$。`,
-      exp: String.raw`幂指函数化为 $e^{\lim}$ 或凑 $(1+\Box)^{1/\Box}$；根式先有理化；$e^{f(x)}-1\sim f(x)$、$\ln(1+\Box)\sim\Box$、$(1+\Box)^a-1\sim a\Box$ 是常用等价无穷小。`,
+      exp: String.raw`底数趋于1、指数却无限增大时，先看“底数减1”与指数的乘积。第(6)问分子分母都要处理根式差，第(8)问把$e^x$当成一个字母做因式分解。`,
       rubric: [
         {text: String.raw`(1) 极限为 $1$，1分`, score: 1},
         {text: String.raw`(2) 极限为 $0$，1分`, score: 1},
@@ -129,11 +122,12 @@ $$\lim_{x\to e}\frac{\ln x-1}{x-e}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{e}\righ
 (2) $[\varphi(x)]^2$ 必有间断点；
 (3) $f[\varphi(x)]$ 未必有间断点；
 (4) $\dfrac{\varphi(x)}{f(x)}$ 必有间断点。`,
-      ans: String.raw`(1) 错。例如 $\varphi(x)=\mathrm{sgn}\,x$，$f(x)=e^x$，则 $\varphi[f(x)]=1$ 在 $\mathbf{R}$ 上处处连续。
-(2) 错。例如 $\varphi(x)=\begin{cases}1,&x\in\mathbf{Q},\\-1,&x\in\mathbf{R}\setminus\mathbf{Q},\end{cases}$ 处处有间断点，但 $[\varphi(x)]^2=1$ 处处连续。
-(3) 对。例如取 $\varphi(x)$ 同(2)，$f(x)=|x|+1$，则 $f[\varphi(x)]=2$ 在 $\mathbf{R}$ 上处处连续。
-(4) 对。若 $\dfrac{\varphi(x)}{f(x)}$ 在 $\mathbf{R}$ 上处处连续，则 $\varphi(x)=\dfrac{\varphi(x)}{f(x)}\cdot f(x)$ 也在 $\mathbf{R}$ 上处处连续，与已知 $\varphi(x)$ 有间断点矛盾。`,
-      exp: String.raw`复合函数的连续性需要“内层连续、外层在对应点连续”两个条件；反例可从符号函数、狄利克雷型函数构造。`,
+      ans: String.raw`令$\varphi(x)$在$x<0$时为$-1$，在$x\ge0$时为1。它在0跳跃。
+(1)错。取$f(x)=e^x$，它只输出正数，因此永远碰不到$\varphi$的跳点，$\varphi(f(x))\equiv1$。
+(2)错。平方抹掉符号，$\varphi(x)^2\equiv1$。
+(3)对。取$f(x)=x^2+1$，它处处连续且不为0，又把$1,-1$都送到2，故$f(\varphi(x))\equiv2$。
+(4)对。若$\varphi/f$处处连续，乘回连续的$f$就得到处处连续的$\varphi$，与题设矛盾。`,
+      exp: String.raw`拿一个在0跳跃、只取$\pm1$的函数作试验。内层函数能绕开跳点吗？外层函数能把这两个值送到同一个数吗？最后再想除法能否用乘法还原。`,
       rubric: [
         {text: String.raw`(1) 判断错误并给出反例，1分`, score: 1},
         {text: String.raw`(2) 判断错误并给出反例，1分`, score: 1},
@@ -152,7 +146,7 @@ $$f(x)=\begin{cases}e^x,&x<0,\\a+x,&x\ge0.\end{cases}$$
       ans: String.raw`在 $(-\infty,0)$ 与 $(0,+\infty)$ 内 $f(x)$ 是初等函数，连续，所以只需使 $f(x)$ 在 $x=0$ 处连续。
 $$\lim_{x\to0^-}f(x)=\lim_{x\to0^-}e^x=1,\quad \lim_{x\to0^+}f(x)=\lim_{x\to0^+}(a+x)=a,\quad f(0)=a.$$
 要连续须 $a=1$。所以取 $a=1$ 时，$f(x)$ 在 $(-\infty,+\infty)$ 内连续。`,
-      exp: String.raw`分段点处连续 $\iff$ 左极限 $=$ 右极限 $=$ 函数值。`,
+      exp: String.raw`两段各自在内部连续，唯一的接缝是0。用左边的式子算左极限，用带等号那一段求函数值，让二者接上。`,
       rubric: [
         {text: String.raw`说明只需考察 $x=0$ 处，1分`, score: 1},
         {text: String.raw`求出左极限为 $1$、右极限与函数值为 $a$，2分`, score: 2},

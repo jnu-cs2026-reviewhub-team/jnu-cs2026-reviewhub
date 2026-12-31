@@ -11,7 +11,7 @@ export default {
       score: 2,
       q: String.raw`判断：两个无穷小的商一定是无穷小。`,
       ans: false,
-      exp: String.raw`无穷小是极限为 $0$ 的变量，两个无穷小的商可以是常数、无穷小，也可以是无界量，取决于它们的阶。`,
+      exp: String.raw`当$x\to0$时，$x$与$x^2$都是无穷小。$x^2/x$趋于0，$x/x$却恒为1。商的表现取决于分子和分母各自趋近0的速度。`,
       rubric: []
     },
     {
@@ -21,11 +21,9 @@ export default {
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*2. 根据定义证明：
-$y=\dfrac{x^2-9}{x+3}$ 为当 $x\to3$ 时的无穷小
-______`,
-      ans: String.raw`当 $x\ne-3$ 时，$\left|\dfrac{x^2-9}{x+3}\right|=|x-3|$。对任意 $\varepsilon>0$，取 $\delta=\varepsilon$，当 $0<|x-3|<\delta$ 时 $\left|\dfrac{x^2-9}{x+3}\right|<\varepsilon$，所以它是 $x\to3$ 时的无穷小。`,
-      exp: String.raw`按无穷小的定义：证明函数绝对值可以小于任意给定的 $\varepsilon$；第(2)题用 $|\sin|\le1$ 放大。 本题起手：当 $x\ne-3$ 时，$\left|\dfrac{x^2-9}{x+3}\right|=|x-3|$。`,
+      q: String.raw`当$x$充分靠近3且$x\ne3$时，$\left|\dfrac{x^2-9}{x+3}\right|$化成$x$到某个定点的距离，结果是______。`,
+      ans: String.raw`$|x-3|$`,
+      exp: String.raw`用平方差分解，分母$x+3$在3附近不为0。约分后取绝对值，得到的正是自变量与3的距离。`,
       rubric: []
     },
     {
@@ -34,12 +32,10 @@ ______`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`*2. 根据定义证明：
-$y=x\sin\dfrac{1}{x}$ 为当 $x\to0$ 时的无穷小
-（　）`,
-      opts: [String.raw`$x\to3$`, String.raw`$x\to0$`, String.raw`$-4$`, String.raw`$\dfrac{1}{2}$`],
+      q: String.raw`当$x\to0$时，下列哪个量既能作为$\left|x\sin(1/x)\right|$的上界，又趋于0？（　）`,
+      opts: [String.raw`$1$`, String.raw`$|x|$`, String.raw`$x$`, String.raw`$x^2$`],
       ans: 'B',
-      exp: String.raw`按无穷小的定义：证明函数绝对值可以小于任意给定的 $\varepsilon$；第(2)题用 $|\sin|\le1$ 放大。 本题选 B．$x\to0$。`,
+      exp: String.raw`$\left|\sin(1/x)\right|\le1$，所以乘积的绝对值至多为$|x|$。常数1不会趋于0，$x$可为负，正弦取1时$x^2$又太小。`,
       rubric: []
     },
     {
@@ -48,10 +44,10 @@ $y=x\sin\dfrac{1}{x}$ 为当 $x\to0$ 时的无穷小
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'choice',
       score: 2,
-      q: String.raw`$\lim\limits_{x\to\infty}\dfrac{2x+1}{x}=$______。`,
-      opts: [String.raw`$-1$`, String.raw`$1$`, String.raw`$2$`, String.raw`$0$`],
+      q: String.raw`$\displaystyle\lim_{x\to\infty}\dfrac{2x+1}x$等于（　）。`,
+      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$2$`, String.raw`$+\infty$`],
       ans: 'C',
-      exp: String.raw`(1) 拆成常数与无穷小之和；(2) 先约去公因式 $1-x$，再代入。`,
+      exp: String.raw`分子里的两项分别除以$x$，得到$2+1/x$。当$|x|$增大时，只有第二项趋于0。`,
       rubric: []
     },
     {
@@ -62,7 +58,7 @@ $y=x\sin\dfrac{1}{x}$ 为当 $x\to0$ 时的无穷小
       score: 2,
       q: String.raw`判断：函数 $y=x\cos x$ 在 $(-\infty,+\infty)$ 内是无界函数。`,
       ans: true,
-      exp: String.raw`无界只需找到一列点使函数值超过任意 $M$；无穷大要求 $x$ 充分大后所有点的函数值都超过 $M$，这里余弦会取零，故不是。`,
+      exp: String.raw`取$x=2k\pi$时，函数值恰好等于$2k\pi$，可以突破任何固定上界。它也会反复回到0，这和无界并不冲突。`,
       rubric: []
     },
     {
@@ -71,10 +67,10 @@ $y=x\sin\dfrac{1}{x}$ 为当 $x\to0$ 时的无穷小
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`函数 $f(x)=\dfrac{4}{2-x^2}$ 的图形的铅直渐近线是（　）。`,
-      opts: [String.raw`$x=0$`, String.raw`$x=\pm\sqrt{2}$`, String.raw`$x=\sqrt{2}$`, String.raw`无铅直渐近线`],
+      q: String.raw`函数$f(x)=\dfrac4{2-x^2}$的全部铅直渐近线是（　）。`,
+      opts: [String.raw`仅$x=0$`, String.raw`$x=\pm\sqrt2$`, String.raw`仅$x=\sqrt2$`, String.raw`$x=\pm2$`],
       ans: 'B',
-      exp: String.raw`水平渐近线看 $x\to\infty$ 时函数是否趋于常数；铅直渐近线看使分母为零且分子非零的点。`,
+      exp: String.raw`解$2-x^2=0$要保留正负两个根。分子没有相应的零因子，靠近任一根时函数绝对值都能无限增大。`,
       rubric: []
     }
   ]

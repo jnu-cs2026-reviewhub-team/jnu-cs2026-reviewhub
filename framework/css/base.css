@@ -1,0 +1,56 @@
+/* 2. 基础层：重置、全局排版、滚动条、动画，以及按钮/卡片/标签等原子样式。 */
+/* ============ 通用 ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.mono{font-family:var(--mono)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  font-family:inherit;font-size:14px;font-weight:500;
+  padding:11px 20px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--txt);
+  transition:.22s cubic-bezier(.4,.1,.2,1);text-decoration:none;white-space:nowrap;
+}
+.btn:hover{border-color:rgba(62,233,255,.45);background:var(--panel-2)}
+.btn.primary{
+  background:linear-gradient(135deg,#3EE9FF,#7FA8FF 45%,#A08CFF);
+  color:#04121A;border:none;font-weight:700;
+  box-shadow:0 14px 34px -16px rgba(62,233,255,.75);
+}
+html[data-theme="light"] .btn.primary{color:#fff}
+.btn.primary:hover{box-shadow:0 18px 40px -14px rgba(62,233,255,.8)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);
+}
+.hint{font-size:12px;color:var(--dim);align-self:center;line-height:1.6}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);color:var(--txt-2);background:var(--panel);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+section.block{margin-top:54px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-size:20px;font-weight:700;letter-spacing:.3px}
+.sec-head p{color:var(--dim);font-size:13px}
+.hl{color:var(--cyan)}
+.hl-v{color:var(--violet)}
+
+button,.btn,summary,.topbar{-webkit-user-select:none;user-select:none}
+
+/* 行间公式过长时横向滚动 */
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+/* 窄屏宽公式：缩放后仍超宽时保留横向滚动，右侧渐隐提示可滑动 */
+.katex-display.is-scroll{box-shadow:inset -26px 0 18px -18px rgba(126,140,166,.55)}
+html[data-theme="light"] .katex-display.is-scroll{box-shadow:inset -26px 0 18px -18px rgba(15,23,42,.22)}
+.katex-hint{display:block;margin:-4px 0 8px;font-size:11.5px;line-height:1.5;color:var(--dim);text-align:right}
+/* KaTeX 公式内中文（cjk_fallback）显式使用黑体，避免回退到系统宋体 */
+.katex .cjk_fallback{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Heiti SC",sans-serif}
+
+/* 行内超宽公式：缩到保底仍放不下时在公式内部横向滚动，不撑破页面 */
+.katex.is-scroll{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+/* 题目纠错链接 */
+.report-link{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;font:inherit;font-size:12px;color:var(--dim);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap;border-radius:6px;transition:color .18s}
+.report-link:hover{color:var(--cyan)}

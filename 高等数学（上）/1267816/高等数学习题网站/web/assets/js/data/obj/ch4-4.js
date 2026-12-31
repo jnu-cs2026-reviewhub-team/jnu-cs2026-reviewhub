@@ -9,10 +9,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{x^3}{x+3}\mathrm{d}x$=______`,
-      opts: [String.raw`$-\dfrac{1}{x}\left(\ln^3x+3\ln^2x+6\ln x+6\right)+C$`, String.raw`$-\dfrac{3}{2}\sqrt[3]{\dfrac{x+1}{x-1}}+C$`, String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{3}x^3-\dfrac{3}{2}x^2+9x-27\ln|x+3|+C$`],
+      q: String.raw`$\displaystyle\int\frac{x^3}{x+3}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\frac{x^3}3-\frac32x^2+9x+27\ln|x+3|+C$`, String.raw`$\frac{x^3}3-\frac32x^2+9x+C$`, String.raw`$\frac{x^3}3-\frac32x^2-9x-27\ln|x+3|+C$`, String.raw`$\frac{x^3}3-\frac32x^2+9x-27\ln|x+3|+C$`],
       ans: 'D',
-      exp: String.raw`先做多项式除法化为多项式加真分式，再将真分式拆项积分。`,
+      exp: String.raw`用$x+3$除$x^3$，商为$x^2-3x+9$。把$x=-3$代入分子可直接读出余数$-27$。逐项积分得$\frac{x^3}3-\frac32x^2+9x-27\ln|x+3|+C$。`,
       rubric: []
     },
     {
@@ -21,10 +21,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{2x+3}{x^2+3x-10}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{x}{2}(\cos\ln x+\sin\ln x)+C$`, String.raw`$\ln|x-2|+\ln|x+5|+C$`, String.raw`$\ln\left|1+\tan\dfrac{x}{2}\right|+C$`, String.raw`$\arctan x-\dfrac{1}{x^2+1}+C$`],
+      q: String.raw`$\displaystyle\int\frac{2x+3}{x^2+3x-10}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\tfrac12\ln|x^2+3x-10|+C$`, String.raw`$\ln|x^2+3x-10|+C$`, String.raw`$\ln|x-2|-\ln|x+5|+C$`, String.raw`$\frac1{x^2+3x-10}+C$`],
       ans: 'B',
-      exp: String.raw`分母因式分解为 $(x+5)(x-2)$，设 $\dfrac{A}{x+5}+\dfrac{B}{x-2}$，待定系数后积分。`,
+      exp: String.raw`分母的导数正好是$2x+3$，设$u=x^2+3x-10$便是$\int du/u$，得$\ln|x^2+3x-10|+C$。因式分解后也可以写成$\ln|x-2|+\ln|x+5|+C$。`,
       rubric: []
     },
     {
@@ -33,10 +33,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{x+1}{x^2-2x+5}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{2}\ln(x^2-2x+5)+\arctan\dfrac{x-1}{2}+C$`, String.raw`$\dfrac{2}{3}\left(\sqrt{3x+9}-1\right)\mathrm{e}^{\sqrt{3x+9}}+C$`, String.raw`$\dfrac{1}{4}\ln\left|\dfrac{x-1}{x+1}\right|-\dfrac{1}{2}\arctan x+C$`],
+      q: String.raw`$\displaystyle\int\frac{x+1}{x^2-2x+5}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\tfrac12\ln(x^2-2x+5)-\arctan\frac{x-1}2+C$`, String.raw`$\tfrac12\ln(x^2-2x+5)+\arctan\frac{x-1}2+C$`, String.raw`$\tfrac12\ln(x^2-2x+5)+2\arctan\frac{x-1}2+C$`, String.raw`$\ln(x^2-2x+5)+\arctan\frac{x-1}2+C$`],
       ans: 'B',
-      exp: String.raw`分母配方为 $(x-1)^2+4$，分子凑成 $2(x-1)+2$ 后拆项积分。`,
+      exp: String.raw`设$u=x-1$，分母为$u^2+4$，分子为$u+2$。第一部分$u/(u^2+4)$给出半个对数，后一部分$2/(u^2+4)$给出$\arctan(u/2)$。还原得$\tfrac12\ln(x^2-2x+5)+\arctan\frac{x-1}2+C$。`,
       rubric: []
     },
     {
@@ -45,10 +45,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{x(x^2+1)}$=______`,
-      opts: [String.raw`$\ln|x|-\dfrac{1}{2}\ln(x^2+1)+C$`, String.raw`$\dfrac{x}{2}(\cos\ln x+\sin\ln x)+C$`, String.raw`$\dfrac{1}{x+1}+\dfrac{1}{2}\ln|x^2-1|+C$`, String.raw`$\arctan x-\dfrac{1}{x^2+1}+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x(x^2+1)}=$（　）。`,
+      opts: [String.raw`$\ln|x|-\tfrac12\ln(x^2+1)+C$`, String.raw`$\ln|x|+\tfrac12\ln(x^2+1)+C$`, String.raw`$\ln|x|-\ln(x^2+1)+C$`, String.raw`$\ln|x|-\arctan x+C$`],
       ans: 'A',
-      exp: String.raw`设 $\dfrac1{x(x^2+1)}=\dfrac{A}{x}+\dfrac{Bx+C}{x^2+1}$，待定系数后积分。`,
+      exp: String.raw`在分子写$1=(x^2+1)-x^2$。分开约分后得到$1/x-x/(x^2+1)$，第二个分子是分母导数的一半，所以结果为$\ln|x|-\tfrac12\ln(x^2+1)+C$。`,
       rubric: []
     },
     {
@@ -57,10 +57,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{3}{x^3+1}\mathrm{d}x$=______`,
-      opts: [String.raw`$$\int\frac{\mathrm{d}x}{1-2x}=-\frac{1}{2}\int\frac{\mathrm{d}u}{u}=-\frac{1}{2}\ln|u|+C=-\frac{1}{2}\ln|1-2x|+C.$$`, String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`, String.raw`$\ln|x+1|-\dfrac{1}{2}\ln(x^2-x+1)+\sqrt{3}\arctan\dfrac{2x-1}{\sqrt{3}}+C$`, String.raw`$$\int (3-2x)^3\mathrm{d}x=-\frac{1}{2}\int u^3\mathrm{d}u=-\frac{u^4}{8}+C=-\frac{(3-2x)^4}{8}+C.$$`],
+      q: String.raw`$\displaystyle\int\frac{3}{x^3+1}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\ln|x+1|+\tfrac12\ln(x^2-x+1)+\sqrt3\arctan\frac{2x-1}{\sqrt3}+C$`, String.raw`$\ln|x+1|-\tfrac12\ln(x^2-x+1)-\sqrt3\arctan\frac{2x-1}{\sqrt3}+C$`, String.raw`$\ln|x+1|-\tfrac12\ln(x^2-x+1)+\sqrt3\arctan\frac{2x-1}{\sqrt3}+C$`, String.raw`$\ln|x+1|-\tfrac12\ln(x^2-x+1)+\tfrac1{\sqrt3}\arctan\frac{2x-1}{\sqrt3}+C$`],
       ans: 'C',
-      exp: String.raw`分母 $x^3+1=(x+1)(x^2-x+1)$，设部分分式后待定系数积分。`,
+      exp: String.raw`$x^3+1=(x+1)(x^2-x+1)$，拆成$\frac1{x+1}+\frac{2-x}{x^2-x+1}$。第二个分子为$-(2x-1)/2+3/2$，前半凑对数，后半用$x^2-x+1=(x-1/2)^2+3/4$。合并得$\ln|x+1|-\tfrac12\ln(x^2-x+1)+\sqrt3\arctan\frac{2x-1}{\sqrt3}+C$。`,
       rubric: []
     },
     {
@@ -69,10 +69,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{x^2+1}{(x+1)^2(x-1)}\mathrm{d}x$=______`,
-      opts: [String.raw`$\ln|x|-\dfrac{1}{2}\ln(x^2+1)+C$`, String.raw`$\dfrac{x}{2}(\cos\ln x+\sin\ln x)+C$`, String.raw`$2\mathrm{e}^{\sqrt{x}}\left(\sqrt{x}-1\right)+C$`, String.raw`$\dfrac{1}{x+1}+\dfrac{1}{2}\ln|x^2-1|+C$`],
+      q: String.raw`$\displaystyle\int\frac{x^2+1}{(x+1)^2(x-1)}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$-\frac1{x+1}+\tfrac12\ln|x^2-1|+C$`, String.raw`$\frac1{x+1}-\tfrac12\ln|x^2-1|+C$`, String.raw`$\tfrac12\ln|x^2-1|+C$`, String.raw`$\frac1{x+1}+\tfrac12\ln|x^2-1|+C$`],
       ans: 'D',
-      exp: String.raw`分母含 $(x+1)^2$，设 $\dfrac{A}{x+1}+\dfrac{B}{(x+1)^2}+\dfrac{C}{x-1}$，待定系数积分。`,
+      exp: String.raw`$x+1$出现两次。分解为$\frac1{2(x-1)}+\frac1{2(x+1)}-\frac1{(x+1)^2}$，通分可核对分子。前两项的对数相加，末项积分为正的倒数，得$\frac1{x+1}+\tfrac12\ln|x^2-1|+C$。`,
       rubric: []
     },
     {
@@ -81,10 +81,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{x\mathrm{d}x}{(x+1)(x+2)(x+3)}$=______`,
-      opts: [String.raw`$2\ln|x+2|-\dfrac{1}{2}\ln|x+1|-\dfrac{3}{2}\ln|x+3|+C$`, String.raw`$\dfrac{1}{4}\ln\left|\dfrac{x-1}{x+1}\right|-\dfrac{1}{2}\arctan x+C$`, String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{2}\ln(x^2-2x+5)+\arctan\dfrac{x-1}{2}+C$`],
+      q: String.raw`$\displaystyle\int\frac{x\mathrm{d}x}{(x+1)(x+2)(x+3)}=$（　）。`,
+      opts: [String.raw`$2\ln|x+2|-\tfrac12\ln|x+1|-\tfrac32\ln|x+3|+C$`, String.raw`$-2\ln|x+2|-\tfrac12\ln|x+1|-\tfrac32\ln|x+3|+C$`, String.raw`$2\ln|x+2|+\tfrac12\ln|x+1|-\tfrac32\ln|x+3|+C$`, String.raw`$2\ln|x+2|-\tfrac12\ln|x+1|-\tfrac12\ln|x+3|+C$`],
       ans: 'A',
-      exp: String.raw`分母为三个不同一次因式之积，设三个部分分式，待定系数积分。`,
+      exp: String.raw`设三项为$A/(x+1),B/(x+2),D/(x+3)$。清分母后分别代入$-1,-2,-3$，得$A=-1/2,B=2,D=-3/2$。每个分式积成同系数的对数，得到$2\ln|x+2|-\tfrac12\ln|x+1|-\tfrac32\ln|x+3|+C$。`,
       rubric: []
     },
     {
@@ -93,9 +93,9 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'fill',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{x^5+x^4-8}{x^3-x}\mathrm{d}x$=______`,
-      ans: String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`,
-      exp: String.raw`分子次数高于分母，先做多项式除法，再把余下的真分式部分分式展开。`,
+      q: String.raw`$\int\dfrac{x^5+x^4-8}{x^3-x}\,dx$的原函数中，$\ln|x|$的系数为______。`,
+      ans: String.raw`8`,
+      exp: String.raw`多项式相除得商$x^2+x+1$，余式$x^2+x-8$。余式除以$x(x-1)(x+1)$，拆得$8/x-4/(x+1)-3/(x-1)$。积分后为$\frac{x^3}3+\frac{x^2}2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$。`,
       rubric: []
     },
     {
@@ -104,10 +104,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{(x^2+1)(x^2+x)}$=______`,
-      opts: [String.raw`$\dfrac{1}{3}x^3+\dfrac{1}{2}x^2+x+8\ln|x|-4\ln|x+1|-3\ln|x-1|+C$`, String.raw`$$=\frac{1}{2}\ln(x^2+2x+3)-\sqrt2\arctan\frac{x+1}{\sqrt2}+C.$$`, String.raw`$$\int \mathrm{e}^{5t}\mathrm{d}t=\frac{1}{5}\int \mathrm{e}^{u}\mathrm{d}u=\frac{1}{5}\mathrm{e}^{u}+C=\frac{1}{5}\mathrm{e}^{5t}+C.$$`, String.raw`$\ln|x|-\dfrac{1}{2}\ln|x+1|-\dfrac{1}{4}\ln(x^2+1)-\dfrac{1}{2}\arctan x+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{(x^2+1)(x^2+x)}=$（　）。`,
+      opts: [String.raw`$\ln|x|-\tfrac12\ln|x+1|-\tfrac12\ln(x^2+1)-\tfrac12\arctan x+C$`, String.raw`$\ln|x|-\tfrac12\ln|x+1|-\tfrac14\ln(x^2+1)+\tfrac12\arctan x+C$`, String.raw`$\ln|x|+\tfrac12\ln|x+1|-\tfrac14\ln(x^2+1)-\tfrac12\arctan x+C$`, String.raw`$\ln|x|-\tfrac12\ln|x+1|-\tfrac14\ln(x^2+1)-\tfrac12\arctan x+C$`],
       ans: 'D',
-      exp: String.raw`分母 $x(x+1)(x^2+1)$，设部分分式后待定系数积分。`,
+      exp: String.raw`先将$x^2+x$拆开，通分比较得$\frac1x-\frac1{2(x+1)}-\frac{x+1}{2(x^2+1)}$。末项分子中的$x$产生对数，常数产生反正切，故得$\ln|x|-\tfrac12\ln|x+1|-\tfrac14\ln(x^2+1)-\tfrac12\arctan x+C$。`,
       rubric: []
     },
     {
@@ -116,10 +116,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{1}{x^4-1}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{2}{3}\left(\sqrt{3x+9}-1\right)\mathrm{e}^{\sqrt{3x+9}}+C$`, String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{2}\ln(x^2-2x+5)+\arctan\dfrac{x-1}{2}+C$`, String.raw`$\dfrac{1}{4}\ln\left|\dfrac{x-1}{x+1}\right|-\dfrac{1}{2}\arctan x+C$`],
+      q: String.raw`$\displaystyle\int\frac{1}{x^4-1}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\tfrac12\ln\left|\frac{x-1}{x+1}\right|-\tfrac12\arctan x+C$`, String.raw`$\tfrac14\ln\left|\frac{x-1}{x+1}\right|+\tfrac12\arctan x+C$`, String.raw`$\tfrac14\ln\left|\frac{x+1}{x-1}\right|-\tfrac12\arctan x+C$`, String.raw`$\tfrac14\ln\left|\frac{x-1}{x+1}\right|-\tfrac12\arctan x+C$`],
       ans: 'D',
-      exp: String.raw`分母 $x^4-1=(x-1)(x+1)(x^2+1)$，设部分分式后待定系数积分。`,
+      exp: String.raw`先视$x^2$为一个整体来拆分，$\frac1{x^4-1}=\tfrac12(\frac1{x^2-1}-\frac1{x^2+1})$。第一项再拆成两个一次分式，得到额外的$1/2$，积分得$\tfrac14\ln\left|\frac{x-1}{x+1}\right|-\tfrac12\arctan x+C$。`,
       rubric: []
     },
     {
@@ -128,9 +128,9 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'fill',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{(x^2+1)(x^2+x+1)}$=______`,
-      ans: String.raw`$-\dfrac{1}{2}\ln\dfrac{x^2+1}{x^2+x+1}+\dfrac{\sqrt{3}}{3}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`,
-      exp: String.raw`分母含 $(x^2+1)(x^2+x+1)$，设 $\dfrac{Ax+B}{x^2+1}+\dfrac{Cx+D}{x^2+x+1}$ 后待定系数积分。`,
+      q: String.raw`若$\int\dfrac{dx}{(x^2+1)(x^2+x+1)}=k\ln\dfrac{x^2+x+1}{x^2+1}+\dfrac1{\sqrt3}\arctan\dfrac{2x+1}{\sqrt3}+C$，则$k=$______。`,
+      ans: String.raw`1/2`,
+      exp: String.raw`因$(x+1)(x^2+1)-x(x^2+x+1)=1$，分式可写成$\frac{x+1}{x^2+x+1}-\frac{x}{x^2+1}$。前一个分子为$(2x+1)/2+1/2$，常数部分靠配方积分。结果为$\frac12\ln\frac{x^2+x+1}{x^2+1}+\frac1{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C$。`,
       rubric: []
     },
     {
@@ -139,10 +139,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{(x+1)^2}{(x^2+1)^2}\mathrm{d}x$=______`,
-      opts: [String.raw`$\arctan x-\dfrac{1}{x^2+1}+C$`, String.raw`$\dfrac{x}{2}(\cos\ln x+\sin\ln x)+C$`, String.raw`$\ln|x-2|+\ln|x+5|+C$`, String.raw`$\ln|x|-\dfrac{1}{2}\ln(x^2+1)+C$`],
+      q: String.raw`$\displaystyle\int\frac{(x+1)^2}{(x^2+1)^2}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\arctan x-\frac1{x^2+1}+C$`, String.raw`$\arctan x+\frac1{x^2+1}+C$`, String.raw`$\arctan x-\frac2{x^2+1}+C$`, String.raw`$\tfrac12\arctan x-\frac1{x^2+1}+C$`],
       ans: 'A',
-      exp: String.raw`分母为 $(x^2+1)^2$，分子拆项后配合 $x=\tan t$ 或递推公式积分。`,
+      exp: String.raw`展开$(x+1)^2=(x^2+1)+2x$，前半约掉一层分母，后半正好配成$d(x^2+1)/(x^2+1)^2$。后者积成负倒数，故得$\arctan x-\frac1{x^2+1}+C$。`,
       rubric: []
     },
     {
@@ -151,10 +151,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{-x^2-2}{(x^2+x+1)^2}\mathrm{d}x$=______`,
-      opts: [String.raw`$\int\dfrac{\sqrt{x^2-9}}{x}\mathrm{d}x=\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C.$`, String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`],
+      q: String.raw`$\displaystyle\int\frac{-x^2-2}{(x^2+x+1)^2}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$-\frac{x+1}{x^2+x+1}+\frac4{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C$`, String.raw`$-\frac{x+1}{x^2+x+1}-\frac2{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C$`, String.raw`$-\frac{x+1}{x^2+x+1}-\frac4{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C$`, String.raw`$\frac{x+1}{x^2+x+1}-\frac4{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C$`],
       ans: 'C',
-      exp: String.raw`分母配方为 $(x+\frac12)^2+\frac34$ 的平方，拆分后用三角代换或递推公式。`,
+      exp: String.raw`设$D=x^2+x+1$。为消去平方分母，试写成$[(Ax+B)/D]'+K/D$。通分比较系数得$A=B=-1,\ K=-2$。再用$D=(x+1/2)^2+3/4$计算$-2\int dx/D$，得$-\frac{x+1}{x^2+x+1}-\frac4{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C$。`,
       rubric: []
     },
     {
@@ -163,10 +163,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{3+\sin^2 x}$=______`,
-      opts: [String.raw`$\dfrac{2}{3}\left(\sqrt{3x+9}-1\right)\mathrm{e}^{\sqrt{3x+9}}+C$`, String.raw`$\dfrac{1}{4}\ln\left|\dfrac{x-1}{x+1}\right|-\dfrac{1}{2}\arctan x+C$`, String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{2}\ln(x^2-2x+5)+\arctan\dfrac{x-1}{2}+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{3+\sin^2 x}=$（　）。`,
+      opts: [String.raw`$\frac1{\sqrt3}\arctan\frac{2\tan x}{\sqrt3}+C$`, String.raw`$\frac1{2\sqrt3}\arctan\frac{\tan x}{\sqrt3}+C$`, String.raw`$\frac1{2\sqrt3}\arctan\frac{2\tan x}{\sqrt3}+C$`, String.raw`$\frac1{2}\arctan\frac{2\tan x}{\sqrt3}+C$`],
       ans: 'C',
-      exp: String.raw`分子分母同除 $\cos^2x$，令 $t=\tan x$ 化为有理函数积分。`,
+      exp: String.raw`分子分母同除以$\cos^2x$，取$t=\tan x$，得到$\int dt/(3+4t^2)$。再把$2t/\sqrt3$看成新变量，在正切连续的区间上得到$\frac1{2\sqrt3}\arctan\frac{2\tan x}{\sqrt3}+C$。`,
       rubric: []
     },
     {
@@ -175,10 +175,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{3+\cos x}$=______`,
-      opts: [String.raw`$\dfrac{1}{2}\ln(x^2-2x+5)+\arctan\dfrac{x-1}{2}+C$`, String.raw`$\dfrac{1}{\sqrt{2}}\arctan\dfrac{\tan\dfrac{x}{2}}{\sqrt{2}}+C$`, String.raw`$2\ln|x+2|-\dfrac{1}{2}\ln|x+1|-\dfrac{3}{2}\ln|x+3|+C$`, String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{3+\cos x}=$（　）。`,
+      opts: [String.raw`$\frac1{2\sqrt2}\arctan\frac{\tan(x/2)}{\sqrt2}+C$`, String.raw`$\frac1{\sqrt2}\arctan\frac{\tan(x/2)}{\sqrt2}+C$`, String.raw`$\frac1{\sqrt2}\arctan\frac{2\tan(x/2)}{\sqrt2}+C$`, String.raw`$\sqrt2\arctan\frac{\tan(x/2)}{\sqrt2}+C$`],
       ans: 'B',
-      exp: String.raw`令 $t=\tan\dfrac{x}{2}$，$\mathrm{d}x=\dfrac{2\mathrm{d}t}{1+t^2}$，化为有理函数积分。`,
+      exp: String.raw`取$t=\tan(x/2)$，有$\cos x=(1-t^2)/(1+t^2)$，$dx=2dt/(1+t^2)$。代入后约掉公因子，剩$\int dt/(2+t^2)$，得$\frac1{\sqrt2}\arctan\frac{\tan(x/2)}{\sqrt2}+C$。`,
       rubric: []
     },
     {
@@ -187,10 +187,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{2+\sin x}$=______`,
-      opts: [String.raw`$\dfrac{2}{\sqrt{3}}\arctan\dfrac{2\tan\dfrac{x}{2}+1}{\sqrt{3}}+C$`, String.raw`$2\sqrt{x}-4\sqrt[4]{x}+4\ln(\sqrt[4]{x}+1)+C$`, String.raw`$\dfrac{1}{\sqrt{5}}\arctan\dfrac{3\tan\dfrac{x}{2}+1}{\sqrt{5}}+C$`, String.raw`$\dfrac{1}{\sqrt{2}}\arctan\dfrac{\tan\dfrac{x}{2}}{\sqrt{2}}+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{2+\sin x}=$（　）。`,
+      opts: [String.raw`$\frac2{\sqrt3}\arctan\frac{2\tan(x/2)+1}{\sqrt3}+C$`, String.raw`$\frac2{\sqrt3}\arctan\frac{2\tan(x/2)-1}{\sqrt3}+C$`, String.raw`$\frac1{\sqrt3}\arctan\frac{2\tan(x/2)+1}{\sqrt3}+C$`, String.raw`$\frac2{\sqrt3}\arctan\frac{\tan(x/2)+1}{\sqrt3}+C$`],
       ans: 'A',
-      exp: String.raw`令 $t=\tan\dfrac{x}{2}$，$\sin x=\dfrac{2t}{1+t^2}$，化为有理函数积分。`,
+      exp: String.raw`用$t=\tan(x/2)$，代入$\sin x=2t/(1+t^2)$和$dx=2dt/(1+t^2)$，得到$\int dt/(t^2+t+1)$。因$4(t^2+t+1)=(2t+1)^2+3$，积分得$\frac2{\sqrt3}\arctan\frac{2\tan(x/2)+1}{\sqrt3}+C$。`,
       rubric: []
     },
     {
@@ -199,10 +199,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{1+\sin x+\cos x}$=______`,
-      opts: [String.raw`$\dfrac{x}{2}(\cos\ln x+\sin\ln x)+C$`, String.raw`$\ln|x-2|+\ln|x+5|+C$`, String.raw`$\arctan x-\dfrac{1}{x^2+1}+C$`, String.raw`$\ln\left|1+\tan\dfrac{x}{2}\right|+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{1+\sin x+\cos x}=$（　）。`,
+      opts: [String.raw`$\ln|1-\tan(x/2)|+C$`, String.raw`$2\ln|1+\tan(x/2)|+C$`, String.raw`$\ln|1+\sin x+\cos x|+C$`, String.raw`$\ln|1+\tan(x/2)|+C$`],
       ans: 'D',
-      exp: String.raw`令 $t=\tan\dfrac{x}{2}$，$\sin x=\dfrac{2t}{1+t^2}$、$\cos x=\dfrac{1-t^2}{1+t^2}$ 化为有理函数积分。`,
+      exp: String.raw`令$t=\tan(x/2)$，则$1+\cos x=2/(1+t^2)$且$\sin x=2t/(1+t^2)$。分母为$2(1+t)/(1+t^2)$，与$dx=2dt/(1+t^2)$约分后是$\int dt/(1+t)$，得$\ln|1+\tan(x/2)|+C$。`,
       rubric: []
     },
     {
@@ -211,10 +211,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{2\sin x-\cos x+5}$=______`,
-      opts: [String.raw`$\dfrac{1}{\sqrt{2}}\arctan\dfrac{\tan\dfrac{x}{2}}{\sqrt{2}}+C$`, String.raw`$\dfrac{2}{\sqrt{3}}\arctan\dfrac{2\tan\dfrac{x}{2}+1}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{\sqrt{5}}\arctan\dfrac{3\tan\dfrac{x}{2}+1}{\sqrt{5}}+C$`, String.raw`$2\sqrt{x}-4\sqrt[4]{x}+4\ln(\sqrt[4]{x}+1)+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{2\sin x-\cos x+5}=$（　）。`,
+      opts: [String.raw`$\frac1{\sqrt5}\arctan\frac{3\tan(x/2)-1}{\sqrt5}+C$`, String.raw`$\frac3{\sqrt5}\arctan\frac{3\tan(x/2)+1}{\sqrt5}+C$`, String.raw`$\frac1{\sqrt5}\arctan\frac{3\tan(x/2)+1}{\sqrt5}+C$`, String.raw`$\frac1{\sqrt5}\arctan\frac{2\tan(x/2)+1}{\sqrt5}+C$`],
       ans: 'C',
-      exp: String.raw`令 $t=\tan\dfrac{x}{2}$，化为有理函数后配方积分。`,
+      exp: String.raw`以$t=\tan(x/2)$代换，分母变为$(6t^2+4t+4)/(1+t^2)$，再乘$dx$留下的积分为$\int dt/(3t^2+2t+2)$。用$3(3t^2+2t+2)=(3t+1)^2+5$，得$\frac1{\sqrt5}\arctan\frac{3\tan(x/2)+1}{\sqrt5}+C$。`,
       rubric: []
     },
     {
@@ -223,9 +223,9 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'fill',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{1+\sqrt[3]{x+1}}$=______`,
-      ans: String.raw`$\dfrac{3}{2}\sqrt[3]{(1+x)^2}-3\sqrt[3]{x+1}+3\ln\left|1+\sqrt[3]{1+x}\right|+C$`,
-      exp: String.raw`令 $t=\sqrt[3]{x+1}$，$x=t^3-1$，化为有理函数积分。`,
+      q: String.raw`若$\int\dfrac{dx}{1+\sqrt[3]{x+1}}=\dfrac32(x+1)^{2/3}-3\sqrt[3]{x+1}+k\ln|1+\sqrt[3]{x+1}|+C$，则$k=$______。`,
+      ans: String.raw`3`,
+      exp: String.raw`设$u=\sqrt[3]{x+1}$，则$dx=3u^2du$。长除法给出$u^2/(1+u)=u-1+1/(1+u)$，三项都要乘3，故得$\tfrac32(x+1)^{2/3}-3\sqrt[3]{x+1}+3\ln|1+\sqrt[3]{x+1}|+C$。`,
       rubric: []
     },
     {
@@ -234,10 +234,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{(\sqrt{x})^3-1}{\sqrt{x}+1}\mathrm{d}x$=______`,
-      opts: [String.raw`$\displaystyle\int x\mathrm{e}^{-x^2}\mathrm{d}x=-\frac{1}{2}\int \mathrm{e}^{-x^2}\mathrm{d}(-x^2)=-\frac{1}{2}\mathrm{e}^{-x^2}+C.$`, String.raw`$\dfrac{1}{2}x^2-\dfrac{2}{3}\sqrt{x^3}+x-4\sqrt{x}+4\ln(\sqrt{x}+1)+C$`, String.raw`$$=t-\frac{\sin t}{1+\cos t}+C=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.$$`, String.raw`$-\dfrac{x+1}{x^2+x+1}-\dfrac{4}{\sqrt{3}}\arctan\dfrac{2x+1}{\sqrt{3}}+C$`],
+      q: String.raw`$\displaystyle\int\frac{(\sqrt{x})^3-1}{\sqrt{x}+1}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$\frac{x^2}2-\frac23x^{3/2}+x-4\sqrt x-4\ln(1+\sqrt x)+C$`, String.raw`$\frac{x^2}2-\frac23x^{3/2}+x-4\sqrt x+4\ln(1+\sqrt x)+C$`, String.raw`$\frac{x^2}2-\frac23x^{3/2}+x+4\ln(1+\sqrt x)+C$`, String.raw`$\frac{x^2}2+\frac23x^{3/2}+x-4\sqrt x+4\ln(1+\sqrt x)+C$`],
       ans: 'B',
-      exp: String.raw`令 $t=\sqrt{x}$，$x=t^2$，化为有理函数积分。`,
+      exp: String.raw`取$u=\sqrt x$。分子$u^3-1$在$u=-1$处不为0，不能约掉$u+1$。乘上$dx=2u\,du$后，$2u(u^3-1)/(u+1)=2u^3-2u^2+2u-4+4/(u+1)$。逐项积分得$\frac{x^2}2-\frac23x^{3/2}+x-4\sqrt x+4\ln(1+\sqrt x)+C$。`,
       rubric: []
     },
     {
@@ -246,10 +246,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\sqrt{x+1}-1}{\sqrt{x+1}+1}\mathrm{d}x$=______`,
-      opts: [String.raw`$\dfrac{1}{2}\ln(x^2-2x+5)+\arctan\dfrac{x-1}{2}+C$`, String.raw`$x-4\sqrt{x+1}+4\ln(\sqrt{1+x}+1)+C$`, String.raw`$\dfrac{1}{2\sqrt{3}}\arctan\dfrac{2\tan x}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{4}\ln\left|\dfrac{x-1}{x+1}\right|-\dfrac{1}{2}\arctan x+C$`],
+      q: String.raw`$\displaystyle\int\frac{\sqrt{x+1}-1}{\sqrt{x+1}+1}\mathrm{d}x=$（　）。`,
+      opts: [String.raw`$x-4\sqrt{x+1}-4\ln(1+\sqrt{x+1})+C$`, String.raw`$x-4\sqrt{x+1}+4\ln(1+\sqrt{x+1})+C$`, String.raw`$x-2\sqrt{x+1}+4\ln(1+\sqrt{x+1})+C$`, String.raw`$x-4\sqrt{x+1}+2\ln(1+\sqrt{x+1})+C$`],
       ans: 'B',
-      exp: String.raw`令 $t=\sqrt{x+1}$，$x=t^2-1$，化为有理函数积分。`,
+      exp: String.raw`令$u=\sqrt{x+1}$，有$dx=2u\,du$。化简$2u(u-1)/(u+1)=2u-4+4/(u+1)$，积分得$u^2-4u+4\ln(1+u)+C$。把$u^2=x+1$中的1并入常数，得$x-4\sqrt{x+1}+4\ln(1+\sqrt{x+1})+C$。`,
       rubric: []
     },
     {
@@ -258,10 +258,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{x}+\sqrt[4]{x}}$=______`,
-      opts: [String.raw`$\dfrac{1}{\sqrt{2}}\arctan\dfrac{\tan\dfrac{x}{2}}{\sqrt{2}}+C$`, String.raw`$\dfrac{2}{\sqrt{3}}\arctan\dfrac{2\tan\dfrac{x}{2}+1}{\sqrt{3}}+C$`, String.raw`$\dfrac{1}{\sqrt{5}}\arctan\dfrac{3\tan\dfrac{x}{2}+1}{\sqrt{5}}+C$`, String.raw`$2\sqrt{x}-4\sqrt[4]{x}+4\ln(\sqrt[4]{x}+1)+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{x}+\sqrt[4]{x}}=$（　）。`,
+      opts: [String.raw`$2\sqrt x-4\sqrt[4]{x}-4\ln(1+\sqrt[4]{x})+C$`, String.raw`$2\sqrt x+4\sqrt[4]{x}+4\ln(1+\sqrt[4]{x})+C$`, String.raw`$4\sqrt x-4\sqrt[4]{x}+4\ln(1+\sqrt[4]{x})+C$`, String.raw`$2\sqrt x-4\sqrt[4]{x}+4\ln(1+\sqrt[4]{x})+C$`],
       ans: 'D',
-      exp: String.raw`令 $t=\sqrt[4]{x}$，则 $\sqrt{x}=t^2$，化为有理函数积分。`,
+      exp: String.raw`取$u=\sqrt[4]x$，两个根号分别为$u^2$和$u$，$dx=4u^3du$。约去$u$后$4u^2/(u+1)=4u-4+4/(u+1)$，积分得$2\sqrt x-4\sqrt[4]{x}+4\ln(1+\sqrt[4]{x})+C$。`,
       rubric: []
     },
     {
@@ -270,10 +270,10 @@ export default {
       point: ['第4章 不定积分', '换元积分法'],
       type: 'choice',
       score: 2,
-      q: String.raw`填空：$\displaystyle\int\frac{\mathrm{d}x}{\sqrt[3]{(x+1)^2(x-1)^4}}$=______`,
-      opts: [String.raw`$-\dfrac{1}{x}\left(\ln^3x+3\ln^2x+6\ln x+6\right)+C$`, String.raw`$2\mathrm{e}^{\sqrt{x}}\left(\sqrt{x}-1\right)+C$`, String.raw`$-\dfrac{3}{2}\sqrt[3]{\dfrac{x+1}{x-1}}+C$`, String.raw`$\dfrac{1}{3}x^3-\dfrac{3}{2}x^2+9x-27\ln|x+3|+C$`],
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\sqrt[3]{(x+1)^2(x-1)^4}}=$（　）。`,
+      opts: [String.raw`$\tfrac32\sqrt[3]{\frac{x+1}{x-1}}+C$`, String.raw`$-\tfrac23\sqrt[3]{\frac{x+1}{x-1}}+C$`, String.raw`$-\tfrac32\sqrt[3]{\frac{x+1}{x-1}}+C$`, String.raw`$-\tfrac32\sqrt[3]{\frac{x-1}{x+1}}+C$`],
       ans: 'C',
-      exp: String.raw`把根式写成分数指数，令 $t=\left(\dfrac{x-1}{x+1}\right)^{1/3}$ 化为有理函数积分。`,
+      exp: String.raw`令$u=(x+1)/(x-1)$，则$du=-2\,dx/(x-1)^2$。分母内的乘积为$u^2(x-1)^6$，取立方根后正好有$(x-1)^2$。于是积分化为$-\tfrac12\int u^{-2/3}du$，得$-\tfrac32\sqrt[3]{\frac{x+1}{x-1}}+C$。`,
       rubric: []
     }
   ]

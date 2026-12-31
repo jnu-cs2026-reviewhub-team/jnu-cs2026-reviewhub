@@ -10,20 +10,17 @@ export default {
       score: 8,
       q: String.raw`已知向量组
 $$\boldsymbol{A}:\boldsymbol{a}_1=\begin{pmatrix} 0 \\ 1 \\ 2 \\ 3 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 3 \\ 0 \\ 1 \\ 2 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 2 \\ 3 \\ 0 \\ 1 \end{pmatrix};$$
-$$\boldsymbol{B}:\boldsymbol{b}_1=\begin{pmatrix} 2 \\ 1 \\ 1 \\ 2 \end{pmatrix},\ \boldsymbol{b}_2=\begin{pmatrix} -2 \\ 1 \\ 1 \\ 1 \end{pmatrix},\ \boldsymbol{b}_3=\begin{pmatrix} 4 \\ 4 \\ 1 \\ 3 \end{pmatrix},$$
+$$\boldsymbol{B}:\boldsymbol{b}_1=\begin{pmatrix} 2 \\ 1 \\ 1 \\ 2 \end{pmatrix},\ \boldsymbol{b}_2=\begin{pmatrix} 0 \\ -2 \\ 1 \\ 1 \end{pmatrix},\ \boldsymbol{b}_3=\begin{pmatrix} 4 \\ 4 \\ 1 \\ 3 \end{pmatrix},$$
 证明向量组 $\boldsymbol{B}$ 能由向量组 $\boldsymbol{A}$ 线性表示，但向量组 $\boldsymbol{A}$ 不能由向量组 $\boldsymbol{B}$ 线性表示.`,
-      ans: String.raw`$\boldsymbol{B}$ 组能由 $\boldsymbol{A}$ 组线性表示，但 $\boldsymbol{A}$ 组不能由 $\boldsymbol{B}$ 组线性表示.
-证　因 $\boldsymbol{B}$ 组能由 $\boldsymbol{A}$ 组线性表示 $\iff R(\boldsymbol{A},\boldsymbol{B})=R(\boldsymbol{A})$；
-$\boldsymbol{A}$ 组不能由 $\boldsymbol{B}$ 组线性表示 $\iff R(\boldsymbol{B},\boldsymbol{A})>R(\boldsymbol{B})$；
-于是，$\boldsymbol{B}$ 组能由 $\boldsymbol{A}$ 组线性表示且 $\boldsymbol{A}$ 组不能由 $\boldsymbol{B}$ 组线性表示 $\iff R(\boldsymbol{B},\boldsymbol{A})=R(\boldsymbol{A})>R(\boldsymbol{B})$. 具体计算如下：
-$$(\boldsymbol{B},\boldsymbol{A})=\begin{pmatrix} 2 & 0 & 4 & 0 & 3 & 2 \\ 1 & -2 & 4 & 1 & 0 & 3 \\ 1 & 1 & 1 & 2 & 1 & 0 \\ 2 & 1 & 3 & 3 & 2 & 1 \end{pmatrix}\xrightarrow{r} \begin{pmatrix} 1 & 1 & 1 & 2 & 1 & 0 \\ 0 & 1 & -1 & 1 & 0 & -1 \\ 0 & 0 & 0 & -2 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \end{pmatrix},$$
-于是 $R(\boldsymbol{B})=2,R(\boldsymbol{B},\boldsymbol{A})=3$，并且上式右端矩阵的后三列所构成矩阵与矩阵 $\boldsymbol{A}$ 行等价，继续对它作初等行变换，得
-$$\boldsymbol{A}\overset{r}{\sim}\begin{pmatrix} 2 & 1 & 0 \\ 1 & 0 & -1 \\ -2 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}\overset{r}{\sim}\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix},$$
-所以 $R(\boldsymbol{A})=3$. 合起来有 $R(\boldsymbol{B},\boldsymbol{A})=R(\boldsymbol{A})=3>R(\boldsymbol{B})=2$.`,
-      exp: String.raw`把(B,A)行变换求秩；用R(B,A)=R(A)>R(B)说明B可由A线性表示而A不能由B表示。`,
+      ans: String.raw`把两组向量按列排成矩阵$A,B$。在$(A\mid B)$上做行变换，最后一行全为零，前三行化为
+$$\left(\begin{array}{ccc|ccc}1&0&0&1/4&1/4&1/4\\0&1&0&1/2&1/2&1/2\\0&0&1&1/4&-3/4&5/4\end{array}\right).$$
+右边每一列就是对应的表示系数。例如$b_1=(a_1+2a_2+a_3)/4$，另两列给出$b_2=b_1-a_3$、$b_3=b_1+a_3$。所以$B$组可由$A$组表示。
+反过来，$b_2+b_3=2b_1$，三个向量至多张成二维空间。$A$有三个主元，张成三维空间，不可能整个落在其中。`,
+      exp: String.raw`如果把三个$b_i$都当作右端项，做一次消元就能同时回答三个“能否表示”。反方向只需比较两边张成空间的维数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`三个向量都能用原组表示，系数或秩判据正确`, score: 4},
+        {text: String.raw`证明两组秩不同`, score: 2},
+        {text: String.raw`解释为什么反向表示不成立`, score: 2}
       ]
     },
     {
@@ -35,14 +32,12 @@ $$\boldsymbol{A}\overset{r}{\sim}\begin{pmatrix} 2 & 1 & 0 \\ 1 & 0 & -1 \\ -2 &
 $$\boldsymbol{A}:\boldsymbol{a}_1=\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix};$$
 $$\boldsymbol{B}:\boldsymbol{b}_1=\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix},\ \boldsymbol{b}_2=\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix},\ \boldsymbol{b}_3=\begin{pmatrix} 3 \\ 2 \\ -1 \end{pmatrix},$$
 证明向量组 $\boldsymbol{A}$ 与向量组 $\boldsymbol{B}$ 等价.`,
-      ans: String.raw`$\boldsymbol{A}$ 组与 $\boldsymbol{B}$ 组等价.
-证　记矩阵 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2),\boldsymbol{B}=(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)$. 因 $\boldsymbol{A}$ 组与 $\boldsymbol{B}$ 组等价 $\iff R(\boldsymbol{A})=R(\boldsymbol{B})=R(\boldsymbol{A},\boldsymbol{B})$（或 $R(\boldsymbol{B},\boldsymbol{A})$），故求矩阵 $(\boldsymbol{B},\boldsymbol{A})$ 的行阶梯形以计算 3 个矩阵的秩. 由
-$$(\boldsymbol{B},\boldsymbol{A})=\begin{pmatrix} -1 & 1 & 3 & 0 & 1 \\ 0 & 2 & 2 & 1 & 1 \\ 1 & 1 & -1 & 1 & 0 \end{pmatrix}\xrightarrow{r} \begin{pmatrix} 1 & 1 & -1 & -1 & 0 \\ 0 & 2 & 2 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix},$$
-即知 $R(\boldsymbol{B})=R(\boldsymbol{B},\boldsymbol{A})=2$，且 $R(\boldsymbol{A})\leqslant2$. 又 $\boldsymbol{a}_1$ 与 $\boldsymbol{a}_2$ 不成比例，故 $R(\boldsymbol{A})=2$. 因此，向量组 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 等价.`,
-      exp: String.raw`写出A、B矩阵；证R(A)=R(B)=R(B,A)=2，用秩相等判定两向量组等价。`,
+      ans: String.raw`$sa_1+ta_2=(t,s+t,s)^{\mathrm T}$，所以$b_1=a_1-a_2$，$b_2=a_1+a_2$，$b_3=-a_1+3a_2$。
+只用前两式相加、相减，就能反解出$a_1=(b_1+b_2)/2$、$a_2=(b_2-b_1)/2$。两组可以互相表示，向量个数不同也可以等价。`,
+      exp: String.raw`先比较第一、第三个分量。它们恰好能直接读出$a_2$和$a_1$的系数，再用中间分量检验。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`写出或证明三个向量在第一组张成的空间内`, score: 4},
+        {text: String.raw`反向表示两个向量，或证明两组同秩且空间相同`, score: 4}
       ]
     },
     {
@@ -52,12 +47,9 @@ $$(\boldsymbol{B},\boldsymbol{A})=\begin{pmatrix} -1 & 1 & 3 & 0 & 1 \\ 0 & 2 & 
       score: 10,
       q: String.raw`判定下列向量组是线性相关还是线性无关：
 $$(1)\ \begin{pmatrix} -1 \\ 3 \\ 1 \end{pmatrix},\ \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix},\ \begin{pmatrix} 1 \\ 4 \\ 1 \end{pmatrix};\qquad (2)\ \begin{pmatrix} 2 \\ 3 \\ 0 \end{pmatrix},\ \begin{pmatrix} -1 \\ 4 \\ 0 \end{pmatrix},\ \begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}.$$`,
-      ans: String.raw`记 (1)、(2) 中向量所构成的矩阵为 $\boldsymbol{A}$.
-(1) 由 $\det\boldsymbol{A}=\begin{vmatrix} -1 & 2 & 1 \\ 3 & 1 & 4 \\ 1 & 0 & 1 \end{vmatrix}=0\Rightarrow R(\boldsymbol{A})<3=$ 向量的个数
-$\Rightarrow$ 向量组 (1) 线性相关（由定理 4）；
-(2) 由 $\det\boldsymbol{A}=\begin{vmatrix} 2 & -1 & 0 \\ 3 & 4 & 0 \\ 0 & 0 & 2 \end{vmatrix}=22\neq0\Rightarrow R(\boldsymbol{A})=3=$ 向量的个数
-$\Rightarrow$ 向量组 (2) 线性无关（由定理 4）.`,
-      exp: String.raw`三向量作列构矩阵算行列式：为0则线性相关，不为0则无关；(1)相关，(2)无关。`,
+      ans: String.raw`(1) 第三列等于前两列之和，故线性相关。
+(2) 按末行展开，行列式为$2[2\cdot4-(-1)\cdot3]=22\ne0$，故三个向量线性无关。`,
+      exp: String.raw`先看是否有一列恰好是另两列之和。第二组的第三个分量能把一个向量单独分离出来。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -70,14 +62,14 @@ $\Rightarrow$ 向量组 (2) 线性无关（由定理 4）.`,
       score: 8,
       q: String.raw`问 $a$ 取什么值时下列向量组线性相关？
 $$\boldsymbol{a}_1=\begin{pmatrix} a \\ 1 \\ 1 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 1 \\ a \\ -1 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 1 \\ -1 \\ a \end{pmatrix}.$$`,
-      ans: String.raw`记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)$，则
-$$\det\boldsymbol{A}=\begin{vmatrix} a & 1 & 1 \\ 1 & a & -1 \\ 1 & -1 & a \end{vmatrix}\xrightarrow{r_2+r_3} \begin{vmatrix} a & 1 & 1 \\ a+1 & a+1 & 0 \\ 1 & -1 & a \end{vmatrix}$$
-$$\xrightarrow{c_1-c_2} \begin{vmatrix} a-1 & 1 & 1 \\ 0 & a+1 & 0 \\ 2 & -1 & a \end{vmatrix}=(a+1)^2(a-2).$$
-于是当 $a=-1$ 或 $a=2$ 时 $\det\boldsymbol{A}=0$，即 $R(\boldsymbol{A})<3$. 由定理 4 知此时向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性相关.`,
-      exp: String.raw`三个三维向量线性相关等价于它们构成的行列式 $|(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)|=0$；算出行列式含 $(a+1)^2(a-2)$，得 $a=-1$ 或 $a=2$。`,
+      ans: String.raw`三个三维向量相关，当且仅当列行列式为零。按第一行展开得
+$$a(a^2-1)-(a+1)-(a+1)=(a+1)^2(a-2).$$
+故$a=-1$或$a=2$。重根也只算一个取值。`,
+      exp: String.raw`参数同时出现在对角线上，直接展开只会得到一个三次式。先试$a=-1$，看看后两列有什么关系，再因式分解。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`把相关性转化为行列式为零`, score: 2},
+        {text: String.raw`展开并分解出线性因子`, score: 4},
+        {text: String.raw`写全两个取值`, score: 2}
       ]
     },
     {
@@ -86,13 +78,10 @@ $$\xrightarrow{c_1-c_2} \begin{vmatrix} a-1 & 1 & 1 \\ 0 & a+1 & 0 \\ 2 & -1 & a
       type: 'calc',
       score: 10,
       q: String.raw`设矩阵 $\boldsymbol{A}=\boldsymbol{aa}^{\mathrm{T}}+\boldsymbol{bb}^{\mathrm{T}}$，这里 $\boldsymbol{a},\boldsymbol{b}$ 为 $n$ 维列向量. 证明 (1) $R(\boldsymbol{A})\leqslant2$；(2) 当 $\boldsymbol{a},\boldsymbol{b}$ 线性相关时，$R(\boldsymbol{A})\leqslant1$.`,
-      ans: String.raw`(1) 由矩阵秩的性质
-$$R(\boldsymbol{A})=R(\boldsymbol{aa}^{\mathrm{T}}+\boldsymbol{bb}^{\mathrm{T}})\leqslant R(\boldsymbol{aa}^{\mathrm{T}})+R(\boldsymbol{bb}^{\mathrm{T}})\leqslant R(\boldsymbol{a})+R(\boldsymbol{b})\leqslant1+1=2;$$
-(2) 当 $\boldsymbol{a},\boldsymbol{b}$ 线性相关时，若 $\boldsymbol{a},\boldsymbol{b}$ 均为零向量，则 $\boldsymbol{A}=\boldsymbol{O}$，结论成立；若 $\boldsymbol{a},\boldsymbol{b}$ 不全为零向量，不妨设 $\boldsymbol{a}\neq\boldsymbol{0}$，因此时 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 成比例，有 $\boldsymbol{b}=\lambda\boldsymbol{a}$（$\lambda$ 可能为 $0$），于是
-$$\boldsymbol{aa}^{\mathrm{T}}+\boldsymbol{bb}^{\mathrm{T}}=(1+\lambda^2)\boldsymbol{aa}^{\mathrm{T}},$$
-从而有
-$$R(\boldsymbol{A})=R\big((1+\lambda^2)\boldsymbol{aa}^{\mathrm{T}}\big)=R(\boldsymbol{aa}^{\mathrm{T}})\leqslant R(\boldsymbol{a})=1.$$`,
-      exp: String.raw`(1)用R(X+Y)≤R(X)+R(Y)及外积秩≤1证R(A)≤2；(2)结合秩为2时的特征值与迹判断正负号。`,
+      ans: String.raw`矩阵$A$的第$j$列为$a_j a+b_j b$，其中$a_j,b_j$是向量的第$j$个分量。全部列都在$a,b$张成的空间中。
+(1) 两个向量至多张成二维空间，所以$R(A)\le2$。
+(2) 若$a,b$相关，这个空间至多一维，所以$R(A)\le1$。两者都为零时秩就是零，也包含在内。`,
+      exp: String.raw`把$aa^{\mathrm T}$按列看。它的第$j$列是哪个向量的倍数？对两个矩阵的和也这样看。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -104,21 +93,14 @@ $$R(\boldsymbol{A})=R\big((1+\lambda^2)\boldsymbol{aa}^{\mathrm{T}}\big)=R(\bold
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性无关，$\boldsymbol{a}_1+\boldsymbol{b},\boldsymbol{a}_2+\boldsymbol{b}$ 线性相关，求向量 $\boldsymbol{b}$ 用 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性表示的表示式.`,
-      ans: String.raw`因 $\boldsymbol{a}_1+\boldsymbol{b},\boldsymbol{a}_2+\boldsymbol{b}$ 线性相关，故存在不全为零的常数 $k_1,k_2$ 使
-$$k_1(\boldsymbol{a}_1+\boldsymbol{b})+k_2(\boldsymbol{a}_2+\boldsymbol{b})=\boldsymbol{0}$$
-$$\Rightarrow(k_1+k_2)\boldsymbol{b}=-k_1\boldsymbol{a}_1-k_2\boldsymbol{a}_2.$$
-因 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性无关，可知 $k_1+k_2\neq0$. 不然，由上式得
-$k_1\boldsymbol{a}_1+k_2\boldsymbol{a}_2=\boldsymbol{0}\Rightarrow k_1=k_2=0$，
-这与 $k_1,k_2$ 不全为零矛盾. 于是由 (4.3) 式，得
-$$\boldsymbol{b}=-\frac{k_1}{k_1+k_2}\boldsymbol{a}_1-\frac{k_2}{k_1+k_2}\boldsymbol{a}_2,\quad k_1,k_2\in\mathbb{R},k_1+k_2\neq0.$$
-解二　因 $\boldsymbol{a}_1+\boldsymbol{b},\boldsymbol{a}_2+\boldsymbol{b}$ 线性相关，故 $(\boldsymbol{a}_1+\boldsymbol{b})-(\boldsymbol{a}_2+\boldsymbol{b}),\boldsymbol{a}_2+\boldsymbol{b}$ 线性相关，即 $\boldsymbol{a}_1-\boldsymbol{a}_2,\boldsymbol{a}_2+\boldsymbol{b}$ 线性相关. 又因 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性无关，故 $\boldsymbol{a}_1-\boldsymbol{a}_2\neq\boldsymbol{0}$，于是存在 $\lambda$ 使
-$$\boldsymbol{a}_2+\boldsymbol{b}=\lambda(\boldsymbol{a}_1-\boldsymbol{a}_2)\Rightarrow\boldsymbol{b}=\lambda\boldsymbol{a}_1-(\lambda+1)\boldsymbol{a}_2,\ \lambda\in\mathbb{R}.$$
-这与解一的结果相同. 事实上在解一中，若记 $\lambda=-\dfrac{k_1}{k_1+k_2}$，则 $\dfrac{k_2}{k_1+k_2}=\lambda+1$.
-注　$\boldsymbol{a}_2+\boldsymbol{b}$ 可能为零向量.`,
-      exp: String.raw`设k1(a1+b)+k2(a2+b)=0，用a1,a2无关确定系数关系，再表示出b（注意k1+k2≠0）。`,
+      ans: String.raw`存在不全为零的$s,t$使$s(a_1+b)+t(a_2+b)=0$。若$s+t=0$，则$sa_1+ta_2=0$，与$a_1,a_2$无关矛盾。故可以除以$s+t$，得
+$$b=-\frac{s}{s+t}a_1-\frac{t}{s+t}a_2.$$
+两个系数之和只能是$-1$。等价地，$b=ka_1-(1+k)a_2$，$k$任意。代回后两向量分别为$(1+k)(a_1-a_2)$和$k(a_1-a_2)$，确实相关。`,
+      exp: String.raw`把相关关系展开后，要把$b$单独留在等号一边。先想想它的系数如果恰好为零，会和什么条件矛盾。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`列出非平凡相关关系`, score: 3},
+        {text: String.raw`说明系数之和不为零`, score: 2},
+        {text: String.raw`得到表示式并说明系数限制`, score: 3}
       ]
     },
     {
@@ -127,13 +109,11 @@ $$\boldsymbol{a}_2+\boldsymbol{b}=\lambda(\boldsymbol{a}_1-\boldsymbol{a}_2)\Rig
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性相关，$\boldsymbol{b}_1,\boldsymbol{b}_2$ 也线性相关，问 $\boldsymbol{a}_1+\boldsymbol{b}_1,\boldsymbol{a}_2+\boldsymbol{b}_2$ 是否一定线性相关？试举例说明之.`,
-      ans: String.raw`向量组 $\boldsymbol{a}_1+\boldsymbol{b}_1,\boldsymbol{a}_2+\boldsymbol{b}_2$ 不一定线性相关. 例如令
-向量组 $\mathrm{I}:\boldsymbol{a}_1=\begin{pmatrix} 0 \\ 0 \end{pmatrix},\boldsymbol{a}_2=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$；向量组 $\mathrm{II}:\boldsymbol{b}_1=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{b}_2=\begin{pmatrix} 0 \\ 0 \end{pmatrix}$，
-则这两向量组均线性相关，但向量组 $\boldsymbol{a}_1+\boldsymbol{b}_1=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{a}_2+\boldsymbol{b}_2=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 线性无关.`,
-      exp: String.raw`不一定线性相关；构造两组各自相关、但对应和向量组无关（或线性无关）的反例。`,
+      ans: String.raw`不一定。设$e_1,e_2$是平面上的两个单位坐标向量。取$(a_1,a_2)=(e_1,0)$、$(b_1,b_2)=(0,e_2)$。两组都含零向量，但相加得到$(e_1,e_2)$，线性无关。`,
+      exp: String.raw`让两组各带一个零向量，且让零出现在不同位置。这样既保证各组相关，又能自由选择相加的结果。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`构造两组分别相关的向量`, score: 4},
+        {text: String.raw`说明对应的和线性无关`, score: 4}
       ]
     },
     {
@@ -152,24 +132,12 @@ $$\lambda_1\boldsymbol{a}_1+\cdots+\lambda_m\boldsymbol{a}_m+\lambda_1\boldsymbo
 (4) 若 $\boldsymbol{a}_1,\cdots,\boldsymbol{a}_m$ 线性相关，$\boldsymbol{b}_1,\cdots,\boldsymbol{b}_m$ 亦线性相关，则有不全为零的数 $\lambda_1,\cdots,\lambda_m$，使
 $$\lambda_1\boldsymbol{a}_1+\cdots+\lambda_m\boldsymbol{a}_m=\boldsymbol{0},\quad \lambda_1\boldsymbol{b}_1+\cdots+\lambda_m\boldsymbol{b}_m=\boldsymbol{0}$$
 同时成立.`,
-      ans: String.raw`命题 (1) 是错误的，例如取向量 $\boldsymbol{a}_1=\begin{pmatrix} 1 \\ 0 \end{pmatrix},\boldsymbol{a}_2=\begin{pmatrix} 0 \\ 0 \end{pmatrix}$，则向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2$
-线性相关，因为它含有零向量，但 $\boldsymbol{a}_1$ 并不能由 $\boldsymbol{a}_2$ 线性表示.
-注　向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m$ 线性相关的充要条件是其中至少有一个向量能由其余向量线性表示，但并不指明是哪一个向量，更不是说任一个向量可由其余向量线性表示.
-命题 (2) 是错误的，例如取 $\boldsymbol{a}_1=\begin{pmatrix} 1 \\ 0 \end{pmatrix},\boldsymbol{a}_2=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{b}_1=\begin{pmatrix} -1 \\ 0 \end{pmatrix},\boldsymbol{b}_2=\begin{pmatrix} 0 \\ -1 \end{pmatrix}$；再取 $\lambda_1=\lambda_2=1$，则有
-$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2+\lambda_1\boldsymbol{b}_1+\lambda_2\boldsymbol{b}_2=\boldsymbol{0}$$
-成立，但 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性无关，$\boldsymbol{b}_1,\boldsymbol{b}_2$ 也线性无关.
-注　关系式 $\lambda_1\boldsymbol{a}_1+\cdots+\lambda_m\boldsymbol{a}_m+\lambda_1\boldsymbol{b}_1+\cdots+\lambda_m\boldsymbol{b}_m=\boldsymbol{0}$（$\lambda_i$ 不全为 $0$）只能说明向量组 $\boldsymbol{a}_1+\boldsymbol{b}_1,\cdots,\boldsymbol{a}_m+\boldsymbol{b}_m$ 线性相关.
-命题 (3) 是错误的，例如取 $\boldsymbol{a}_1=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{a}_2=\begin{pmatrix} 1 \\ 0 \end{pmatrix},\boldsymbol{b}_1=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{b}_2=\begin{pmatrix} 0 \\ 0 \end{pmatrix}$，此时若有
-$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2+\lambda_1\boldsymbol{b}_1+\lambda_2\boldsymbol{b}_2=\lambda_1\begin{pmatrix} 0 \\ 2 \end{pmatrix}+\lambda_2\begin{pmatrix} 1 \\ 0 \end{pmatrix}=\begin{pmatrix} \lambda_2 \\ 2\lambda_1 \end{pmatrix}=\boldsymbol{0}$$
-成立，只有 $\lambda_1=\lambda_2=0$，但向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 和向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2$ 都线性相关.
-注　题设条件只能说明 $\boldsymbol{a}_1+\boldsymbol{b}_1,\cdots,\boldsymbol{a}_m+\boldsymbol{b}_m$ 线性无关.
-命题 (4) 是错误的，例如取 $\boldsymbol{a}_1=\begin{pmatrix} 0 \\ 0 \end{pmatrix},\boldsymbol{a}_2=\begin{pmatrix} 1 \\ 0 \end{pmatrix},\boldsymbol{b}_1=\begin{pmatrix} 1 \\ 0 \end{pmatrix},\boldsymbol{b}_2=\begin{pmatrix} 0 \\ 0 \end{pmatrix}$，则向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 和向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2$ 均线性相关. 但对此两向量组不存在不全为零的数 $\lambda_1,\lambda_2$，使
-$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2=\boldsymbol{0},\quad \lambda_1\boldsymbol{b}_1+\lambda_2\boldsymbol{b}_2=\boldsymbol{0}$$
-同时成立，因由上面第一式可得
-$$\begin{pmatrix} 0 \\ 0 \end{pmatrix}=\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2=\begin{pmatrix} \lambda_2 \\ 0 \end{pmatrix},$$
-于是 $\lambda_2=0$，同理由第二式得 $\lambda_1=0$.
-注　题设条件是说齐次方程 $(\boldsymbol{a}_1,\cdots,\boldsymbol{a}_m)\boldsymbol{x}=\boldsymbol{0}$ 及 $(\boldsymbol{b}_1,\cdots,\boldsymbol{b}_m)\boldsymbol{x}=\boldsymbol{0}$ 都有非零解，而结论则是说这两个齐次方程有公共的非零解.`,
-      exp: String.raw`逐条举反例：相关向量组未必每个向量都能由其余表示（如含零向量）；系数和或表示条件不充分。`,
+      ans: String.raw`取平面的单位坐标向量$e_1,e_2$，下面都令$m=2$。
+(1) $(e_1,0)$相关，但零向量的倍数不可能等于$e_1$。
+(2) 取$A=(e_1,e_2)$，$B=(-e_1,-e_2)$。对应和全为零，取系数$(1,0)$就满足等式，但两组各自都无关。
+(3) 取$A=(e_1,0)$、$B=(0,e_2)$。对应和无关，只能取全零系数，但两组各自都相关。
+(4) 仍用(3)的两组。第一组组合为零要求$\lambda_1=0$，第二组要求$\lambda_2=0$，没有共同的非零系数组。`,
+      exp: String.raw`把中间两问的长式合并成$\sum_i\lambda_i(a_i+b_i)=0$。它约束的是和向量组。最后一问则要求两组共用同一套系数。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 3},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -183,21 +151,11 @@ $$\begin{pmatrix} 0 \\ 0 \end{pmatrix}=\lambda_1\boldsymbol{a}_1+\lambda_2\bolds
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{b}_1=\boldsymbol{a}_1+\boldsymbol{a}_2,\boldsymbol{b}_2=\boldsymbol{a}_2+\boldsymbol{a}_3,\boldsymbol{b}_3=\boldsymbol{a}_3+\boldsymbol{a}_4,\boldsymbol{b}_4=\boldsymbol{a}_4+\boldsymbol{a}_1$，证明向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 线性相关.`,
-      ans: String.raw`$$\boldsymbol{b}_1-\boldsymbol{b}_2+\boldsymbol{b}_3-\boldsymbol{b}_4$$
-$$=(\boldsymbol{a}_1+\boldsymbol{a}_2)-(\boldsymbol{a}_2+\boldsymbol{a}_3)+(\boldsymbol{a}_3+\boldsymbol{a}_4)-(\boldsymbol{a}_4+\boldsymbol{a}_1)=\boldsymbol{0},$$
-由定义，知向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 线性相关.
-证二　两向量组线性表示的矩阵形式为
-$$(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)\boldsymbol{K},$$
-其中 $\boldsymbol{K}=\begin{pmatrix} 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \end{pmatrix}$.
-因 $\det\boldsymbol{K}=\begin{vmatrix} 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \end{vmatrix}\xlongequal{\text{按 }r_1\text{ 展开}}1-1=0$，故 $R(\boldsymbol{K})<4$.
-由矩阵秩的性质 ⑦ 知
-$$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4)\leqslant R(\boldsymbol{K})<4,$$
-由定理 4，向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 线性相关.
-注　从证明可见，不管 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 是否线性相关，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 总是线性相关的.`,
-      exp: String.raw`直接观察组合b1-b2+b3-b4=0，存在不全为零的系数，故向量组线性相关。`,
+      ans: String.raw`$b_1+b_3$与$b_2+b_4$都等于$a_1+a_2+a_3+a_4$。相减得$b_1-b_2+b_3-b_4=0$。系数$(1,-1,1,-1)$不全为零，故相关。`,
+      exp: String.raw`每个$a_i$恰好出现两次。试着给相邻的$b_i$配上相反的符号，让每个$a_i$都被抵消。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`找到能消去所有原向量的组合`, score: 5},
+        {text: String.raw`说明系数不全为零并得出结论`, score: 3}
       ]
     },
     {
@@ -206,16 +164,11 @@ $$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4)\leqslan
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{b}_1=\boldsymbol{a}_1,\boldsymbol{b}_2=\boldsymbol{a}_1+\boldsymbol{a}_2,\cdots,\boldsymbol{b}_r=\boldsymbol{a}_1+\boldsymbol{a}_2+\cdots+\boldsymbol{a}_r$，且向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性无关，证明向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 线性无关.`,
-      ans: String.raw`先把 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 由 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性表示的关系式写成矩阵形式：
-$$(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r)\begin{pmatrix} 1 & 1 & \cdots & 1 \\ 0 & 1 & \cdots & 1 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \end{pmatrix}\triangleq(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r)\boldsymbol{K}.$$
-因 $\det\boldsymbol{K}=1$，故 $\boldsymbol{K}$ 是可逆矩阵，由矩阵秩的性质 ④，知
-$$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r).$$
-又因 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性无关，由定理 4 知 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r)=r$，从而有
-$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=r$. 再次应用定理 4 知向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 线性无关.`,
-      exp: String.raw`把bi=(a1+…+ai)写成上三角矩阵乘积，系数矩阵可逆，故两组等价且秩相同，从而线性无关。`,
+      ans: String.raw`设$\sum_{i=1}^r k_i b_i=0$。展开成$a_i$的线性组合，$a_j$的系数是$k_j+\cdots+k_r$。原向量组无关，所有这些和都为零。先得$k_r=0$，接着由$k_{r-1}+k_r=0$得$k_{r-1}=0$，依次得到所有$k_i=0$。故新向量组无关。`,
+      exp: String.raw`最后一个$a_r$只在$b_r$里出现。先锁定它的系数，再往前退一项。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`列出原向量的系数或对应三角矩阵`, score: 4},
+        {text: String.raw`证明只存在全零系数`, score: 4}
       ]
     },
     {
@@ -227,14 +180,11 @@ $R(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=r$. 再次应用�
 (1) $\boldsymbol{b}_1=\boldsymbol{a}_1+\boldsymbol{a}_2,\boldsymbol{b}_2=2\boldsymbol{a}_2+3\boldsymbol{a}_3,\boldsymbol{b}_3=5\boldsymbol{a}_1+3\boldsymbol{a}_2$；
 (2) $\boldsymbol{b}_1=\boldsymbol{a}_1+2\boldsymbol{a}_2+3\boldsymbol{a}_3,\boldsymbol{b}_2=2\boldsymbol{a}_1+2\boldsymbol{a}_2+4\boldsymbol{a}_3,\boldsymbol{b}_3=3\boldsymbol{a}_1+\boldsymbol{a}_2+3\boldsymbol{a}_3$；
 (3) $\boldsymbol{b}_1=\boldsymbol{a}_1-\boldsymbol{a}_2,\boldsymbol{b}_2=2\boldsymbol{a}_2+\boldsymbol{a}_3,\boldsymbol{b}_3=\boldsymbol{a}_1+\boldsymbol{a}_2+\boldsymbol{a}_3$.`,
-      ans: String.raw`(1) $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 & 0 & 5 \\ 1 & 2 & 3 \\ 0 & 3 & 0 \end{pmatrix}$，而 $\begin{vmatrix} 1 & 0 & 5 \\ 1 & 2 & 3 \\ 0 & 3 & 0 \end{vmatrix}=6\neq0$，
-于是 $R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=3$，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性无关；
-(2) $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{pmatrix}$，而 $\begin{vmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{vmatrix}=2\neq0$，
-于是，与 (1) 同理，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性无关；
-(3) $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 & 0 & 1 \\ -1 & 2 & 1 \\ 0 & 1 & 1 \end{pmatrix}$，而 $\begin{vmatrix} 1 & 0 & 1 \\ -1 & 2 & 1 \\ 0 & 1 & 1 \end{vmatrix}=0$，
-于是，$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)\leqslant2$，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性相关.
-注　本习题针对教材例 6. 尽管也可用其他方法求解，但无疑证三是最方便的，其好处在于可程式化处理这类问题.`,
-      exp: String.raw`对每组写B=AK求系数矩阵K，算行列式或秩：满秩则无关，否则相关；三个小题分别判断。`,
+      ans: String.raw`以$a_1,a_2,a_3$为基，线性组合等于零当且仅当各坐标都为零。
+(1) 系数行列式$\begin{vmatrix}1&0&5\\1&2&3\\0&3&0\end{vmatrix}=6$，无关。
+(2) 系数行列式$\begin{vmatrix}1&2&3\\2&2&1\\3&4&3\end{vmatrix}=2$，无关。
+(3) $b_1+b_2=b_3$，相关。`,
+      exp: String.raw`原向量组无关，可以把它看成坐标系。只要检查三个$b_i$的系数列；若能直接看出相加关系，连行列式也不用算。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -249,21 +199,14 @@ $R(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=r$. 再次应用�
       q: String.raw`设向量组 $B:\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 能由向量组 $A:\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_s$ 线性表示为
 $$(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_s)\boldsymbol{K},$$
 其中 $\boldsymbol{K}$ 为 $s\times r$ 矩阵，且 $A$ 组线性无关. 证明 $B$ 组线性无关的充要条件是矩阵 $\boldsymbol{K}$ 的秩 $R(\boldsymbol{K})=r$.`,
-      ans: String.raw`记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_s),\boldsymbol{B}=(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)$，则有
-$$\boldsymbol{B}=\boldsymbol{AK}.$$
-必要性：设向量组 $B$ 线性无关，知 $R(\boldsymbol{B})=r$. 又由 $\boldsymbol{B}=\boldsymbol{AK}$，知 $R(\boldsymbol{K})\geqslant R(\boldsymbol{B})$. 但 $\boldsymbol{K}$ 含 $r$ 列，有 $R(\boldsymbol{K})\leqslant r$，于是
-$$r=R(\boldsymbol{B})\leqslant R(\boldsymbol{K})\leqslant r,\ \text{即}\ R(\boldsymbol{K})=r,\ \boldsymbol{K}\text{ 为列满秩矩阵}.$$
-充分性：设 $R(\boldsymbol{K})=r$. 要证 $B$ 组线性无关. 由于
-$$\boldsymbol{Bx}=\boldsymbol{0}\iff\boldsymbol{AKx}=\boldsymbol{0}$$
-$$\Rightarrow\boldsymbol{Kx}=\boldsymbol{0}\ (\text{因 }R(\boldsymbol{A})=s\text{，根据上章定理 4})$$
-$$\Rightarrow\boldsymbol{x}=\boldsymbol{0}\ (\text{因 }R(\boldsymbol{K})=r\text{，根据上章定理 4}),$$
-因此，向量组 $B$ 线性无关.
-证二　由 (4.4) 式，因 $R(\boldsymbol{A})=s$，$\boldsymbol{A}$ 为列满秩矩阵，根据上章例 9 知 $R(\boldsymbol{B})=R(\boldsymbol{K})$. 于是
-$B$ 组线性无关$\iff R(\boldsymbol{B})=r\iff R(\boldsymbol{K})=r$.`,
-      exp: String.raw`记B=AK，利用R(B)≤min(R(A),R(K))与A列满秩；由R(B)=r推出R(K)=r，并证充分性。`,
+      ans: String.raw`由$A$的列无关，$Ay=0$当且仅当$y=0$。令$y=Kx$，则
+$$Bx=0\iff A(Kx)=0\iff Kx=0.$$
+所以$B$的列无关当且仅当$Kx=0$只有零解。$K$有$r$列，等价于$R(K)=r$。`,
+      exp: String.raw`$B$的列是否无关，取决于$Bx=0$有没有非零解。把$AKx$中整个$Kx$暂时看成一个向量。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`说明原矩阵的零空间只有零向量`, score: 3},
+        {text: String.raw`证明两个齐次方程组同解`, score: 3},
+        {text: String.raw`用列满秩完成充要性`, score: 2}
       ]
     },
     {
@@ -274,13 +217,9 @@ $B$ 组线性无关$\iff R(\boldsymbol{B})=r\iff R(\boldsymbol{K})=r$.`,
       q: String.raw`求下列向量组的秩，并求一个最大无关组：
 $$(1)\ \boldsymbol{a}_1=\begin{pmatrix} 1 \\ 2 \\ -1 \\ 4 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 9 \\ 100 \\ 10 \\ 4 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} -2 \\ -4 \\ 2 \\ -8 \end{pmatrix};$$
 $$(2)\ \boldsymbol{a}_1=\begin{pmatrix} 1 \\ 2 \\ 1 \\ 3 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 4 \\ -1 \\ -5 \\ -6 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 1 \\ -3 \\ -4 \\ -7 \end{pmatrix}.$$`,
-      ans: String.raw`(1) 对 $(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)$ 作初等行变换，求它的行阶梯形：
-$$(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=\begin{pmatrix} 1 & 9 & -2 \\ 2 & 100 & -4 \\ -1 & 10 & 2 \\ 4 & 4 & -8 \end{pmatrix}\xrightarrow[r_2-2r_1]{r_1} \begin{pmatrix} 1 & 9 & -2 \\ 0 & 82 & 0 \\ 0 & 19 & 0 \\ 0 & -32 & 0 \end{pmatrix}\overset{r}{\sim}\begin{pmatrix} 1 & 9 & -2 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},$$
-由此可知 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=2$，并且 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 是它的一个最大无关组；
-$$(2)\ (\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=\begin{pmatrix} 1 & 4 & 1 \\ 2 & -1 & -3 \\ 1 & -5 & -4 \\ 3 & -6 & -7 \end{pmatrix}\xrightarrow[r_3-r_1,\ r_4-3r_1]{r_2-2r_1} \begin{pmatrix} 1 & 4 & 1 \\ 0 & -9 & -5 \\ 0 & -9 & -5 \\ 0 & -18 & -10 \end{pmatrix}$$
-$$\overset{r}{\sim}\begin{pmatrix} 1 & 4 & 1 \\ 0 & 9 & 5 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},$$
-由此可知 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=2$，并且 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 是它的一个最大无关组.`,
-      exp: String.raw`以各向量为列作矩阵，行变换化行阶梯形；非零行数即秩，主元列对应一个最大无关组。`,
+      ans: String.raw`(1) $a_3=-2a_1$，而$a_1,a_2$前两个分量构成的二阶行列式为$100-18=82$。秩为2，取$a_1,a_2$。
+(2) 前两列的前两行行列式为$-9$。用前两行解$sa_1+ta_2=a_3$得$s=-11/9,t=5/9$，代入后两行也满足。所以秩为2，仍可取$a_1,a_2$。`,
+      exp: String.raw`只需找出一组无关的列，再把其余列表示出来。先看有没有整倍数关系，没有再做消元。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -292,20 +231,15 @@ $$\overset{r}{\sim}\begin{pmatrix} 1 & 4 & 1 \\ 0 & 9 & 5 \\ 0 & 0 & 0 \\ 0 & 0 
       type: 'calc',
       score: 10,
       q: String.raw`利用初等行变换求下列矩阵的列向量组的一个最大无关组，并把其余列向量用最大无关组线性表示：
-$$(1)\ \begin{pmatrix} 25 & 31 & 17 & 43 \\ 75 & 94 & 53 & 132 \\ 75 & 94 & 54 & 134 \\ 25 & 32 & 20 & 48 \end{pmatrix};\qquad (2)\ \begin{pmatrix} 1 & 1 & 2 & 2 & 1 \\ 0 & 2 & 1 & 5 & -1 \\ 2 & 0 & 3 & -1 & 3 \\ 1 & 0 & 4 & -1 & -1 \end{pmatrix}.$$`,
-      ans: String.raw`(1) 记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)$，因
-$$\boldsymbol{A}=\begin{pmatrix} 25 & 31 & 17 & 43 \\ 75 & 94 & 53 & 132 \\ 75 & 94 & 54 & 134 \\ 25 & 32 & 20 & 48 \end{pmatrix}\xrightarrow[r_3-r_2,\ r_2-3r_1]{r_4-r_1} \begin{pmatrix} 25 & 31 & 17 & 43 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 2 \\ 0 & 1 & 3 & 5 \end{pmatrix}$$
-$$\xrightarrow[r_4-r_3]{r_4-r_2} \begin{pmatrix} 25 & 31 & 17 & 43 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}\xrightarrow[r_2-2r_3]{r_1-17r_3} \begin{pmatrix} 25 & 31 & 0 & 9 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}$$
-$$\xrightarrow{r_1-31r_2} \begin{pmatrix} 25 & 0 & 0 & 40 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}\xrightarrow{r_1\div25} \begin{pmatrix} 1 & 0 & 0 & \dfrac{8}{5} \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-从 $\boldsymbol{A}$ 的行最简形可知：$\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 是 $\boldsymbol{A}$ 的列向量组的一个最大无关组，且
-$$\boldsymbol{a}_4=\frac{8}{5}\boldsymbol{a}_1-\boldsymbol{a}_2+2\boldsymbol{a}_3;$$
-(2) 记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_5)$，
-$$\boldsymbol{A}=\begin{pmatrix} 1 & 1 & 2 & 2 & 1 \\ 0 & 2 & 1 & 5 & -1 \\ 2 & 0 & 3 & -1 & 3 \\ 1 & 0 & 4 & -1 & -1 \end{pmatrix}\xrightarrow[r_4-r_1]{r_3-2r_1} \begin{pmatrix} 1 & 1 & 2 & 2 & 1 \\ 0 & 2 & 1 & 5 & -1 \\ 0 & -2 & -1 & -5 & 1 \\ 0 & -1 & 2 & -3 & -2 \end{pmatrix}$$
-$$\xrightarrow[r_4\div(-2),\ r_3\leftrightarrow r_4]{r_3+r_2} \begin{pmatrix} 1 & 1 & 2 & 2 & 1 \\ 0 & 2 & 1 & 5 & -1 \\ 0 & 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}\xrightarrow[r_2-r_3]{r_1-2r_3} \begin{pmatrix} 1 & 1 & 0 & 4 & -1 \\ 0 & 2 & 0 & 6 & -2 \\ 0 & 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}$$
-$$\xrightarrow[r_1-r_2]{r_2\div2} \begin{pmatrix} 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 3 & -1 \\ 0 & 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix},$$
-从 $\boldsymbol{A}$ 的行最简形可知：$\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 是 $\boldsymbol{A}$ 的列向量组的一个最大无关组，且
-$$\boldsymbol{a}_4=\boldsymbol{a}_1+3\boldsymbol{a}_2-\boldsymbol{a}_3,\quad \boldsymbol{a}_5=-\boldsymbol{a}_2+\boldsymbol{a}_3.$$`,
-      exp: String.raw`对矩阵行变换化行最简形；主元列是一个最大无关组，非主元列由主元列直接读出表示系数。`,
+$$(1)\ \begin{pmatrix} 25 & 31 & 17 & 43 \\ 75 & 94 & 53 & 132 \\ 75 & 94 & 54 & 134 \\ 25 & 32 & 20 & 48 \end{pmatrix};\qquad (2)\ \begin{pmatrix} 1 & 1 & 2 & 2 & 1 \\ 0 & 2 & 1 & 5 & -1 \\ 2 & 0 & 3 & -1 & 3 \\ 1 & 1 & 0 & 4 & -1 \end{pmatrix}.$$`,
+      ans: String.raw`用$a_i$表示原矩阵的第$i$列。
+(1) 从第二、三行分别减去第一行的3倍，第四行减第一行。再用新第二行消去下方第二列，得到两个相同的行$(0,0,1,2)$。消去重复行并向上消元，非零行是
+$$\begin{pmatrix}1&0&0&8/5\\0&1&0&-1\\0&0&1&2\end{pmatrix}.$$
+取$a_1,a_2,a_3$，有$a_4=\frac85a_1-a_2+2a_3$。
+(2) 第三行减第一行的2倍后恰好是第二行的相反数。第四行减第一行得$(0,0,-2,2,-2)$。用它消去前两行第三列，再消第二列，非零行是
+$$\begin{pmatrix}1&0&0&1&0\\0&1&0&3&-1\\0&0&1&-1&1\end{pmatrix}.$$
+仍取$a_1,a_2,a_3$，有$a_4=a_1+3a_2-a_3$，$a_5=-a_2+a_3$。`,
+      exp: String.raw`初等行变换相当于给每一列左乘同一个可逆矩阵，列之间的组合系数不变。化简后读系数，选最大无关组要回到原矩阵取列。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -319,16 +253,12 @@ $$\boldsymbol{a}_4=\boldsymbol{a}_1+3\boldsymbol{a}_2-\boldsymbol{a}_3,\quad \bo
       q: String.raw`设向量组
 $$\boldsymbol{a}_1=\begin{pmatrix} a \\ 3 \\ 1 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 2 \\ b \\ 3 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix},\ \boldsymbol{a}_4=\begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix}$$
 的秩为 2，求 $a,b$.`,
-      ans: String.raw`对含参数 $a$ 和 $b$ 的矩阵 $(\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_1,\boldsymbol{a}_2)$ 作初等行变换，以求其行阶梯形.
-$$(\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_1,\boldsymbol{a}_2)=\begin{pmatrix} 1 & 2 & a & 2 \\ 2 & 3 & 3 & b \\ 1 & 1 & 1 & 3 \end{pmatrix}\xrightarrow[r_3-r_1]{r_2-2r_1} \begin{pmatrix} 1 & 2 & a & 2 \\ 0 & -1 & 3-2a & b-4 \\ 0 & -1 & 1-a & 1 \end{pmatrix}$$
-$$\xrightarrow{r_3-r_2} \begin{pmatrix} 1 & 2 & a & 2 \\ 0 & -1 & 3-2a & b-4 \\ 0 & 0 & a-2 & 5-b \end{pmatrix},$$
-于是
-$$R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)=2\iff R(\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_1,\boldsymbol{a}_2)=2\iff a=2\ \text{且}\ b=5.$$
-注　把含参数的列放在不含参数的列后面，常可简化计算.`,
-      exp: String.raw`三向量相关等价于(a3,a4,a1,a2)的行列式为0或秩小于3；行变换找成比例行求a,b并检验。`,
+      ans: String.raw`$a_3=(1,2,1)^T$和$a_4=(2,3,1)^T$无关，且都满足$y=x+z$，所以它们恰好张成这个过原点的平面。秩为2等价于$a_1,a_2$也在这个平面内。代入得$3=a+1$、$b=2+3$，所以$a=2,b=5$。`,
+      exp: String.raw`先固定不含参数的$a_3,a_4$。它们不成比例，已经占满两个独立方向。另两列要满足什么限制？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`找到两个固定的独立列`, score: 3},
+        {text: String.raw`写出另外两列落在同一平面内的条件`, score: 3},
+        {text: String.raw`求出两个参数`, score: 2}
       ]
     },
     {
@@ -337,16 +267,12 @@ $$R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)=2\iff R
       type: 'calc',
       score: 8,
       q: String.raw`设向量组 $A:\boldsymbol{a}_1,\boldsymbol{a}_2$；$B:\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$；$C:\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_4$ 的秩为 $R_A=R_B=2$，
-$R_C=3$，求向量组 $D:\boldsymbol{a}_1,\boldsymbol{a}_2,2\boldsymbol{a}_3-\boldsymbol{a}_4$ 的秩.`,
-      ans: String.raw`$$\left.\begin{aligned}R_A&=2\Rightarrow\boldsymbol{a}_1,\boldsymbol{a}_2\text{ 线性无关}\\R_B&=2\Rightarrow\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3\text{ 线性相关}\end{aligned}\right\}\xrightarrow{\text{由定理 5(3)}}$$
-$\boldsymbol{a}_3$ 可由 $\boldsymbol{a}_1,\boldsymbol{a}_2$（惟一地）线性表示为 $\boldsymbol{a}_3=k_1\boldsymbol{a}_1+k_2\boldsymbol{a}_2$；
-将此结果代入向量组 $D$ 得
-$$(\boldsymbol{a}_1,\boldsymbol{a}_2,2\boldsymbol{a}_3-\boldsymbol{a}_4)=(\boldsymbol{a}_1,\boldsymbol{a}_2,2k_1\boldsymbol{a}_1+2k_2\boldsymbol{a}_2-\boldsymbol{a}_4)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_4)\begin{pmatrix} 1 & 0 & 2k_1 \\ 0 & 1 & 2k_2 \\ 0 & 0 & -1 \end{pmatrix},$$
-因 $\begin{vmatrix} 1 & 0 & 2k_1 \\ 0 & 1 & 2k_2 \\ 0 & 0 & -1 \end{vmatrix}=-3\neq0$，故 $R_D=R_C=3$.`,
-      exp: String.raw`R(A)=2得a1,a2线性无关；R(B)=2得a3可由a1,a2表示；再讨论加入a4后秩仍为3的条件求R(D)。`,
+$R_C=3$，求向量组 $D:\boldsymbol{a}_1,\boldsymbol{a}_2,2\boldsymbol{a}_3-3\boldsymbol{a}_4$ 的秩.`,
+      ans: String.raw`设$W$为$a_1,a_2$张成的空间。由三个已知秩，$\dim W=2$，$a_3\in W$而$a_4\notin W$。如果$2a_3-3a_4\in W$，相减再除以3就会得到$a_4\in W$，矛盾。所以新向量带来一个独立方向，秩为3。`,
+      exp: String.raw`加进$a_3$没有增加秩，加进$a_4$却增加了。把这两种现象翻译成“在不在同一个平面里”。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`判断第三、四个向量各自能否由前两个表示`, score: 4},
+        {text: String.raw`论证新列仍增加一个独立方向`, score: 4}
       ]
     },
     {
@@ -355,21 +281,11 @@ $$(\boldsymbol{a}_1,\boldsymbol{a}_2,2\boldsymbol{a}_3-\boldsymbol{a}_4)=(\bolds
       type: 'calc',
       score: 8,
       q: String.raw`设有 $n$ 维向量组 $A:\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$，证明它们线性无关的充分必要条件是：任一 $n$ 维向量都可由它们线性表示.`,
-      ans: String.raw`必要性：任给 $n$ 维向量 $\boldsymbol{b}$，则 $n+1$ 个向量 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n,\boldsymbol{b}$ 线性相关（因它所含向量个数大于向量的维数）. 又因 $A$ 组线性无关，由定理 5(3)，可知向量 $\boldsymbol{b}$ 必可由 $A$ 组（惟一地）线性表示.
-充分性：设任一 $n$ 维向量能由 $A$ 组线性表示，特别，$n$ 维单位坐标向量 $\boldsymbol{e}_1,\boldsymbol{e}_2,\cdots,\boldsymbol{e}_n$ 能由 $A$ 组线性表示.
-于是有
-$$n=R(\boldsymbol{E})\leqslant R(\boldsymbol{A})\leqslant n$$
-$$\Rightarrow R(\boldsymbol{A})=n\xrightarrow{\text{由定理 4}}\boldsymbol{A}\text{ 组线性无关}.$$
-证二　设 $A_0$ 为 $A$ 的一个最大无关组，则有
-$A$ 组线性无关$\iff A_0$ 组即为 $A$ 组$\iff A_0$ 组含 $n$ 个向量
-$\iff A_0$ 组为 $\mathbb{R}^n$ 的一个最大无关组
-$\iff$ 任一 $n$ 维向量可由 $A_0$ 组线性表示
-$\iff$ 任一 $n$ 维向量可由 $A$ 组线性表示（因 $A_0$ 组与 $A$ 组等价）.
-注　证一主要依据教材第二节内容，而证二则依据第三节内容，它借助最大无关组作为过渡，使证明显得相当简洁. 读者应对每一步的充分必要推理问个为什么.`,
-      exp: String.raw`必要性：n+1个n维向量必相关且A无关，故任意向量可由A表示；充分性：单位向量可由A表示得R(A)=n。`,
+      ans: String.raw`记$A=(a_1,\ldots,a_n)$。列无关等价于$R(A)=n$，也就是列空间维数等于整个空间的维数。于是列空间就是$\mathbb R^n$，恰好表示每个$n$维向量都能由这些列表示。上述每一步都可逆。`,
+      exp: String.raw`这里两个$n$都起作用。把向量排成列后得到方阵，分别想想齐次方程和任意右端项的非齐次方程。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`把线性无关转化为列满秩`, score: 4},
+        {text: String.raw`利用方阵说明张成全空间与满秩等价`, score: 4}
       ]
     },
     {
@@ -378,17 +294,11 @@ $\iff$ 任一 $n$ 维向量可由 $A$ 组线性表示（因 $A_0$ 组与 $A$ 组
       type: 'calc',
       score: 8,
       q: String.raw`设向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m$ 线性相关，且 $\boldsymbol{a}_1\neq\boldsymbol{0}$，证明存在某个向量 $\boldsymbol{a}_k$（$2\leqslant k\leqslant m$），使 $\boldsymbol{a}_k$ 能由 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_{k-1}$ 线性表示.`,
-      ans: String.raw`因为向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m$ 线性相关，由定义知，存在不全为零的数 $\lambda_1,\lambda_2,\cdots,\lambda_m$ 使
-$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2+\cdots+\lambda_m\boldsymbol{a}_m=\boldsymbol{0}.$$
-按足标从大到小考察上式中系数 $\lambda_i$. 设其第一个不为零的数为 $\lambda_k$，也即 $\lambda_k\neq0$，但 $\lambda_{k+1}=\lambda_{k+2}=\cdots=\lambda_m=0$. 此足标 $k\geqslant2$. 如若不然，该式成为 $\lambda_1\boldsymbol{a}_1=\boldsymbol{0}$. 由 $\boldsymbol{a}_1\neq\boldsymbol{0}$ 知 $\lambda_1=0$，与这些系数不全为零矛盾. 这时 (4.5) 式成为
-$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2+\cdots+\lambda_k\boldsymbol{a}_k=\boldsymbol{0},\ \text{且}\ \lambda_k\neq0,\ k\geqslant2$$
-$$\Rightarrow\boldsymbol{a}_k=-\frac{\lambda_1}{\lambda_k}\boldsymbol{a}_1-\cdots-\frac{\lambda_{k-1}}{\lambda_k}\boldsymbol{a}_{k-1},$$
-于是上述向量 $\boldsymbol{a}_k$ 即满足要求.
-证二　记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m)$. 由题设，$\boldsymbol{A}$ 的列向量组线性相关，故 $R(\boldsymbol{A})<m$. 设 $\widetilde{\boldsymbol{A}}$ 是 $\boldsymbol{A}$ 的行阶梯形，$\widetilde{\boldsymbol{A}}$ 中一定存在不含首非零元的列 $\widetilde{\boldsymbol{a}}_k$. 注意到 $\widetilde{\boldsymbol{A}}$ 的第 1 列含首非零元，故 $k\geqslant2$. 因 $\widetilde{\boldsymbol{a}}_k$ 能由 $\widetilde{\boldsymbol{a}}_1,\cdots,\widetilde{\boldsymbol{a}}_{k-1}$ 线性表示，故 $\boldsymbol{A}$ 中对应的 $\boldsymbol{a}_k$ 也能由 $\boldsymbol{a}_1,\cdots,\boldsymbol{a}_{k-1}$ 线性表示.`,
-      exp: String.raw`取相关式里下标最大的非零系数λk，把ak用前面向量表示；a1≠0保证k≥2。`,
+      ans: String.raw`设$\sum_{i=1}^m c_i a_i=0$且系数不全为零，取最大的满足$c_k\ne0$的下标$k$。若$k=1$便有$c_1a_1=0$，与$a_1\ne0$矛盾。故$k\ge2$，移项得$a_k=-\sum_{i<k}(c_i/c_k)a_i$。`,
+      exp: String.raw`需要的表示只能用前面的向量。找一个非平凡关系，从最后一个非零系数处截断，后面的项就不会出现。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`在非平凡关系中确定末个非零系数`, score: 4},
+        {text: String.raw`排除首项并给出表示`, score: 4}
       ]
     },
     {
@@ -396,19 +306,13 @@ $$\Rightarrow\boldsymbol{a}_k=-\frac{\lambda_1}{\lambda_k}\boldsymbol{a}_1-\cdot
       point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
       type: 'calc',
       score: 8,
-      q: String.raw`设
-$$\begin{cases} \boldsymbol{\beta}_1=\boldsymbol{a}_2+\boldsymbol{a}_3+\cdots+\boldsymbol{a}_n, \\ \boldsymbol{\beta}_2=\boldsymbol{a}_1+\boldsymbol{a}_3+\cdots+\boldsymbol{a}_n, \\ \cdots\cdots\cdots\cdots\cdots\cdots\cdots\cdots\cdots\cdots\cdots\cdots \\ \boldsymbol{\beta}_n=\boldsymbol{a}_1+\boldsymbol{a}_2+\cdots+\boldsymbol{a}_{n-1}, \end{cases}$$
-证明向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$ 与向量组 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_n$ 等价.`,
-      ans: String.raw`列向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$ 和 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_n$ 依次构成矩阵 $\boldsymbol{A}$ 和 $\boldsymbol{B}$，于是有
-$$\boldsymbol{B}=\boldsymbol{AK},$$
-其中系数矩阵 $\boldsymbol{K}$ 为
-$$\boldsymbol{K}=\begin{pmatrix} 0 & 1 & \cdots & 1 \\ 1 & 0 & \cdots & 1 \\ \vdots & \vdots & & \vdots \\ 1 & 1 & \cdots & 0 \end{pmatrix},$$
-其行列式 $|\boldsymbol{K}|=(n-1)(-1)^{n-1}\neq0\ (n\geqslant2)$（见第 1 章习题 8(2)），故 $\boldsymbol{K}$ 可逆. 由 (4.6) 式即得 $\boldsymbol{A}=\boldsymbol{BK}^{-1}$，这表明 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$ 能由 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_n$ 线性表示（其表示的系数矩阵为 $\boldsymbol{K}^{-1}$），从而 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$ 与 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_n$ 等价.
-注　当 $|\boldsymbol{K}|=0$ 时，不能得出 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$ 与 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\cdots,\boldsymbol{\beta}_n$ 不等价的结论.`,
-      exp: String.raw`写成β=A·K，算K的行列式（对角0其余1矩阵），判断K可逆，从而β组线性无关。`,
+      q: String.raw`设$n\ge2$，$\beta_i$为$a_1,\ldots,a_n$中除$a_i$外所有向量之和。证明这两组向量等价。`,
+      ans: String.raw`记$S=\sum_i a_i$。由$\beta_i=S-a_i$知新组可由原组表示。将$n$式相加，每个$a_i$被计算$n-1$次，故$\sum_i\beta_i=(n-1)S$。反解得$a_i=\frac1{n-1}\sum_j\beta_j-\beta_i$，反向也成立。`,
+      exp: String.raw`每个$\beta_i$都比总和少一个$a_i$。只要能用各$\beta_i$找回总和，就能找回每个缺项。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`写出新组与总和的关系`, score: 3},
+        {text: String.raw`正确计算每项被计入的次数`, score: 3},
+        {text: String.raw`反解并说明等价`, score: 2}
       ]
     },
     {
@@ -418,15 +322,11 @@ $$\boldsymbol{K}=\begin{pmatrix} 0 & 1 & \cdots & 1 \\ 1 & 0 & \cdots & 1 \\ \vd
       score: 10,
       q: String.raw`已知 3 阶矩阵 $\boldsymbol{A}$ 与 3 维列向量 $\boldsymbol{x}$ 满足 $\boldsymbol{A}^3\boldsymbol{x}=3\boldsymbol{Ax}-\boldsymbol{A}^2\boldsymbol{x}$，且向量组 $\boldsymbol{x},\boldsymbol{Ax},\boldsymbol{A}^2\boldsymbol{x}$ 线性无关.
 (1) 记 $\boldsymbol{y}=\boldsymbol{Ax},\boldsymbol{z}=\boldsymbol{Ay},\boldsymbol{P}=(\boldsymbol{x},\boldsymbol{y},\boldsymbol{z})$，求 3 阶矩阵 $\boldsymbol{B}$，使 $\boldsymbol{AP}=\boldsymbol{PB}$；(2) 求 $|\boldsymbol{A}|$.`,
-      ans: String.raw`(1) 因矩阵 $\boldsymbol{P}$ 的列向量组线性无关，故 $\boldsymbol{P}$ 可逆，从而 $\boldsymbol{B}=\boldsymbol{P}^{-1}\boldsymbol{AP}$. 本题的困难在于没有具体给出 $\boldsymbol{A}$ 和 $\boldsymbol{P}$ 的元素，而仅仅是它们之间的一些关系式. 下面利用这些关系式来计算 $\boldsymbol{B}$.
-因 $\boldsymbol{AP}=\boldsymbol{A}(\boldsymbol{x},\boldsymbol{y},\boldsymbol{z})=(\boldsymbol{Ax},\boldsymbol{Ay},\boldsymbol{Az})$.
-因 $\boldsymbol{Ax}=\boldsymbol{y},\boldsymbol{Ay}=\boldsymbol{z},\boldsymbol{Az}=\boldsymbol{A}^3\boldsymbol{x}=3\boldsymbol{Ax}-\boldsymbol{A}^2\boldsymbol{x}=3\boldsymbol{y}-\boldsymbol{z}$，故
-$$\boldsymbol{AP}=(\boldsymbol{y},\boldsymbol{z},3\boldsymbol{y}-\boldsymbol{z})=(\boldsymbol{x},\boldsymbol{y},\boldsymbol{z})\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 3 \\ 0 & 1 & -1 \end{pmatrix}=\boldsymbol{P}\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 3 \\ 0 & 1 & -1 \end{pmatrix},$$
-于是
-$$\boldsymbol{B}=\boldsymbol{P}^{-1}\boldsymbol{AP}=\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 3 \\ 0 & 1 & -1 \end{pmatrix}$$
-（其实矩阵 $\boldsymbol{B}$ 就是向量组 $\boldsymbol{Ax},\boldsymbol{Ay},\boldsymbol{Az}$ 由向量组 $\boldsymbol{x},\boldsymbol{y},\boldsymbol{z}$ 线性表示的系数矩阵）.
-(2) 由 $\boldsymbol{B}=\boldsymbol{P}^{-1}\boldsymbol{AP}$，两边取行列式，便有 $|\boldsymbol{A}|=|\boldsymbol{B}|=0$.`,
-      exp: String.raw`由 $\boldsymbol{A}^3\boldsymbol{x}=3\boldsymbol{Ax}-\boldsymbol{A}^2\boldsymbol{x}$ 移项，得 $(\boldsymbol{A}^3+\boldsymbol{A}^2-3\boldsymbol{A})\boldsymbol{x}=\boldsymbol{0}$；结合 $\boldsymbol{x},\boldsymbol{Ax},\boldsymbol{A}^2\boldsymbol{x}$ 线性无关确定 $\boldsymbol{A}$ 满足的关系式，再求 $\boldsymbol{B}$ 与 $|\boldsymbol{B}|$。`,
+      ans: String.raw`(1) $Ax=y$、$Ay=z$、$Az=A^3x=3y-z$，故
+$$AP=(y,z,3y-z)=P\begin{pmatrix}0&0&0\\1&0&3\\0&1&-1\end{pmatrix}.$$
+右端的系数矩阵就是$B$。三列无关使$P$可逆，故$B$唯一。
+(2) $|A||P|=|P||B|$且$|P|\ne0$，所以$|A|=|B|=0$，因为$B$第一行全零。`,
+      exp: String.raw`矩阵乘法可以逐列看。$AP$的每一列，用基$x,y,z$表示后，系数就排在$B$的对应列中。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -440,25 +340,10 @@ $$\boldsymbol{B}=\boldsymbol{P}^{-1}\boldsymbol{AP}=\begin{pmatrix} 0 & 0 & 0 \\
       q: String.raw`求下列齐次线性方程组的基础解系：
 $$(1)\ \begin{cases} x_1-8x_2+10x_3+2x_4=0, \\ 2x_1+4x_2+5x_3-\ \ x_4=0, \\ 3x_1+8x_2+6x_3-2x_4=0; \end{cases}\qquad (2)\ \begin{cases} 2x_1-3x_2-2x_3+\ \ x_4=0, \\ 3x_1+5x_2+4x_3-2x_4=0, \\ 8x_1+7x_2+6x_3-3x_4=0; \end{cases}$$
 $$(3)\ nx_1+(n-1)x_2+\cdots+2x_{n-1}+x_n=0.$$`,
-      ans: String.raw`(1)
-$$\boldsymbol{A}=\begin{pmatrix} 1 & -8 & 10 & 2 \\ 2 & 4 & 5 & -1 \\ 3 & 8 & 6 & -2 \end{pmatrix}\xrightarrow[r_3-3r_1]{r_2-2r_1} \begin{pmatrix} 1 & -8 & 10 & 2 \\ 0 & 20 & -15 & -5 \\ 0 & 32 & -24 & -8 \end{pmatrix}$$
-$$\xrightarrow[r_3+8r_2]{r_2\div(-5)} \begin{pmatrix} 1 & -8 & 10 & 2 \\ 0 & -4 & 3 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}\xrightarrow{r_1-2r_2} \begin{pmatrix} 1 & 0 & 4 & 0 \\ 0 & -4 & 3 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-可知原方程的同解方程为
-$$\begin{cases} x_1+4x_3=0, \\ -4x_2+3x_3+x_4=0, \end{cases}\Rightarrow\begin{cases} x_1=-4x_3, \\ x_4=4x_2-3x_3. \end{cases}$$
-分别取 $\begin{pmatrix} x_2 \\ x_3 \end{pmatrix}=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 和 $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$，得基础解系 $\boldsymbol{\xi}_1=\begin{pmatrix} 0 \\ 1 \\ 0 \\ 4 \end{pmatrix},\boldsymbol{\xi}_2=\begin{pmatrix} -4 \\ 0 \\ 1 \\ -3 \end{pmatrix}$；
-(2) $\boldsymbol{A}=\begin{pmatrix} 2 & -3 & -2 & 1 \\ 3 & 5 & 4 & -2 \\ 8 & 7 & 6 & -3 \end{pmatrix}\xrightarrow[r_3+3r_1]{r_2+2r_1} \begin{pmatrix} 2 & -3 & -2 & 1 \\ 7 & -1 & 0 & 0 \\ 14 & -2 & 0 & 0 \end{pmatrix}$
-$$\xrightarrow[r_1+3r_2,\ r_3+2r_2]{r_2\times(-1)} \begin{pmatrix} -19 & 0 & -2 & 1 \\ -7 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-可得同解方程为
-$$\begin{cases} -19x_1-2x_3+x_4=0, \\ -7x_1+x_2=0, \end{cases}\Rightarrow\begin{cases} x_2=7x_1, \\ x_4=19x_1+2x_3. \end{cases}$$
-分别取 $\begin{pmatrix} x_1 \\ x_3 \end{pmatrix}=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 和 $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$，得基础解系 $\boldsymbol{\xi}_1=\begin{pmatrix} 1 \\ 7 \\ 0 \\ 19 \end{pmatrix},\boldsymbol{\xi}_2=\begin{pmatrix} 0 \\ 0 \\ 1 \\ 2 \end{pmatrix}$.
-注　解本题时，矩阵的初等行变换与第 3 章中的已有了一些变化，要求概念掌握得更加清晰，初等变换运用得更加娴熟.
-(3) $\boldsymbol{A}=(n,n-1,\cdots,1)$，可见 $R(\boldsymbol{A})=1$，从而有 $n-R(\boldsymbol{A})=n-1$ 个线性无关的解构成此方程的基础解系，并且由
-$$x_n=-nx_1-(n-1)x_2-\cdots-2x_{n-1},$$
-分别取
-$$\begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_{n-1} \end{pmatrix}=\begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix},\ \begin{pmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{pmatrix},\ \cdots,\ \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{pmatrix},$$
-代入上式就得到基础解系：
-$$\boldsymbol{\xi}_1=\begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \\ -n \end{pmatrix},\ \boldsymbol{\xi}_2=\begin{pmatrix} 0 \\ 1 \\ \vdots \\ 0 \\ -(n-1) \end{pmatrix},\ \cdots,\ \boldsymbol{\xi}_{n-1}=\begin{pmatrix} 0 \\ 0 \\ \vdots \\ 1 \\ -2 \end{pmatrix}.$$`,
-      exp: String.raw`对两个齐次方程组的系数矩阵分别行变换化行最简形，设自由未知量并依次取单位向量得基础解系。`,
+      ans: String.raw`(1) 用首式消去后两式的$x_1$，得到同一个条件$4x_2=3x_3+x_4$。代回得$x_1=-4x_3$。让$x_2,x_3$分别取$(1,0),(0,1)$，得$(0,1,0,4)^T,(-4,0,1,-3)^T$。
+(2) 第二式加第一式的2倍，第三式加第一式的3倍，都给出$x_2=7x_1$。因此$x_4=19x_1+2x_3$。取$x_1,x_3$为自由变量，得$(1,7,0,19)^T,(0,0,1,2)^T$。
+(3) 每次只让前$n-1$个分量中的一个取1，其余取0，再由方程确定末分量。记$e_i$为单位坐标向量，得到$e_i-(n+1-i)e_n$，$1\le i<n$。前$n-1$个分量保证它们无关，且任意解都由这些分量确定。`,
+      exp: String.raw`自由变量可以自己选。留意哪几个未知数的系数是$1$或$-1$，把它们解出来往往能省去分数。最后核对向量个数是否等于未知数个数减秩。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -471,18 +356,14 @@ $$\boldsymbol{\xi}_1=\begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \\ -n \end{pmatrix},\
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix} 2 & -2 & 1 & 3 \\ 9 & -5 & 2 & 8 \end{pmatrix}$，求一个 $4\times2$ 矩阵 $\boldsymbol{B}$，使 $\boldsymbol{AB}=\boldsymbol{O}$，且 $R(\boldsymbol{B})=2$.`,
-      ans: String.raw`设 $\boldsymbol{B}$ 按列分块为 $\boldsymbol{B}=(\boldsymbol{b}_1,\boldsymbol{b}_2)$，先分析 $\boldsymbol{b}_1,\boldsymbol{b}_2$ 具有的性质. 因 $R(\boldsymbol{B})=2$，故 $\boldsymbol{b}_1,\boldsymbol{b}_2$ 线性无关.
-又因 $\boldsymbol{AB}=\boldsymbol{O}\Rightarrow\boldsymbol{A}(\boldsymbol{b}_1,\boldsymbol{b}_2)=(\boldsymbol{0},\boldsymbol{0})\Rightarrow\boldsymbol{Ab}_1=\boldsymbol{0}$ 且 $\boldsymbol{Ab}_2=\boldsymbol{0}\Rightarrow\boldsymbol{b}_1,\boldsymbol{b}_2$ 是方程 $\boldsymbol{Ax}=\boldsymbol{0}$ 的解；并且这方程的系数矩阵 $\boldsymbol{A}$ 的秩 $R(\boldsymbol{A})=2$，于是可知 $\boldsymbol{b}_1,\boldsymbol{b}_2$ 还是它的一个基础解系.
-$$\boldsymbol{A}=\begin{pmatrix} 2 & -2 & 1 & 3 \\ 9 & -5 & 2 & 8 \end{pmatrix}\xrightarrow[r_2\times(-1)]{r_2-4r_1} \begin{pmatrix} 2 & -2 & 1 & 3 \\ -1 & 3 & -2 & -4 \end{pmatrix}\xrightarrow{r_1+2r_2} \begin{pmatrix} 0 & 4 & -3 & -5 \\ -1 & 3 & -2 & -4 \end{pmatrix}$$
-得
-$$\begin{cases} x_2=5x_1+2x_4, \\ x_3=8x_1+x_4, \end{cases}$$
-分别取 $\begin{pmatrix} x_1 \\ x_4 \end{pmatrix}=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 和 $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$，得此方程的一个基础解系为
-$$\boldsymbol{b}_1=(1,5,8,0)^{\mathrm{T}},\quad \boldsymbol{b}_2=(0,2,1,1)^{\mathrm{T}}.$$
-于是，令 $\boldsymbol{B}=(\boldsymbol{b}_1,\boldsymbol{b}_2)=\begin{pmatrix} 1 & 0 \\ 5 & 2 \\ 8 & 1 \\ 0 & 1 \end{pmatrix}$，就满足题目的要求.`,
-      exp: String.raw`AB=0说明B的每列都是Ax=0的解；先求A的基础解系（2维），再由R(B)=2取其中两个无关解作B的两列。`,
+      ans: String.raw`写成$B=(b_1,b_2)$，目标就是找$Ax=0$的两个无关解。两式消去$x_3$得$x_2=5x_1+2x_4$，代回得$x_3=8x_1+x_4$。令$(x_1,x_4)$依次取$(1,0),(0,1)$，得到
+$$B=\begin{pmatrix}1&0\\5&2\\8&1\\0&1\end{pmatrix}.$$
+两列都满足方程，第一、四行组成单位阵，故秩为2。`,
+      exp: String.raw`把$B$拆成两列看，乘积为零限制每一列，秩为2限制两列之间的关系。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`把矩阵条件改写成两个齐次方程`, score: 3},
+        {text: String.raw`求出两列解向量`, score: 3},
+        {text: String.raw`验证列向量无关`, score: 2}
       ]
     },
     {
@@ -490,28 +371,16 @@ $$\boldsymbol{b}_1=(1,5,8,0)^{\mathrm{T}},\quad \boldsymbol{b}_2=(0,2,1,1)^{\mat
       point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
-      q: String.raw`求一个齐次线性方程，使它的基础解系为
+      q: String.raw`求一个齐次线性方程组，使它的基础解系为
 $$\boldsymbol{\xi}_1=(0,1,2,3)^{\mathrm{T}},\quad \boldsymbol{\xi}_2=(3,2,1,0)^{\mathrm{T}}.$$`,
-      ans: String.raw`设所求齐次线性方程为
-$$\boldsymbol{Ax}=\boldsymbol{0}.$$
-首先考虑此方程有多少个未知数？有多少个方程？因 $\boldsymbol{\xi}_i$ 是 4 维的，故方程有 4 个未知数，即矩阵 $\boldsymbol{A}$ 的列数等于 4. 另一方面，因基础解系含 2 个向量，故由定理 7 知 $R(\boldsymbol{A})=4-2=2$，因此方程的个数 $\geqslant2$. 这样，我们只需构造一个满足题设要求而行数最少的矩阵，也即 $\boldsymbol{A}$ 取为 $2\times4$ 矩阵，且 $R(\boldsymbol{A})=2$.
-记 $\boldsymbol{B}=(\boldsymbol{\xi}_1,\boldsymbol{\xi}_2)$，那么
-$\boldsymbol{\xi}_1,\boldsymbol{\xi}_2$ 是方程 $\boldsymbol{Ax}=\boldsymbol{0}$ 的基础解系
-$\iff\boldsymbol{AB}=\boldsymbol{O}$，且 $R(\boldsymbol{A})=2$
-$\iff\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}=\boldsymbol{O}$，且 $R(\boldsymbol{A}^{\mathrm{T}})=2$
-$\iff\boldsymbol{A}^{\mathrm{T}}$ 的两个列向量是 $\boldsymbol{B}^{\mathrm{T}}\boldsymbol{x}=\boldsymbol{0}$ 的一个基础解系（因 $R(\boldsymbol{B})=2$）.
-由
-$$\boldsymbol{B}^{\mathrm{T}}=\begin{pmatrix} 0 & 1 & 2 & 3 \\ 3 & 2 & 1 & 0 \end{pmatrix}\overset{r}{\sim}\begin{pmatrix} 0 & 1 & 2 & 3 \\ 1 & 0 & -1 & -2 \end{pmatrix},$$
-得基础解系为
-$$\boldsymbol{\eta}_1=(1,-2,1,0)^{\mathrm{T}},\quad \boldsymbol{\eta}_2=(2,-3,0,1)^{\mathrm{T}},$$
-故 $\boldsymbol{A}$ 可取为
-$$\boldsymbol{A}=\begin{pmatrix} \boldsymbol{\eta}_1^{\mathrm{T}} \\ \boldsymbol{\eta}_2^{\mathrm{T}} \end{pmatrix}=\begin{pmatrix} 1 & -2 & 1 & 0 \\ 2 & -3 & 0 & 1 \end{pmatrix},$$
-对应齐次线性方程组为
-$$\begin{cases} x_1-2x_2+x_3=0, \\ 2x_1-3x_2+x_4=0. \end{cases}$$`,
-      exp: String.raw`设所求方程组系数矩阵A为(4-2)×4=2×4；由Aξ1=Aξ2=0求A的两行，等价于求与基础解系正交的两个方程。`,
+      ans: String.raw`两个给定向量的分量都是等差数列。于是可以直接取相邻三项的二阶差为零：
+$$\begin{cases}x_1-2x_2+x_3=0,\\x_2-2x_3+x_4=0.\end{cases}$$
+两行系数不成比例，解空间维数为$4-2=2$。给定的两向量都满足方程且线性无关，故恰好构成基础解系。只验证它们是解，还不能排除有其他独立方向。`,
+      exp: String.raw`已知两个解向量，要倒过来找系数。每一行系数都要同时垂直于这两个向量。为什么找两条独立的约束就够了？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`构造两条独立的齐次约束`, score: 3},
+        {text: String.raw`验证给定向量都是解且无关`, score: 2},
+        {text: String.raw`用维数说明已得到全部解`, score: 3}
       ]
     },
     {
@@ -522,24 +391,9 @@ $$\begin{cases} x_1-2x_2+x_3=0, \\ 2x_1-3x_2+x_4=0. \end{cases}$$`,
       q: String.raw`设四元齐次线性方程组
 $$\mathrm{I}:\begin{cases} x_1+x_2=0, \\ x_2-x_4=0; \end{cases}\qquad \mathrm{II}:\begin{cases} x_1-x_2+x_3=0, \\ x_2-x_3+x_4=0, \end{cases}$$
 求 (1) 方程组 $\mathrm{I}$ 与 $\mathrm{II}$ 的基础解系；(2) $\mathrm{I}$ 与 $\mathrm{II}$ 的公共解.`,
-      ans: String.raw`(1) 求方程组 $\mathrm{I}$ 的基础解系：系数矩阵为
-$$\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & -1 \end{pmatrix}\overset{r}{\sim}\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & -1 & 0 & 1 \end{pmatrix},$$
-其基础解系可取为
-$$\boldsymbol{\xi}_1=(-1,1,0,1)^{\mathrm{T}},\quad \boldsymbol{\xi}_2=(0,0,1,0)^{\mathrm{T}};$$
-求方程组 $\mathrm{II}$ 的基础解系：系数矩阵为 $\begin{pmatrix} 1 & -1 & 1 & 0 \\ 0 & 1 & -1 & 1 \end{pmatrix}$，故可取基础解系为
-$$\boldsymbol{\zeta}_1=(1,1,0,-1)^{\mathrm{T}},\quad \boldsymbol{\zeta}_2=(-1,0,1,1)^{\mathrm{T}}.$$
-(2) 设 $\boldsymbol{x}=(x_1,x_2,x_3,x_4)^{\mathrm{T}}$ 为 $\mathrm{I}$ 与 $\mathrm{II}$ 的公共解，下面用两种方法来求 $\boldsymbol{x}$ 的一般表达式.
-方法一　$\boldsymbol{x}$ 是 $\mathrm{I}$ 与 $\mathrm{II}$ 的公共解 $\iff\boldsymbol{x}$ 是方程组 $\mathrm{III}$ 的解，这里方程组 $\mathrm{III}$ 为 $\mathrm{I}$ 与 $\mathrm{II}$ 合起来的方程组，即
-$$\mathrm{III}:\begin{cases} x_1+x_2=0, \\ x_2-x_4=0, \\ x_1-x_2+x_3=0, \\ x_2-x_3+x_4=0. \end{cases}$$
-其系数矩阵
-$$\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & -1 \\ 1 & -1 & 1 & 0 \\ 0 & 1 & -1 & 1 \end{pmatrix}\overset{r}{\sim}\begin{pmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & -2 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-取其基础解系为 $(-1,1,2,1)^{\mathrm{T}}$，于是 $\mathrm{I}$ 与 $\mathrm{II}$ 的公共解为
-$$\boldsymbol{x}=k\begin{pmatrix} -1 \\ 1 \\ 2 \\ 1 \end{pmatrix}\quad(k\in\mathbb{R}).$$
-方法二　以 $\mathrm{I}$ 的通解 $\boldsymbol{x}=(-c_1,c_1,c_2,c_1)^{\mathrm{T}}$ 代入 $\mathrm{II}$ 得
-$$\begin{cases} -c_1-c_1+c_2=0, \\ c_1-c_2+c_1=0, \end{cases}\Rightarrow c_2=2c_1.$$
-这表明 $\mathrm{I}$ 的解中所有形如 $(-c_1,c_1,2c_1,c_1)^{\mathrm{T}}$ 的解是 $\mathrm{II}$ 的解，从而是 $\mathrm{I}$ 和 $\mathrm{II}$ 的公共解. 于是 $\mathrm{I}$ 和 $\mathrm{II}$ 的公共解为
-$$\boldsymbol{x}=k\begin{pmatrix} -1 \\ 1 \\ 2 \\ 1 \end{pmatrix},\quad k\in\mathbb{R}.$$`,
-      exp: String.raw`先分别求I、II的基础解系；再联立两方程组求公共解空间，写出其基础解系与通解。`,
+      ans: String.raw`(1) 同取$x_2=s,x_3=t$。第一组给出$(-s,s,t,s)^T$，可取基$(-1,1,0,1)^T,(0,0,1,0)^T$。第二组给出$(s-t,s,t,t-s)^T$，可取基$(1,1,0,-1)^T,(-1,0,1,1)^T$。
+(2) 把第一组通解代入第二组，两式都要求$t=2s$。公共解为$s(-1,1,2,1)^T$，$s\in\mathbb R$。`,
+      exp: String.raw`先用两个参数写出第一组的通解，再代进第二组。公共解是两个解空间的交，不是把两套基拼起来。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -552,18 +406,13 @@ $$\boldsymbol{x}=k\begin{pmatrix} -1 \\ 1 \\ 2 \\ 1 \end{pmatrix},\quad k\in\mat
       score: 8,
       q: String.raw`设 $n$ 阶矩阵 $\boldsymbol{A}$ 满足 $\boldsymbol{A}^2=\boldsymbol{A},\boldsymbol{E}$ 为 $n$ 阶单位矩阵，证明
 $$R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})=n.$$`,
-      ans: String.raw`利用矩阵秩的性质 ⑥ 和 ⑧.
-证
-$$\boldsymbol{A}^2=\boldsymbol{A}$$
-$$\Rightarrow\boldsymbol{A}(\boldsymbol{A}-\boldsymbol{E})=\boldsymbol{O}$$
-$$\Rightarrow R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})\leqslant n\quad(\text{矩阵秩的性质 ⑧}).$$
-另一方面，由矩阵秩的性质 ⑥，知
-$$R(\boldsymbol{A})+R(\boldsymbol{E}-\boldsymbol{A})\geqslant R(\boldsymbol{A}+(\boldsymbol{E}-\boldsymbol{A}))=R(\boldsymbol{E})=n,$$
-因 $R(\boldsymbol{E}-\boldsymbol{A})=R(\boldsymbol{A}-\boldsymbol{E})$，故由以上两个不等式知 $R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})=n$.`,
-      exp: String.raw`由 $\boldsymbol{A}^2=\boldsymbol{A}$ 得 $\boldsymbol{A}(\boldsymbol{A}-\boldsymbol{E})=\boldsymbol{O}$，故 $R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})\leqslant n$；又 $\boldsymbol{A}-(\boldsymbol{A}-\boldsymbol{E})=\boldsymbol{E}$ 给出 $R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})\geqslant n$，夹逼得等号。`,
+      ans: String.raw`若$y=Ax$，则$(A-E)y=A^2x-Ax=0$。反过来，若$(A-E)y=0$，就有$y=Ay$，因此$y$属于$A$的列空间。
+这两个空间相等，所以$R(A)=\dim\ker(A-E)=n-R(A-E)$。`,
+      exp: String.raw`看到“两个秩相加等于$n$”，可以把其中一个换成零空间的维数。试着证明$A$的列空间正好是$A-E$的零空间。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`证明列空间包含于相应零空间`, score: 4},
+        {text: String.raw`证明反向包含`, score: 2},
+        {text: String.raw`用秩与零空间维数相加得出结论`, score: 2}
       ]
     },
     {
@@ -573,22 +422,14 @@ $$R(\boldsymbol{A})+R(\boldsymbol{E}-\boldsymbol{A})\geqslant R(\boldsymbol{A}+(
       score: 8,
       q: String.raw`设 $\boldsymbol{A}$ 为 $n$ 阶（$n\geqslant2$）矩阵，$\boldsymbol{A}^*$ 为 $\boldsymbol{A}$ 的伴随矩阵，证明
 $$R(\boldsymbol{A}^*)=\begin{cases} n, & \text{当 }R(\boldsymbol{A})=n, \\ 1, & \text{当 }R(\boldsymbol{A})=n-1, \\ 0, & \text{当 }R(\boldsymbol{A})\leqslant n-2. \end{cases}$$`,
-      ans: String.raw`(1) 当 $R(\boldsymbol{A})=n$ 时，$|\boldsymbol{A}|\neq0$. 由公式 $\boldsymbol{AA}^*=|\boldsymbol{A}|\boldsymbol{E}$，得
-$$n=R(\boldsymbol{E})=R(|\boldsymbol{A}|\boldsymbol{E})\leqslant R(\boldsymbol{A}^*)\leqslant n,$$
-从而 $R(\boldsymbol{A}^*)=n$；
-注　这里也可引用习题二题 24 的结论.
-(2) 当 $R(\boldsymbol{A})\leqslant n-2$ 时，由矩阵秩的定义知 $\boldsymbol{A}$ 的所有 $n-1$ 阶子式亦即 $\boldsymbol{A}^*$ 的所有元素均为零，即 $\boldsymbol{A}^*=\boldsymbol{O}$，从而 $R(\boldsymbol{A}^*)=0$；
-(3) 当 $R(\boldsymbol{A})=n-1$ 时，由矩阵秩的定义知 $\boldsymbol{A}$ 中至少有一个 $n-1$ 阶子式不为零，故 $\boldsymbol{A}^*$ 中至少有一个元素不为零，故 $R(\boldsymbol{A}^*)\geqslant1$.
-另一方面，因 $R(\boldsymbol{A})=n-1$，有 $|\boldsymbol{A}|=0$，由 $\boldsymbol{AA}^*=|\boldsymbol{A}|\boldsymbol{E}$ 知
-$\boldsymbol{AA}^*=\boldsymbol{O}$.
-由矩阵秩的性质 ⑧ 得
-$$R(\boldsymbol{A})+R(\boldsymbol{A}^*)\leqslant n,$$
-把 $R(\boldsymbol{A})=n-1$ 代入上式，得 $R(\boldsymbol{A}^*)\leqslant1$. 综合以上两个关于 $R(\boldsymbol{A}^*)$ 的不等式，便有 $R(\boldsymbol{A}^*)=1$.
-注　本题的结论很有用，值得记取.`,
-      exp: String.raw`由AA*=|A|E，分R(A)=n、n-1、≤n-2三种情形：A可逆时A*可逆；R(A)=n-1时AA*=O且R(A*)≥1；R(A)≤n-2时A*=O。`,
+      ans: String.raw`满秩时$A^*=|A|A^{-1}$可逆，故秩为$n$。
+若$R(A)=n-1$，至少一个$n-1$阶子式非零，故$A^*\ne O$。又$AA^*=|A|E=O$，所以$A^*$的列全在$A$的一维零空间内，秩恰为1。
+若$R(A)\le n-2$，所有$n-1$阶子式都为零，故$A^*=O$，秩为0。`,
+      exp: String.raw`伴随矩阵的元素来自$n-1$阶子式。秩恰好为$n-1$时，先用子式排除零矩阵，再用$AA^*$限制每列能落在哪个空间。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`用逆矩阵处理满秩情形`, score: 2},
+        {text: String.raw`在秩差一时分别证明上下界`, score: 4},
+        {text: String.raw`用子式全为零处理最后一类`, score: 2}
       ]
     },
     {
@@ -598,20 +439,9 @@ $$R(\boldsymbol{A})+R(\boldsymbol{A}^*)\leqslant n,$$
       score: 10,
       q: String.raw`求下列非齐次线性方程组的一个解及对应的齐次线性方程组的基础解系：
 $$(1)\ \begin{cases} x_1+\ \ x_2\ \ \ \ \ \ \ \ \ \ \ \ =5, \\ 2x_1+\ \ x_2+\ \ x_3+2x_4=1, \\ 5x_1+3x_2+2x_3+2x_4=3; \end{cases}\qquad (2)\ \begin{cases} x_1-5x_2+2x_3-3x_4=11, \\ 5x_1+3x_2+6x_3-\ \ x_4=-1, \\ 2x_1+4x_2+2x_3+\ \ x_4=-6. \end{cases}$$`,
-      ans: String.raw`(1) 增广矩阵
-$$\boldsymbol{B}=\begin{pmatrix} 1 & 1 & 0 & 0 & 5 \\ 2 & 1 & 1 & 2 & 1 \\ 5 & 3 & 2 & 2 & 3 \end{pmatrix}\xrightarrow[r_3-5r_1]{r_2-2r_1} \begin{pmatrix} 1 & 1 & 0 & 0 & 5 \\ 0 & -1 & 1 & 2 & -9 \\ 0 & -2 & 2 & 2 & -22 \end{pmatrix}$$
-$$\xrightarrow[r_1-r_2,\ r_3+2r_2]{r_2\times(-1)} \begin{pmatrix} 1 & 0 & 1 & 2 & -4 \\ 0 & 1 & -1 & -2 & 9 \\ 0 & 0 & 0 & -2 & -4 \end{pmatrix}\xrightarrow[r_1-2r_3,\ r_2+2r_3]{r_3\div(-2)} \begin{pmatrix} 1 & 0 & 1 & 0 & -8 \\ 0 & 1 & -1 & 0 & 13 \\ 0 & 0 & 0 & 1 & 2 \end{pmatrix},$$
-据此，得原方程组的同解方程为
-$$\begin{cases} x_1=-x_3-8, \\ x_2=x_3+13, \\ x_4=2. \end{cases}$$
-取 $x_3=0$ 得特解 $\boldsymbol{\eta}=\begin{pmatrix} -8 \\ 13 \\ 0 \\ 2 \end{pmatrix}$；取 $x_3=1$ 得对应齐次方程基础解系 $\boldsymbol{\xi}=\begin{pmatrix} -1 \\ 1 \\ 1 \\ 0 \end{pmatrix}$.
-(2) 增广矩阵
-$$\boldsymbol{B}=\begin{pmatrix} 1 & -5 & 2 & -3 & 11 \\ 5 & 3 & 6 & -1 & -1 \\ 2 & 4 & 2 & 1 & -6 \end{pmatrix}\xrightarrow[r_3-2r_1]{r_2-5r_1} \begin{pmatrix} 1 & -5 & 2 & -3 & 11 \\ 0 & 28 & -4 & 14 & -56 \\ 0 & 14 & -2 & 7 & -28 \end{pmatrix}$$
-$$\xrightarrow[r_1-2r_2,\ r_3+2r_2]{r_2\div4} \begin{pmatrix} 1 & 9 & 0 & 4 & -17 \\ 0 & 7 & -1 & \dfrac{7}{2} & 14 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix},$$
-得同解方程组为
-$$\begin{cases} x_1+9x_2+4x_4=-17, \\ -7x_2+x_3-\dfrac{7}{2}x_4=14, \end{cases}\Rightarrow\begin{cases} x_1=-9x_2-4x_4-17, \\ x_3=7x_2+\dfrac{7}{2}x_4+14. \end{cases}$$
-令 $x_2=x_4=0$ 得特解 $\boldsymbol{\eta}=\begin{pmatrix} -17 \\ 0 \\ 14 \\ 0 \end{pmatrix}$，分别令 $\begin{pmatrix} x_2 \\ x_4 \end{pmatrix}=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 和 $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$，得对应齐次方程的基础解系
-$$\boldsymbol{\xi}_1=\begin{pmatrix} -9 \\ 1 \\ 7 \\ 0 \end{pmatrix},\quad \boldsymbol{\xi}_2=\begin{pmatrix} -4 \\ 0 \\ \dfrac{7}{2} \\ 1 \end{pmatrix}.$$`,
-      exp: String.raw`增广矩阵行变换化行最简形取特解；再求对应齐次方程组的基础解系，通解=特解+齐次通解。`,
+      ans: String.raw`(1) 用第一式消去$x_1$，再消$x_2$，得到$x_4=2$、$x_2=13+x_3$、$x_1=-8-x_3$。取$x_3=0$得特解$(-8,13,0,2)^T$，齐次部分取$(-1,1,1,0)^T$。
+(2) 用首式消去$x_1$，后两式约为同一式$14x_2-2x_3+7x_4=-28$。故$x_2=-2+x_3/7-x_4/2$，$x_1=1-9x_3/7+x_4/2$。取$x_3=x_4=0$得特解$(1,-2,0,0)^T$。让参数分别增加7和2，可取齐次基础解系$(-9,1,7,0)^T,(1,-1,0,2)^T$。`,
+      exp: String.raw`对增广矩阵只消一次元。通解中的常数向量是特解，各个独立参数前的向量就是齐次部分的基础解系。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -625,15 +455,13 @@ $$\boldsymbol{\xi}_1=\begin{pmatrix} -9 \\ 1 \\ 7 \\ 0 \end{pmatrix},\quad \bold
       q: String.raw`设四元非齐次线性方程组的系数矩阵的秩为 3，已知 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}_3$ 是它的三个解向量，且
 $$\boldsymbol{\eta}_1=(2,3,4,5)^{\mathrm{T}},\quad \boldsymbol{\eta}_2+\boldsymbol{\eta}_3=(1,2,3,4)^{\mathrm{T}},$$
 求该方程组的通解.`,
-      ans: String.raw`记该非齐次方程组为 $\boldsymbol{Ax}=\boldsymbol{b}$，对应齐次方程为 $\boldsymbol{Ax}=\boldsymbol{0}$. 因 $R(\boldsymbol{A})=3$，由定理 7 知此齐次方程的基础解系由 1 个非零解构成，也即它的任一非零解都是它的基础解系. 另一方面，记向量 $\boldsymbol{\xi}=2\boldsymbol{\eta}_1-(\boldsymbol{\eta}_2+\boldsymbol{\eta}_3)$，则
-$$\boldsymbol{A\xi}=\boldsymbol{A}(2\boldsymbol{\eta}_1-\boldsymbol{\eta}_2-\boldsymbol{\eta}_3)$$
-$$=2\boldsymbol{A\eta}_1-\boldsymbol{A\eta}_2-\boldsymbol{A\eta}_3=2\boldsymbol{b}-\boldsymbol{b}-\boldsymbol{b}=\boldsymbol{0},$$
-且直接计算得 $\boldsymbol{\xi}=(3,4,5,6)^{\mathrm{T}}\neq\boldsymbol{0}$. 这样，$\boldsymbol{\xi}$ 就是它的一个基础解系. 根据非齐次方程组解的结构，原方程组的通解为
-$$\boldsymbol{x}=k\boldsymbol{\xi}+\boldsymbol{\eta}_1=k\begin{pmatrix} 3 \\ 4 \\ 5 \\ 6 \end{pmatrix}+\begin{pmatrix} 2 \\ 3 \\ 4 \\ 5 \end{pmatrix},\quad k\in\mathbb{R}.$$`,
-      exp: String.raw`R(A)=3得n-r=1，齐次基础解系只含一个非零解；用已知三个解的线性组合构造齐次解，再写通解。`,
+      ans: String.raw`设右端为$b$，则$A(\eta_2+\eta_3)=2b$。减去$2A\eta_1$得到零，故$\eta_2+\eta_3-2\eta_1=(-3,-4,-5,-6)^T$是非零齐次解。零空间只有$4-3=1$维，一个非零向量就够了。取它的相反数作方向，通解为
+$$x=(2,3,4,5)^T+t(3,4,5,6)^T,\quad t\in\mathbb R.$$`,
+      exp: String.raw`两个非齐次解相减才是齐次解。题目给的是两个解的和，先想想它们的平均值满足哪一个方程。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`构造系数和为零的非零组合`, score: 3},
+        {text: String.raw`说明一个方向足够`, score: 2},
+        {text: String.raw`写出特解加任意倍方向的通解`, score: 3}
       ]
     },
     {
@@ -646,24 +474,11 @@ $$\boldsymbol{x}=k\boldsymbol{\xi}+\boldsymbol{\eta}_1=k\begin{pmatrix} 3 \\ 4 \
 (1) 向量 $\boldsymbol{b}$ 不能由向量组 $A$ 线性表示；
 (2) 向量 $\boldsymbol{b}$ 能由向量组 $A$ 线性表示，且表示式惟一；
 (3) 向量 $\boldsymbol{b}$ 能由向量组 $A$ 线性表示，且表示式不惟一，并求一般表示式.`,
-      ans: String.raw`记矩阵 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)$，那么方程
-$$\boldsymbol{Ax}=\boldsymbol{b}$$
-有解$\iff\boldsymbol{b}$ 可由向量组 $A$ 线性表示，因而本题可以归结为含参数的非齐次线性方程的求解（可参看第 3 章相关习题）.
-(1) 当方程 (4.7) 的系数行列式
-$$\begin{vmatrix} \alpha & -2 & -1 \\ 2 & 1 & 1 \\ 10 & 5 & 4 \end{vmatrix}\neq0,\ \text{即}\ \alpha\neq-4\ \text{时},$$
-方程 (4.7) 有惟一解，从而向量 $\boldsymbol{b}$ 能由 $A$ 组线性表示，且表示式惟一；
-(2) 当 $\alpha=-4$ 时，增广矩阵
-$$(\boldsymbol{A},\boldsymbol{b})=\begin{pmatrix} -4 & -2 & -1 & 1 \\ 2 & 1 & 1 & \beta \\ 10 & 5 & 4 & -1 \end{pmatrix}\xrightarrow[r_2+2r_1]{r_1+r_2} \begin{pmatrix} 2 & 1 & 1 & \beta \\ 0 & 0 & 1 & 1+2\beta \\ 0 & 0 & -1 & -1-5\beta \end{pmatrix}$$
-$$\xrightarrow[r_1-r_2]{r_3+r_2} \begin{pmatrix} 2 & 1 & 0 & -1-\beta \\ 0 & 0 & 1 & 1+2\beta \\ 0 & 0 & 0 & -3\beta \end{pmatrix},$$
-于是当 $\beta\neq0$ 时，方程 (4.7) 无解，从而向量 $\boldsymbol{b}$ 不能由 $A$ 组线性表示；
-(3) 当 $\alpha=-4,\beta=0$ 时，
-$$(\boldsymbol{A},\boldsymbol{b})\overset{r}{\sim}\begin{pmatrix} 2 & 1 & 0 & -1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-$R(\boldsymbol{A})=R(\boldsymbol{A},\boldsymbol{b})=2<3$，方程 (4.7) 有无限多解，从而向量 $\boldsymbol{b}$ 可由 $A$ 组线性表示，且表示式不惟一.
-因方程 (4.7) 的通解为
-$$\boldsymbol{x}=c\begin{pmatrix} 1 \\ -2 \\ 0 \end{pmatrix}+\begin{pmatrix} 0 \\ -1 \\ 1 \end{pmatrix}=\begin{pmatrix} c \\ -(2c+1) \\ 1 \end{pmatrix},\quad c\in\mathbb{R},$$
-故 $\boldsymbol{b}$ 由向量组 $A$ 线性表示的一般表示式为
-$$\boldsymbol{b}=\boldsymbol{Ax}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} c \\ -(2c+1) \\ 1 \end{pmatrix}=c\boldsymbol{a}_1-(2c+1)\boldsymbol{a}_2+\boldsymbol{a}_3,\quad c\in\mathbb{R}.$$`,
-      exp: String.raw`Ax=b有解等价于R(A)=R(A,b)；对含α的增广矩阵行变换，讨论α使两秩相等，再在有解时求通解。`,
+      ans: String.raw`列矩阵$A$的行列式为$-\alpha-4$。若$\alpha\ne-4$，任意$\beta$都有唯一表示，对应(2)。
+若$\alpha=-4$，则$a_1=2a_2$，$a_2,a_3$无关，故秩为2。此时第一行减3倍第二行再加第三行为零，右端必须满足$1-3\beta-1=0$。
+(1) $\alpha=-4$且$\beta\ne0$时方程矛盾，不能表示。
+(3) $\alpha=-4,\beta=0$时$b=-a_2+a_3$，再加任意倍的$a_1-2a_2=0$，得全部表示$b=ta_1-(2t+1)a_2+a_3$，$t\in\mathbb R$。`,
+      exp: String.raw`把“能否表示”换成$Ax=b$有没有解。先用行列式挑出唯一需要讨论的参数值，再找那时三行之间的关系。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 4},
         {text: String.raw`第(2)小题正确`, score: 3},
@@ -680,14 +495,12 @@ $$\boldsymbol{a}=\begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix},\ \boldsymbol{b
 证明三直线
 $$\begin{cases} l_1:a_1x+b_1y+c_1=0, \\ l_2:a_2x+b_2y+c_2=0, \\ l_3:a_3x+b_3y+c_3=0 \end{cases}$$
 相交于一点的充分必要条件为向量组 $\boldsymbol{a},\boldsymbol{b}$ 线性无关，且向量组 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 线性相关.`,
-      ans: String.raw`三直线 $l_1,l_2,l_3$ 相交于一点
-$\iff$ 非齐次方程 $(\boldsymbol{a},\boldsymbol{b})\begin{pmatrix} x \\ y \end{pmatrix}=-\boldsymbol{c}$ 有惟一解
-$\iff R(\boldsymbol{a},\boldsymbol{b})=R(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c})=2$
-$\iff$ 向量组 $\boldsymbol{a},\boldsymbol{b}$ 线性无关，且向量组 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 线性相关.`,
-      exp: String.raw`三线交于一点等价于相应非齐次方程有唯一解，即系数矩阵与增广矩阵同秩且等于未知数个数；用行列式讨论a。`,
+      ans: String.raw`三条直线恰有一个公共点，等价于$(a,b)(x,y)^T=-c$有唯一解，即$R(a,b)=R(a,b,c)=2$。前一个秩为2表示$a,b$无关。已有这两个独立列后，加入$c$不增加秩，恰好表示$a,b,c$相关。反向用这两个条件也得到同一对秩，故充要。`,
+      exp: String.raw`把交点的两个坐标当作未知数。“有交点”和“只有一个交点”分别对增广矩阵和系数矩阵提出什么要求？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`把唯一交点写成唯一解的秩条件`, score: 3},
+        {text: String.raw`将两个秩分别解释为相关性条件`, score: 3},
+        {text: String.raw`说明反向成立`, score: 2}
       ]
     },
     {
@@ -696,24 +509,12 @@ $\iff$ 向量组 $\boldsymbol{a},\boldsymbol{b}$ 线性无关，且向量组 $\b
       type: 'calc',
       score: 8,
       q: String.raw`设矩阵 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)$，其中 $\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 线性无关，$\boldsymbol{a}_1=2\boldsymbol{a}_2-\boldsymbol{a}_3$. 向量 $\boldsymbol{b}=\boldsymbol{a}_1+\boldsymbol{a}_2+\boldsymbol{a}_3+\boldsymbol{a}_4$，求方程 $\boldsymbol{Ax}=\boldsymbol{b}$ 的通解.`,
-      ans: String.raw`显然这是一个四元方程. 先决定系数矩阵 $\boldsymbol{A}$ 的秩. 因 $\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 线性无关，故 $R(\boldsymbol{A})\geqslant3$. 又
-$\boldsymbol{a}_1$ 能由 $\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性表示
-$\Rightarrow\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性相关
-$\Rightarrow\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 线性相关（部分相关则整体相关）
-$\Rightarrow R(\boldsymbol{A})\leqslant3$.
-综合上面两个不等式，有 $R(\boldsymbol{A})=3$，从而对应齐次方程的基础解系所含向量个数为 $4-3=1$. 进一步，
-$$\boldsymbol{a}_1=2\boldsymbol{a}_2-\boldsymbol{a}_3\iff\boldsymbol{a}_1-2\boldsymbol{a}_2+\boldsymbol{a}_3=\boldsymbol{0}$$
-$\iff\boldsymbol{x}=(1,-2,1,0)^{\mathrm{T}}$ 是方程 $\boldsymbol{Ax}=\boldsymbol{0}$ 的解
-$\Rightarrow\boldsymbol{x}=(1,-2,1,0)^{\mathrm{T}}$ 是它的基础解系，
-又
-$$\boldsymbol{b}=\boldsymbol{a}_1+\boldsymbol{a}_2+\boldsymbol{a}_3+\boldsymbol{a}_4$$
-$\iff\boldsymbol{x}=(1,1,1,1)^{\mathrm{T}}$ 是方程 $\boldsymbol{Ax}=\boldsymbol{b}$ 的解，
-于是由非齐次线性方程解的结构，原方程的通解为
-$$\boldsymbol{x}=c\begin{pmatrix} 1 \\ -2 \\ 1 \\ 0 \end{pmatrix}+\begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix},\quad c\in\mathbb{R}.$$`,
-      exp: String.raw`a1可由a2,a3,a4表示得R(A)≤3，而a2,a3,a4无关得R(A)≥3，故R(A)=3；基础解系含1个向量，由表示式写通解。`,
+      ans: String.raw`由$b=a_1+a_2+a_3+a_4$，一个特解是$(1,1,1,1)^T$。由$a_1-2a_2+a_3=0$，得到齐次解$(1,-2,1,0)^T$。后三列无关且第一列可由它们表示，故$R(A)=3$，只有一个自由参数。通解为$x=(1,1,1,1)^T+t(1,-2,1,0)^T$。`,
+      exp: String.raw`右端已经被写成四列的和，所以一个特解就在题面上。再把列之间的已知关系移到同一边。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`找到一个特解`, score: 2},
+        {text: String.raw`从列关系得到齐次解`, score: 3},
+        {text: String.raw`根据秩写出全部解`, score: 3}
       ]
     },
     {
@@ -724,21 +525,9 @@ $$\boldsymbol{x}=c\begin{pmatrix} 1 \\ -2 \\ 1 \\ 0 \end{pmatrix}+\begin{pmatrix
       q: String.raw`设 $\boldsymbol{\eta}^*$ 是非齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{b}$ 的一个解，$\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 是对应
 的齐次线性方程组的一个基础解系，证明
 (1) $\boldsymbol{\eta}^*,\boldsymbol{\xi}_1,\cdots,\boldsymbol{\xi}_{n-r}$ 线性无关；(2) $\boldsymbol{\eta}^*,\boldsymbol{\eta}^*+\boldsymbol{\xi}_1,\cdots,\boldsymbol{\eta}^*+\boldsymbol{\xi}_{n-r}$ 线性无关.`,
-      ans: String.raw`(1) 设有关系式
-$$k_0\boldsymbol{\eta}^*+k_1\boldsymbol{\xi}_1+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}=\boldsymbol{0},$$
-用矩阵 $\boldsymbol{A}$ 左乘上式两边，并注意题设条件，得
-$$\boldsymbol{0}=\boldsymbol{A}(k_0\boldsymbol{\eta}^*+k_1\boldsymbol{\xi}_1+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r})$$
-$$=k_0\boldsymbol{A\eta}^*+k_1\boldsymbol{A\xi}_1+\cdots+k_{n-r}\boldsymbol{A\xi}_{n-r}=k_0\boldsymbol{b},$$
-但 $\boldsymbol{b}\neq\boldsymbol{0}$，由上式知 $k_0=0$，于是 (4.8) 式成为
-$$k_1\boldsymbol{\xi}_1+k_2\boldsymbol{\xi}_2+\cdots+k_{n-r}\boldsymbol{\xi}_{n-r}=\boldsymbol{0}.$$
-因向量组 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 是对应齐次方程的基础解系，从而线性无关，于是 $k_1=k_2=\cdots=k_{n-r}=0$，由定义知 $\boldsymbol{\eta}^*,\boldsymbol{\xi}_1,\cdots,\boldsymbol{\xi}_{n-r}$ 线性无关.
-(2) 设有关系式
-$$\lambda_0\boldsymbol{\eta}^*+\lambda_1(\boldsymbol{\eta}^*+\boldsymbol{\xi}_1)+\cdots+\lambda_{n-r}(\boldsymbol{\eta}^*+\boldsymbol{\xi}_{n-r})=\boldsymbol{0},$$
-也即
-$$(\lambda_0+\lambda_1+\cdots+\lambda_{n-r})\boldsymbol{\eta}^*+\lambda_1\boldsymbol{\xi}_1+\cdots+\lambda_{n-r}\boldsymbol{\xi}_{n-r}=\boldsymbol{0}.$$
-由 (1)，向量组 $\boldsymbol{\eta}^*,\boldsymbol{\xi}_1,\cdots,\boldsymbol{\xi}_{n-r}$ 线性无关，故 $\lambda_1=\lambda_2=\cdots=\lambda_{n-r}=0$ 并且 $\lambda_0+\lambda_1+\cdots+\lambda_{n-r}=0$，于是 $\lambda_0$ 也等于 $0$，故所给向量组线性无关.
-注　显然，因 $\boldsymbol{A}(\boldsymbol{\eta}^*+\boldsymbol{\xi}_i)=\boldsymbol{A\eta}^*+\boldsymbol{A\xi}_i=\boldsymbol{b}$，故 $\boldsymbol{\eta}^*+\boldsymbol{\xi}_i$ 是原方程组的解. 于是本题的意义在于：若有解的非齐次线性方程的系数矩阵的秩为 $r$，则它有 $n-r+1$ 个线性无关的解. 而习题 34 则进一步揭示它恰好有 $n-r+1$ 个线性无关的解，并且它的任一解都可由它们线性表示.`,
-      exp: String.raw`用A左乘线性组合为0，结合Aη*=b与Aξi=0得系数关系，证η*与ξi线性无关；共n-r+1个解构成通解。`,
+      ans: String.raw`(1) 若$c_0\eta^*+\sum_i c_i\xi_i=0$，左乘$A$得$c_0b=0$。非齐次意味着$b\ne0$，所以$c_0=0$。基础解系无关，余下系数也全为零。
+(2) 将所给向量排成列，每个后续列都减去第一列，得到$(\eta^*,\xi_1,\ldots,\xi_{n-r})$。初等列变换不改变秩，由(1)知变换前也列满秩。`,
+      exp: String.raw`在一个可能的线性关系上左乘$A$，会把所有齐次解一起消掉。第二问再想想怎样从每一列去掉相同的特解。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}
@@ -750,14 +539,11 @@ $$(\lambda_0+\lambda_1+\cdots+\lambda_{n-r})\boldsymbol{\eta}^*+\lambda_1\boldsy
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{\eta}_1,\cdots,\boldsymbol{\eta}_s$ 是非齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{b}$ 的 $s$ 个解，$k_1,\cdots,k_s$ 为实数，满足 $k_1+k_2+\cdots+k_s=1$. 证明 $\boldsymbol{x}=k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_s\boldsymbol{\eta}_s$ 也是它的解.`,
-      ans: String.raw`因 $\boldsymbol{Ax}=\boldsymbol{A}(k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_s\boldsymbol{\eta}_s)$
-$$=k_1(\boldsymbol{A\eta}_1)+k_2(\boldsymbol{A\eta}_2)+\cdots+k_s(\boldsymbol{A\eta}_s)$$
-$$=k_1\boldsymbol{b}+k_2\boldsymbol{b}+\cdots+k_s\boldsymbol{b}=(k_1+k_2+\cdots+k_s)\boldsymbol{b}=\boldsymbol{b},$$
-故 $\boldsymbol{x}=k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_s\boldsymbol{\eta}_s$ 也是方程 $\boldsymbol{Ax}=\boldsymbol{b}$ 的解.`,
-      exp: String.raw`左乘A得A(k1η1+…+ksηs)=(Σki)b=b，又系数和为1，故该组合仍是Ax=b的解。`,
+      ans: String.raw`利用矩阵乘法的线性性，$Ax=\sum_i k_i A\eta_i=(\sum_i k_i)b=b$，故$x$也是解。若只把两个解直接相加，右端会变成$2b$。`,
+      exp: String.raw`左乘$A$后，每一项都会出现同一个$b$，这时就能看出系数和为什么必须是1。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`将矩阵乘法分配到各项`, score: 4},
+        {text: String.raw`利用系数和还原原方程右端`, score: 4}
       ]
     },
     {
@@ -767,18 +553,15 @@ $$=k_1\boldsymbol{b}+k_2\boldsymbol{b}+\cdots+k_s\boldsymbol{b}=(k_1+k_2+\cdots+
       score: 8,
       q: String.raw`设非齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{b}$ 的系数矩阵的秩为 $r$，向量 $\boldsymbol{\eta}_1,\cdots,\boldsymbol{\eta}_{n-r+1}$ 是它的 $n-r+1$ 个线性无关的解（见 32 题之注）. 试证它的任一解可表示为
 $$\boldsymbol{x}=k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_{n-r+1}\boldsymbol{\eta}_{n-r+1}\quad(\text{其中 }k_1+k_2+\cdots+k_{n-r+1}=1).$$`,
-      ans: String.raw`首先，由 33 题可知，上述向量 $\boldsymbol{x}$ 是方程的解.
-其次，设向量 $\boldsymbol{\beta}$ 是方程的任一解，记向量 $\boldsymbol{\xi}_i=\boldsymbol{\eta}_i-\boldsymbol{\eta}_{n-r+1},i=1,2,\cdots,n-r$，则 $\boldsymbol{\xi}_i$ 是对应齐次方程的解，且 $\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 线性无关（其理由与习题 32 的证明完全类似，可作为练习），于是它就是对应齐次方程的一个基础解系. 这样 $\boldsymbol{\beta}$
-就可由它以及 $\boldsymbol{\eta}_{n-r+1}$ 线性表示，即存在数 $\lambda_1,\lambda_2,\cdots,\lambda_{n-r}$，使
-$$\boldsymbol{\beta}=\lambda_1\boldsymbol{\xi}_1+\cdots+\lambda_{n-r}\boldsymbol{\xi}_{n-r}+\boldsymbol{\eta}_{n-r+1}$$
-$$=\lambda_1(\boldsymbol{\eta}_1-\boldsymbol{\eta}_{n-r+1})+\cdots+\lambda_{n-r}(\boldsymbol{\eta}_{n-r}-\boldsymbol{\eta}_{n-r+1})+\boldsymbol{\eta}_{n-r+1}$$
-$$=\lambda_1\boldsymbol{\eta}_1+\cdots+\lambda_{n-r}\boldsymbol{\eta}_{n-r}+(1-\lambda_1-\cdots-\lambda_{n-r})\boldsymbol{\eta}_{n-r+1},$$
-上式中，令 $k_i=\lambda_i,\ i=1,\cdots,n-r$，以及 $k_{n-r+1}=1-\lambda_1-\cdots-\lambda_{n-r}$，即得 $\boldsymbol{\beta}=k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_{n-r+1}\boldsymbol{\eta}_{n-r+1}$，且 $k_1+k_2+\cdots+k_{n-r+1}=1$.
-注　此题事实上给出了非齐次线性方程组的通解的另一表达式.`,
-      exp: String.raw`先证ηi-η_{n-r+1}(i=1..n-r)是齐次方程组的基础解系（线性无关且为解）；任一解减去η_{n-r+1}后用该基础解系表示，整理即得。`,
+      ans: String.raw`记$m=n-r$。取$\eta_1$为起点，则$\eta_i-\eta_1$（$2\le i\le m+1$）都是齐次解。若它们的线性组合为零，展开后原解向量$\eta_i$的系数就是对应组合系数。原向量组无关，故这些系数全为零。
+共有$m$个独立方向，正好构成基础解系。对任一解$x$，$x-\eta_1$是齐次解，于是
+$$x=\eta_1+\sum_{i=2}^{m+1}t_i(\eta_i-\eta_1)=\Big(1-\sum_{i=2}^{m+1}t_i\Big)\eta_1+\sum_{i=2}^{m+1}t_i\eta_i.$$
+右端系数之和为1。`,
+      exp: String.raw`把其中一个解当作起点，其余解都减去它。这样能得到多少个方向？与齐次解空间维数比较。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`构造齐次解向量`, score: 2},
+        {text: String.raw`验证无关且数量等于零空间维数`, score: 3},
+        {text: String.raw`表示任意解并整理系数和`, score: 3}
       ]
     },
     {
@@ -789,22 +572,11 @@ $$=\lambda_1\boldsymbol{\eta}_1+\cdots+\lambda_{n-r}\boldsymbol{\eta}_{n-r}+(1-\
       q: String.raw`设 $V_1=\{\boldsymbol{x}=(x_1,x_2,\cdots,x_n)^{\mathrm{T}}\mid x_1,\cdots,x_n\in\mathbb{R}$ 满足 $x_1+\cdots+x_n=0\}$，
 $$V_2=\{\boldsymbol{x}=(x_1,x_2,\cdots,x_n)^{\mathrm{T}}\mid x_1,\cdots,x_n\in\mathbb{R}\text{ 满足 }x_1+\cdots+x_n=1\},$$
 问 $V_1,V_2$ 是不是向量空间？为什么？`,
-      ans: String.raw`(1) $V_1$ 是向量空间，理由是
-(i) $V_1$ 非空：$(0,0,\cdots,0)^{\mathrm{T}}\in V_1$；
-(ii) $V_1$ 对于向量的加法和数乘封闭. 事实上，
-$\forall\boldsymbol{x}=(x_1,x_2,\cdots,x_n)^{\mathrm{T}},\boldsymbol{y}=(y_1,y_2,\cdots,y_n)^{\mathrm{T}}\in V_1$，
-则有 $\boldsymbol{x}+\boldsymbol{y}=(x_1+y_1,x_2+y_2,\cdots,x_n+y_n)^{\mathrm{T}}$，$\lambda\boldsymbol{x}=(\lambda x_1,\lambda x_2,\cdots,\lambda x_n)^{\mathrm{T}}$.
-因
-$$\sum_{k=1}^{n}(x_k+y_k)=\sum_{k=1}^{n}x_k+\sum_{k=1}^{n}y_k=0+0=0,$$
-$$\sum_{k=1}^{n}(\lambda x_k)=\lambda\sum_{k=1}^{n}x_k=\lambda\cdot0=0,$$
-故 $\boldsymbol{x}+\boldsymbol{y}\in V_1,\ \lambda\boldsymbol{x}\in V_1$.
-(2) $V_2$ 不是向量空间. 事实上，取
-$$\boldsymbol{a}=(1,0,\cdots,0)^{\mathrm{T}},\quad \boldsymbol{b}=(0,1,\cdots,0)^{\mathrm{T}}\in V_2,$$
-那么 $\boldsymbol{a}+\boldsymbol{b}=(1,1,\cdots,0)^{\mathrm{T}}\notin V_2$，即 $V_2$ 对向量加法不封闭.`,
-      exp: String.raw`判断子空间：非空且对加法、数乘封闭；V1由x1+…+xn=0定义，是n-1维子空间；V2按系数条件分别验证封闭性。`,
+      ans: String.raw`$V_1$是齐次方程$(1,\ldots,1)x=0$的解空间，含零向量，任意线性组合的分量和仍为零，故是向量空间。$V_2$不含零向量，且其中两个向量相加后分量和为2，不封闭。`,
+      exp: String.raw`检验向量空间时先试零向量。通过这一关后，再检查加法和数乘是否让元素留在集合内。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`说明第一组对线性组合封闭且非空`, score: 4},
+        {text: String.raw`给出第二组不构成空间的理由`, score: 4}
       ]
     },
     {
@@ -813,14 +585,11 @@ $$\boldsymbol{a}=(1,0,\cdots,0)^{\mathrm{T}},\quad \boldsymbol{b}=(0,1,\cdots,0)
       type: 'calc',
       score: 8,
       q: String.raw`由 $\boldsymbol{a}_1=(1,1,0,0)^{\mathrm{T}},\boldsymbol{a}_2=(1,0,1,1)^{\mathrm{T}}$ 所生成的向量空间记作 $L_1$，由 $\boldsymbol{b}_1=(2,-1,3,3)^{\mathrm{T}},\boldsymbol{b}_2=(0,1,-1,-1)^{\mathrm{T}}$ 所生成的向量空间记作 $L_2$，试证 $L_1=L_2$.`,
-      ans: String.raw`因对应分量不成比例，故 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性无关，$\boldsymbol{b}_1,\boldsymbol{b}_2$ 也线性无关. 又因
-$$(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2)=\begin{pmatrix} 1 & 1 & 2 & 0 \\ 1 & 0 & -1 & 1 \\ 0 & 1 & 3 & -1 \\ 0 & 1 & 3 & -1 \end{pmatrix}\xrightarrow[r_3-r_1]{r_2-r_1} \begin{pmatrix} 1 & 1 & 2 & 0 \\ 0 & -1 & -3 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-于是 $R(\boldsymbol{a}_1,\boldsymbol{a}_2)=R(\boldsymbol{b}_1,\boldsymbol{b}_2)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2)=2$，由定理 2 的推论，知向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 与 $\boldsymbol{b}_1,\boldsymbol{b}_2$ 等价，从而
-$L_1=L_2$.`,
-      exp: String.raw`两个生成空间相等等价于两组向量可互相线性表示，也等价于合并向量组与各自向量组秩相等；行变换求秩即可。`,
+      ans: String.raw`直接比较分量得$b_1=-a_1+3a_2$、$b_2=a_1-a_2$，故$L_2\subseteq L_1$。相加得$a_2=(b_1+b_2)/2$，再由$a_1=b_2+a_2$知$L_1\subseteq L_2$，所以相等。`,
+      exp: String.raw`先从第二和第三个分量读出$b_i$在$a_1,a_2$下的系数。要证明两个空间相等，还需要能反解回来。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`得到一个方向的表示`, score: 4},
+        {text: String.raw`反向表示或证明同维`, score: 4}
       ]
     },
     {
@@ -829,17 +598,14 @@ $L_1=L_2$.`,
       type: 'calc',
       score: 8,
       q: String.raw`验证 $\boldsymbol{a}_1=(1,-1,0)^{\mathrm{T}},\boldsymbol{a}_2=(2,1,3)^{\mathrm{T}},\boldsymbol{a}_3=(3,1,2)^{\mathrm{T}}$ 为 $\mathbb{R}^3$ 的一个基，并把 $\boldsymbol{v}_1=(5,0,7)^{\mathrm{T}},\boldsymbol{v}_2=(-9,-8,-13)^{\mathrm{T}}$ 用这个基线性表示.`,
-      ans: String.raw`本题本质上就是例 10 及习题 14. 只不过是以向量空间的语言来叙述.
-因
-$$(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{v}_1,\boldsymbol{v}_2)=\begin{pmatrix} 1 & 2 & 3 & 5 & -9 \\ -1 & 1 & 1 & 0 & -8 \\ 0 & 3 & 2 & 7 & -13 \end{pmatrix}\xrightarrow{r_2+r_1} \begin{pmatrix} 1 & 2 & 3 & 5 & -9 \\ 0 & 3 & 4 & 5 & -17 \\ 0 & 3 & 2 & 7 & -13 \end{pmatrix}$$
-$$\xrightarrow[r_3\div(-2)]{r_3-r_2} \begin{pmatrix} 1 & 2 & 3 & 5 & -9 \\ 0 & 3 & 4 & 5 & -17 \\ 0 & 0 & 1 & -1 & -2 \end{pmatrix}\xrightarrow[r_2-4r_3]{r_1-3r_3} \begin{pmatrix} 1 & 2 & 0 & 8 & -3 \\ 0 & 3 & 0 & 9 & -9 \\ 0 & 0 & 1 & -1 & -2 \end{pmatrix}$$
-$$\xrightarrow[r_1-2r_2]{r_2\div3} \begin{pmatrix} 1 & 0 & 0 & 2 & 3 \\ 0 & 1 & 0 & 3 & -3 \\ 0 & 0 & 1 & -1 & -2 \end{pmatrix},$$
-据此可知 $(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\overset{r}{\sim}\boldsymbol{E}$，从而 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=3$，故 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 是 $\mathbb{R}^3$ 的一个基；$\boldsymbol{v}_1,\boldsymbol{v}_2$ 用此基线性表示式为
-$$\boldsymbol{v}_1=2\boldsymbol{a}_1+3\boldsymbol{a}_2-\boldsymbol{a}_3,\quad \boldsymbol{v}_2=3\boldsymbol{a}_1-3\boldsymbol{a}_2-2\boldsymbol{a}_3.$$`,
-      exp: String.raw`算det(a1,a2,a3)≠0得a1,a2,a3构成基；解线性方程组v1=x1a1+x2a2+x3a3（或行变换增广矩阵）求坐标。`,
+      ans: String.raw`以$a_i$为列组成$A$，按第一行展开得$|A|=-6\ne0$，三列是基。对$(A\mid v_1,v_2)$用第二行加第一行，再用第三行减新第二行，得
+$$\left(\begin{array}{ccc|cc}1&2&3&5&-9\\0&3&4&5&-17\\0&0&-2&2&4\end{array}\right).$$
+从下往上回代，得到$v_1=2a_1+3a_2-a_3$，$v_2=3a_1-3a_2-2a_3$。`,
+      exp: String.raw`两个向量要求在同一组基下的坐标，可以并排作为两个右端项。前三列若能化成单位矩阵，基也同时验证好了。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`验证三列无关`, score: 2},
+        {text: String.raw`求对第一个向量的坐标`, score: 3},
+        {text: String.raw`求对第二个向量的坐标`, score: 3}
       ]
     },
     {
@@ -850,16 +616,10 @@ $$\boldsymbol{v}_1=2\boldsymbol{a}_1+3\boldsymbol{a}_2-\boldsymbol{a}_3,\quad \b
       q: String.raw`已知 $\mathbb{R}^3$ 的两个基为
 $$\boldsymbol{a}_1=\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}\ \text{及}\ \boldsymbol{b}_1=\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix},\ \boldsymbol{b}_2=\begin{pmatrix} 2 \\ 3 \\ 4 \end{pmatrix},\ \boldsymbol{b}_3=\begin{pmatrix} 3 \\ 4 \\ 3 \end{pmatrix},$$
 (1) 求由基 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 到基 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 的过渡矩阵 $\boldsymbol{P}$；(2) 设向量 $\boldsymbol{x}$ 在前一基中的坐标为 $(1,1,3)^{\mathrm{T}}$，求它在后一基中的坐标.`,
-      ans: String.raw`(1) 记矩阵 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3),\boldsymbol{B}=(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)$. 因 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 与 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 均为 $\mathbb{R}^3$ 的基，故 $\boldsymbol{A}$ 和 $\boldsymbol{B}$ 均为 3 阶可逆矩阵. 由过渡矩阵定义，
-$$(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\boldsymbol{P}\ \text{或}\ \boldsymbol{B}=\boldsymbol{AP}$$
-$$\Rightarrow\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}.$$
-利用第 3 章介绍的方法可求 $\boldsymbol{P}$ 如下：
-$$(\boldsymbol{A},\boldsymbol{B})=\begin{pmatrix} 1 & 1 & 1 & 1 & 2 & 3 \\ 1 & 0 & 0 & 2 & 3 & 4 \\ 1 & -1 & 1 & 4 & 3 & 3 \end{pmatrix}\xrightarrow{r} \begin{pmatrix} 1 & 0 & 0 & 2 & 3 & 4 \\ 0 & 1 & 0 & 0 & -1 & 0 \\ 0 & 0 & 1 & -1 & 0 & -1 \end{pmatrix},$$
-从而 $\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}=\begin{pmatrix} 2 & 3 & 4 \\ 0 & -1 & 0 \\ -1 & 0 & -1 \end{pmatrix}$；
-(2) 由 $(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}=(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}$，这里 $y_1,y_2,y_3$ 是 $\boldsymbol{x}$ 在后一基中的坐标，得
-$$\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}=(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)^{-1}(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}=\boldsymbol{B}^{-1}\boldsymbol{A}\begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}=\boldsymbol{P}^{-1}\begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}.$$
-因 $\boldsymbol{P}^{-1}=-\dfrac{1}{2}\begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 0 \\ -1 & -3 & -2 \end{pmatrix}$，故 $\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}=-\dfrac{1}{2}\begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 0 \\ -1 & -3 & -2 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}=\begin{pmatrix} -8 \\ -1 \\ 5 \end{pmatrix}$.`,
-      exp: String.raw`由 $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\boldsymbol{P}$ 求过渡矩阵 $\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}$；坐标关系为 $\boldsymbol{x}=\boldsymbol{P}\boldsymbol{y}$，代入已知坐标求另一基下的坐标。`,
+      ans: String.raw`(1) 记$A=(a_1,a_2,a_3)$、$B=(b_1,b_2,b_3)$。逐列比较可得$b_1=2a_1-a_3$，$b_2=3a_1-a_2$，$b_3=4a_1-a_3$，所以
+$$P=A^{-1}B=\begin{pmatrix}2&3&4\\0&-1&0\\-1&0&-1\end{pmatrix}.$$
+(2) 由$A(1,1,3)^T=By=APy$，解$Py=(1,1,3)^T$。第二行给出$y_2=-1$，第三行给出$y_1+y_3=-3$，代入第一行得$y_3=5$。新坐标是$(-8,-1,5)^T$。`,
+      exp: String.raw`先写清方向：新基用旧基表示，所以$B=AP$。同一个向量换坐标时，别忘了基和坐标变换的方向相反。`,
       rubric: [
         {text: String.raw`第(1)小题正确`, score: 5},
         {text: String.raw`第(2)小题正确`, score: 5}

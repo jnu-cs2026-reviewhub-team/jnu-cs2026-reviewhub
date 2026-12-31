@@ -48,12 +48,13 @@ a{color:var(--cyan);text-decoration:none}
 
 /* 按钮、卡片、标签 */
 .btn{
+  position:relative;
   display:inline-flex;align-items:center;gap:8px;justify-content:center;
   font-family:inherit;font-size:14px;font-weight:500;padding:11px 20px;border-radius:12px;cursor:pointer;
   border:1px solid var(--line-strong);background:var(--panel);color:var(--txt);
   transition:.22s cubic-bezier(.4,.1,.2,1);white-space:nowrap;
 }
-.btn:hover{transform:translateY(-2px);border-color:rgba(62,233,255,.45);background:var(--panel-2)}
+.btn:hover{border-color:rgba(62,233,255,.45);background:var(--panel-2)}
 .btn:active{transform:translateY(0)}
 .btn.primary{background:linear-gradient(135deg,#3EE9FF,#7FA8FF 45%,#A08CFF);color:#04121A;border:none;font-weight:700;box-shadow:0 14px 34px -16px rgba(62,233,255,.75)}
 .btn.primary:hover{box-shadow:0 18px 40px -14px rgba(62,233,255,.8)}
@@ -358,8 +359,7 @@ textarea.code{font-family:var(--mono);font-size:13.5px;line-height:1.65;min-heig
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* 文字选定策略：正文默认不可选，输入区、代码与参考答案放开 */
-body{-webkit-user-select:none;user-select:none}
+/* 题干、代码和参考答案可选中。 */
 input,textarea,select,pre,code,.code-block,.ref-answer{-webkit-user-select:text;user-select:text}
 button,.opt,.chip,.badge,.pill,.nav,.topbar{-webkit-user-select:none;user-select:none}
 

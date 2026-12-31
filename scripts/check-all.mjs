@@ -4,7 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const checks = ['validate.mjs', 'check-stems.mjs', 'check-exp.mjs', 'check-objective.mjs', 'check-nav.mjs', 'check-shared.mjs', 'check-katex.mjs', 'check-figs.mjs', 'check-ui.mjs'];
+const checks = [
+  'validate.mjs', 'check-stems.mjs', 'check-exp.mjs', 'check-objective.mjs',
+  'check-math-content.mjs', 'check-math-flow.mjs', 'check-session.mjs', 'check-c-quiz.mjs', 'check-c-programs.mjs',
+  'check-quyu.mjs', 'check-jidao.mjs', 'check-nav.mjs',
+  'check-shared.mjs', 'check-framework.mjs', 'check-import.mjs', 'check-katex.mjs', 'check-figs.mjs', 'check-ui.mjs'
+];
 for (const name of checks) {
   console.log('\n=== ' + name + ' ===');
   const r = spawnSync(process.execPath, [path.join(here, name)], { stdio: 'inherit' });

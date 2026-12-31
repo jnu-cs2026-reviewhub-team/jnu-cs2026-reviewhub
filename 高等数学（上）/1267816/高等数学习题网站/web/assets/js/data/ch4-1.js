@@ -21,14 +21,13 @@ export default {
 (4) $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\ln|\tan x+\sec x|+C\right)=\dfrac{1}{\tan x+\sec x}\cdot(\sec^2x+\sec x\tan x)=\sec x$.
 (5) $\dfrac{\mathrm{d}}{\mathrm{d}x}(x\sin x+\cos x+C)=\sin x+x\cos x-\sin x=x\cos x$.
 (6) $\dfrac{\mathrm{d}}{\mathrm{d}x}\left[\dfrac{1}{2}\mathrm{e}^x(\sin x-\cos x)+C\right]=\dfrac{1}{2}\mathrm{e}^x(\sin x-\cos x)+\dfrac{1}{2}\mathrm{e}^x(\cos x+\sin x)=\mathrm{e}^x\sin x$.`,
-      exp: String.raw`对右边求导，验证等于被积函数。`,
+      exp: String.raw`把等号右边当作候选原函数，求导后和左边的被积函数对照。第4问把对数真数的导数提公因式，第5、6问留意乘积求导时哪些项会相消。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1}
+        {text: String.raw`核对两道根式中的链式法则`, score: 2},
+        {text: String.raw`把反正切与分式的导数通分`, score: 2},
+        {text: String.raw`验证正割函数的原函数`, score: 2},
+        {text: String.raw`对$x\sin x$用乘积法则`, score: 2},
+        {text: String.raw`合并指数和三角函数的导数`, score: 2}
       ]
     },
     {
@@ -98,13 +97,13 @@ $=\int\csc^2x\mathrm{d}x-\int\sec^2x\mathrm{d}x=-(\cot x+\tan x)+C$.
 (24) $\int\cos\theta(\tan\theta+\sec\theta)\mathrm{d}\theta=\int\sin\theta\mathrm{d}\theta+\int\mathrm{d}\theta=-\cos\theta+\theta+C$.
 (25) $\int\dfrac{x^2}{x^2+1}\mathrm{d}x=\int\mathrm{d}x-\int\dfrac{1}{x^2+1}\mathrm{d}x=x-\arctan x+C$.
 (26) $\int\dfrac{3x^4+2x^2}{x^2+1}\mathrm{d}x=\int 3x^2\mathrm{d}x-\int\mathrm{d}x+\int\dfrac{1}{x^2+1}\mathrm{d}x=x^3-x+\arctan x+C$.`,
-      exp: String.raw`把被积函数化为幂函数或基本初等函数形式，再用基本积分公式。`,
+      exp: String.raw`先把根式改成分数次幂。第16、17问先合并指数，第19至23问用倍角或平方关系，第25、26问先做多项式除法。`,
       rubric: [
-        {text: String.raw`第(1)–(6)小题正确`, score: 2},
-        {text: String.raw`第(7)–(11)小题正确`, score: 2},
-        {text: String.raw`第(12)–(16)小题正确`, score: 2},
-        {text: String.raw`第(17)–(21)小题正确`, score: 2},
-        {text: String.raw`第(22)–(26)小题正确`, score: 2}
+        {text: String.raw`第1至6问按幂次积分，检查负指数`, score: 2},
+        {text: String.raw`第7至12问展开乘积、提出常数`, score: 2},
+        {text: String.raw`第13至17问处理指数、对数与反三角函数`, score: 2},
+        {text: String.raw`第18至24问用三角恒等式化简`, score: 2},
+        {text: String.raw`第25、26问分离多项式与真分式`, score: 2}
       ]
     },
     {
@@ -123,10 +122,11 @@ $$\frac{\mathrm{d}x}{\mathrm{d}t}=\int\frac{2}{t^3}\mathrm{d}t=-\frac{1}{t^2}+C_
 由 $\left.\dfrac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=1}=1$，得 $C_1=2$，故 $\dfrac{\mathrm{d}x}{\mathrm{d}t}=-\dfrac{1}{t^2}+2$，
 $$x=\int\left(-\frac{1}{t^2}+2\right)\mathrm{d}t=\frac{1}{t}+2t+C_2,$$
 由 $\left.x\right|_{t=1}=1$，得 $C_2=-2$，于是所求的解为 $x=\dfrac{1}{t}+2t-2$.`,
-      exp: String.raw`原函数族相差常数；把所给函数求导验证满足方程。`,
+      exp: String.raw`题目给的是变化率。每积分一次会多出一个常数，第二问先用速度条件确定第一个常数，再用位置条件确定第二个。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`用$x=2$的条件确定一阶方程的解`, score: 5},
+        {text: String.raw`从加速度和初速度得到$x'(t)$`, score: 3},
+        {text: String.raw`用$x(1)=1$确定位置函数`, score: 2}
       ]
     },
     {
@@ -138,21 +138,14 @@ $$x=\int\left(-\frac{1}{t^2}+2\right)\mathrm{d}t=\frac{1}{t}+2t+C_2,$$
 (1) 求微分方程 $\dfrac{\mathrm{d}^2s}{\mathrm{d}t^2}=-k$ 满足条件 $\dfrac{\mathrm{d}s}{\mathrm{d}t}\bigg|_{t=0}=20$ 及 $s\big|_{t=0}=0$ 的解；
 (2) 求使 $\dfrac{\mathrm{d}s}{\mathrm{d}t}=0$ 的 $t$ 值及相应的 $s$ 值；
 (3) 求使 $s=50$ 的 $k$ 值。`,
-      ans: String.raw`(1) $\dfrac{\mathrm{d}s}{\mathrm{d}t}=\displaystyle\int -k\mathrm{d}t=-kt+C_1,$
-由 $\left.\dfrac{\mathrm{d}s}{\mathrm{d}t}\right|_{t=0}=20$，得 $C_1=20$，故
-$$\frac{\mathrm{d}s}{\mathrm{d}t}=-kt+20,$$
-$$s=\int(-kt+20)\mathrm{d}t=-\frac{1}{2}kt^2+20t+C_2,$$
-由 $\left.s\right|_{t=0}=0$，得 $C_2=0$，于是所求的解为
-$$s=-\frac{1}{2}kt^2+20t.$$
-(2) 令 $\dfrac{\mathrm{d}s}{\mathrm{d}t}=0$，解得 $t=\dfrac{20}{k}$.
-(3) 根据题意，当 $t=\dfrac{20}{k}$ 时，$s=50$，即
-$$-\frac{1}{2}k\left(\frac{20}{k}\right)^2+\frac{400}{k}=50,$$
-解得 $k=4$，即得刹车加速度为 $-4\ \mathrm{m/s^2}$.`,
-      exp: String.raw`由 $s''=-k$ 两次积分，用初始条件定常数，再由滑行 $50\ \mathrm{m}$ 时速度为零求 $k$。`,
+      ans: String.raw`(1) 由$s''=-k$，积分得$s'=C_1-kt$。初速度是20，所以$v(t)=20-kt$。再积分，用$s(0)=0$得$s(t)=20t-kt^2/2$。
+(2) $v=0$时$t=20/k$，此时$s=400/k-200/k=200/k$。
+(3) $200/k=50$给出$k=4$。加速度与初速度方向相反，故为$-4\,\mathrm{m/s^2}$。`,
+      exp: String.raw`把“停住”写成速度等于0。解出的停车时间和距离属于同一时刻，用它把$k$和50米联系起来。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`由初始条件确定速度和位移`, score: 4},
+        {text: String.raw`求出停车时间及对应距离`, score: 3},
+        {text: String.raw`由距离确定加速度及其符号`, score: 3}
       ]
     },
     {
@@ -166,10 +159,10 @@ $$f'(x)=\frac{1}{x},$$
 因此 $f(x)$ 为 $\dfrac{1}{x}$ 的一个原函数，故有 $f(x)=\displaystyle\int\dfrac{1}{x}\mathrm{d}x=\ln|x|+C$.
 又，根据条件曲线过点 $(\mathrm{e}^2,3)$，有 $f(\mathrm{e}^2)=3$ 解得 $C=1$，即得所求曲线方程为
 $$y=\ln x+1.$$`,
-      exp: String.raw`由 $y'=\dfrac1x$ 积分得 $y=\ln x+C$，代入点定 $C$。`,
+      exp: String.raw`把“横坐标的倒数”译成导数，积分后只剩一个待定常数。经过的点还告诉你应该取0的哪一侧。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`写出导数并积分得到对数`, score: 3},
+        {text: String.raw`用所给点确定常数及所在区间`, score: 3}
       ]
     },
     {
@@ -184,10 +177,11 @@ $$y=\ln x+1.$$`,
 $$s(t)=\int v(t)\mathrm{d}t=\int 3t^2\mathrm{d}t=t^3+C,$$
 由假设可知 $s(0)=0$，故 $s(t)=t^3$，于是所求距离为 $s(3)=27\ (\mathrm{m})$.
 (2) 由 $t^3=360$，得 $t=\sqrt[3]{360}\approx7.11\ (\mathrm{s})$.`,
-      exp: String.raw`由 $v=\dfrac{\mathrm{d}s}{\mathrm{d}t}=3t^2$ 积分得 $s=t^3$，再解方程。`,
+      exp: String.raw`速度随时间变，不能把末速度当平均速度。先求从0开始的位移，第二问反过来用位移求时间。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`积分并用出发点确定常数`, score: 4},
+        {text: String.raw`计算3秒内距离`, score: 2},
+        {text: String.raw`由路程反求正的时间`, score: 4}
       ]
     },
     {
@@ -196,14 +190,13 @@ $$s(t)=\int v(t)\mathrm{d}t=\int 3t^2\mathrm{d}t=t^3+C,$$
       type: 'calc',
       score: 8,
       q: String.raw`证明函数 $\arcsin(2x-1)$，$\arccos(1-2x)$ 和 $2\arctan\sqrt{\dfrac{x}{1-x}}$ 都是 $\dfrac{1}{\sqrt{x-x^2}}$ 的原函数。`,
-      ans: String.raw`$[\arcsin(2x-1)]'=\dfrac{1}{\sqrt{1-(2x-1)^2}}\cdot2=\dfrac{1}{\sqrt{x-x^2}},$
-$[\arccos(1-2x)]'=-\dfrac{1}{\sqrt{1-(1-2x)^2}}\cdot(-2)=\dfrac{1}{\sqrt{x-x^2}},$
-$\left(2\arctan\sqrt{\dfrac{x}{1-x}}\right)'=2\dfrac{1}{1+\dfrac{x}{1-x}}\cdot\dfrac{1}{2}\sqrt{\dfrac{1-x}{x}}\cdot\dfrac{1}{(1-x)^2}=\dfrac{1}{\sqrt{x-x^2}}.$
-故结论成立.`,
-      exp: String.raw`分别求导验证，或说明它们之间相差常数。`,
+      ans: String.raw`在$0<x<1$上，$1-(2x-1)^2=1-(1-2x)^2=4x(1-x)$。反正弦的内层导数是2，反余弦的负号和内层导数$-2$相消，两者的导数都是$2/\sqrt{4x(1-x)}$。
+对第三个函数设$u=\sqrt{x/(1-x)}$。从$u^2=x/(1-x)$得$2uu'=1/(1-x)^2$，且$1+u^2=1/(1-x)$。于是$$(2\arctan u)'=\frac{2u'}{1+u^2}=\frac1{u(1-x)}=\frac1{\sqrt{x-x^2}}.$$三个函数的导数相同，它们之间可以相差常数。`,
+      exp: String.raw`先确定三个函数共同可导的区间。前两个的根号化简后相同；最后一个令$u=\sqrt{x/(1-x)}$，先化简$1+u^2$。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`确定共同区间并化简根式`, score: 2},
+        {text: String.raw`验证反正弦和反余弦的导数`, score: 3},
+        {text: String.raw`计算反正切复合函数的导数`, score: 3}
       ]
     }
   ]

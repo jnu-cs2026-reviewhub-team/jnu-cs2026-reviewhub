@@ -1,9 +1,10 @@
+import { afterPractice } from '../../../../../../../framework/notices.js';
 /* 结果视图：结算页与错题回看。 */
 import { state } from '../core/state.js';
 import { QMAP } from '../data/index.js';
-import { TYPES, CIRCLED } from '../config.js';
+import { TYPES } from '../config.js';
 import { esc, mmss } from '../core/utils.js';
-import { fmtAns } from '../core/judge.js';
+import { reviewBody } from './review.js';
 import { sessionElapsed } from '../domain/session.js';
 import { markNav } from './nav.js';
 import { viewHome } from './home.js';
@@ -27,7 +28,9 @@ function viewResult(note){
     return !a || !a.submitted;
   });
 
-  const word = pct>=85? '稳了，这个分数可以上考场' : pct>=60? '基础不错，把错题吃透再冲一波' : '别急，错题就是你提分的地方';
+  const word = !r.answered ? '还没有提交答案' :
+    unanswered.length ? `还有${unanswered.length}题未提交` :
+    wrongItems.length ? `答对${r.ok}题，答错${r.no}题` : '全部答对';
 
   app.innerHTML = `
   <div class="view">
@@ -49,7 +52,7 @@ function viewResult(note){
         </div>
         <div class="result-info">
           <h2>${word}</h2>
-          <p>${esc(s.title)} · ${note?esc(note)+' · ':''}用时 ${mmss(used)}</p>
+          <p>${esc(s.title)}　${note?esc(note)+'　':''}用时${mmss(used)}</p>
           <div class="result-kpis">
             <div class="kpi"><b style="color:var(--green)">${r.ok}</b><span>答对</span></div>
             <div class="kpi"><b style="color:var(--red)">${r.no}</b><span>答错</span></div>
@@ -57,12 +60,13 @@ function viewResult(note){
             <div class="kpi"><b>${r.answered}/${r.total}</b><span>完成度</span></div>
           </div>
           <div class="hero-actions" style="margin-top:22px">
-            <button class="btn primary" data-act="result:review">逐题看解析</button>
+            ${unanswered.length ? `<button class="btn primary" data-act="result:skipped">补做未提交的题（${unanswered.length}）</button>` : ''}
+            <button class="btn" data-act="result:review">逐题看解析</button>
             ${wrongItems.length?`<button class="btn" data-act="result:retrywrong">只重练错题（${wrongItems.length}）</button>`:''}
             <button class="btn ghost" data-act="copySyncLink">复制同步链接</button>
             <button class="btn ghost" data-act="home">返回题库</button>
           </div>
-          <p style="font-size:12px;color:var(--dim);margin-top:10px">想换设备接着看？点「复制同步链接」，在另一台设备打开即可并入这次的对错记录。</p>
+
         </div>
       </div>
 
@@ -77,22 +81,15 @@ function viewResult(note){
                 <span style="font-size:12px;color:var(--dim);font-family:var(--sans)">${q.setLabel} 第 ${q.num} 题</span>
               </div>
               ${(q.point||[]).length?`<div class="point-line">${q.point.map(p=>`<span class="point-tag">${esc(p)}</span>`).join('')}</div>`:''}
-              <div class="q">${esc(q.q.slice(0,120))}${q.q.length>120?'…':''}</div>
-              <div class="ans">正确答案：<b>${q.type==='codefill'
-                ? q.blanks.map((b,i)=>'空'+(CIRCLED[i]||(i+1))+' '+esc(b.a[0])).join(' / ')
-                : q.type==='output' ? esc(q.ans[0]).replace(/\n/g,' / ') : esc(fmtAns(q))}</b></div>
-              ${q.exp?`<div class="exp">解析：${esc(q.exp)}</div>`:''}
+              ${reviewBody(q)}
+              <button class="btn sm" data-act="result:review" data-i="${s.ids.indexOf(q.id)}">查看我的作答</button>
             </div>`).join('')}
         </div>
-      </section>`:`
-      <section class="block"><div class="card" style="padding:40px;text-align:center">
-        <div style="font-size:34px;margin-bottom:10px">🎯</div>
-        <h3 style="font-size:17px">全部答对，这套题你已经吃透了</h3>
-        <p style="color:var(--dim);font-size:13px;margin-top:6px">可以换一套卷，或者去错题本清一下历史遗留</p>
-      </div></section>`}
+      </section>`:''}
     </div>
   </div>`;
   markNav('');
+  afterPractice(s.ids.filter(id => s.answers[id]?.submitted && !s.answers[id].prev).length, s.ids.length, s.mode, app.querySelector('.result-head'));
 }
 
 export { viewResult };

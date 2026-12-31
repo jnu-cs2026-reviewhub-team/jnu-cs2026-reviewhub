@@ -17,8 +17,13 @@ for (const [label, rel] of banks) {
   const tfs = questions.filter(q => q.type === 'tf');
   const dist = {A: 0, B: 0, C: 0, D: 0};
   for (const q of choices) {
+    assert.ok(!q.q.includes('___'), q.id + ' 单选题仍有填空横线');
     assert.ok(Array.isArray(q.opts) && q.opts.length === 4, `${label} ${q.id}: 选项数不是 4`);
     assert.equal(new Set(q.opts).size, 4, `${label} ${q.id}: 存在重复选项`);
+    if (/特征值为（/.test(q.q) && q.opts.every(o => /^\$-?\d+(,-?\d+)+\$$/.test(o))) {
+      const values = q.opts.map(o => o.slice(1, -1).split(',').sort().join(','));
+      assert.equal(new Set(values).size, 4, `${q.id}: 同一组特征值换序后仍是同一个选项`);
+    }
     assert.ok(LETTERS.includes(q.ans), `${label} ${q.id}: 答案 ${q.ans} 非 A-D`);
     dist[q.ans]++;
     const mention = (String(q.exp || '').match(/本题选 ([A-D])．/) || String(q.exp || '').match(/正确答案为 ([A-D])；/) || [])[1];

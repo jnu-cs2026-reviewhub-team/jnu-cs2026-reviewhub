@@ -1,31 +1,14 @@
 # C语言期末冲刺题库
 
-`quiz/`下的纯静态刷题网站，理论题库与上机OJ为两个独立分页：`quiz/index.html`为150道理论练习题（3套整卷、5种题型，支持按题型专项、随机20题、模拟考试、错题本、收藏与本地进度保存），`quiz/oj.html`为实验1至9共60道上机实验题（支持样例自测、隐藏测试点提交评测与逐点结果，题面公式用本地KaTeX渲染）。两页通过页面右侧「上机OJ」入口直接切换，理论题界面不混入OJ内容。无需注册、无后端，答题记录只保存在本机浏览器，页面不加载外部资源。
+`quiz/`下的纯静态刷题网站，理论题库与上机OJ为两个独立分页：`quiz/index.html`为150道理论练习题（3套整卷、5种题型，支持按题型专项、随机20题、模拟考试、错题本、收藏与本地进度保存），`quiz/oj.html`为实验1至9共60道上机实验题（支持样例自测、隐藏测试点提交评测与逐点结果，题面公式用本地KaTeX渲染）。两页可从顶栏切换，理论题界面不混入OJ内容。无需注册、无后端，答题记录只保存在本机浏览器，页面不加载外部资源。
 
 ## 本地运行
 
-页面使用ES Module，直接双击（`file://`）会被浏览器拦截，需通过本地HTTP服务打开：
+在仓库根目录运行`python -m http.server 8000`，打开[本地导航](http://localhost:8000/)，选择C语言。顶部“上机OJ”可进入编程题。
 
-```bash
-cd C语言/woteteow/期末刷题网站
-python3 -m http.server 8000
-```
+网页用TinyCC在浏览器内编译运行，60题共320个提交测试点。浏览器评测不检查实际内存上限。
 
-- 首页：`http://localhost:8000/`
-- 题库：`http://localhost:8000/quiz/`
-- 上机OJ：`http://localhost:8000/quiz/oj.html`
-
-上机OJ评测默认在浏览器内完成：通过本地TinyCC WebAssembly引擎在Web Worker中编译运行C代码，静态托管（GitHub Pages）打开即可自测与提交，无需本机启动服务、无外部CDN。60道题377个测试点参考代码全部通过；浏览器端无法测真实内存上限，编译错误行号与F8跳转正常。
-
-如需真gcc与2秒/128MB资源限制，可选在本机另起评测服务：
-
-```bash
-python quiz/oj/server.py
-```
-
-打开`http://127.0.0.1:8787/quiz/oj.html`；检测到同源gcc服务时自动优先使用gcc评测。详见`quiz/oj/README.md`。
-
-部署到GitHub Pages等静态托管时保持本目录内相对路径不变即可。
+如需本机gcc，在仓库根目录运行`python C语言/woteteow/期末刷题网站/quiz/oj/server.py`，打开[本机上机页](http://127.0.0.1:8787/quiz/oj.html)。详见[上机说明](quiz/oj/README.md)。
 
 ## 目录结构
 
@@ -35,7 +18,7 @@ python quiz/oj/server.py
 └─ quiz/
    ├─ index.html               # 题库页面（顶栏 + 挂载点）
    └─ assets/
-      ├─ css/                  # tokens → base → layout → 各视图 → overlays → responsive
+      ├─ css/                  # 上机页和分页入口，共享样式在仓库根目录framework/css/
       └─ js/
          ├─ main.js            # 入口：装配domain与ui
          ├─ config.js          # 题型、套卷名、考试时长与题量

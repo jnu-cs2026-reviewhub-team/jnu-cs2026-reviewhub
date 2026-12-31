@@ -10,14 +10,9 @@ export default {
       type: 'fill',
       auto: false,
       score: 5,
-      q: String.raw`填空：
-$\displaystyle\int x^3\mathrm{e}^x\mathrm{d}x=$ ________.
-______`,
-      ans: String.raw`$\displaystyle\int x^3\mathrm{e}^x\mathrm{d}x=\int x^3\mathrm{d}(\mathrm{e}^x)=x^3\mathrm{e}^x-3\int x^2\mathrm{d}(\mathrm{e}^x)$
-$$=x^3\mathrm{e}^x-3\left[x^2\mathrm{e}^x-\int 2x\mathrm{d}(\mathrm{e}^x)\right]=x^3\mathrm{e}^x-3x^2\mathrm{e}^x+6\left(x\mathrm{e}^x-\int\mathrm{e}^x\mathrm{d}x\right)$$
-$$=x^3\mathrm{e}^x-3x^2\mathrm{e}^x+6x\mathrm{e}^x-6\mathrm{e}^x+C,$$
-因此，应填 $x^3\mathrm{e}^x-3x^2\mathrm{e}^x+6x\mathrm{e}^x-6\mathrm{e}^x+C$.`,
-      exp: String.raw`(1) 对 $x^3e^x$ 多次分部积分；(2) 分母配方为 $(x-3)^2+4$，分子凑成 $(x-3)+8$ 后拆项积分。 本题起手：$\displaystyle\int x^3\mathrm{e}^x\mathrm{d}x=\int x^3\mathrm{d}(\mathrm{e}^x)=x^3\mathrm{e}^x-3\int x^2\mathrm{d}(\mathrm{e}^x)$。`,
+      q: String.raw`$\displaystyle\int x^3e^x\,dx=$______。`,
+      ans: String.raw`$e^x(x^3-3x^2+6x-6)+C$`,
+      exp: String.raw`指数反复积分不变，让多项式连续求导。分部三次，系数依次是$1,-3,3\times2,-3\times2\times1$。最后的$-6$也乘$e^x$，不能并入积分常数。`,
       rubric: []
     },
     {
@@ -27,53 +22,33 @@ $$=x^3\mathrm{e}^x-3x^2\mathrm{e}^x+6x\mathrm{e}^x-6\mathrm{e}^x+C,$$
       type: 'fill',
       auto: false,
       score: 5,
-      q: String.raw`填空：
-$\displaystyle\int\frac{x+5}{x^2-6x+13}\mathrm{d}x=$ ________.
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x+5}{x^2-6x+13}\mathrm{d}x=\frac{1}{2}\int\frac{(x^2-6x+13)'}{x^2-6x+13}\mathrm{d}x+\int\frac{8}{x^2-6x+13}\mathrm{d}x$
-$$=\frac{1}{2}\ln(x^2-6x+13)+\int\frac{8}{(x-3)^2+4}\mathrm{d}x$$
-$$=\frac{1}{2}\ln(x^2-6x+13)+4\arctan\frac{x-3}{2}+C,$$
-因此，应填 $\dfrac{1}{2}\ln(x^2-6x+13)+4\arctan\dfrac{x-3}{2}+C$.`,
-      exp: String.raw`(1) 对 $x^3e^x$ 多次分部积分；(2) 分母配方为 $(x-3)^2+4$，分子凑成 $(x-3)+8$ 后拆项积分。 本题考查：填空： $\displaystyle\int\frac{x+5}{x^2-6x+13}\mathrm{d}x=$ .。`,
+      q: String.raw`$\displaystyle\int\frac{x+5}{x^2-6x+13}\,dx=$______。`,
+      ans: String.raw`$\tfrac12\ln(x^2-6x+13)+4\arctan\frac{x-3}2+C$`,
+      exp: String.raw`把$x+5$写成$(x-3)+8$，前一项除以分母后是对数导数的一半。对后一项，分母为$(x-3)^2+2^2$，把$x-3$除以2凑反正切，系数从8变成4。`,
       rubric: []
     },
     {
       id: 'o-ch4-6-q2-s1',
       src: 'ch4-6-q2',
       point: ['第4章 不定积分', '不定积分概念与性质'],
-      type: 'fill',
-      auto: false,
+      type: 'choice',
       score: 5,
-      q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
-已知 $f'(x)=\dfrac{1}{x(1+2\ln x)}$，且 $f(1)=1$，则 $f(x)$ 等于（　　）；
-(A) $\ln(1+2\ln x)+1$　　(B) $\dfrac{1}{2}\ln(1+2\ln x)+1$
-(C) $\dfrac{1}{2}\ln(1+2\ln x)+\dfrac{1}{2}$　　(D) $2\ln(1+2\ln x)+1$
-______`,
-      ans: String.raw`由微积分基本定理，有
-$f(x)-f(1)=\displaystyle\int_1^x f'(t)\mathrm{d}t=\int_1^x\frac{1}{t(1+2\ln t)}\mathrm{d}t=\frac{1}{2}\int_1^x\frac{1}{1+2\ln t}\mathrm{d}(1+2\ln t)$
-$$=\frac{1}{2}\left[\ln(1+2\ln t)\right]_1^x=\frac{1}{2}\ln(1+2\ln x),$$
-根据条件 $f(1)=1$，得 $f(x)=\dfrac{1}{2}\ln(1+2\ln x)+1$. 故选(B).`,
-      exp: String.raw`由 $F'(x)=f(x)$ 逆推 $f(x)$，注意积分常数由初值条件确定；不定积分结果相差常数 $C$。 本题考查：以下两题中给出了四个结论，从中选出一个正确的结论： 已知 $f'(x)=\dfrac{1}{x(1+2\ln x)}$，且 $f(1)=1$。`,
+      q: String.raw`已知$x>e^{-1/2}$时$f'(x)=1/[x(1+2\ln x)]$，且$f(1)=1$。则$f(x)=$（　）。`,
+      opts: [String.raw`$\ln(1+2\ln x)+1$`, String.raw`$\tfrac12\ln(1+2\ln x)+1$`, String.raw`$\tfrac12\ln(1+2\ln x)+\tfrac12$`, String.raw`$2\ln(1+2\ln x)+1$`],
+      ans: 'B',
+      exp: String.raw`先用$u=1+2\ln x$，则$dx/x=du/2$，所求原函数为$\ln u/2+C$。代入$x=1$时$u=1$，对数项为0，故$C=1$。`,
       rubric: []
     },
     {
       id: 'o-ch4-6-q2-s2',
       src: 'ch4-6-q2',
       point: ['第4章 不定积分', '不定积分概念与性质'],
-      type: 'fill',
-      auto: false,
+      type: 'choice',
       score: 5,
-      q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
-在下列等式中，正确的结果是（　　）.
-(A) $\displaystyle\int f'(x)\mathrm{d}x=f(x)$　　(B) $\displaystyle\int\mathrm{d}f(x)=f(x)$
-(C) $\dfrac{\mathrm{d}}{\mathrm{d}x}\displaystyle\int f(x)\mathrm{d}x=f(x)$　　(D) $\mathrm{d}\displaystyle\int f(x)\mathrm{d}x=f(x)$
-______`,
-      ans: String.raw`根据微分运算与积分运算的关系，可知
-$$\int\mathrm{d}f(x)=\int f'(x)\mathrm{d}x=f(x)+C,$$
-$$\frac{\mathrm{d}}{\mathrm{d}x}\int f(x)\mathrm{d}x=f(x),$$
-$$\mathrm{d}\int f(x)\mathrm{d}x=\left(\frac{\mathrm{d}}{\mathrm{d}x}\int f(x)\mathrm{d}x\right)\mathrm{d}x=f(x)\mathrm{d}x,$$
-故选(C).`,
-      exp: String.raw`由 $F'(x)=f(x)$ 逆推 $f(x)$，注意积分常数由初值条件确定；不定积分结果相差常数 $C$。 本题起手：根据微分运算与积分运算的关系，可知 $$\int\mathrm{d}f(x)=\int f'(x)\mathrm{d}x=f(x)+C,$$。`,
+      q: String.raw`设$f$连续可导，以下关于不定积分的等式总是成立的是（　）。`,
+      opts: [String.raw`$\int f'(x)\,dx=f(x)$`, String.raw`$\int df(x)=f(x)$`, String.raw`$\dfrac{d}{dx}\int f(x)\,dx=f(x)$`, String.raw`$d\int f(x)\,dx=f(x)$`],
+      ans: 'C',
+      exp: String.raw`写出原函数族$F(x)+C$，对它求导时常数消失，得到$f(x)$。取微分则是$f(x)\,dx$，还差一个$dx$。前两式的左边都表示$f(x)+C$，只写一个$f(x)$会漏掉其他原函数。`,
       rubric: []
     },
     {
@@ -83,12 +58,9 @@ $$\mathrm{d}\int f(x)\mathrm{d}x=\left(\frac{\mathrm{d}}{\mathrm{d}x}\int f(x)\m
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{\mathrm{e}^x-\mathrm{e}^{-x}}$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\mathrm{e}^x-\mathrm{e}^{-x}}=\int\frac{\mathrm{e}^x\mathrm{d}x}{\mathrm{e}^{2x}-1}=\frac{1}{2}\int\left(\frac{1}{\mathrm{e}^x-1}-\frac{1}{\mathrm{e}^x+1}\right)\mathrm{d}(\mathrm{e}^x)$
-$$=\frac{1}{2}\ln\frac{|\mathrm{e}^x-1|}{\mathrm{e}^x+1}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第1小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\mathrm{e}^x-\mathrm{e}^{-x}}=$______。`,
+      ans: String.raw`$\frac12\ln\left|\frac{e^x-1}{e^x+1}\right|+C$`,
+      exp: String.raw`同乘$e^x$，令$u=e^x$，分母变成$u^2-1$，分子为$du$。拆成$[1/(u-1)-1/(u+1)]/2$，得$\frac12\ln\left|\frac{e^x-1}{e^x+1}\right|+C$。`,
       rubric: []
     },
     {
@@ -98,12 +70,9 @@ $$=\frac{1}{2}\ln\frac{|\mathrm{e}^x-1|}{\mathrm{e}^x+1}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x}{(1-x)^3}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x}{(1-x)^3}\mathrm{d}x\stackrel{u=1-x}{=}\int\left(\frac{1}{u^2}-\frac{1}{u^3}\right)\mathrm{d}u=-\frac{1}{u}+\frac{1}{2u^2}+C$
-$$=-\frac{1}{1-x}+\frac{1}{2(1-x)^2}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（其中 $a,b$ 为常数）： $\displaystyle\int\frac{x}{(1-x)^3}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{x}{(1-x)^3}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac1{2(1-x)^2}-\frac1{1-x}+C$`,
+      exp: String.raw`取$u=1-x$，则$x=1-u,\ dx=-du$，原式变成$\int(u^{-2}-u^{-3})du$。积分再还原得$\frac1{2(1-x)^2}-\frac1{1-x}+C$。`,
       rubric: []
     },
     {
@@ -113,13 +82,9 @@ $$=-\frac{1}{1-x}+\frac{1}{2(1-x)^2}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x^2}{a^6-x^6}\mathrm{d}x\ (a>0)$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x^2}{a^6-x^6}\mathrm{d}x=\int\frac{\mathrm{d}(x^3)}{3(a^6-x^6)}\stackrel{u=x^3}{=}\int\frac{\mathrm{d}u}{3(a^6-u^2)}$
-$$=\frac{1}{6a^3}\int\left(\frac{1}{a^3+u}+\frac{1}{a^3-u}\right)\mathrm{d}u$$
-$$=\frac{1}{6a^3}\ln\left|\frac{a^3+u}{a^3-u}\right|+C=\frac{1}{6a^3}\ln\left|\frac{a^3+x^3}{a^3-x^3}\right|+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\frac{x^2}{a^6-x^6}\mathrm{d}x=\int\frac{\mathrm{d}(x^3)}{3(a^6-x^6)}\stackrel{u=x^3}{=}\int\frac{\mathrm{d}u}{3(a^6-u^2)}$。`,
+      q: String.raw`设$a>0$。$\displaystyle\int\frac{x^2}{a^6-x^6}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac1{6a^3}\ln\left|\frac{a^3+x^3}{a^3-x^3}\right|+C$`,
+      exp: String.raw`用$u=x^3$，原式化为$\tfrac13\int du/[(a^3-u)(a^3+u)]$。拆一次分式时再乘$1/(2a^3)$，合并对数得到$\frac1{6a^3}\ln\left|\frac{a^3+x^3}{a^3-x^3}\right|+C$。`,
       rubric: []
     },
     {
@@ -128,11 +93,9 @@ $$=\frac{1}{6a^3}\ln\left|\frac{a^3+u}{a^3-u}\right|+C=\frac{1}{6a^3}\ln\left|\f
       point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'fill',
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{1+\cos x}{x+\sin x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{1+\cos x}{x+\sin x}\mathrm{d}x=\int\frac{\mathrm{d}(x+\sin x)}{x+\sin x}=\ln|x+\sin x|+C.$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第4小问）。`,
+      q: String.raw`取$u=x+\sin x$。若$\int\dfrac{1+\cos x}{x+\sin x}\,dx=\int u^k\,du$，则$k=$______。`,
+      ans: String.raw`-1`,
+      exp: String.raw`分母$x+\sin x$求导就是分子，所以让整个分母作$u$，原积分为$\int du/u$，得$\ln|x+\sin x|+C$。`,
       rubric: []
     },
     {
@@ -142,12 +105,9 @@ ______`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\ln\ln x}{x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\ln\ln x}{x}\mathrm{d}x=\int\ln\ln x\mathrm{d}(\ln x)=\ln x\ln\ln x-\int\ln x\cdot\frac{1}{x\ln x}\mathrm{d}x$
-$$=\ln x(\ln\ln x-1)+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\frac{\ln\ln x}{x}\mathrm{d}x=\int\ln\ln x\mathrm{d}(\ln x)=\ln x\ln\ln x-\int\ln x\cdot\frac{1}{x\ln x}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{\ln\ln x}{x}\mathrm{d}x=$______。`,
+      ans: String.raw`$(\ln x)(\ln\ln x-1)+C$`,
+      exp: String.raw`把$dx/x$连成$d(\ln x)$，取$u=\ln x$。余下$\int\ln u\,du=u\ln u-u+C$，换回得$(\ln x)(\ln\ln x-1)+C$。`,
       rubric: []
     },
     {
@@ -156,11 +116,9 @@ $$=\ln x(\ln\ln x-1)+C.$$`,
       point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'fill',
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\sin x\cos x}{1+\sin^4 x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\sin x\cos x}{1+\sin^4x}\mathrm{d}x=\frac{1}{2}\int\frac{\mathrm{d}(\sin^2x)}{1+\sin^4x}=\frac{\arctan(\sin^2x)}{2}+C.$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第6小问）。`,
+      q: String.raw`若$\displaystyle\int\frac{\sin x\cos x}{1+\sin^4 x}\mathrm{d}x=k\arctan(\sin^2x)+C$，则$k=$______。`,
+      ans: String.raw`1/2`,
+      exp: String.raw`$1+\sin^4x$是1加一个平方。设$u=\sin^2x$，则$du=2\sin x\cos x\,dx$，剩$\frac12\int du/(1+u^2)$，得$\tfrac12\arctan(\sin^2x)+C$。`,
       rubric: []
     },
     {
@@ -170,13 +128,9 @@ ______`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\tan^4 x\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\tan^4x\mathrm{d}x=\int\tan^2x(\sec^2x-1)\mathrm{d}x$
-$$=\int\tan^2x\mathrm{d}(\tan x)-\int(\sec^2x-1)\mathrm{d}x$$
-$$=\frac{1}{3}\tan^3x-\tan x+x+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\tan^4x\mathrm{d}x=\int\tan^2x(\sec^2x-1)\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\tan^4 x\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac13\tan^3x-\tan x+x+C$`,
+      exp: String.raw`用$\tan^4x=\tan^2x\sec^2x-\tan^2x$。第一项按正切换元，第二项改成$\sec^2x-1$再积，结果为$\frac13\tan^3x-\tan x+x+C$。`,
       rubric: []
     },
     {
@@ -186,14 +140,9 @@ $$=\frac{1}{3}\tan^3x-\tan x+x+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\sin x\sin 2x\sin 3x\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\sin x\sin 2x\sin 3x\mathrm{d}x=\int\frac{1}{2}(\cos x-\cos 3x)\sin 3x\mathrm{d}x$
-$$=\frac{1}{2}\int\cos x\sin 3x\mathrm{d}x-\frac{1}{2}\int\cos 3x\sin 3x\mathrm{d}x$$
-$$=\frac{1}{4}\int(\sin 2x+\sin 4x)\mathrm{d}x-\frac{1}{12}\sin^23x$$
-$$=-\frac{1}{16}\cos 4x-\frac{1}{8}\cos 2x-\frac{1}{12}\sin^23x+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\sin x\sin 2x\sin 3x\mathrm{d}x=\int\frac{1}{2}(\cos x-\cos 3x)\sin 3x\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\sin x\sin 2x\sin 3x\mathrm{d}x=$______。`,
+      ans: String.raw`$-\frac18\cos2x-\frac1{16}\cos4x+\frac1{24}\cos6x+C$`,
+      exp: String.raw`先合并首尾两因子，$\sin x\sin3x=(\cos2x-\cos4x)/2$。乘$\sin2x$后再积化和差，成为$(\sin4x-\sin6x+\sin2x)/4$，得$-\frac18\cos2x-\frac1{16}\cos4x+\frac1{24}\cos6x+C$。`,
       rubric: []
     },
     {
@@ -203,13 +152,9 @@ $$=-\frac{1}{16}\cos 4x-\frac{1}{8}\cos 2x-\frac{1}{12}\sin^23x+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{x(x^6+4)}$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x(x^6+4)}\stackrel{x=\frac{1}{u}}{=}\int\frac{-u^5\mathrm{d}u}{1+4u^6}=-\frac{1}{24}\int\frac{\mathrm{d}(1+4u^6)}{1+4u^6}$
-$$=-\frac{1}{24}\ln(1+4u^6)+C=-\frac{1}{24}\ln\frac{x^6+4}{x^6}+C$$
-$$=\frac{1}{4}\ln|x|-\frac{1}{24}\ln(x^6+4)+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（其中 $a,b$ 为常数）： $\displaystyle\int\frac{\mathrm{d}x}{x(x^6+4)}$。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x(x^6+4)}=$______。`,
+      ans: String.raw`$\frac14\ln|x|-\frac1{24}\ln(x^6+4)+C$`,
+      exp: String.raw`在分子写$4=(x^6+4)-x^6$，则被积函数为$\tfrac14[1/x-x^5/(x^6+4)]$。后一个对数还需除以6，得$\frac14\ln|x|-\frac1{24}\ln(x^6+4)+C$。`,
       rubric: []
     },
     {
@@ -219,19 +164,9 @@ $$=\frac{1}{4}\ln|x|-\frac{1}{24}\ln(x^6+4)+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\sqrt{\frac{a+x}{a-x}}\mathrm{d}x\ (a>0)$
-______`,
-      ans: String.raw`解法一
-$$\int\sqrt{\frac{a+x}{a-x}}\mathrm{d}x=\int\frac{a+x}{\sqrt{a^2-x^2}}\mathrm{d}x=a\int\frac{1}{\sqrt{1-\left(\frac{x}{a}\right)^2}}\mathrm{d}\left(\frac{x}{a}\right)-\frac{1}{2}\int\frac{\mathrm{d}(a^2-x^2)}{\sqrt{a^2-x^2}}$$
-$$=a\arcsin\frac{x}{a}-\sqrt{a^2-x^2}+C.$$
-解法二　令 $u=\sqrt{\dfrac{a+x}{a-x}}$，即 $x=a\dfrac{u^2-1}{u^2+1}$，则
-$$\int\sqrt{\frac{a+x}{a-x}}\mathrm{d}x=\int u\cdot\frac{4au}{(u^2+1)^2}\mathrm{d}u=-\int 2au\mathrm{d}\left(\frac{1}{1+u^2}\right)$$
-$$=-\frac{2au}{1+u^2}+\int\frac{2a}{1+u^2}\mathrm{d}u$$
-$$=-\frac{2au}{1+u^2}+2a\arctan u+C$$
-$$=(x-a)\sqrt{\frac{a+x}{a-x}}+2a\arctan\sqrt{\frac{a+x}{a-x}}+C$$
-$$=-\sqrt{a^2-x^2}+2a\arctan\sqrt{\frac{a+x}{a-x}}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第10小问）。`,
+      q: String.raw`设$a>0$。$\displaystyle\int\sqrt{\frac{a+x}{a-x}}\mathrm{d}x=$______。`,
+      ans: String.raw`$a\arcsin\frac xa-\sqrt{a^2-x^2}+C$`,
+      exp: String.raw`在$-a<x<a$上，根式等于$(a+x)/\sqrt{a^2-x^2}$。分子中的$a$对应反正弦，$x$对应负的平方根，所以结果是$a\arcsin\frac xa-\sqrt{a^2-x^2}+C$。`,
       rubric: []
     },
     {
@@ -241,19 +176,9 @@ $$=-\sqrt{a^2-x^2}+2a\arctan\sqrt{\frac{a+x}{a-x}}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{x(1+x)}}$
-______`,
-      ans: String.raw`解法一
-$$\int\frac{\mathrm{d}x}{\sqrt{x(1+x)}}=\int\frac{\mathrm{d}x}{\sqrt{\left(x+\frac{1}{2}\right)^2-\left(\frac{1}{2}\right)^2}}$$
-$$\stackrel{x=-\frac{1}{2}+\frac{1}{2}\sec u}{=}\int\sec u\mathrm{d}u=\ln|\sec u+\tan u|+C$$
-$$=\ln|2x+1+2\sqrt{x(1+x)}|+C.$$
-解法二　当 $x>0$ 时，因为 $\dfrac{1}{\sqrt{x(1+x)}}=\dfrac{1}{x}\sqrt{\dfrac{x}{1+x}}$，故令 $u=\sqrt{\dfrac{x}{1+x}}$，即 $x=\dfrac{u^2}{1-u^2}$，则
-$$\int\frac{\mathrm{d}x}{\sqrt{x(1+x)}}=\int\frac{2}{1-u^2}\mathrm{d}u=\int\left(\frac{1}{1-u}+\frac{1}{1+u}\right)\mathrm{d}u$$
-$$=\ln\left|\frac{1+u}{1-u}\right|+C=\ln\left|\frac{\sqrt{1+x}+\sqrt{x}}{\sqrt{1+x}-\sqrt{x}}\right|+C$$
-$$=\ln|2x+1+2\sqrt{x(1+x)}|+C,$$
-当 $x<-1$ 时，同样可得 $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{x(1+x)}}=\ln|2x+1+2\sqrt{x(1+x)}|+C$.`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：解法一 $$\int\frac{\mathrm{d}x}{\sqrt{x(1+x)}}=\int\frac{\mathrm{d}x}{\sqrt{\left(x+\frac{1}{2}\right)^2-\left(\frac{1}{2}\right)^2}}$$。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{x(1+x)}}=$______。`,
+      ans: String.raw`$\ln\left|2x+1+2\sqrt{x(1+x)}\right|+C$`,
+      exp: String.raw`令$u=2x+1$，由$4x(1+x)=u^2-1$，根号和微分带来的2相消，得到$\int du/\sqrt{u^2-1}$。还原为$\ln\left|2x+1+2\sqrt{x(1+x)}\right|+C$，在$x<-1$的区间也要保留绝对值。`,
       rubric: []
     },
     {
@@ -263,13 +188,9 @@ $$=\ln|2x+1+2\sqrt{x(1+x)}|+C,$$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int x\cos^2 x\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int x\cos^2x\mathrm{d}x=\frac{1}{2}\int x(1+\cos 2x)\mathrm{d}x=\frac{1}{4}\int x\mathrm{d}(2x+\sin 2x)$
-$$=\frac{x(2x+\sin 2x)}{4}-\frac{1}{4}\int(2x+\sin 2x)\mathrm{d}x$$
-$$=\frac{x^2}{4}+\frac{x\sin 2x}{4}+\frac{\cos 2x}{8}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int x\cos^2x\mathrm{d}x=\frac{1}{2}\int x(1+\cos 2x)\mathrm{d}x=\frac{1}{4}\int x\mathrm{d}(2x+\sin 2x)$。`,
+      q: String.raw`$\displaystyle\int x\cos^2 x\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{x^2}4+\frac{x}4\sin2x+\frac18\cos2x+C$`,
+      exp: String.raw`降幂成$x/2+x\cos2x/2$。后一项分部后得到$x\sin2x/4-\tfrac14\int\sin2x\,dx$，所以合起来为$\frac{x^2}4+\frac{x}4\sin2x+\frac18\cos2x+C$。`,
       rubric: []
     },
     {
@@ -279,19 +200,9 @@ $$=\frac{x^2}{4}+\frac{x\sin 2x}{4}+\frac{\cos 2x}{8}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\mathrm{e}^{ax}\cos bx\mathrm{d}x$
-______`,
-      ans: String.raw`当 $a\neq0$ 时，
-$$\int\mathrm{e}^{ax}\cos bx\mathrm{d}x=\frac{1}{a}\int\cos bx\mathrm{d}(\mathrm{e}^{ax})$$
-$$=\frac{1}{a}\mathrm{e}^{ax}\cos bx+\frac{b}{a}\int\mathrm{e}^{ax}\sin bx\mathrm{d}x$$
-$$=\frac{1}{a}\mathrm{e}^{ax}\cos bx+\frac{b}{a^2}\int\sin bx\mathrm{d}(\mathrm{e}^{ax})$$
-$$=\frac{1}{a}\mathrm{e}^{ax}\cos bx+\frac{b}{a^2}\mathrm{e}^{ax}\sin bx-\frac{b^2}{a^2}\int\mathrm{e}^{ax}\cos bx\mathrm{d}x.$$
-因此有
-$$\int\mathrm{e}^{ax}\cos bx\mathrm{d}x=\frac{1}{a^2+b^2}\mathrm{e}^{ax}(a\cos bx+b\sin bx)+C,$$
-当 $a=0$ 时，
-$$\int\mathrm{e}^{ax}\cos bx\mathrm{d}x=\begin{cases}\dfrac{\sin bx}{b}+C, & b\neq0,\\[4pt] x+C, & b=0.\end{cases}$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：当 $a\neq0$ 时， $$\int\mathrm{e}^{ax}\cos bx\mathrm{d}x=\frac{1}{a}\int\cos bx\mathrm{d}(\mathrm{e}^{ax})$$。`,
+      q: String.raw`设$a^2+b^2>0$。$\displaystyle\int\mathrm{e}^{ax}\cos bx\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{e^{ax}(a\cos(bx)+b\sin(bx))}{a^2+b^2}+C$`,
+      exp: String.raw`若$a^2+b^2>0$，设原函数为$e^{ax}(A\cos bx+B\sin bx)$。求导后令$aA+bB=1,\ aB-bA=0$，解得$\frac{e^{ax}(a\cos(bx)+b\sin(bx))}{a^2+b^2}+C$。若$a=b=0$，原式为$\int1\,dx=x+C$。`,
       rubric: []
     },
     {
@@ -301,12 +212,9 @@ $$\int\mathrm{e}^{ax}\cos bx\mathrm{d}x=\begin{cases}\dfrac{\sin bx}{b}+C, & b\n
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{1+\mathrm{e}^x}}$
-______`,
-      ans: String.raw`令 $u=\sqrt{1+\mathrm{e}^x}$，即作换元 $x=\ln(u^2-1)$，得
-$$\int\frac{\mathrm{d}x}{\sqrt{1+\mathrm{e}^x}}=\int\frac{2\mathrm{d}u}{u^2-1}=\ln\left|\frac{u-1}{u+1}\right|+C=\ln\frac{\sqrt{1+\mathrm{e}^x}-1}{\sqrt{1+\mathrm{e}^x}+1}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第14小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\sqrt{1+\mathrm{e}^x}}=$______。`,
+      ans: String.raw`$\ln\frac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}+C$`,
+      exp: String.raw`令$u=\sqrt{1+e^x}>1$，则$dx=2u\,du/(u^2-1)$。消去根式后得到$2/(u^2-1)=1/(u-1)-1/(u+1)$，故得$\ln\frac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}+C$。`,
       rubric: []
     },
     {
@@ -316,12 +224,9 @@ $$\int\frac{\mathrm{d}x}{\sqrt{1+\mathrm{e}^x}}=\int\frac{2\mathrm{d}u}{u^2-1}=\
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{x^2\sqrt{x^2-1}}$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x^2\sqrt{x^2-1}}\stackrel{x=\frac{1}{u}}{=}-\int\frac{u\mathrm{d}u}{\sqrt{1-u^2}}=\sqrt{1-u^2}+C=\frac{\sqrt{x^2-1}}{x}+C,$
-易知当 $x<0$ 和 $x>0$ 时的结果相同。`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第15小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x^2\sqrt{x^2-1}}=$______。`,
+      ans: String.raw`$\frac{\sqrt{x^2-1}}x+C$`,
+      exp: String.raw`令$r=\sqrt{x^2-1}$。分母的$x^2$提示试商的导数，$(r/x)'=(x^2/r-r)/x^2=1/(x^2r)$。因此原函数为$\frac{\sqrt{x^2-1}}x+C$，不必分开讨论正负两支。`,
       rubric: []
     },
     {
@@ -331,15 +236,9 @@ ______`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{(a^2-x^2)^{5/2}}$
-______`,
-      ans: String.raw`设 $x=a\sin u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则 $\sqrt{a^2-x^2}=a\cos u,\mathrm{d}x=a\cos u\mathrm{d}u$，
-于是
-$$\int\frac{\mathrm{d}x}{(a^2-x^2)^{5/2}}=\frac{1}{a^4}\int\sec^4u\mathrm{d}u=\frac{1}{a^4}\int(\tan^2u+1)\mathrm{d}(\tan u)$$
-$$=\frac{\tan^3u}{3a^4}+\frac{\tan u}{a^4}+C$$
-$$=\frac{1}{3a^4}\left[\frac{x^3}{\sqrt{(a^2-x^2)^3}}+\frac{3x}{\sqrt{a^2-x^2}}\right]+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：设 $x=a\sin u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{(a^2-x^2)^{5/2}}=$______。`,
+      ans: String.raw`$\frac{x(3a^2-2x^2)}{3a^4(a^2-x^2)^{3/2}}+C$`,
+      exp: String.raw`取$u=x/\sqrt{a^2-x^2}$，则$du=a^2dx/(a^2-x^2)^{3/2}$，还有$1+u^2=a^2/(a^2-x^2)$。于是原式为$a^{-4}\int(1+u^2)du$，即$(u+u^3/3)/a^4+C$，还原得$\frac{x(3a^2-2x^2)}{3a^4(a^2-x^2)^{3/2}}+C$。`,
       rubric: []
     },
     {
@@ -349,14 +248,9 @@ $$=\frac{1}{3a^4}\left[\frac{x^3}{\sqrt{(a^2-x^2)^3}}+\frac{3x}{\sqrt{a^2-x^2}}\
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{x^4\sqrt{1+x^2}}$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x^4\sqrt{1+x^2}}\stackrel{x=\frac{1}{u}}{=}\int\frac{-u^3\mathrm{d}u}{\sqrt{1+u^2}}=-\int\left(u\sqrt{1+u^2}-\frac{u}{\sqrt{1+u^2}}\right)\mathrm{d}u$
-$$=-\frac{1}{3}(1+u^2)^{\frac{3}{2}}+\sqrt{1+u^2}+C$$
-$$=-\frac{1}{3}\frac{\sqrt{(1+x^2)^3}}{x^3}+\frac{\sqrt{1+x^2}}{x}+C,$$
-易知当 $x<0$ 和 $x>0$ 时结果相同。`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第17小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x^4\sqrt{1+x^2}}=$______。`,
+      ans: String.raw`$\frac{\sqrt{1+x^2}}x-\frac{(1+x^2)^{3/2}}{3x^3}+C$`,
+      exp: String.raw`设$u=\sqrt{1+x^2}/x$，则$du=-dx/(x^2\sqrt{1+x^2})$。所差的因子$1/x^2=u^2-1$，故原式为$\int(1-u^2)du$，得$\frac{\sqrt{1+x^2}}x-\frac{(1+x^2)^{3/2}}{3x^3}+C$。`,
       rubric: []
     },
     {
@@ -366,16 +260,9 @@ $$=-\frac{1}{3}\frac{\sqrt{(1+x^2)^3}}{x^3}+\frac{\sqrt{1+x^2}}{x}+C,$$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\sqrt{x}\sin\sqrt{x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\sqrt{x}\sin\sqrt{x}\mathrm{d}x\stackrel{x=u^2}{=}\int2u^2\sin u\mathrm{d}u=-\int2u^2\mathrm{d}(\cos u)$
-$$=-2u^2\cos u+\int4u\cos u\mathrm{d}u$$
-$$=-2u^2\cos u+\int4u\mathrm{d}(\sin u)$$
-$$=-2u^2\cos u+4u\sin u-\int4\sin u\mathrm{d}u$$
-$$=-2u^2\cos u+4u\sin u+4\cos u+C$$
-$$=-2x\cos\sqrt{x}+4\sqrt{x}\sin\sqrt{x}+4\cos\sqrt{x}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\sqrt{x}\sin\sqrt{x}\mathrm{d}x\stackrel{x=u^2}{=}\int2u^2\sin u\mathrm{d}u=-\int2u^2\mathrm{d}(\cos u)$。`,
+      q: String.raw`$\displaystyle\int\sqrt{x}\sin\sqrt{x}\mathrm{d}x=$______。`,
+      ans: String.raw`$-2x\cos\sqrt x+4\sqrt x\sin\sqrt x+4\cos\sqrt x+C$`,
+      exp: String.raw`取$u=\sqrt x$，原式变成$2\int u^2\sin u\,du$。分部后是$-2u^2\cos u+4\int u\cos u\,du$。再用$u\sin u+\cos u$作后者的原函数，得$-2x\cos\sqrt x+4\sqrt x\sin\sqrt x+4\cos\sqrt x+C$。`,
       rubric: []
     },
     {
@@ -385,12 +272,9 @@ $$=-2x\cos\sqrt{x}+4\sqrt{x}\sin\sqrt{x}+4\cos\sqrt{x}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\ln(1+x^2)\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\ln(1+x^2)\mathrm{d}x=x\ln(1+x^2)-\int\frac{2x^2}{1+x^2}\mathrm{d}x$
-$$=x\ln(1+x^2)-2x+2\arctan x+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\ln(1+x^2)\mathrm{d}x=x\ln(1+x^2)-\int\frac{2x^2}{1+x^2}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\ln(1+x^2)\mathrm{d}x=$______。`,
+      ans: String.raw`$x\ln(1+x^2)-2x+2\arctan x+C$`,
+      exp: String.raw`把$dx$积成$x$，分部后要从$x\ln(1+x^2)$减去$\int2x^2/(1+x^2)dx$。分式等于$2-2/(1+x^2)$，得$x\ln(1+x^2)-2x+2\arctan x+C$。`,
       rubric: []
     },
     {
@@ -400,14 +284,9 @@ $$=x\ln(1+x^2)-2x+2\arctan x+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\sin^2 x}{\cos^3 x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\sin^2x}{\cos^3x}\mathrm{d}x=\int\tan^2x\sec x\mathrm{d}x=\int\sec^3x\mathrm{d}x-\int\sec x\mathrm{d}x$
-$$=\left(\frac{1}{2}\sec x\tan x+\frac{1}{2}\int\sec x\mathrm{d}x\right)-\int\sec x\mathrm{d}x$$
-$$=\frac{1}{2}\sec x\tan x-\frac{1}{2}\int\sec x\mathrm{d}x$$
-$$=\frac{1}{2}\sec x\tan x-\frac{1}{2}\ln|\sec x+\tan x|+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\frac{\sin^2x}{\cos^3x}\mathrm{d}x=\int\tan^2x\sec x\mathrm{d}x=\int\sec^3x\mathrm{d}x-\int\sec x\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{\sin^2 x}{\cos^3 x}\mathrm{d}x=$______。`,
+      ans: String.raw`$\tfrac12\sec x\tan x-\tfrac12\ln|\sec x+\tan x|+C$`,
+      exp: String.raw`用$\sin^2x=1-\cos^2x$，被积函数化为$\sec^3x-\sec x$。对$\sec^3x$分部降幂得$\tfrac12(\sec x\tan x+\int\sec x\,dx)$，再减去一次正割积分，得$\tfrac12\sec x\tan x-\tfrac12\ln|\sec x+\tan x|+C$。`,
       rubric: []
     },
     {
@@ -417,12 +296,9 @@ $$=\frac{1}{2}\sec x\tan x-\frac{1}{2}\ln|\sec x+\tan x|+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\arctan\sqrt{x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\arctan\sqrt{x}\mathrm{d}x=\int\arctan\sqrt{x}\mathrm{d}(1+x)=(1+x)\arctan\sqrt{x}-\int\frac{1}{2\sqrt{x}}\mathrm{d}x$
-$$=(1+x)\arctan\sqrt{x}-\sqrt{x}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\arctan\sqrt{x}\mathrm{d}x=\int\arctan\sqrt{x}\mathrm{d}(1+x)=(1+x)\arctan\sqrt{x}-\int\frac{1}{2\sqrt{x}}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\arctan\sqrt{x}\mathrm{d}x=$______。`,
+      ans: String.raw`$(1+x)\arctan\sqrt x-\sqrt x+C$`,
+      exp: String.raw`把$dx$写成$d(1+x)$，分部时$(1+x)$刚好约掉反正切求导的分母。余下减$\int dx/(2\sqrt x)$，得$(1+x)\arctan\sqrt x-\sqrt x+C$。`,
       rubric: []
     },
     {
@@ -432,19 +308,9 @@ $$=(1+x)\arctan\sqrt{x}-\sqrt{x}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\sqrt{1+\cos x}}{\sin x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\sqrt{1+\cos x}}{\sin x}\mathrm{d}x=\int\frac{\sqrt{2}\left|\cos\frac{x}{2}\right|}{2\sin\frac{x}{2}\cos\frac{x}{2}}\mathrm{d}x=\pm\sqrt{2}\int\csc\frac{x}{2}\mathrm{d}\left(\frac{x}{2}\right)$
-$$=\pm\sqrt{2}\ln\left|\csc\frac{x}{2}-\cot\frac{x}{2}\right|+C,$$
-上式当 $\cos\dfrac{x}{2}>0$ 时取正，当 $\cos\dfrac{x}{2}<0$ 时取负。
-当 $\cos\dfrac{x}{2}>0$ 时，$\ln\left|\csc\dfrac{x}{2}-\cot\dfrac{x}{2}\right|=\ln\dfrac{1-\cos\dfrac{x}{2}}{\left|\sin\dfrac{x}{2}\right|}$
-$$=\ln\left(\left|\csc\frac{x}{2}\right|-\left|\cot\frac{x}{2}\right|\right),$$
-当 $\cos\dfrac{x}{2}<0$ 时，$\ln\left|\csc\dfrac{x}{2}-\cot\dfrac{x}{2}\right|=\ln\dfrac{1-\cos\dfrac{x}{2}}{\left|\sin\dfrac{x}{2}\right|}$
-$$=\ln\left(\left|\csc\frac{x}{2}\right|+\left|\cot\frac{x}{2}\right|\right)=-\ln\left(\left|\csc\frac{x}{2}\right|-\left|\cot\frac{x}{2}\right|\right),$$
-因此有
-$$\int\frac{\sqrt{1+\cos x}}{\sin x}\mathrm{d}x=\sqrt{2}\ln\left(\left|\csc\frac{x}{2}\right|-\left|\cot\frac{x}{2}\right|\right)+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第22小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\sqrt{1+\cos x}}{\sin x}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac1{\sqrt2}\ln\frac{\sqrt2-\sqrt{1+\cos x}}{\sqrt2+\sqrt{1+\cos x}}+C$`,
+      exp: String.raw`取$u=\sqrt{1+\cos x}$，则$\sin x\,dx=-2u\,du$且$\sin^2x=u^2(2-u^2)$。分子分母同乘$\sin x$后化为$-2\int du/(2-u^2)$，得$\frac1{\sqrt2}\ln\frac{\sqrt2-\sqrt{1+\cos x}}{\sqrt2+\sqrt{1+\cos x}}+C$。这个换元不需要猜半角余弦的符号。`,
       rubric: []
     },
     {
@@ -454,15 +320,9 @@ $$\int\frac{\sqrt{1+\cos x}}{\sin x}\mathrm{d}x=\sqrt{2}\ln\left(\left|\csc\frac
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x^3}{(1+x^8)^2}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x^3}{(1+x^8)^2}\mathrm{d}x=\frac{1}{4}\int\frac{1}{(1+x^8)^2}\mathrm{d}(x^4)\stackrel{u=x^4}{=}\frac{1}{4}\int\frac{1}{(1+u^2)^2}\mathrm{d}u,$
-设 $u=\tan t\left(-\dfrac{\pi}{2}<t<\dfrac{\pi}{2}\right)$，则 $1+u^2=\sec^2t,\mathrm{d}u=\sec^2t\mathrm{d}t$，于是
-原式
-$$=\frac{1}{4}\int\cos^2t\mathrm{d}t=\frac{2t+\sin 2t}{16}+C$$
-$$=\frac{\arctan x^4}{8}+\frac{x^4}{8(1+x^8)}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（其中 $a,b$ 为常数）： $\displaystyle\int\frac{x^3}{(1+x^8)^2}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{x^3}{(1+x^8)^2}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{x^4}{8(1+x^8)}+\frac18\arctan(x^4)+C$`,
+      exp: String.raw`取$u=x^4$，则$x^8=u^2$，原式变成$\tfrac14\int du/(1+u^2)^2$。用$2/(1+u^2)^2=[u/(1+u^2)]'+1/(1+u^2)$降幂，得$\frac{x^4}{8(1+x^8)}+\frac18\arctan(x^4)+C$。`,
       rubric: []
     },
     {
@@ -472,14 +332,9 @@ $$=\frac{\arctan x^4}{8}+\frac{x^4}{8(1+x^8)}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x^{11}}{x^8+3x^4+2}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x^{11}}{x^8+3x^4+2}\mathrm{d}x\stackrel{u=x^4}{=}\frac{1}{4}\int\frac{u^2}{u^2+3u+2}\mathrm{d}u$
-$$=\frac{1}{4}\int\left(1+\frac{1}{u+1}-\frac{4}{u+2}\right)\mathrm{d}u$$
-$$=\frac{1}{4}u+\frac{1}{4}\ln|1+u|-\ln|2+u|+C$$
-$$=\frac{x^4}{4}+\ln\frac{\sqrt[4]{1+x^4}}{2+x^4}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\frac{x^{11}}{x^8+3x^4+2}\mathrm{d}x\stackrel{u=x^4}{=}\frac{1}{4}\int\frac{u^2}{u^2+3u+2}\mathrm{d}u$。`,
+      q: String.raw`$\displaystyle\int\frac{x^{11}}{x^8+3x^4+2}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{x^4}4+\frac14\ln(1+x^4)-\ln(2+x^4)+C$`,
+      exp: String.raw`把$x^{11}dx$写成$x^8d(x^4)/4$。用$u=x^4$后分式为$u^2/[(u+1)(u+2)]=1+1/(u+1)-4/(u+2)$，各项积分后乘$1/4$，得$\frac{x^4}4+\frac14\ln(1+x^4)-\ln(2+x^4)+C$。`,
       rubric: []
     },
     {
@@ -489,13 +344,9 @@ $$=\frac{x^4}{4}+\ln\frac{\sqrt[4]{1+x^4}}{2+x^4}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{16-x^4}$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{16-x^4}=\int\frac{1}{(2-x)(2+x)(4+x^2)}\mathrm{d}x$
-$$=\int\left[\frac{1}{32(2-x)}+\frac{1}{32(2+x)}+\frac{1}{8(4+x^2)}\right]\mathrm{d}x$$
-$$=\frac{1}{32}\ln\left|\frac{2+x}{2-x}\right|+\frac{1}{16}\arctan\frac{x}{2}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\frac{\mathrm{d}x}{16-x^4}=\int\frac{1}{(2-x)(2+x)(4+x^2)}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{16-x^4}=$______。`,
+      ans: String.raw`$\frac1{32}\ln\left|\frac{2+x}{2-x}\right|+\frac1{16}\arctan\frac x2+C$`,
+      exp: String.raw`拆成$\tfrac18[1/(4-x^2)+1/(4+x^2)]$。前半继续拆成两个一次分式，后半凑反正切，两部分积分分别再乘$1/4$和$1/2$，得$\frac1{32}\ln\left|\frac{2+x}{2-x}\right|+\frac1{16}\arctan\frac x2+C$。`,
       rubric: []
     },
     {
@@ -505,18 +356,9 @@ $$=\frac{1}{32}\ln\left|\frac{2+x}{2-x}\right|+\frac{1}{16}\arctan\frac{x}{2}+C.
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\sin x}{1+\sin x}\mathrm{d}x$
-______`,
-      ans: String.raw`解法一
-令 $u=\tan\dfrac{x}{2}$，得
-$$\int\frac{\sin x}{1+\sin x}\mathrm{d}x=\int\frac{4u}{(1+u)^2(1+u^2)}\mathrm{d}u=\int\left[\frac{-2}{(1+u)^2}+\frac{2}{1+u^2}\right]\mathrm{d}u$$
-$$=\frac{2}{1+u}+2\arctan u+C=\frac{2}{1+\tan\frac{x}{2}}+x+C.$$
-解法二
-$$\int\frac{\sin x}{1+\sin x}\mathrm{d}x=\int\frac{\sin x(1-\sin x)}{\cos^2x}\mathrm{d}x$$
-$$=-\int\frac{1}{\cos^2x}\mathrm{d}(\cos x)-\int(\sec^2x-1)\mathrm{d}x$$
-$$=\sec x-\tan x+x+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（其中 $a,b$ 为常数）： $\displaystyle\int\frac{\sin x}{1+\sin x}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{\sin x}{1+\sin x}\mathrm{d}x=$______。`,
+      ans: String.raw`$x+\frac{\cos x}{1+\sin x}+C$`,
+      exp: String.raw`分式等于$1-1/(1+\sin x)$。试求$[\cos x/(1+\sin x)]'$，分子化为$-(1+\sin x)$，正好得到第二项。原函数为$x+\frac{\cos x}{1+\sin x}+C$。这种写法在$\sin x=1$时也能直接代入。`,
       rubric: []
     },
     {
@@ -526,13 +368,9 @@ $$=\sec x-\tan x+x+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x+\sin x}{1+\cos x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x+\sin x}{1+\cos x}\mathrm{d}x=\int\frac{x}{2}\sec^2\frac{x}{2}\mathrm{d}x+\int\tan\frac{x}{2}\mathrm{d}x$
-$$=\int x\mathrm{d}\left(\tan\frac{x}{2}\right)+\int\tan\frac{x}{2}\mathrm{d}x$$
-$$=x\tan\frac{x}{2}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\displaystyle\int\frac{x+\sin x}{1+\cos x}\mathrm{d}x=\int\frac{x}{2}\sec^2\frac{x}{2}\mathrm{d}x+\int\tan\frac{x}{2}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{x+\sin x}{1+\cos x}\mathrm{d}x=$______。`,
+      ans: String.raw`$x\tan\frac x2+C$`,
+      exp: String.raw`注意$\sin x/(1+\cos x)=\tan(x/2)$，而$1/(1+\cos x)=\tfrac12\sec^2(x/2)=(\tan(x/2))'$。于是两项合起来是乘积$x\tan(x/2)$的导数，原式为$x\tan\frac x2+C$。`,
       rubric: []
     },
     {
@@ -542,14 +380,9 @@ $$=x\tan\frac{x}{2}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\mathrm{e}^{\sin x}\frac{x\cos^3 x-\sin x}{\cos^2 x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\mathrm{e}^{\sin x}\frac{x\cos^3x-\sin x}{\cos^2x}\mathrm{d}x=\int x\mathrm{e}^{\sin x}\cos x\mathrm{d}x-\int\mathrm{e}^{\sin x}\tan x\sec x\mathrm{d}x$
-$$=\int x\mathrm{d}(\mathrm{e}^{\sin x})-\int\mathrm{e}^{\sin x}\mathrm{d}(\sec x)$$
-$$=x\mathrm{e}^{\sin x}-\int\mathrm{e}^{\sin x}\mathrm{d}x-\left(\sec x\mathrm{e}^{\sin x}-\int\mathrm{e}^{\sin x}\mathrm{d}x\right)$$
-$$=(x-\sec x)\mathrm{e}^{\sin x}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第28小问）。`,
+      q: String.raw`$\displaystyle\int\mathrm{e}^{\sin x}\frac{x\cos^3 x-\sin x}{\cos^2 x}\mathrm{d}x=$______。`,
+      ans: String.raw`$(x-\sec x)e^{\sin x}+C$`,
+      exp: String.raw`拆开为$xe^{\sin x}\cos x-e^{\sin x}\sec x\tan x$。对第一项分部后为$xe^{\sin x}-\int e^{\sin x}dx$。余下的两项正好是$-(e^{\sin x}\sec x)'$的积分，所以得$(x-\sec x)e^{\sin x}+C$。`,
       rubric: []
     },
     {
@@ -559,12 +392,9 @@ $$=(x-\sec x)\mathrm{e}^{\sin x}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\sqrt[3]{x}}{x(\sqrt{x}+\sqrt[3]{x})}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\sqrt[3]{x}}{x(\sqrt{x}+\sqrt[3]{x})}\mathrm{d}x\stackrel{x=u^6}{=}\int\frac{6}{u(u+1)}\mathrm{d}u=6\int\left(\frac{1}{u}-\frac{1}{u+1}\right)\mathrm{d}u$
-$$=6\ln\left|\frac{u}{1+u}\right|+C=\ln\frac{x}{(\sqrt[6]{x}+1)^6}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第29小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\sqrt[3]{x}}{x(\sqrt{x}+\sqrt[3]{x})}\mathrm{d}x=$______。`,
+      ans: String.raw`$6\ln\frac{\sqrt[6]{x}}{1+\sqrt[6]{x}}+C$`,
+      exp: String.raw`先约去$\sqrt[3]x$，得到$1/[x(1+x^{1/6})]$。令$u=x^{1/6}$，$dx/x=6du/u$，拆成$6[1/u-1/(1+u)]$积分得$6\ln\frac{\sqrt[6]{x}}{1+\sqrt[6]{x}}+C$。`,
       rubric: []
     },
     {
@@ -574,13 +404,9 @@ $$=6\ln\left|\frac{u}{1+u}\right|+C=\ln\frac{x}{(\sqrt[6]{x}+1)^6}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{(1+\mathrm{e}^x)^2}$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{(1+\mathrm{e}^x)^2}\stackrel{x=\ln u}{=}\int\frac{\mathrm{d}u}{u(1+u)^2}=\int\left[\frac{1}{u}-\frac{1}{1+u}-\frac{1}{(1+u)^2}\right]\mathrm{d}u$
-$$=\ln u-\ln(1+u)+\frac{1}{1+u}+C$$
-$$=x-\ln(1+\mathrm{e}^x)+\frac{1}{1+\mathrm{e}^x}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第30小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{(1+\mathrm{e}^x)^2}=$______。`,
+      ans: String.raw`$x-\ln(1+e^x)+\frac1{1+e^x}+C$`,
+      exp: String.raw`设$u=e^x$，原式变为$\int du/[u(1+u)^2]$。拆出$1/u-1/(1+u)-1/(1+u)^2$，再用$\ln u=x$，得$x-\ln(1+e^x)+\frac1{1+e^x}+C$。`,
       rubric: []
     },
     {
@@ -590,12 +416,9 @@ $$=x-\ln(1+\mathrm{e}^x)+\frac{1}{1+\mathrm{e}^x}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{e}^{3x}+\mathrm{e}^x}{\mathrm{e}^{4x}-\mathrm{e}^{2x}+1}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{e}^{3x}+\mathrm{e}^x}{\mathrm{e}^{4x}-\mathrm{e}^{2x}+1}\mathrm{d}x=\int\frac{\mathrm{e}^x+\mathrm{e}^{-x}}{\mathrm{e}^{2x}-1+\mathrm{e}^{-2x}}\mathrm{d}x=\int\frac{\mathrm{d}(\mathrm{e}^x-\mathrm{e}^{-x})}{(\mathrm{e}^x-\mathrm{e}^{-x})^2+1}$
-$$=\arctan(\mathrm{e}^x-\mathrm{e}^{-x})+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第31小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{e}^{3x}+\mathrm{e}^x}{\mathrm{e}^{4x}-\mathrm{e}^{2x}+1}\mathrm{d}x=$______。`,
+      ans: String.raw`$\arctan(e^x-e^{-x})+C$`,
+      exp: String.raw`分子分母同除以$e^{2x}$，得$(e^x+e^{-x})/(e^{2x}-1+e^{-2x})$。设$u=e^x-e^{-x}$，分母刚好是$1+u^2$，分子是$u'$，因此得$\arctan(e^x-e^{-x})+C$。`,
       rubric: []
     },
     {
@@ -605,13 +428,9 @@ $$=\arctan(\mathrm{e}^x-\mathrm{e}^{-x})+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x\mathrm{e}^x}{(\mathrm{e}^x+1)^2}\mathrm{d}x$
-______`,
-      ans: String.raw`$\displaystyle\int\frac{x\mathrm{e}^x}{(\mathrm{e}^x+1)^2}\mathrm{d}x=-\int x\mathrm{d}\left(\frac{1}{\mathrm{e}^x+1}\right)=-\frac{x}{\mathrm{e}^x+1}+\int\frac{\mathrm{d}x}{\mathrm{e}^x+1}$
-$$=-\frac{x}{\mathrm{e}^x+1}+\int\frac{\mathrm{e}^{-x}\mathrm{d}x}{1+\mathrm{e}^{-x}}$$
-$$=-\frac{x}{\mathrm{e}^x+1}-\ln(1+\mathrm{e}^{-x})+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第32小问）。`,
+      q: String.raw`$\displaystyle\int\frac{x\mathrm{e}^x}{(\mathrm{e}^x+1)^2}\mathrm{d}x=$______。`,
+      ans: String.raw`$-\frac{x}{1+e^x}-\ln(1+e^{-x})+C$`,
+      exp: String.raw`因$e^x/(1+e^x)^2=-[1/(1+e^x)]'$，分部后为$-x/(1+e^x)+\int dx/(1+e^x)$。后者分子分母同乘$e^{-x}$凑对数，得$-\frac{x}{1+e^x}-\ln(1+e^{-x})+C$。`,
       rubric: []
     },
     {
@@ -621,13 +440,9 @@ $$=-\frac{x}{\mathrm{e}^x+1}-\ln(1+\mathrm{e}^{-x})+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\ln^2\left(x+\sqrt{1+x^2}\right)\mathrm{d}x$
-______`,
-      ans: String.raw`$\int\ln^2(x+\sqrt{1+x^2})\mathrm{d}x=x\ln^2(x+\sqrt{1+x^2})-\int\frac{2x\ln(x+\sqrt{1+x^2})}{\sqrt{1+x^2}}\mathrm{d}x$
-$$=x\ln^2(x+\sqrt{1+x^2})-\int2\ln(x+\sqrt{1+x^2})\mathrm{d}(\sqrt{1+x^2})$$
-$$=x\ln^2(x+\sqrt{1+x^2})-2\sqrt{1+x^2}\ln(x+\sqrt{1+x^2})+2x+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\int\ln^2(x+\sqrt{1+x^2})\mathrm{d}x=x\ln^2(x+\sqrt{1+x^2})-\int\frac{2x\ln(x+\sqrt{1+x^2})}{\sqrt{1+x^2}}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\ln^2\left(x+\sqrt{1+x^2}\right)\mathrm{d}x=$______。`,
+      ans: String.raw`$x\ln^2(x+\sqrt{1+x^2})-2\sqrt{1+x^2}\ln(x+\sqrt{1+x^2})+2x+C$`,
+      exp: String.raw`记$r=\sqrt{1+x^2},\ u=\ln(x+r)$。有$du=dx/r,\ dr=x\,dx/r$。分部得$xu^2-2\int u\,dr$，再分部时$r\,du=dx$，得到$xu^2-2ru+2x+C$，即$x\ln^2(x+\sqrt{1+x^2})-2\sqrt{1+x^2}\ln(x+\sqrt{1+x^2})+2x+C$。`,
       rubric: []
     },
     {
@@ -637,14 +452,9 @@ $$=x\ln^2(x+\sqrt{1+x^2})-2\sqrt{1+x^2}\ln(x+\sqrt{1+x^2})+2x+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\ln x}{(1+x^2)^{\frac{3}{2}}}\mathrm{d}x$
-______`,
-      ans: String.raw`$\int\frac{\ln x}{(1+x^2)^{\frac{3}{2}}}\mathrm{d}x\stackrel{x=\frac{1}{u}}{=}\int\frac{u\ln u}{(1+u^2)^{\frac{3}{2}}}\mathrm{d}u=-\int\ln u\mathrm{d}\left((1+u^2)^{-\frac{1}{2}}\right)$
-$$=-\frac{\ln u}{\sqrt{1+u^2}}+\int\frac{\mathrm{d}u}{u\sqrt{1+u^2}}$$
-$$=\frac{x\ln x}{\sqrt{1+x^2}}-\int\frac{\mathrm{d}x}{\sqrt{1+x^2}}$$
-$$=\frac{x\ln x}{\sqrt{1+x^2}}-\ln(x+\sqrt{1+x^2})+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（第4题第34小问）。`,
+      q: String.raw`$\displaystyle\int\frac{\ln x}{(1+x^2)^{\frac{3}{2}}}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{x\ln x}{\sqrt{1+x^2}}-\ln(x+\sqrt{1+x^2})+C$`,
+      exp: String.raw`先认出$[x/\sqrt{1+x^2}]'=(1+x^2)^{-3/2}$。用它分部，$\ln x$求导带来的$1/x$被约掉，余下减去$\int dx/\sqrt{1+x^2}$，得$\frac{x\ln x}{\sqrt{1+x^2}}-\ln(x+\sqrt{1+x^2})+C$。`,
       rubric: []
     },
     {
@@ -654,16 +464,9 @@ $$=\frac{x\ln x}{\sqrt{1+x^2}}-\ln(x+\sqrt{1+x^2})+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\sqrt{1-x^2}\arcsin x\mathrm{d}x$
-______`,
-      ans: String.raw`设 $x=\sin u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则 $\sqrt{1-x^2}=\cos u,\mathrm{d}x=\cos u\mathrm{d}u$，于是
-$$\int\sqrt{1-x^2}\arcsin x\mathrm{d}x=\int u\cos^2u\mathrm{d}u=\frac{1}{2}\int u(1+\cos 2u)\mathrm{d}u$$
-$$=\frac{1}{4}\int u\mathrm{d}(2u+\sin 2u)$$
-$$=\frac{u(2u+\sin 2u)}{4}-\frac{1}{4}\int(2u+\sin 2u)\mathrm{d}u$$
-$$=\frac{u^2}{4}+\frac{u}{4}\sin 2u-\frac{\sin^2u}{4}+C$$
-$$=\frac{(\arcsin x)^2}{4}+\frac{x}{2}\sqrt{1-x^2}\arcsin x-\frac{x^2}{4}+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：设 $x=\sin u\left(-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}\right)$，则。`,
+      q: String.raw`$\displaystyle\int\sqrt{1-x^2}\arcsin x\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{(\arcsin x)^2}4+\frac{x\sqrt{1-x^2}}2\arcsin x-\frac{x^2}4+C$`,
+      exp: String.raw`令$u=\arcsin x$，则根号和微分各贡献一个$\cos u$。积分为$\tfrac12\int u(1+\cos2u)du$，分部后得$u^2/4+u\sin(2u)/4+\cos(2u)/8+C$。用$\cos2u=1-2x^2$并合并常数，得到$\frac{(\arcsin x)^2}4+\frac{x\sqrt{1-x^2}}2\arcsin x-\frac{x^2}4+C$。`,
       rubric: []
     },
     {
@@ -673,16 +476,9 @@ $$=\frac{(\arcsin x)^2}{4}+\frac{x}{2}\sqrt{1-x^2}\arcsin x-\frac{x^2}{4}+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{x^3\arccos x}{\sqrt{1-x^2}}\mathrm{d}x$
-______`,
-      ans: String.raw`设 $x=\cos u(0<u<\pi)$，则 $\sqrt{1-x^2}=\sin u,\mathrm{d}x=-\sin u\mathrm{d}u$，于是
-$$\int\frac{x^3\arccos x}{\sqrt{1-x^2}}\mathrm{d}x=-\int u\cos^3u\mathrm{d}u=-\int u\mathrm{d}\left(\sin u-\frac{1}{3}\sin^3u\right)$$
-$$=-u\left(\sin u-\frac{1}{3}\sin^3u\right)+\int\left(\sin u-\frac{1}{3}\sin^3u\right)\mathrm{d}u$$
-$$=-u\left(\sin u-\frac{1}{3}\sin^3u\right)-\frac{1}{3}\int(2+\cos^2u)\mathrm{d}(\cos u)$$
-$$=-u\left(\sin u-\frac{1}{3}\sin^3u\right)-\frac{2}{3}\cos u-\frac{1}{9}\cos^3u+C$$
-$$=-\frac{1}{3}\sqrt{1-x^2}(2+x^2)\arccos x-\frac{1}{9}x(6+x^2)+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：设 $x=\cos u(0<u<\pi)$，则 $\sqrt{1-x^2}=\sin u,\mathrm{d}x=-\sin u\mathrm{d}u$，于是。`,
+      q: String.raw`$\displaystyle\int\frac{x^3\arccos x}{\sqrt{1-x^2}}\mathrm{d}x=$______。`,
+      ans: String.raw`$-\frac{(2+x^2)\sqrt{1-x^2}}3\arccos x-\frac{x(6+x^2)}9+C$`,
+      exp: String.raw`设$u=\arccos x$，原积分是$-\int u\cos^3u\,du$。记$V=\sin u-\sin^3u/3$，则$V'=\cos^3u$，分部后为$-uV+\int V\,du$。利用$V=\sin u(2+\cos^2u)/3$，后者积分为$-2\cos u/3-\cos^3u/9$，得$-\frac{(2+x^2)\sqrt{1-x^2}}3\arccos x-\frac{x(6+x^2)}9+C$。`,
       rubric: []
     },
     {
@@ -692,12 +488,9 @@ $$=-\frac{1}{3}\sqrt{1-x^2}(2+x^2)\arccos x-\frac{1}{9}x(6+x^2)+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\cot x}{1+\sin x}\mathrm{d}x$
-______`,
-      ans: String.raw`$\int\frac{\cot x}{1+\sin x}\mathrm{d}x=\int\frac{\cos x}{\sin x(1+\sin x)}\mathrm{d}x=\int\left(\frac{1}{\sin x}-\frac{1}{1+\sin x}\right)\mathrm{d}(\sin x)$
-$$=\ln\left|\frac{\sin x}{1+\sin x}\right|+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（其中 $a,b$ 为常数）： $\displaystyle\int\frac{\cot x}{1+\sin x}\mathrm{d}x$。`,
+      q: String.raw`$\displaystyle\int\frac{\cot x}{1+\sin x}\mathrm{d}x=$______。`,
+      ans: String.raw`$\ln\left|\frac{\sin x}{1+\sin x}\right|+C$`,
+      exp: String.raw`写$\cot x=\cos x/\sin x$，令$u=\sin x$，便有$\int du/[u(1+u)]$。分成$1/u-1/(1+u)$后积分得$\ln\left|\frac{\sin x}{1+\sin x}\right|+C$。`,
       rubric: []
     },
     {
@@ -707,12 +500,9 @@ $$=\ln\left|\frac{\sin x}{1+\sin x}\right|+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{\sin^3 x\cos x}$
-______`,
-      ans: String.raw`$\int\frac{\mathrm{d}x}{\sin^3x\cos x}=-\int\cot x\sec^2x\mathrm{d}(\cot x)\stackrel{u=\cot x}{=}-\int u\left(1+\frac{1}{u^2}\right)\mathrm{d}u$
-$$=-\frac{u^2}{2}-\ln|u|+C=-\frac{\cot^2x}{2}-\ln|\cot x|+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题考查：求下列不定积分（其中 $a,b$ 为常数）： $\displaystyle\int\frac{\mathrm{d}x}{\sin^3 x\cos x}$。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{\sin^3 x\cos x}=$______。`,
+      ans: String.raw`$-\frac12\cot^2x-\ln|\cot x|+C$`,
+      exp: String.raw`设$u=\cot x$，$du=-dx/\sin^2x$。剩下$1/(\sin x\cos x)=\cot x+\tan x=u+1/u$，故积分为$-\int(u+1/u)du$，即$-\frac12\cot^2x-\ln|\cot x|+C$。`,
       rubric: []
     },
     {
@@ -722,15 +512,9 @@ $$=-\frac{u^2}{2}-\ln|u|+C=-\frac{\cot^2x}{2}-\ln|\cot x|+C.$$`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\mathrm{d}x}{(2+\cos x)\sin x}$
-______`,
-      ans: String.raw`$\int\frac{\mathrm{d}x}{(2+\cos x)\sin x}=\int\frac{\mathrm{d}(\cos x)}{(2+\cos x)(\cos^2x-1)}$
-$$\stackrel{u=\cos x}{=}\int\frac{\mathrm{d}u}{(2+u)(u^2-1)}$$
-$$=\int\left[\frac{1}{6(u-1)}-\frac{1}{2(u+1)}+\frac{1}{3(u+2)}\right]\mathrm{d}u$$
-$$=\frac{1}{6}\ln|u-1|-\frac{1}{2}\ln|u+1|+\frac{1}{3}\ln|u+2|+C$$
-$$=\frac{1}{6}\ln(1-\cos x)-\frac{1}{2}\ln(1+\cos x)+\frac{1}{3}\ln(2+\cos x)+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：$\int\frac{\mathrm{d}x}{(2+\cos x)\sin x}=\int\frac{\mathrm{d}(\cos x)}{(2+\cos x)(\cos^2x-1)}$。`,
+      q: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{(2+\cos x)\sin x}=$______。`,
+      ans: String.raw`$\tfrac16\ln(1-\cos x)-\tfrac12\ln(1+\cos x)+\tfrac13\ln(2+\cos x)+C$`,
+      exp: String.raw`同乘$\sin x$，让$u=\cos x$，得到$\int du/[(u+2)(u-1)(u+1)]$。清分母后逐个代入$-2,1,-1$，对应的系数是$1/3,1/6,-1/2$。用$|u-1|=1-u$，得$\tfrac16\ln(1-\cos x)-\tfrac12\ln(1+\cos x)+\tfrac13\ln(2+\cos x)+C$。`,
       rubric: []
     },
     {
@@ -740,24 +524,9 @@ $$=\frac{1}{6}\ln(1-\cos x)-\frac{1}{2}\ln(1+\cos x)+\frac{1}{3}\ln(2+\cos x)+C.
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：
-$\displaystyle\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm{d}x$.
-______`,
-      ans: String.raw`解法一
-$$\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm{d}x=\int\frac{\frac{1}{2}(\sin x+\cos x)^2-\frac{1}{2}}{\sin x+\cos x}\mathrm{d}x$$
-$$=\frac{1}{2}\int(\sin x+\cos x)\mathrm{d}x-\frac{1}{2}\int\frac{1}{\sin x+\cos x}\mathrm{d}x$$
-$$=\frac{1}{2}(-\cos x+\sin x)-\frac{1}{2}\int\frac{1}{\sin x+\cos x}\mathrm{d}x,$$
-令 $u=\tan\dfrac{x}{2}$，则 $\sin x=\dfrac{2u}{1+u^2},\cos x=\dfrac{1-u^2}{1+u^2},\mathrm{d}x=\dfrac{2}{1+u^2}\mathrm{d}u$，故有
-$$\int\frac{1}{\sin x+\cos x}\mathrm{d}x=\int\frac{2}{2u+1-u^2}\mathrm{d}u=-\int\frac{2}{(u-1)^2-(\sqrt{2})^2}\mathrm{d}u$$
-$$=-\frac{1}{\sqrt{2}}\int\frac{1}{u-1-\sqrt{2}}\mathrm{d}u+\frac{1}{\sqrt{2}}\int\frac{1}{u-1+\sqrt{2}}\mathrm{d}u$$
-$$=\frac{1}{\sqrt{2}}\ln\left|\frac{u-1+\sqrt{2}}{u-1-\sqrt{2}}\right|+C',$$
-因此有
-$$\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm{d}x=\frac{1}{2}(\sin x-\cos x)-\frac{1}{2\sqrt{2}}\ln\left|\frac{\tan\frac{x}{2}-1+\sqrt{2}}{\tan\frac{x}{2}-1-\sqrt{2}}\right|+C.$$
-解法二
-$$\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm{d}x=\int\frac{\sin x\cos x}{\sqrt{2}\sin\left(x+\frac{\pi}{4}\right)}\mathrm{d}x\stackrel{u=x+\frac{\pi}{4}}{=}\int\frac{2\sin^2u-1}{2\sqrt{2}\sin u}\mathrm{d}u$$
-$$=\frac{1}{\sqrt{2}}\int\sin u\mathrm{d}u-\frac{1}{2\sqrt{2}}\int\csc u\mathrm{d}u$$
-$$=-\frac{\cos\left(x+\frac{\pi}{4}\right)}{\sqrt{2}}-\frac{1}{2\sqrt{2}}\ln\left|\csc\left(x+\frac{\pi}{4}\right)-\cot\left(x+\frac{\pi}{4}\right)\right|+C.$$`,
-      exp: String.raw`按被积函数结构分别用凑微分、换元、分部积分或部分分式，结果加常数 $C$。 本题起手：解法一 $$\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm{d}x=\int\frac{\frac{1}{2}(\sin x+\cos x)^2-\frac{1}{2}}{\sin x+\cos x}\mathrm{d}x$$。`,
+      q: String.raw`$\displaystyle\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm{d}x=$______。`,
+      ans: String.raw`$\frac{\sin x-\cos x}2-\frac1{2\sqrt2}\ln\left|\tan\left(\frac x2+\frac{\pi}{8}\right)\right|+C$`,
+      exp: String.raw`记$s=\sin x+\cos x$。由$2\sin x\cos x=s^2-1$，被积式为$s/2-1/(2s)$。第一项直接积，第二项用$s=\sqrt2\sin(x+\pi/4)$化为余割的积分，合并得$\frac{\sin x-\cos x}2-\frac1{2\sqrt2}\ln\left|\tan\left(\frac x2+\frac{\pi}{8}\right)\right|+C$。`,
       rubric: []
     }
   ]

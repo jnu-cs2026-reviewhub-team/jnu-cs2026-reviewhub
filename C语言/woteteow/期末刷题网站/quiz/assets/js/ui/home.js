@@ -1,9 +1,11 @@
+import { chapterRow } from '../../../../../../../framework/ui.js';
 /* 首页视图：题库总览、套卷卡片、专项入口、我的数据。 */
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
 import { SETS, QMAP, QUESTIONS } from '../data/index.js';
 import { TYPES, TYPE_ORDER } from '../config.js';
-import { esc, timeAgo , reportUrl } from '../core/utils.js';
+import { setHome } from '../../../../../../../framework/set-home.js';
+import { esc, reportUrl } from '../core/utils.js';
 import { stats, setStats, typeStats } from '../domain/progress.js';
 import { savedForSet, stopTimer } from '../domain/session.js';
 import { syncSignature } from '../domain/sync.js';
@@ -16,38 +18,20 @@ function viewHome(){
   state.session = null;
   state.view = 'home';
   const st = stats();
-  const sv = store.session;
+  const sv = store.paper || store.session;
   const svIds = (sv && Array.isArray(sv.ids)) ? sv.ids.filter(id=>QMAP[id]) : [];
-  const resumeCard = svIds.length ? `
-      <div class="card resume-bar">
-        <div class="rb-ic">▶</div>
-        <div class="rb-txt">
-          <h4>上次没做完：${esc(sv.title || '练习')}</h4>
-          <p>停在第 ${Math.min((sv.idx||0)+1, svIds.length)} / ${svIds.length} 题，已答 ${sv.answered||0} 题，${timeAgo(sv.savedAt)}</p>
-        </div>
-        <div class="rb-act">
-          <button class="btn primary" data-act="resume:saved">继续答题 →</button>
-          <button class="btn sm ghost" data-act="discard:saved">放弃</button>
-        </div>
-      </div>` : '';
   const needSync = !!st.done && store.lastSyncSig !== syncSignature();
-  const pct = Math.round(st.mastery*100);
-  const circ = 2*Math.PI*56;
-  const dash = circ*(1-st.mastery);
-
   const setCards = SETS.map(s=>{
     const ss = setStats(s);
     const svs = savedForSet(s.no, s.ids);
     const resumeIdx = svs ? Math.min((svs.idx||0)+1, svs.ids.length) : 0;
-    return `
-    <article class="card set-card" data-act="start:set" data-set="${s.no}">
-      <div class="no">${String(s.no).padStart(2,'0')}</div>
-      <h3>${s.name}</h3>
-      <div class="sub">${s.total} 道题，含参考答案与解析</div>
-      <div class="bar"><i style="width:${Math.round(ss.pct*100)}%"></i></div>
-      <div class="set-foot"><span>已练 ${ss.done} / ${s.total}</span><span>正确率 ${Math.round(ss.acc*100)}%</span></div>
-      <button class="btn ${(ss.done||resumeIdx)?'':'primary'}">${resumeIdx? '继续练习（第 '+resumeIdx+' 题）' : (ss.done? '继续练习':'开始练习')}</button>
-    </article>`;
+    return chapterRow({
+        title: s.name.replace(/习题\s+(?=\d)/, '习题'),
+        done: ss.done, total: s.total,
+        note: resumeIdx ? '接着做第' + resumeIdx + '题' : '',
+        subtitle: ss.done ? '正确率' + Math.round(ss.acc * 100) + '%' : '',
+        act: `data-act="start:set" data-set="${s.no}"`
+      });
   }).join('');
 
   const typeCards = TYPE_ORDER.map(t=>{
@@ -57,7 +41,7 @@ function viewHome(){
       <span class="acc">${ts.done? Math.round(ts.acc*100)+'%' : '—'}</span>
       <div class="ic" style="background:${TYPES[t].bg};color:${TYPES[t].color}">${TYPES[t].short}</div>
       <h4>${TYPES[t].name}</h4>
-      <div class="n">${ts.total} 题，已练 ${ts.done}</div>
+      <div class="n">${ts.total}题，已练${ts.done}</div>
     </article>`;
   }).join('') + (()=>{
     const n = (QUICKREF.chapters||[]).reduce((a,c)=>a+(c.blocks||[]).reduce((b,x)=>b+(x.items||[]).length,0),0);
@@ -66,70 +50,34 @@ function viewHome(){
       <span class="acc">考前过一遍</span>
       <div class="ic" style="background:rgba(62,233,255,.12);color:var(--cyan)">查</div>
       <h4>考前速查</h4>
-      <div class="n">${(QUICKREF.chapters||[]).length} 章 · ${n} 条语法与易错点</div>
+      <div class="n">${(QUICKREF.chapters||[]).length}章，${n}条语法与易错点</div>
     </button>`;
   })();
 
   app.innerHTML = `
   <div class="view">
-    <div class="wrap">
-      <section class="hero">
-        <div>
-          <h1>把 ${QUESTIONS.length} 道题，<br>练成你的<span>肌肉记忆</span>。</h1>
-          <p class="lead">三套练习卷，覆盖单选、判断、填空、程序结果、程序填空五大题型。边练边看解析，错题自动归仓，考试模式限时模拟。</p>
-          <div class="hero-actions">
-            <button class="btn primary" data-act="resume">${st.done? '继续上次进度':'开始第一套卷'} →</button>
-            <button class="btn" data-act="start:random">🎲 随机 20 题</button>
-            <button class="btn" data-act="openSearch">🔍 搜索题目</button>
-            <button class="btn" data-act="start:exam">⏱ 模拟考试</button>
-          </div>
-          <div class="hero-meta">
-            <span>题库 <b>${QUESTIONS.length}</b> 题</span>
-            <span>已练 <b>${st.done}</b> 题</span>
-            <span>错题 <b>${st.wrong}</b> 题</span>
-            <span>正确率 <b>${Math.round(st.acc*100)}%</b></span>
-          </div>
-        </div>
-        <div class="card hero-stats">
-          <div class="ring-wrap">
-            <div class="ring">
-              <svg width="132" height="132" viewBox="0 0 132 132">
-                <defs>
-                  <linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#3EE9FF"/><stop offset="60%" stop-color="#8FB4FF"/><stop offset="100%" stop-color="#A08CFF"/>
-                  </linearGradient>
-                </defs>
-                <circle class="track" cx="66" cy="66" r="56" stroke-width="9"/>
-                <circle class="bar" cx="66" cy="66" r="56" stroke-width="9"
-                  stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"/>
-              </svg>
-              <div class="ring-txt"><b>${pct}<span style="font-size:13px">%</span></b><small>掌握度</small></div>
-            </div>
-            <div class="ring-info">
-              <h3>${pct>=80?'状态很好，稳住 🚀': pct>=40? '进度过半，继续推进':'从第一题开始吧'}</h3>
-              <p>已掌握 ${st.ok} / ${QUESTIONS.length} 题<br>连续2次答对后错题会自动移出</p>
-            </div>
-          </div>
-          <div class="mini-stats">
-            <div class="mini"><b>${st.done}</b><span>已练题数</span></div>
-            <div class="mini"><b>${Math.round(st.acc*100)}%</b><span>正确率</span></div>
-            <div class="mini"><b>${st.wrong}</b><span>错题</span></div>
-          </div>
-        </div>
-      </section>
-      ${resumeCard}
+    <div class="wrap home-wrap">
+      ${setHome({
+        store, questions: QUESTIONS, saved: svIds.length ? sv : null, first: '开始第一套卷',
+        tools: `<button data-act="start:random">随机20题</button>
+          <button data-act="start:exam">模拟考试</button>
+          <button data-act="view:quickref">考前速查</button>`,
+        progress: `<span>${st.done ? '已练'+st.done+'/' : '共'}${QUESTIONS.length}题</span>
+          ${st.done ? '<span>答对'+st.ok+'题</span>' : ''}
+          ${st.wrong ? '<button data-act="view:wrong">错题'+st.wrong+'</button>' : ''}`
+      })}
 
       <section class="block">
         <div class="sec-head">
           <div><h2>三套练习卷</h2></div>
-          <span class="chip"><span class="dot"></span>含参考答案</span>
+
         </div>
-        <div class="set-grid">${setCards}</div>
+        <div class="rh-chapters">${setCards}</div>
       </section>
 
       <section class="block">
         <div class="sec-head">
-          <div><h2>专项突破</h2></div>
+          <div><h2>按题型练习</h2></div>
         </div>
         <div class="type-grid">${typeCards}</div>
       </section>
@@ -143,8 +91,7 @@ function viewHome(){
             <button class="btn sm ghost" data-act="transfer:import">导入记录</button>
           </div>
         </div>
-        <p class="sync-note"><span class="i">i</span>同步只带当前进度，换到另一台设备后再点一次即可更新</p>
-        ${needSync?'<p class="sync-dirty"><span class="dot"></span>有新的作答，点「同步到其它设备」更新链接</p>':''}
+        ${needSync?'<p class="sync-dirty">有新进度，复制新链接后在另一台设备打开即可同步。</p>':''}
         <div class="mine-grid">
           <article class="card mine" data-act="view:wrong">
             <div class="big-ic" style="background:rgba(255,107,133,.12);color:var(--red)">✗</div>
@@ -162,7 +109,7 @@ function viewHome(){
       <footer>
         <p>快捷键：<span class="kbd">Ctrl/Cmd+K</span> 搜索，<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
         <p><a class="report-link" href="${esc(reportUrl('C语言期末刷题站', null))}" target="_blank" rel="noopener">题目报错 / 内容反馈</a></p>
-        <p class="credit">当前网站主要创作者为 woteteow，配合室友与 AI 共建所成</p>
+        <p class="credit">woteteow和室友共同制作，AI辅助整理</p>
       </footer>
     </div>
   </div>`;

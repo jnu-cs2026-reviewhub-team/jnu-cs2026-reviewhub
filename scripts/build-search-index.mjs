@@ -1,56 +1,51 @@
-/* 构建三站题目检索索引（纯静态ES模块，无需fetch或外部依赖）。
-   题库变更后运行：node scripts/build-search-index.mjs */
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+// 在内存里用与页面相同的函数建索引，检查学生实际会输入的题号、公式和代码。
+import {loadBank} from '../framework/math/bank.js';
+import assert from 'node:assert/strict';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-function plain(s) {
-  return String(s || '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\*\*/g, '')
-    .replace(/\$\$?/g, ' ')
-    .replace(/\\[a-zA-Z]+/g, ' ')
-    .replace(/[\\{}_^]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-const mathSites = [
-  '高等数学（上）/1267816/高等数学习题网站/web',
-  '线性代数/1267816/线性代数习题网站/web'
+const sites = [
+  ['高等数学（上）/1267816/高等数学习题网站/web', [
+    ['习题1-1第1题', 'ch1-1-q1'],
+    ['习题4-2第2题（44）', 'ch4-2-q2'],
+    ['习题2-2第8题（8）', 'o-ch2-2-q8-s8'],
+    ['总习题一第3题(2)', 'ch1-z-q3b'],
+    ['总习题一 第6题', 'ch1-z-q6'],
+    ['lnlnln', 'o-ch2-2-q8-s8']
+  ]],
+  ['线性代数/1267816/线性代数习题网站/web', [
+    ['习题一第2题(6)', 'ch1-1-q2'],
+    ['习题四 第29题（2）', 'o-ch4-1-q29-s2'],
+    ['补充题1.6', 'ch1-2-q6']
+  ]],
+  ['C语言/woteteow/期末刷题网站/quiz', [
+    ['练习一 程序结果 第1题', 's1-output-1'],
+    ['a<b', 's1-output-1'],
+    ['f1+f2', 's1-codefill-1']
+  ]]
 ];
-const cSite = 'C语言/woteteow/期末刷题网站/quiz';
-
-for (const dir of [...mathSites, cSite]) {
-  const base = path.join(repoRoot, dir);
-  const dataDir = path.join(base, 'assets/js/data');
-  let questions;
-  if (dir === cSite) {
-    questions = (await import(pathToFileURL(path.join(dataDir, 'index.js')).href)).QUESTIONS;
-  } else {
-    const sets = (await import(pathToFileURL(path.join(dataDir, 'sets.js')).href)).default;
-    const examSets = (await import(pathToFileURL(path.join(dataDir, 'obj/sets.js')).href)).default;
-    questions = sets.flatMap(s => s.questions).concat(examSets.flatMap(s => s.questions));
+for (const [dir, cases] of sites) {
+  const path = '../' + dir + '/assets/js/';
+  const math = dir.endsWith('/web');
+  const data = math ? await loadBank(new URL(path, import.meta.url)) : await import(path + 'data/index.js');
+  const { searchIndex, keywordFilter } = await import((math ? '../framework/math/' : path) + 'core/search.js');
+  if (data.ensureExamData) await data.ensureExamData();
+  const questions = Object.values(data.QMAP);
+  const index = searchIndex(questions);
+  assert.deepEqual(index.map(q => q.id), questions.map(q => q.id));
+  for (const [key, id] of cases) {
+    const hits = index.filter(keywordFilter(key));
+    assert.ok(hits.some(q => q.id === id), '搜不到' + id + '，关键词为' + key);
   }
-  const ansOf = q => {
-    if (q.ans != null) return Array.isArray(q.ans) ? q.ans.join(' ') : String(q.ans);
-    if (Array.isArray(q.blanks)) return q.blanks.map(b => (b && b.a ? b.a.join(' ') : '')).join(' ');
-    return '';
-  };
-  /* 只保留检索所需前缀，避免把整段长解答塞进索引拖慢首次搜索加载 */
-  const clip = (text, max) => text.length > max ? text.slice(0, max) : text;
-  const index = questions.map(q => ({
-    id: q.id,
-    t: clip(plain(q.q), 280),
-    p: (q.point || []).join(' '),
-    y: q.type,
-    e: clip(plain(q.exp || ''), 180),
-    ...(dir === cSite ? {} : { o: clip(plain((q.opts || []).join(' ')), 220), a: clip(plain(ansOf(q)), 140) })
-  }));
-  const out = '/* 由 scripts/build-search-index.mjs 生成，请勿手改；题库变更后重新生成。 */\n'
-    + 'export default ' + JSON.stringify(index) + ';\n';
-  fs.writeFileSync(path.join(dataDir, 'search-index.js'), out, 'utf8');
-  console.log(dir, 'index', index.length);
+  if (data.QMAP['o-ch2-2-q8-s8']) {
+    assert.equal(data.QMAP['ch1-1-q1'].sourceLabel, '习题1-1第1题');
+    assert.ok(!index.filter(keywordFilter('习题4-2第2题（45）')).length);
+    const parts = data.QMAP['ch4-2-q2'].parts;
+    assert.equal(parts.length, 44);
+    assert.match(parts[43].q, /\(44\)/);
+    assert.match(parts[43].ans, /\(44\)/);
+    assert.doesNotMatch(parts[43].ans, /\(43\)/);
+    assert.ok(index.filter(keywordFilter('2-2 第8题')).every(q => q.id.includes('ch2-2-q8')));
+    assert.equal(data.QMAP['ch1-z-q6'].sourceLabel, '总习题一第6题');
+    assert.equal(data.QMAP['o-ch2-2-q8-s8'].sourceLabel, '习题2-2第8题（8）');
+  }
+  console.log(dir, index.length, '题，检索通过');
 }

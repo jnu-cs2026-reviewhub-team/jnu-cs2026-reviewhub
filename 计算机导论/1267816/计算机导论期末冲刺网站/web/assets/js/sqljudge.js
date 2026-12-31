@@ -1,6 +1,4 @@
-/* SQL 写题真判题：在浏览器内用本地 sql.js（SQLite WASM）执行用户 SQL，
-   与参考 SQL 在同一份种子数据上比较执行结果与最终表状态。 */
-import { seedFor } from './sql-tests.js';
+import { seedsFor } from './sql-tests.js';
 
 let sqlPromise = null;
 
@@ -33,7 +31,7 @@ function canonType(t) {
 function normVal(v) {
   if (typeof v === 'number') {
     if (!Number.isFinite(v)) return String(v);
-    return Math.round(v * 100) / 100;
+    return Math.round(v * 1e8) / 1e8;
   }
   return v;
 }
@@ -46,24 +44,11 @@ function rowKey(row) {
   return '[' + row.map(valKey).join(',') + ']';
 }
 
-function valEq(a, b) {
-  if (typeof a === 'number' && typeof b === 'number') {
-    return Math.abs(a - b) < 0.011;
-  }
-  return a === b;
-}
-
 function rowsEqual(a, b, ordered) {
-  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
-  if (!ordered) {
-    const sa = a.map(rowKey).sort();
-    const sb = b.map(rowKey).sort();
-    return sa.every((k, i) => k === sb[i]);
-  }
-  return a.every((row, i) => {
-    const other = b[i];
-    return Array.isArray(other) && row.length === other.length && row.every((v, k) => valEq(v, other[k]));
-  });
+  if (a.length !== b.length) return false;
+  const keys = rows => ordered ? rows.map(rowKey) : rows.map(rowKey).sort();
+  const expected = keys(a);
+  return keys(b).every((k, i) => k === expected[i]);
 }
 
 function snapshot(db) {
@@ -82,7 +67,7 @@ function snapshot(db) {
       const q = db.exec('SELECT * FROM ' + quoteIdent(name));
       rows = (q[0] && q[0].values) || [];
     } catch (e) {}
-    return { name, cols, rows: rows.map(r => r.map(normVal)).map(rowKey).sort() };
+    return { name, cols, rows: rows.map(rowKey).sort() };
   });
 }
 
@@ -145,10 +130,23 @@ async function judgeSql(q, userSql, refSql) {
   } catch (e) {
     return { ok: false, error: 'SQL 评测引擎加载失败：' + errText(e) };
   }
-  const seed = seedFor(q);
+  return judgeWithSQL(SQL, q, text, refSql);
+}
+
+export function judgeWithSQL(SQL, q, text, refSql = q.ans) {
+  let sample;
+  for (const [index, seed] of seedsFor(q).entries()) {
+    const res = compare(SQL, seed, text, refSql);
+    if (!res.ok) return { ...res, error: `第${index + 1}组：${res.error}` };
+    sample ??= res;
+  }
+  return sample;
+}
+
+function compare(SQL, seed, text, refSql) {
   let ref, user;
   try {
-    ref = runOne(SQL, seed, refSql || q.ans);
+    ref = runOne(SQL, seed, refSql);
   } catch (e) {
     return { ok: false, error: '参考 SQL 执行失败：' + errText(e) };
   }
@@ -157,7 +155,7 @@ async function judgeSql(q, userSql, refSql) {
   } catch (e) {
     return { ok: false, error: 'SQL 执行出错：' + errText(e) };
   }
-  const ordered = /\border\s+by\b/i.test(String(refSql || q.ans || ''));
+  const ordered = /\border\s+by\b/i.test(refSql);
   const stateOk = stateEq(ref.state, user.state);
   if (ref.result) {
     if (!user.result) {
@@ -221,7 +219,7 @@ function sqlResultHTML(res) {
   if (!res) return '';
   if (res.loading) return '<div class="sql-judge-result loading">正在运行 SQL…</div>';
   if (res.ok) {
-    return '<div class="sql-judge-result ok"><b>✓ 运行结果与参考答案一致，判为满分</b>' +
+    return '<div class="sql-judge-result ok"><b>✓ 测试通过</b>' +
       (res.userResult ? resultTable(res.userResult) : '') + '</div>';
   }
   let html = '<div class="sql-judge-result bad"><b>✗ 未通过判题</b><div class="sql-msg">' + sqlEscape(res.error || '与参考答案不一致') + '</div>';
@@ -231,4 +229,4 @@ function sqlResultHTML(res) {
   return html;
 }
 
-export { judgeSql, sqlResultHTML };
+export { judgeSql, sqlResultHTML, resultTable };

@@ -1,0 +1,29 @@
+// 新版放在最前。年份按发布计划填写，日期变化不会触发弹窗。
+export const releases = [
+  {
+    version:'27.1.0',
+    title:'从上次没学完的地方继续',
+    items:[
+      {text:'首页能接着上次的题往下做。想先弄懂一个知识点，可以从例子看到对应练习。', link:'看线代的矩阵例子', course:'xiandai', query:'topic=multiply'},
+      {text:'选好复习范围和今天能用的时间，先练错题和相关的新题。', link:'安排一次高数复习', course:'gaoshu', query:'study=plan'},
+      {text:'C语言修正了几处参考答案。填空改判会同步更新分数和错题本。', link:'重看练习三第8题', course:'cquiz', query:'question=s3-choice-8'},
+      {text:'区域国别的阅读解析能回到原文，计导的SQL练习可以运行查询。', link:'去练SQL', course:'jidao', query:'topic=sql'}
+    ]
+  }
+];
+export const current = releases[0].version;
+
+export function nextVersion(version, change, releaseYear) {
+  const [year, feature, patch] = version.split('.').map(Number);
+  const future = releaseYear == null ? year : releaseYear % 100;
+  if (future > year) return future + '.1.0';
+  return [year,change === 'feature' ? feature+1 : feature,change === 'feature' ? 0 : patch+1].join('.');
+}
+
+export function newer(version, previous) {
+  if (!previous) return true;
+  const a = version.split('.').map(Number);
+  const b = previous.split('.').map(Number);
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return false;
+}

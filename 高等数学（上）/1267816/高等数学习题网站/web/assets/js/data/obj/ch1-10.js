@@ -11,7 +11,7 @@ export default {
       score: 2,
       q: String.raw`判断：方程 $x^5-3x=1$ 至少有一个根介于 $1$ 和 $2$ 之间。`,
       ans: true,
-      exp: String.raw`移项构造 $f(x)=x^5-3x-1$，验证 $f(1)$ 与 $f(2)$ 异号。`,
+      exp: String.raw`令$F(x)=x^5-3x-1$。有$F(1)=-3$和$F(2)=25$，连续的多项式从负变正，必在两端之间经过0。`,
       rubric: []
     }
   ]

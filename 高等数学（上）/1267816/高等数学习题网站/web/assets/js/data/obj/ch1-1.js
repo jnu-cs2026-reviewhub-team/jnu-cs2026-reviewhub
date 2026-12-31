@@ -9,12 +9,10 @@ export default {
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\sqrt{3x+2}$
-（　）`,
-      opts: [String.raw`$\left[-\dfrac{2}{3},+\infty\right)$`, String.raw`$y=e^{x-1}-2$`, String.raw`$(-1,+\infty)$`, String.raw`$-40^\circ$`],
+      q: String.raw`函数$y=\sqrt{3x+2}$的自然定义域是（　）。`,
+      opts: [String.raw`$[-2/3,+\infty)$`, String.raw`$(-2/3,+\infty)$`, String.raw`$(-\infty,-2/3]$`, String.raw`$[2/3,+\infty)$`],
       ans: 'A',
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题选 A．$\left[-\dfrac{2}{3},+\infty\right)$。`,
+      exp: String.raw`实数范围内根号里可取0，故$3x+2\ge0$，解得$x\ge-2/3$。代$x=-2/3$确实得到0，所以左端点要取。`,
       rubric: []
     },
     {
@@ -24,11 +22,9 @@ $y=\sqrt{3x+2}$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\dfrac{1}{1-x^2}$
-______`,
-      ans: String.raw`由 $1-x^2\ne0$ 得 $x\ne\pm1$，定义域为 $(-\infty,-1)\cup(-1,1)\cup(1,+\infty)$。`,
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题起手：由 $1-x^2\ne0$ 得 $x\ne\pm1$，定义域为 $(-\infty,-1)\cup(-1,1)\cup(1,+\infty)$。`,
+      q: String.raw`函数$y=\dfrac1{1-x^2}$的自然定义域为______。`,
+      ans: String.raw`$\mathbb R\setminus\{-1,1\}$`,
+      exp: String.raw`把分母拆成$(1-x)(1+x)$，两因子任一个为0都会使除法无意义。分母为负仍然能算，因而只删两个点。`,
       rubric: []
     },
     {
@@ -37,12 +33,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\dfrac{1}{x}\sqrt{1-x^2}$
-（　）`,
-      opts: [String.raw`$(-\infty,0)\cup(0,3]$`, String.raw`$(-\infty,0)\cup(0,+\infty)$`, String.raw`$\left[-\dfrac{2}{3},+\infty\right)$`, String.raw`$[-1,0)\cup(0,1]$`],
+      q: String.raw`函数$y=\dfrac1x-\sqrt{1-x^2}$的定义域是（　）。`,
+      opts: [String.raw`$[-1,1]$`, String.raw`$(-1,0)\cup(0,1)$`, String.raw`$(-\infty,-1]\cup[1,+\infty)$`, String.raw`$[-1,0)\cup(0,1]$`],
       ans: 'D',
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题选 D．$[-1,0)\cup(0,1]$。`,
+      exp: String.raw`根号给出$1-x^2\ge0$，所以两端$\pm1$都可取。第一项还要求$x\ne0$，从闭区间中间挖去0即可。`,
       rubric: []
     },
     {
@@ -52,11 +46,9 @@ $y=\dfrac{1}{x}\sqrt{1-x^2}$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\dfrac{1}{\sqrt{4-x^2}}$
-______`,
-      ans: String.raw`由 $4-x^2>0$ 得 $-2<x<2$，定义域为 $(-2,2)$。`,
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题起手：由 $4-x^2>0$ 得 $-2<x<2$，定义域为 $(-2,2)$。`,
+      q: String.raw`函数$y=\dfrac1{\sqrt{4-x^2}}$的自然定义域为______。`,
+      ans: String.raw`$(-2,2)$`,
+      exp: String.raw`根号在分母上，$4-x^2=0$时虽然能开方，却不能再做除法。因此要解$4-x^2>0$，两端都不取。`,
       rubric: []
     },
     {
@@ -65,12 +57,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\sin\sqrt{x}$
-（　）`,
-      opts: [String.raw`$(-\infty,1)$`, String.raw`$(-\infty,0]$`, String.raw`$(0,+\infty)$`, String.raw`$[0,+\infty)$`],
+      q: String.raw`函数$y=\sin\sqrt{x}$的定义域是（　）。`,
+      opts: [String.raw`$\mathbb R$`, String.raw`$[0,1]$`, String.raw`$(0,+\infty)$`, String.raw`$[0,+\infty)$`],
       ans: 'D',
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题选 D．$[0,+\infty)$。`,
+      exp: String.raw`内层开平方要求$x\ge0$。外层正弦接受所有实数，$[-1,1]$限制的是它的输出。`,
       rubric: []
     },
     {
@@ -80,11 +70,9 @@ $y=\sin\sqrt{x}$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\tan(x+1)$
-______`,
-      ans: String.raw`由 $x+1\ne k\pi+\dfrac{\pi}{2}\ (k\in\mathbf{Z})$ 得 $x\ne\left(k+\dfrac{1}{2}\right)\pi-1$，定义域为 $\left\{x\ \middle|\ x\ne\left(k+\dfrac{1}{2}\right)\pi-1,\ k\in\mathbf{Z}\right\}$。`,
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题起手：由 $x+1\ne k\pi+\dfrac{\pi}{2}\ (k\in\mathbf{Z})$ 得 $x\ne\left(k+\dfrac{1}{2}\right)\pi-1$，定义域为。`,
+      q: String.raw`函数$y=\tan(x+1)$的自然定义域为______。`,
+      ans: String.raw`$\{x\in\mathbb R\mid x\ne\pi/2-1+k\pi,\ k\in\mathbb Z\}$`,
+      exp: String.raw`将正切写成正弦除以余弦。分母为0发生在$x+1=\pi/2+k\pi$，因此整列禁取点都要向左移1。`,
       rubric: []
     },
     {
@@ -93,12 +81,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\arcsin(x-3)$
-（　）`,
-      opts: [String.raw`$[0,1]$`, String.raw`$[1,e]$`, String.raw`$[2,4]$`, String.raw`$(-2,2)$`],
+      q: String.raw`函数$y=\arcsin(x-3)$的定义域是（　）。`,
+      opts: [String.raw`$[-1,1]$`, String.raw`$[-4,-2]$`, String.raw`$[2,4]$`, String.raw`$(2,4)$`],
       ans: 'C',
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题选 C．$[2,4]$。`,
+      exp: String.raw`能作为正弦值的数从$-1$到1，包含端点。因此$-1\le x-3\le1$，三边同时加3。`,
       rubric: []
     },
     {
@@ -108,11 +94,9 @@ $y=\arcsin(x-3)$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\sqrt{3-x}+\arctan\dfrac{1}{x}$
-______`,
-      ans: String.raw`由 $3-x\ge0$ 且 $x\ne0$ 得定义域为 $(-\infty,0)\cup(0,3]$。`,
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题起手：由 $3-x\ge0$ 且 $x\ne0$ 得定义域为 $(-\infty,0)\cup(0,3]$。`,
+      q: String.raw`函数$y=\sqrt{3-x}+\arctan\dfrac1x$的定义域为______。`,
+      ans: String.raw`$(-\infty,0)\cup(0,3]$`,
+      exp: String.raw`第一项限制$x\le3$。反正切接受任意实数，但必须先算出$1/x$，所以删去$x=0$。负数仍能代入。`,
       rubric: []
     },
     {
@@ -121,12 +105,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=\ln(x+1)$
-（　）`,
-      opts: [String.raw`$-40^\circ$`, String.raw`$(-\infty,0]$`, String.raw`$(-1,+\infty)$`, String.raw`$y=e^{x-1}-2$`],
+      q: String.raw`函数$y=\ln(x+1)$的定义域是（　）。`,
+      opts: [String.raw`$[-1,+\infty)$`, String.raw`$(0,+\infty)$`, String.raw`$(-1,+\infty)$`, String.raw`$(-\infty,-1)$`],
       ans: 'C',
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题选 C．$(-1,+\infty)$。`,
+      exp: String.raw`把$x+1$看成某个指数函数的值，它必须严格大于0。$x=-1$使真数为0，不能保留。`,
       rubric: []
     },
     {
@@ -136,11 +118,9 @@ $y=\ln(x+1)$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的自然定义域：
-$y=e^{\frac{1}{x}}$
-______`,
-      ans: String.raw`由 $x\ne0$ 得定义域为 $(-\infty,0)\cup(0,+\infty)$。`,
-      exp: String.raw`先分别写出各部分有意义的条件，再取交集：分母不为零，偶次根号下非负，对数真数为正，反正弦自变量在 $[-1,1]$ 内，正切角不等于 $k\pi+\dfrac{\pi}{2}$。 本题起手：由 $x\ne0$ 得定义域为 $(-\infty,0)\cup(0,+\infty)$。`,
+      q: String.raw`函数$y=e^{1/x}$的定义域为______。`,
+      ans: String.raw`$(-\infty,0)\cup(0,+\infty)$`,
+      exp: String.raw`指数可以为负。真正的限制出在算指数这一步，$1/x$在$x=0$没有定义，其他实数均可代入。`,
       rubric: []
     },
     {
@@ -152,7 +132,7 @@ ______`,
       q: String.raw`下列各组函数中，$f(x)$ 与 $g(x)$ 相同的是（　）。`,
       opts: [String.raw`$f(x)=\lg x^2,\ g(x)=2\lg x$`, String.raw`$f(x)=\sqrt[3]{x^4-x^3},\ g(x)=x\sqrt[3]{x-1}$`, String.raw`$f(x)=x,\ g(x)=\sqrt{x^2}$`, String.raw`$f(x)=1,\ g(x)=\sec^2x-\tan^2x$`],
       ans: 'B',
-      exp: String.raw`两个函数相同，当且仅当定义域相同且对应法则相同；定义域优先判断。`,
+      exp: String.raw`B中$x^4-x^3=x^3(x-1)$，实数的立方根能把$x^3$直接开成$x$。A在负数处只有左式有定义。C取$x=-1$时两值相反。D取$x=\pi/2$时右式没有定义。`,
       rubric: []
     },
     {
@@ -161,12 +141,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 3,
-      q: String.raw`试证下列函数在指定区间内的单调性：
-$y=\dfrac{x}{1-x},\ (-\infty,1)$
-（　）`,
-      opts: [String.raw`$(-\infty,1)$`, String.raw`$(0,+\infty)$`, String.raw`$(-\infty,0]$`, String.raw`$[0,+\infty)$`],
+      q: String.raw`在区间$(-\infty,1)$和$(1,+\infty)$内，$f(x)=\dfrac{x}{1-x}$的单调性依次是（　）。`,
+      opts: [String.raw`递增、递增`, String.raw`递增、递减`, String.raw`递减、递增`, String.raw`递减、递减`],
       ans: 'A',
-      exp: String.raw`按定义作差，判断差的符号；作差后通分或拆成两个明显为正的部分。 本题选 A．$(-\infty,1)$。`,
+      exp: String.raw`只在同一段内取$x_1<x_2$。差值$\frac{x_2-x_1}{(1-x_1)(1-x_2)}$的分母是两个同号数的积，所以两段各自递增。跨过1就不能这样比。`,
       rubric: []
     },
     {
@@ -176,13 +154,9 @@ $y=\dfrac{x}{1-x},\ (-\infty,1)$
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`试证下列函数在指定区间内的单调性：
-$y=x+\ln x,\ (0,+\infty)$
-______`,
-      ans: String.raw`设 $0<x_1<x_2$。因为
-$$f(x_2)-f(x_1)=(x_2-x_1)+(\ln x_2-\ln x_1)=(x_2-x_1)+\ln\frac{x_2}{x_1}>0,$$
-所以 $f(x_2)>f(x_1)$，$f(x)$ 在 $(0,+\infty)$ 内单调增加。`,
-      exp: String.raw`按定义作差，判断差的符号；作差后通分或拆成两个明显为正的部分。 本题起手：设 $0<x_1<x_2$。`,
+      q: String.raw`设$0<x_1<x_2$，$f(x)=x+\ln x$。将$f(x_2)-f(x_1)$写成两项之和并判断符号，结果为______。`,
+      ans: String.raw`$(x_2-x_1)+\ln(x_2/x_1)>0$`,
+      exp: String.raw`对数相减等于商的对数。因为$x_2/x_1>1$，对数项为正，另一个差也为正。这就证明了严格递增。`,
       rubric: []
     },
     {
@@ -191,12 +165,10 @@ $$f(x_2)-f(x_1)=(x_2-x_1)+(\ln x_2-\ln x_1)=(x_2-x_1)+\ln\frac{x_2}{x_1}>0,$$
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 3,
-      q: String.raw`设下面所考虑的函数都是定义在区间 $(-l,l)$ 上的。证明：
-两个偶函数的和是偶函数，两个奇函数的和是奇函数
-（　）`,
-      opts: [String.raw`$y$`, String.raw`$G$`, String.raw`$H$`, String.raw`$2$`],
+      q: String.raw`函数$f,g$在$(-l,l)$上都是奇函数。对$F=f+g$，一定成立的是（　）。`,
+      opts: [String.raw`$F(-x)=F(x)$`, String.raw`$F(-x)=-F(x)$`, String.raw`$F(x)>0\ (x>0)$`, String.raw`$F(x)=0\ (x\ne0)$`],
       ans: 'B',
-      exp: String.raw`按奇偶性定义，把 $-x$ 代入所构造的新函数，与 $F(x)$ 或 $-F(x)$ 比较。 本题选 B．$G$。`,
+      exp: String.raw`代入$-x$，两个加数同时变号，$F(-x)=-f(x)-g(x)=-F(x)$。取$f=g=-x$，也能同时否定其余三条。`,
       rubric: []
     },
     {
@@ -206,11 +178,9 @@ $$f(x_2)-f(x_1)=(x_2-x_1)+(\ln x_2-\ln x_1)=(x_2-x_1)+\ln\frac{x_2}{x_1}>0,$$
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`设下面所考虑的函数都是定义在区间 $(-l,l)$ 上的。证明：
-两个偶函数的乘积是偶函数，两个奇函数的乘积是偶函数，偶函数与奇函数的乘积是奇函数
-______`,
-      ans: String.raw`设 $f_1,f_2$ 都是偶函数，令 $F(x)=f_1(x)f_2(x)$，则 $F(-x)=f_1(-x)f_2(-x)=f_1(x)f_2(x)=F(x)$，故 $F$ 是偶函数。设 $g_1,g_2$ 都是奇函数，令 $G(x)=g_1(x)g_2(x)$，则 $G(-x)=[-g_1(x)][-g_2(x)]=g_1(x)g_2(x)=G(x)$，故 $G$ 是偶函数。设 $f$ 为偶函数、$g$ 为奇函数，令 $H(x)=f(x)g(x)$，则 $H(-x)=f(-x)g(-x)=f(x)[-g(x)]=-H(x)$，故 $H$ 是奇函数。`,
-      exp: String.raw`按奇偶性定义，把 $-x$ 代入所构造的新函数，与 $F(x)$ 或 $-F(x)$ 比较。 本题起手：设 $f_1,f_2$ 都是偶函数，令 $F(x)=f_1(x)f_2(x)$，则 $F(-x)=f_1(-x)f_2(-x)=f_1(x)f_2(x)=F(x)$，故 $F$ 是偶函数。`,
+      q: String.raw`在对称区间内，设$f$为偶函数，$g,h$为奇函数。依次写出$fg$、$gh$、$f^2$的奇偶性，填______。`,
+      ans: String.raw`奇函数、偶函数、偶函数`,
+      exp: String.raw`$x$变成$-x$时，$fg$只出现一个负号，$gh$有两个负号相消，$f^2$没有变号的因子。若乘积恒为零，它还同时具有另一种奇偶性。`,
       rubric: []
     },
     {
@@ -222,7 +192,7 @@ ______`,
       q: String.raw`下列函数中为奇函数的是（　）。`,
       opts: [String.raw`$y=x(x-1)(x+1)$`, String.raw`$y=3x^2-x^3$`, String.raw`$y=\dfrac{1-x^2}{1+x^2}$`, String.raw`$y=x^2(1-x^2)$`],
       ans: 'A',
-      exp: String.raw`定义域都是关于原点对称的区间，直接计算 $f(-x)$ 并与 $f(x)$、$-f(x)$ 比较。`,
+      exp: String.raw`把$(x-1)(x+1)$配成$x^2-1$，再乘$x$得到$x^3-x$，每一项都变号。B有偶次项，C、D只含$x^2$且不恒为零。`,
       rubric: []
     },
     {
@@ -233,7 +203,7 @@ ______`,
       score: 2,
       q: String.raw`判断：函数 $y=x\cos x$ 是周期函数。`,
       ans: false,
-      exp: String.raw`$\cos(\omega x+\varphi)$、$\sin(\omega x+\varphi)$ 的周期为 $\dfrac{2\pi}{|\omega|}$；$x\cos x$ 的振幅随 $x$ 变化，不可能周期重复。`,
+      exp: String.raw`若有周期$T>0$，由$f(0)=0$得$T\cos T=0$，于是$\cos T=0$。再过一个周期应仍为0，可是$f(2T)=2T(2\cos^2T-1)=-2T$，矛盾。`,
       rubric: []
     },
     {
@@ -242,12 +212,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的反函数：
-$y=\sqrt[3]{x+1}$
-（　）`,
-      opts: [String.raw`$(-\infty,1)$`, String.raw`$(-2,2)$`, String.raw`$(-\infty,0]$`, String.raw`$y=x^3-1$`],
+      q: String.raw`函数$y=\sqrt[3]{x+1}$的反函数是（　）。`,
+      opts: [String.raw`$y=x^3+1$`, String.raw`$y=(x-1)^3$`, String.raw`$y=(x+1)^3$`, String.raw`$y=x^3-1$`],
       ans: 'D',
-      exp: String.raw`先从 $y=f(x)$ 中解出 $x$，再交换 $x,y$；必要时写出反函数的定义域（即原函数的值域）。 本题选 D．$y=x^3-1$。`,
+      exp: String.raw`从外层往回做。先立方得到$y^3=x+1$，再减1得到$x=y^3-1$。若先减1，撤销运算的次序就颠倒了。`,
       rubric: []
     },
     {
@@ -257,11 +225,9 @@ $y=\sqrt[3]{x+1}$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的反函数：
-$y=\dfrac{1-x}{1+x}$
-______`,
-      ans: String.raw`由 $y=\dfrac{1-x}{1+x}$ 得 $x=\dfrac{1-y}{1+y}$，反函数为 $y=\dfrac{1-x}{1+x}\ (x\ne-1)$。`,
-      exp: String.raw`先从 $y=f(x)$ 中解出 $x$，再交换 $x,y$；必要时写出反函数的定义域（即原函数的值域）。 本题起手：由 $y=\dfrac{1-x}{1+x}$ 得 $x=\dfrac{1-y}{1+y}$，反函数为 $y=\dfrac{1-x}{1+x}\ (x\ne-1)$。`,
+      q: String.raw`函数$y=\dfrac{1-x}{1+x}$的反函数及其定义域是______。`,
+      ans: String.raw`$y=\dfrac{1-x}{1+x},\quad x\ne-1$`,
+      exp: String.raw`交叉相乘后把含$x$的项合并，$(1+y)x=1-y$。当$y=-1$时变成$0=2$，其余情形都可解。这个函数与自身复合会回到原输入。`,
       rubric: []
     },
     {
@@ -270,12 +236,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的反函数：
-$y=\dfrac{ax+b}{cx+d}\ (ad-bc\ne0)$
-（　）`,
-      opts: [String.raw`$y=\log_2\dfrac{x}{1-x},\ x\in(0,1)$`, String.raw`$y=\dfrac{1}{3}\arcsin\dfrac{x}{2},\ x\in[-2,2]$`, String.raw`$y=\dfrac{b-dx}{cx-a}\ \left(x\ne\dfrac{a}{c}\right)$`, String.raw`$F=1.8\times(-5)+32=23^\circ\mathrm{F}$`],
+      q: String.raw`设$ad-bc\ne0$，函数$y=\dfrac{ax+b}{cx+d}$的反函数通式是（　）。`,
+      opts: [String.raw`$y=\dfrac{ax-b}{d-cx}$`, String.raw`$y=\dfrac{dx+b}{a-cx}$`, String.raw`$y=\dfrac{b-dx}{cx-a}$`, String.raw`$y=\dfrac{b-ax}{dx-c}$`],
       ans: 'C',
-      exp: String.raw`先从 $y=f(x)$ 中解出 $x$，再交换 $x,y$；必要时写出反函数的定义域（即原函数的值域）。 本题选 C．$y=\dfrac{b-dx}{cx-a}\ \left(x\ne\dfrac{a}{c}\right)$。`,
+      exp: String.raw`由$cxy+dy=ax+b$得$(cy-a)x=b-dy$，解出$x$再交换字母。反函数只要求$cx-a\ne0$，当$c=0$时也适用。`,
       rubric: []
     },
     {
@@ -285,11 +249,9 @@ $y=\dfrac{ax+b}{cx+d}\ (ad-bc\ne0)$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的反函数：
-$y=2\sin3x\ \left(-\dfrac{\pi}{6}\le x\le\dfrac{\pi}{6}\right)$
-______`,
-      ans: String.raw`由 $y=2\sin3x$ 得 $\sin3x=\dfrac{y}{2}$，$x=\dfrac{1}{3}\arcsin\dfrac{y}{2}$；原函数值域为 $[-2,2]$，反函数为 $y=\dfrac{1}{3}\arcsin\dfrac{x}{2},\ x\in[-2,2]$。`,
-      exp: String.raw`先从 $y=f(x)$ 中解出 $x$，再交换 $x,y$；必要时写出反函数的定义域（即原函数的值域）。 本题起手：由 $y=2\sin3x$ 得 $\sin3x=\dfrac{y}{2}$，$x=\dfrac{1}{3}\arcsin\dfrac{y}{2}$。`,
+      q: String.raw`设$y=2\sin3x$，$-\pi/6\le x\le\pi/6$。反函数及其定义域为______。`,
+      ans: String.raw`$y=\dfrac13\arcsin(x/2),\quad -2\le x\le2$`,
+      exp: String.raw`先除以振幅2。由于$3x$落在反正弦的主值区间，$\arcsin(y/2)=3x$。原函数的输出范围就是反函数的输入范围。`,
       rubric: []
     },
     {
@@ -298,12 +260,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 1,
-      q: String.raw`求下列函数的反函数：
-$y=1+\ln(x+2)$
-（　）`,
-      opts: [String.raw`$(-1,+\infty)$`, String.raw`$-40^\circ$`, String.raw`$(-\infty,0]$`, String.raw`$y=e^{x-1}-2$`],
+      q: String.raw`函数$y=1+\ln(x+2)$的反函数是（　）。`,
+      opts: [String.raw`$y=e^{x+1}-2$`, String.raw`$y=e^{x-2}-1$`, String.raw`$y=e^{x-1}+2$`, String.raw`$y=e^{x-1}-2$`],
       ans: 'D',
-      exp: String.raw`先从 $y=f(x)$ 中解出 $x$，再交换 $x,y$；必要时写出反函数的定义域（即原函数的值域）。 本题选 D．$y=e^{x-1}-2$。`,
+      exp: String.raw`$y-1=\ln(x+2)$，所以$e^{y-1}=x+2$。原函数把$-1$送到1，代入反函数也应能从1回到$-1$。`,
       rubric: []
     },
     {
@@ -313,11 +273,9 @@ $y=1+\ln(x+2)$
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`求下列函数的反函数：
-$y=\dfrac{2^x}{2^x+1}$
-______`,
-      ans: String.raw`由 $y=\dfrac{2^x}{2^x+1}$ 得 $2^x=\dfrac{y}{1-y}$，$x=\log_2\dfrac{y}{1-y}$；原函数值域为 $(0,1)$，反函数为 $y=\log_2\dfrac{x}{1-x},\ x\in(0,1)$。`,
-      exp: String.raw`先从 $y=f(x)$ 中解出 $x$，再交换 $x,y$；必要时写出反函数的定义域（即原函数的值域）。 本题起手：由 $y=\dfrac{2^x}{2^x+1}$ 得 $2^x=\dfrac{y}{1-y}$，$x=\log_2\dfrac{y}{1-y}$。`,
+      q: String.raw`函数$y=\dfrac{2^x}{2^x+1}$的反函数及其定义域为______。`,
+      ans: String.raw`$y=\log_2\dfrac{x}{1-x},\quad 0<x<1$`,
+      exp: String.raw`分子分母都含$2^x$，先令$t=2^x>0$。由$y=t/(t+1)$得$t=y/(1-y)$，它为正恰好要求$0<y<1$。最后才取以2为底的对数。`,
       rubric: []
     },
     {
@@ -326,10 +284,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 2,
-      q: String.raw`由 $y=u^2,\ u=\sin x$ 构成复合函数，则当 $x=\dfrac{\pi}{3}$ 时函数值为______。`,
-      opts: [String.raw`$\dfrac{1}{2}$`, String.raw`$\dfrac{3}{4}$`, String.raw`$-29$`, String.raw`$\dfrac{5}{4}$`],
+      q: String.raw`已知$y=u^2,\ u=\sin x$，当$x=\pi/3$时，$y$等于（　）。`,
+      opts: [String.raw`$\dfrac12$`, String.raw`$\dfrac34$`, String.raw`$\dfrac{\sqrt3}{2}$`, String.raw`$\dfrac14$`],
       ans: 'B',
-      exp: String.raw`把中间变量代入外层函数得到复合函数，再代入 $x_1,x_2$。`,
+      exp: String.raw`先算$u=\sin(\pi/3)=\sqrt3/2$，它还只是中间值。再平方才得到$y=3/4$。`,
       rubric: []
     },
     {
@@ -341,7 +299,7 @@ ______`,
       q: String.raw`设 $f(x)$ 的定义域为 $[0,1]$，则 $f(x^2)$ 的定义域是（　）。`,
       opts: [String.raw`$[0,+\infty)$`, String.raw`$[0,1]$`, String.raw`$[-1,0]$`, String.raw`$[-1,1]$`],
       ans: 'D',
-      exp: String.raw`把内层函数整体看成 $f$ 的自变量，令其落在 $[0,1]$ 内解不等式；第(4)题取两个区间的交集，需按 $a$ 与 $\dfrac{1}{2}$ 的大小分类。`,
+      exp: String.raw`要让内层$x^2$落在$[0,1]$内，只需$|x|\le1$。例如$x=-1$时送进$f$的是1，负半边不能删。`,
       rubric: []
     },
     {
@@ -350,12 +308,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 3,
-      q: String.raw`求联系华氏温度（用 $F$ 表示）和摄氏温度（用 $C$ 表示）的转换公式，并求
-$90^\circ\mathrm{F}$ 的等价摄氏温度和 $-5^\circ\mathrm{C}$ 的等价华氏温度
-（　）`,
-      opts: [String.raw`$y=\dfrac{1-x}{1+x}\ (x\ne-1)$`, String.raw`$y=\dfrac{b-dx}{cx-a}\ \left(x\ne\dfrac{a}{c}\right)$`, String.raw`$(-\infty,0)\cup(0,+\infty)$`, String.raw`$F=1.8\times(-5)+32=23^\circ\mathrm{F}$`],
+      q: String.raw`已知$0^\circ\mathrm C$对应$32^\circ\mathrm F$，$100^\circ\mathrm C$对应$212^\circ\mathrm F$。两种温标线性换算，$-5^\circ\mathrm C$对应（　）。`,
+      opts: [String.raw`$-9^\circ\mathrm F$`, String.raw`$27^\circ\mathrm F$`, String.raw`$41^\circ\mathrm F$`, String.raw`$23^\circ\mathrm F$`],
       ans: 'D',
-      exp: String.raw`用两个已知点 $(0,32)$、$(100,212)$ 确定一次函数；读数相同即解 $t=1.8t+32$。 本题选 D．$F=1.8\times(-5)+32=23^\circ\mathrm{F}$。`,
+      exp: String.raw`摄氏每升1度，华氏升$(212-32)/100=1.8$度。从冰点下降5摄氏度，就是从32华氏度减9，得到23华氏度。`,
       rubric: []
     },
     {
@@ -363,13 +319,11 @@ $90^\circ\mathrm{F}$ 的等价摄氏温度和 $-5^\circ\mathrm{C}$ 的等价华�
       src: 'ch1-1-q16',
       point: ['第1章 函数与极限', '函数'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 3,
-      q: String.raw`求联系华氏温度（用 $F$ 表示）和摄氏温度（用 $C$ 表示）的转换公式，并求
-是否存在一个温度值，使华氏温度计和摄氏温度计的读数是一样的？如果存在，那么该温度值是多少？
-______`,
-      ans: String.raw`令 $t=1.8t+32$，解得 $t=-40$。所以华氏 $-40^\circ$ 与摄氏 $-40^\circ$ 读数相同。`,
-      exp: String.raw`用两个已知点 $(0,32)$、$(100,212)$ 确定一次函数；读数相同即解 $t=1.8t+32$。 本题起手：令 $t=1.8t+32$，解得 $t=-40$。`,
+      q: String.raw`摄氏读数$C$与华氏读数$F$满足$F=1.8C+32$。两者相同时，读数为______。`,
+      ans: String.raw`$-40$`,
+      exp: String.raw`令共同读数为$t$，有$t=1.8t+32$，移项得到$-0.8t=32$。斜率大于1且截距为正，交点应在负半轴。`,
       rubric: []
     }
   ]

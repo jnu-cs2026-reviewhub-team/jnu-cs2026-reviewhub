@@ -9,12 +9,10 @@ export default {
       point: ['第1章 函数与极限', '连续与间断'],
       type: 'choice',
       score: 3,
-      q: String.raw`2. 研究下列函数的连续性，并画出函数的图形：
-$f(x)=\begin{cases}x^2,&0\le x\le1,\\2-x,&1<x\le2;\end{cases}$
-（　）`,
-      opts: [String.raw`$x=1$`, String.raw`$\dfrac{1}{2}$`, String.raw`$x=0$`, String.raw`$(1,1)$`],
+      q: String.raw`设$f(x)=\begin{cases}x^2,&0\le x\le1,\\2-x,&1<x\le2.\end{cases}$在$x=1$处，$f$（　）。`,
+      opts: [String.raw`只有左连续`, String.raw`只有右连续`, String.raw`左右极限相等但不连续`, String.raw`连续`],
       ans: 'D',
-      exp: String.raw`分段函数在分段点处分别求左右极限，只有左极限、右极限、函数值三者相等才连续；其余区间内是初等函数，直接连续。 本题选 D．$(1,1)$。`,
+      exp: String.raw`左边按平方算，右边按直线算。两边都趋于1，且等号归第一段，$f(1)=1$。图像虽然拐弯，函数值仍接得上。`,
       rubric: []
     },
     {
@@ -24,15 +22,9 @@ $f(x)=\begin{cases}x^2,&0\le x\le1,\\2-x,&1<x\le2;\end{cases}$
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`2. 研究下列函数的连续性，并画出函数的图形：
-$f(x)=\begin{cases}x,&-1\le x\le1,\\1,&x<-1\text{ 或 }x>1.\end{cases}$
-______`,
-      ans: String.raw`在 $(-\infty,-1)$ 与 $(1,+\infty)$ 内 $f(x)=1$ 连续，在 $[-1,1]$ 内 $f(x)=x$ 连续。在 $x=-1$ 处，
-$$\lim_{x\to-1^-}f(x)=1,\quad \lim_{x\to-1^+}f(x)=-1,\quad f(-1)=-1,$$
-左右极限不等，$x=-1$ 是跳跃间断点，但 $f$ 在 $x=-1$ 处右连续。在 $x=1$ 处，
-$$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
-连续。图形为：$x<-1$ 与 $x>1$ 时是水平线 $y=1$；$[-1,1]$ 上是线段 $y=x$，端点为 $(-1,-1)$ 与 $(1,1)$；在 $x=-1$ 处水平线与线段断开（跳跃），在 $x=1$ 处相接。`,
-      exp: String.raw`分段函数在分段点处分别求左右极限，只有左极限、右极限、函数值三者相等才连续；其余区间内是初等函数，直接连续。 本题起手：在 $(-\infty,-1)$ 与 $(1,+\infty)$ 内 $f(x)=1$ 连续，在 $[-1,1]$ 内 $f(x)=x$ 连续。`,
+      q: String.raw`设$f(x)=\begin{cases}x,&-1\le x\le1,\\1,&|x|>1.\end{cases}$写出全部间断点及类型，填______。`,
+      ans: String.raw`$x=-1$是跳跃间断点。`,
+      exp: String.raw`在$-1$左边函数恒为1，右边沿$y=x$趋于$-1$。在1处，斜线与水平线正好接在$(1,1)$，没有第二个间断点。`,
       rubric: []
     },
     {
@@ -44,7 +36,7 @@ $$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
       q: String.raw`函数 $y=\dfrac{x^2-1}{x^2-3x+2}$ 在 $x=1$ 与 $x=2$ 处的间断点类型分别是（　）。`,
       opts: [String.raw`跳跃间断点、可去间断点`, String.raw`可去间断点、无穷间断点（第二类）`, String.raw`可去间断点、可去间断点`, String.raw`无穷间断点（第二类）、无穷间断点（第二类）`],
       ans: 'B',
-      exp: String.raw`先求该点处的左右极限：极限存在但函数无定义或值不等则为可去；左右极限存在不等为跳跃；极限为无穷或振荡为第二类。`,
+      exp: String.raw`拆成$\frac{(x-1)(x+1)}{(x-1)(x-2)}$。约去$x-1$，在1处可以补上$-2$。在2处分母的零还在，分子不为0，函数绝对值无限增大。`,
       rubric: []
     },
     {
@@ -56,7 +48,7 @@ $$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
       q: String.raw`设 $f(x)=\lim\limits_{n\to\infty}\dfrac{1-x^{2n}}{1+x^{2n}}x$，则 $f(x)$ 的间断点是（　）。`,
       opts: [String.raw`$x=\pm1$，均为跳跃间断点`, String.raw`$x=1$ 为跳跃间断点，$x=-1$ 为可去间断点`, String.raw`无间断点，在 $(-\infty,+\infty)$ 内连续`, String.raw`$x=\pm1$，均为可去间断点`],
       ans: 'A',
-      exp: String.raw`先对 $x^{2n}$ 的极限按 $|x|<1$、$|x|=1$、$|x|>1$ 分类求出 $f(x)$ 的分段表达式，再检查分段点。`,
+      exp: String.raw`当$|x|<1$时$x^{2n}\to0$，得$f(x)=x$。当$|x|>1$时同除以$x^{2n}$，得$f(x)=-x$。两端点的函数值虽都为0，但左右极限分别是1和$-1$，两处都跳跃。`,
       rubric: []
     },
     {
@@ -67,7 +59,7 @@ $$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
       score: 2,
       q: String.raw`判断：若 $|f(x)|$ 在点 $a$ 连续，则 $f(x)$ 也在点 $a$ 连续。`,
       ans: false,
-      exp: String.raw`(1) 用不等式 $\big||u|-|v|\big|\le|u-v|$；(2) 取符号函数型的反例。`,
+      exp: String.raw`令$f(x)$在$a$左边为$-1$，从$a$起为1。取绝对值后恒为1，原来的跳跃完全消失了。`,
       rubric: []
     },
     {
@@ -76,14 +68,10 @@ $$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
       point: ['第1章 函数与极限', '连续与间断'],
       type: 'choice',
       score: 3,
-      q: String.raw`*7. 设
-$$f(x)=\begin{cases}x,&x\in\mathbf{Q},\\0,&x\in\mathbf{R}\setminus\mathbf{Q},\end{cases}$$
-证明：
-$f(x)$ 在 $x=0$ 连续
-（　）`,
-      opts: [String.raw`$(1,1)$`, String.raw`$x=0$`, String.raw`$\dfrac{1}{2}$`, String.raw`$x=1$`],
+      q: String.raw`有理数处$f(x)=x$，无理数处$f(x)=0$。以下哪个估计能直接证明$f$在0连续？（　）`,
+      opts: [String.raw`$|f(x)|\ge |x|$`, String.raw`$|f(x)|\le |x|$`, String.raw`$|f(x)|\le1+|x|$`, String.raw`$|f(x)|\ge0$`],
       ans: 'B',
-      exp: String.raw`连续要证极限等于函数值；不连续用“函数极限与数列极限的关系”，分别沿有理点和无理点趋近，得到不同的极限。 本题选 B．$x=0$。`,
+      exp: String.raw`有理数处取等，无理数处左边为0，故$0\le|f(x)|\le|x|$。上界和下界一起趋于$f(0)=0$。另两个宽松的真不等式都不足以夹出0。`,
       rubric: []
     },
     {
@@ -93,14 +81,9 @@ $f(x)$ 在 $x=0$ 连续
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`*7. 设
-$$f(x)=\begin{cases}x,&x\in\mathbf{Q},\\0,&x\in\mathbf{R}\setminus\mathbf{Q},\end{cases}$$
-证明：
-$f(x)$ 在非零的 $x$ 处都不连续
-______`,
-      ans: String.raw`设 $x_0=r\ne0$ 为有理数，则 $f(r)=r$。取有理数列 $r_n\to r\ (r_n\ne r)$，则 $f(r_n)=r_n\to r$；取无理数列 $s_n\to r$，则 $f(s_n)=0\to0$。两个子列的函数值极限不同（$r\ne0$），所以 $\lim\limits_{x\to r}f(x)$ 不存在，$f$ 在 $r$ 处不连续。
-设 $x_0=s\ne0$ 为无理数，则 $f(s)=0$。取无理数列 $s_n\to s$，$f(s_n)=0\to0$；取有理数列 $r_n\to s$，$f(r_n)=r_n\to s\ne0$。两个子列的函数值极限不同，所以 $\lim\limits_{x\to s}f(x)$ 不存在，$f$ 在 $s$ 处不连续。`,
-      exp: String.raw`连续要证极限等于函数值；不连续用“函数极限与数列极限的关系”，分别沿有理点和无理点趋近，得到不同的极限。 本题起手：设 $x_0=r\ne0$ 为有理数，则 $f(r)=r$。`,
+      q: String.raw`有理数处$f(x)=x$，无理数处$f(x)=0$。分别沿有理数列和无理数列趋近$a\ne0$，两列函数值依次趋于______。`,
+      ans: String.raw`$a$和$0$`,
+      exp: String.raw`沿有理数逼近时函数值就是输入本身，沿无理数逼近时函数值始终为0。两类点在任意邻域里都有，所以任何非零点都无法拥有唯一极限。`,
       rubric: []
     }
   ]

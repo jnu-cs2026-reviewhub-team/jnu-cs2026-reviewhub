@@ -4,12 +4,12 @@ import { persist } from '../core/store.js';
 import { QMAP } from '../data/index.js';
 import { isRight, judgeCodefill } from '../core/judge.js';
 import { record } from './progress.js';
-import { curQ, clearSession, stopTimer, sessionElapsed } from './session.js';
+import { curQ, clearSession, stopTimer, sessionElapsed, hasInput } from './session.js';
 import { emit } from '../core/bus.js';
 
 function selectAnswer(v){
   const s = state.session, q = curQ();
-  if(!s || !q) return;
+  if(!q || s.finished) return;
   const a = s.answers[q.id] || {};
   if(a.submitted && s.mode==='practice') return;
   if(s.mode==='exam' && s.revealed) return;
@@ -18,48 +18,54 @@ function selectAnswer(v){
 }
 function confirmAnswer(){
   const s = state.session, q = curQ();
-  if(!s || !q) return;
+  if(!q || s.finished) return;
   const a = s.answers[q.id];
-  if(!a || a.v == null || a.submitted) return;
+  if(!hasInput(a?.v) || a.submitted) return;
   a.ok = isRight(q, a.v);
   a.submitted = true;
-  if(s.mode==='practice') record(q, a.ok);
+  if(s.mode==='practice') record(q, a);
   emit('render');
 }
 
 function submitText(val){
   const s = state.session, q = curQ();
-  if(!s) return;
+  if(!q || s.finished) return;
+  if(!hasInput(val)) return emit('toast', '请先填写答案');
   const a = s.answers[q.id] || {};
   if(a.submitted && s.mode !== 'exam') return;
   if(s.mode === 'exam' && s.revealed) return;
   const ok = isRight(q, val);
   s.answers[q.id] = {v:val, ok, submitted:true};
-  if(s.mode==='practice') record(q, ok);
+  if(s.mode==='practice') record(q, s.answers[q.id]);
   emit('render');
   if(s.mode==='practice') emit('feedback');
 }
 function submitCodefill(vals){
   const s = state.session, q = curQ();
-  if(!s || !q) return;
+  if(!q || s.finished) return;
+  if(!hasInput(vals)) return emit('toast', '请先填写答案');
   const a = s.answers[q.id] || {};
   if(a.submitted && s.mode !== 'exam') return;
   if(s.mode === 'exam' && s.revealed) return;
   vals = Array.isArray(vals) ? vals : [];
   const {ok, parts} = judgeCodefill(q, vals);
   s.answers[q.id] = {v:vals, ok, submitted:true, parts};
-  if(s.mode==='practice') record(q, ok);
+  if(s.mode==='practice') record(q, s.answers[q.id]);
   emit('render');
 }
 function overrideCorrect(){
   const s = state.session, q = curQ();
+  if(!q) return;
   const a = s.answers[q.id];
-  if(!a) return;
+  if(!a?.submitted || a.ok || a.prev || !['fill','output','codefill'].includes(q.type)) return;
+  if(s.mode==='exam' && !s.revealed) return;
   a.ok = true;
+  a.corrected = true;
   if(q.type==='codefill') a.parts = q.blanks.map(()=>true);
-  record(q, true);
+  record(q, a, true);
+  if(s.finished) Object.assign(state.lastResult, sessionStats(s));
   emit('render');
-  emit('toast', '已记为答对');
+  emit('toast', '本次已改为答对');
 }
 
 function go(delta){
@@ -86,7 +92,7 @@ function sessionStats(s){
   let ok=0, no=0, answered=0;
   s.ids.forEach(id=>{
     const a = s.answers[id];
-    const counted = a && (a.submitted || (s.mode==='exam' && a.v != null));
+    const counted = a && (a.submitted || (s.mode==='exam' && hasInput(a.v)));
     if(!counted) return;
     answered++;
     const right = (a.ok === true) || (a.ok == null && isRight(QMAP[id], a.v));
@@ -116,7 +122,7 @@ function finishExam(auto){
   s.revealed = true;
   s.ids.forEach(id=>{
     const a = s.answers[id];
-    if(a && (a.submitted || a.v != null)){
+    if(hasInput(a?.v)){
       const q = QMAP[id];
       if(q.type==='codefill'){
         const res = judgeCodefill(q, a.v);
@@ -125,8 +131,8 @@ function finishExam(auto){
         a.ok = isRight(q, a.v);
       }
       a.submitted = true;
-      record(q, a.ok, true);
-    }
+      record(q, a, true);
+    }else delete s.answers[id];
   });
   persist();
   s.finished = true;

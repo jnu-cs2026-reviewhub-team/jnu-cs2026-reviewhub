@@ -16,9 +16,9 @@ function save(){
 
 const TEMPLATE = '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n';
 
-function draft(pid){ return data.drafts[pid] != null ? data.drafts[pid] : TEMPLATE; }
+function draft(pid, starter=TEMPLATE){ return data.drafts[pid] ?? starter; }
 function setDraft(pid, code){ data.drafts[pid] = code; save(); }
-function resetDraft(pid){ delete data.drafts[pid]; save(); return TEMPLATE; }
+function resetDraft(pid, starter=TEMPLATE){ delete data.drafts[pid]; save(); return starter; }
 
 function addSubmission(rec){
   data.submissions.push(rec);

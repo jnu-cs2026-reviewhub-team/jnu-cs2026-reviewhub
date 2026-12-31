@@ -10,7 +10,6 @@ export const SITE = {
   setsSub: '含参考答案与评分标准',
   footerCredit: '题目来自同济《高等数学》第七版上册课后习题；参考答案整理自教材习题答案与《习题全解指南》，评分标准由AI整理，仅供学习交流。',
   downloadName: '高等数学（上）答题记录.json',
-  themeKey: 'reviewhub.nav.theme',
   placeholders: {
     fill: '输入答案',
     text: '写出你的答案，多行内容请分行输入',

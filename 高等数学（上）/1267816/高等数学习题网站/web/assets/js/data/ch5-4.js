@@ -14,39 +14,23 @@ export default {
 (5)$\displaystyle\int_0^{+\infty}\mathrm{e}^{-pt}\sin\omega t\mathrm{d}t\ (p>0,\omega>0)$；　（6）$\displaystyle\int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{x^2+2x+2}$；
 (7)$\displaystyle\int_0^1\frac{x\mathrm{d}x}{\sqrt{1-x^2}}$；　（8）$\displaystyle\int_0^2\frac{\mathrm{d}x}{(1-x)^2}$；
 (9)$\displaystyle\int_1^2\frac{x\mathrm{d}x}{\sqrt{x-1}}$；　（10）$\displaystyle\int_1^{\mathrm{e}}\frac{\mathrm{d}x}{x\sqrt{1-(\ln x)^2}}$.`,
-      ans: String.raw`(1) $\displaystyle\int_1^{+\infty}\frac{\mathrm{d}x}{x^4}=\left[-\frac{1}{3x^3}\right]_1^{+\infty}=\frac{1}{3}$.
-(2) $\displaystyle\int_1^t\frac{\mathrm{d}x}{\sqrt{x}}=\left[2\sqrt{x}\right]_1^t=2\sqrt{t}-2$，当 $t\to+\infty$ 时，该极限不存在，故该反常积分发散.
-(3) $\displaystyle\int_0^{+\infty}\mathrm{e}^{-ax}\mathrm{d}x=\left[-\frac{1}{a}\mathrm{e}^{-ax}\right]_0^{+\infty}=\frac{1}{a}$.
-(4) $\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{(1+x)(1+x^2)}=\int_0^{+\infty}\frac{1}{2}\left(\frac{1}{1+x}+\frac{1-x}{1+x^2}\right)\mathrm{d}x$
-$$=\left[\frac{1}{4}\ln\frac{(1+x)^2}{1+x^2}+\frac{1}{2}\arctan x\right]_0^{+\infty}$$
-$$=\frac{\pi}{4}.$$
-(5) $\displaystyle\int\mathrm{e}^{-pt}\sin\omega t\mathrm{d}t=-\frac{1}{p}\int\sin\omega t\mathrm{d}(\mathrm{e}^{-pt})$
-$$=-\frac{1}{p}\mathrm{e}^{-pt}\sin\omega t+\frac{\omega}{p}\int\mathrm{e}^{-pt}\cos\omega t\mathrm{d}t$$
-$$=-\frac{1}{p}\mathrm{e}^{-pt}\sin\omega t-\frac{\omega}{p^2}\int\cos\omega t\mathrm{d}(\mathrm{e}^{-pt})$$
-$$=-\frac{1}{p}\mathrm{e}^{-pt}\sin\omega t-\frac{\omega}{p^2}\mathrm{e}^{-pt}\cos\omega t-\frac{\omega^2}{p^2}\int\mathrm{e}^{-pt}\sin\omega t\mathrm{d}t,$$
-因此，
-$$\int\mathrm{e}^{-pt}\sin\omega t\mathrm{d}t=\frac{-p\mathrm{e}^{-pt}\sin\omega t-\omega\mathrm{e}^{-pt}\cos\omega t}{p^2+\omega^2}+C,$$
-故
-$$\int_0^{+\infty}\mathrm{e}^{-pt}\sin\omega t\mathrm{d}t=\left[\frac{-p\mathrm{e}^{-pt}\sin\omega t-\omega\mathrm{e}^{-pt}\cos\omega t}{p^2+\omega^2}\right]_0^{+\infty}$$
-$$=\frac{\omega}{p^2+\omega^2}.$$
-(6) $\displaystyle\int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{x^2+2x+2}=\int_{-\infty}^0\frac{\mathrm{d}(x+1)}{(x+1)^2+1}+\int_0^{+\infty}\frac{\mathrm{d}(x+1)}{(x+1)^2+1}$
-$$=[\arctan(x+1)]_{-\infty}^0+[\arctan(x+1)]_0^{+\infty}=\pi.$$
-(7) $\displaystyle\int_0^1\frac{x\mathrm{d}x}{\sqrt{1-x^2}}=\left[-\sqrt{1-x^2}\right]_0^1=1$.
-(8) $\displaystyle\int_0^t\frac{\mathrm{d}x}{(1-x)^2}=\left[\frac{1}{1-x}\right]_0^t=\frac{1}{1-t}-1$，当 $t\to1$ 时极限不存在，故原反常积分发散.
-(9) $\displaystyle\int_1^2\frac{x\mathrm{d}x}{\sqrt{x-1}}\stackrel{x=u^2+1}{=}2\int_0^1(u^2+1)\mathrm{d}u=\frac{8}{3}$.
-(10) $\displaystyle\int_1^{\mathrm{e}}\frac{\mathrm{d}x}{x\sqrt{1-(\ln x)^2}}=\int_1^{\mathrm{e}}\frac{\mathrm{d}(\ln x)}{\sqrt{1-(\ln x)^2}}=[\arcsin\ln x]_1^{\mathrm{e}}=\frac{\pi}{2}$.`,
-      exp: String.raw`按定义求 $\lim\limits_{t\to+\infty}\int_a^t f$ 或 $\lim\limits_{t\to b^-}\int_a^t f$，分别判断无穷限与瑕积分收敛性。`,
+      ans: String.raw`(1)$[-1/(3x^3)]_1^R\to1/3$，收敛。
+(2)$[2\sqrt x]_1^R=2\sqrt R-2\to+\infty$，发散。
+(3)$a>0$使$e^{-aR}\to0$，故积分收敛到$[-e^{-ax}/a]_0^{+\infty}=1/a$。
+(4)拆成$\frac12(\frac1{1+x}+\frac{1-x}{1+x^2})$，积分为$[\frac14\ln\frac{(1+x)^2}{1+x^2}+\frac12\arctan x]_0^R$。比值趋于$1$，对数项趋于$0$，故收敛到$\pi/4$。分开取两个对数的极限会出现$\infty-\infty$。
+(5)绝对值不超过$e^{-pt}$，所以收敛。分部积分两次，或对下式求导验证，得$[-e^{-pt}\frac{p\sin\omega t+\omega\cos\omega t}{p^2+\omega^2}]_0^{+\infty}=\frac{\omega}{p^2+\omega^2}$。
+(6)分母为$(x+1)^2+1$。以$-1$为界，原函数$\arctan(x+1)$在左右两端分别趋于$-\pi/2,\pi/2$，两段各得$\pi/2$，总和为$\pi$。
+(7)$[-\sqrt{1-x^2}]_0^t\to1\ (t\to1^-)$，收敛。
+(8)$x=1$在区间内部。仅看左边，$\int_0^t(1-x)^{-2}\,dx=\frac1{1-t}-1\to+\infty\ (t\to1^-)$，原积分已发散。
+(9)令$u=\sqrt{x-1}$，$dx=2u\,du$消去奇性，得$2\int_0^1(1+u^2)\,du=8/3$，收敛。
+(10)令$u=\ln x$，得$\int_0^1\frac{du}{\sqrt{1-u^2}}=[\arcsin u]_0^1=\pi/2$，收敛。`,
+      exp: String.raw`先标出要取极限的位置。第(4)问把对数合并后再取极限，第(8)问检查区间内部，不能只看两端。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 1},
-        {text: String.raw`第(2)小题正确`, score: 1},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1},
-        {text: String.raw`第(9)小题正确`, score: 1},
-        {text: String.raw`第(10)小题正确`, score: 1}
+        {text: String.raw`无穷远的幂与指数(1)至(3)`, score: 3},
+        {text: String.raw`合并对数和指数衰减(4)(5)`, score: 2},
+        {text: String.raw`双侧分别收敛(6)`, score: 1},
+        {text: String.raw`区别端点与内部瑕点(7)(8)`, score: 2},
+        {text: String.raw`换元消去根式(9)(10)`, score: 2}
       ]
     },
     {
@@ -55,17 +39,13 @@ $$=[\arctan(x+1)]_{-\infty}^0+[\arctan(x+1)]_0^{+\infty}=\pi.$$
       type: 'calc',
       score: 8,
       q: String.raw`当 $k$ 为何值时，反常积分 $\displaystyle\int_2^{+\infty}\frac{\mathrm{d}x}{x(\ln x)^k}$ 收敛？当 $k$ 为何值时，这反常积分发散？又当 $k$ 为何值时，这反常积分取得最小值？`,
-      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x(\ln x)^k}=\int\frac{\mathrm{d}(\ln x)}{(\ln x)^k}=\begin{cases}\ln\ln x+C, & k=1,\\[4pt] -\dfrac{1}{(k-1)\ln^{k-1}x}+C, & k\neq1,\end{cases}$
-因此当 $k\leqslant1$ 时，反常积分发散；当 $k>1$ 时，该反常积分收敛，此时
-$$\int_2^{+\infty}\frac{\mathrm{d}x}{x(\ln x)^k}=\left[-\frac{1}{(k-1)\ln^{k-1}x}\right]_2^{+\infty}=\frac{1}{(k-1)(\ln 2)^{k-1}}.$$
-记 $f(k)=\dfrac{1}{(k-1)(\ln 2)^{k-1}}$，则
-$$f'(k)=-\frac{1}{(k-1)^2(\ln 2)^{2k-2}}\left[(\ln 2)^{k-1}+(k-1)(\ln 2)^{k-1}\ln\ln 2\right]$$
-$$=-\frac{1+(k-1)\ln\ln 2}{(k-1)^2(\ln 2)^{k-1}},$$
-令 $f'(k)=0$，得 $k=1-\dfrac{1}{\ln\ln 2}$. 当 $1<k<1-\dfrac{1}{\ln\ln 2}$ 时 $f'(k)<0$，当 $k>1-\dfrac{1}{\ln\ln 2}$ 时 $f'(k)>0$，故 $k=1-\dfrac{1}{\ln\ln 2}$ 为函数 $f(k)$ 的最小值点，即当 $k=1-\dfrac{1}{\ln\ln 2}$ 时所给反常积分取得最小值.`,
-      exp: String.raw`写原函数，按 $k$ 讨论无穷远处极限，再求积分值的最小值。`,
+      ans: String.raw`令$u=\ln x$，原积分变为$\int_{\ln2}^\infty u^{-k}\,du$。$k=1$时原函数为$\ln u$，$k<1$时原函数为$u^{1-k}/(1-k)$，两者在无穷远都发散。
+$k>1$时收敛，值为$I(k)=(\ln2)^{1-k}/(k-1)$。取对数后求导得$(\ln I)'=-\ln(\ln2)-1/(k-1)$。因$0<\ln2<1$，这个导数从负变正，唯一零点$k=1-1/\ln(\ln2)$给出最小值。`,
+      exp: String.raw`分母的$x$和$dx$能凑成$d(\ln x)$。算出积分关于$k$的表达式后，它恒正，对它的对数求导更省事。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`换元判收敛并处理临界值`, score: 3},
+        {text: String.raw`求出积分随参数的表达式`, score: 2},
+        {text: String.raw`求驻点并判断两侧增减`, score: 3}
       ]
     },
     {
@@ -74,14 +54,12 @@ $$=-\frac{1+(k-1)\ln\ln 2}{(k-1)^2(\ln 2)^{k-1}},$$
       type: 'calc',
       score: 8,
       q: String.raw`利用递推公式计算反常积分 $I_n=\displaystyle\int_0^{+\infty}x^n\mathrm{e}^{-x}\mathrm{d}x\ (n\in\mathbf{N})$.`,
-      ans: String.raw`$I_0=\displaystyle\int_0^{+\infty}\mathrm{e}^{-x}\mathrm{d}x=\left[-\mathrm{e}^{-x}\right]_0^{+\infty}=1$.
-当 $n\geqslant1$ 时，
-$$I_n=-\int_0^{+\infty}x^n\mathrm{d}(\mathrm{e}^{-x})=-\left[x^n\mathrm{e}^{-x}\right]_0^{+\infty}+n\int_0^{+\infty}x^{n-1}\mathrm{e}^{-x}\mathrm{d}x=nI_{n-1},$$
-故有 $I_n=n!$.`,
-      exp: String.raw`分部积分建立 $I_n$ 与 $I_{n-1}$ 的递推关系，结合 $I_0$ 求通项。`,
+      ans: String.raw`$I_0=[-e^{-x}]_0^\infty=1$。当$n\ge1$时，分部积分得$I_n=[-x^ne^{-x}]_0^\infty+nI_{n-1}$。下端$x^n=0$，上端$x^n/e^x\to0$（连续用$n$次洛必达法则即可）。因此$I_n=nI_{n-1}=n!$。`,
+      exp: String.raw`从$n=0$算起。对$x^n$求导恰好降低一次幂，对指数积分又能保留原来的形状。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`确定初值`, score: 2},
+        {text: String.raw`说明边界项消失`, score: 3},
+        {text: String.raw`递推得到阶乘`, score: 3}
       ]
     },
     {
@@ -90,13 +68,12 @@ $$I_n=-\int_0^{+\infty}x^n\mathrm{d}(\mathrm{e}^{-x})=-\left[x^n\mathrm{e}^{-x}\
       type: 'calc',
       score: 6,
       q: String.raw`计算反常积分 $\displaystyle\int_0^1\ln x\mathrm{d}x$.`,
-      ans: String.raw`$\displaystyle\int\ln x\mathrm{d}x=x\ln x-\int x\cdot\frac{1}{x}\mathrm{d}x=x\ln x-x+C,$
-因此
-$$\int_0^1\ln x\mathrm{d}x=[x\ln x-x]_0^1=-1-\lim_{x\to0^+}(x\ln x-x)=-1.$$`,
-      exp: String.raw`找出瑕点，写成极限形式，用换元或分部积分后求极限。`,
+      ans: String.raw`$\int_t^1\ln x\,dx=[x\ln x-x]_t^1=-1-t\ln t+t$。当$t\to0^+$，用洛必达法则得$\lim\frac{\ln t}{1/t}=\lim(-t)=0$，故原积分为$-1$。`,
+      exp: String.raw`先把下限换成$t>0$。分部积分后要取极限的是$t\ln t$，可以改写成商。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`截断下限`, score: 2},
+        {text: String.raw`分部积分`, score: 2},
+        {text: String.raw`计算下端极限和积分值`, score: 2}
       ]
     }
   ]

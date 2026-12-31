@@ -1,4 +1,5 @@
 /* 进度域：对错记录、错题本、收藏、统计。 */
+import { recordResult } from '../../../../../../../framework/progress.js';
 import { store, persist } from '../core/store.js';
 import { QUESTIONS, QMAP } from '../data/index.js';
 import { emit } from '../core/bus.js';
@@ -31,25 +32,10 @@ function typeStats(type){
   return {total:ids.length, done, ok, acc: done? ok/done : 0};
 }
 
-/* 错题本需连续2次答对才移出，避免一次蒙对就消掉错题。 */
-function record(q, ok, silent){
-  store.progress[q.id] = ok ? 'ok' : 'no';
-  if(ok){
-    if(store.wrong[q.id]){
-      const n = (store.streak[q.id]||0) + 1;
-      if(n >= 2){
-        delete store.wrong[q.id];
-        delete store.streak[q.id];
-        if(!silent) emit('toast', '连续两次答对，已移出错题本 ✓');
-      }else{
-        store.streak[q.id] = n;
-        if(!silent) emit('toast', '答对1次，再答对1次移出错题本');
-      }
-    }else delete store.streak[q.id];
-  }else{
-    delete store.streak[q.id];
-    store.wrong[q.id] = (store.wrong[q.id]||0) + 1;
-  }
+// 改判要替换本次结果，不能把同一次作答算成先错后对。
+function record(q, answer, silent=false){
+  const message = recordResult(store, q.id, answer.ok ? 'ok' : 'no', answer);
+  if (message && !silent) emit('toast', message);
   persist();
 }
 

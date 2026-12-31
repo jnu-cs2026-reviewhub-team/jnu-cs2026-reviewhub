@@ -12,7 +12,7 @@ export default {
       q: String.raw`下列函数组在其定义区间内线性相关的是（　）。`,
       opts: [String.raw`$x,\ 2x$`, String.raw`$\mathrm{e}^{-x},\ \mathrm{e}^{x}$`, String.raw`$\cos 2x,\ \sin 2x$`, String.raw`$x,\ x^2$`],
       ans: 'A',
-      exp: String.raw`计算朗斯基行列式 $W$，恒不为零则线性无关；恒为零时需进一步讨论。`,
+      exp: String.raw`两个非零函数线性相关，等价于其中一个是另一个的固定倍数。$2x$始终等于$x$的两倍。其余三组在分母不为零处，后者与前者之比分别为$e^{2x},\tan2x,x$，都随$x$变化。`,
       rubric: []
     },
     {
@@ -25,16 +25,8 @@ export default {
       q: String.raw`验证：
 $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\dfrac{1}{12}\mathrm{e}^{5x}$（$C_1,C_2$ 是任意常数）是方程 $y''-3y'+2y=\mathrm{e}^{5x}$ 的通解
 ______`,
-      ans: String.raw`记 $y_1=\mathrm{e}^x,y_2=\mathrm{e}^{2x},y^*=\dfrac1{12}\mathrm{e}^{5x}$，则
-$$y_1''-3y_1'+2y_1=\mathrm{e}^x-3\mathrm{e}^x+2\mathrm{e}^x=0,$$
-$$y_2''-3y_2'+2y_2=4\mathrm{e}^{2x}-6\mathrm{e}^{2x}+2\mathrm{e}^{2x}=0.$$
-故 $y_1$ 与 $y_2$ 是原方程对应的齐次方程的解，易见 $y_1$ 与 $y_2$ 是线性无关的.
-又因
-$$y^{*''}-3y^{*'}+2y^*=\frac{25}{12}\mathrm{e}^{5x}-\frac{15}{12}\mathrm{e}^{5x}+\frac2{12}\mathrm{e}^{5x}=\mathrm{e}^{5x},$$
-故 $y^*$ 是原方程的一个特解，所以
-$$y=C_1y_1+C_2y_2+y^*=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\frac1{12}\mathrm{e}^{5x}$$
-是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=\mathrm{e}^x,y_2=\mathrm{e}^{2x},y^*=\dfrac1{12}\mathrm{e}^{5x}$，则。`,
+      ans: String.raw`左边作用在$e^{rx}$上等于$(r-1)(r-2)e^{rx}$。$r=1,2$给两个独立齐次解，$r=5$给$12e^{5x}$，所以固定项乘$1/12$后恰好满足右端。`,
+      exp: String.raw`把三个指数逐项展开会重复做相同的求导。换成一个参数$r$后，只需代三个数。两个不同的齐次指数还保证任意常数彼此独立。`,
       rubric: []
     },
     {
@@ -47,19 +39,8 @@ $$y=C_1y_1+C_2y_2+y^*=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}+\frac1{12}\mathrm{e}^{5
       q: String.raw`验证：
 $y=C_1\cos 3x+C_2\sin 3x+\dfrac{1}{32}(4x\cos x+\sin x)$（$C_1,C_2$ 是任意常数）是方程 $y''+9y=x\cos x$ 的通解
 ______`,
-      ans: String.raw`记 $y_1=\cos 3x,y_2=\sin 3x,y^*=\dfrac1{32}(4x\cos x+\sin x)$. 因
-$$y_1''+9y_1=-9\cos 3x+9\cos 3x=0,$$
-$$y_2''+9y_2=-9\sin 3x+9\sin 3x=0,$$
-故 $y_1$ 与 $y_2$ 是原方程对应的齐次方程的解，易见它们是线性无关的.
-又因
-$$y^{*'}=\frac1{32}(4\cos x-4x\sin x+\cos x)=\frac1{32}(5\cos x-4x\sin x),$$
-$$y^{*''}=\frac1{32}(-5\sin x-4\sin x-4x\cos x)=\frac1{32}(-4x\cos x-9\sin x),$$
-有
-$$y^{*''}+9y^*=\frac1{32}(-4x\cos x-9\sin x)+\frac9{32}(4x\cos x+\sin x)=x\cos x.$$
-故 $y^*$ 是原方程的一个特解. 所以
-$$y=C_1y_1+C_2y_2+y^*=C_1\cos 3x+C_2\sin 3x+\frac1{32}(4x\cos x+\sin x)$$
-是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=\cos 3x,y_2=\sin 3x,y^*=\dfrac1{32}(4x\cos x+\sin x)$。`,
+      ans: String.raw`令$L[y]=y''+9y$，则$L[\cos3x]=L[\sin3x]=0$。又$L[4x\cos x+\sin x]=4(8x\cos x-2\sin x)+8\sin x=32x\cos x$，除以$32$即得右端。两齐次解独立。`,
+      exp: String.raw`这道题里$\sin x$看似多余，实际是为了抵消$x\cos x$求两次导时产生的正弦项。漏掉乘积求导的交叉项就会看不到这种抵消。`,
       rubric: []
     },
     {
@@ -72,14 +53,8 @@ $$y=C_1y_1+C_2y_2+y^*=C_1\cos 3x+C_2\sin 3x+\frac1{32}(4x\cos x+\sin x)$$
       q: String.raw`验证：
 $y=C_1x^2+C_2x^2\ln x$（$C_1,C_2$ 是任意常数）是方程 $x^2y''-3xy'+4y=0$ 的通解
 ______`,
-      ans: String.raw`记 $y_1=x^2,y_2=x^2\ln x$，则
-$$y_1'=2x,\quad y_1''=2;\quad y_2'=2x\ln x+x,\quad y_2''=2\ln x+3.$$
-$$x^2y_1''-3xy_1'+4y_1=x^2\cdot2-3x\cdot2x+4x^2=0,$$
-$$x^2y_2''-3xy_2'+4y_2=x^2(2\ln x+3)-3x(2x\ln x+x)+4x^2\ln x=0,$$
-故 $y_1$ 与 $y_2$ 是方程的解，易见 $y_1$ 与 $y_2$ 线性无关，所以
-$$y=C_1y_1+C_2y_2=C_1x^2+C_2x^2\ln x$$
-是方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=x^2,y_2=x^2\ln x$，则 $$y_1'=2x,\quad y_1''=2;\quad y_2'=2x\ln x+x,\quad y_2''=2\ln x+3.$$。`,
+      ans: String.raw`取$t=\ln x$，$y=x^2u(t)$。有$xy'=x^2(2u+u')$和$x^2y''=x^2(2u+3u'+u'')$，代入只剩$u''=0$。因此$u=C_1+C_2t$，还原即为题给通解。`,
+      exp: String.raw`两项共同含有$x^2$，除去后分别是常数和$\ln x$。把对数当新变量，就能将整个候选解化为一次函数。求导时每次对$\ln x$求导都带出$1/x$。`,
       rubric: []
     },
     {
@@ -92,16 +67,8 @@ $$y=C_1y_1+C_2y_2=C_1x^2+C_2x^2\ln x$$
       q: String.raw`验证：
 $y=C_1x^5+\dfrac{C_2}{x}-\dfrac{x^2}{9}\ln x$（$C_1,C_2$ 是任意常数）是方程 $x^2y''-3xy'-5y=x^2\ln x$ 的通解
 ______`,
-      ans: String.raw`记 $y_1=x^5,y_2=\dfrac1x,y^*=-\dfrac19x^2\ln x$，则
-$$x^2y_1''-3xy_1'-5y_1=x^2\cdot20x^3-3x\cdot5x^4-5x^5=0,$$
-$$x^2y_2''-3xy_2'-5y_2=x^2\left(\frac2{x^3}\right)-3x\left(-\frac1{x^2}\right)-\frac5x=0,$$
-故 $y_1$ 与 $y_2$ 是原方程对应的齐次方程的解，易见它们是线性无关的. 又因
-$$x^2y^{*''}-3xy^{*'}-5y^*=x^2\cdot\frac{2\ln x+3}{9}-3x\frac{2x\ln x+x}{9}-5\cdot\frac{x^2\ln x}{9}$$
-$$=x^2\ln x,$$
-故 $y^*$ 是原方程的一个特解. 所以
-$$y=C_1y_1+C_2y_2+y^*=C_1x^5+C_2\frac1x-\frac19x^2\ln x$$
-是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=x^5,y_2=\dfrac1x,y^*=-\dfrac19x^2\ln x$，则。`,
+      ans: String.raw`令$t=\ln x,\ y=x^2u(t)$，则$x^2y''-3xy'-5y=x^2(u''-9u)$。$u''-9u=t$有通解$C_1e^{3t}+C_2e^{-3t}-t/9$，还原正好得到题中三项。`,
+      exp: String.raw`右端$x^2\ln x$提示先提出$x^2$。变换后固定项是一次函数，二阶导数为零，要使$-9u$得到$t$，系数只能是$-1/9$。`,
       rubric: []
     },
     {
@@ -114,19 +81,8 @@ $$y=C_1y_1+C_2y_2+y^*=C_1x^5+C_2\frac1x-\frac19x^2\ln x$$
       q: String.raw`验证：
 $y=\dfrac{1}{x}(C_1\mathrm{e}^x+C_2\mathrm{e}^{-x})+\dfrac{\mathrm{e}^x}{2}$（$C_1,C_2$ 是任意常数）是方程 $xy''+2y'-xy=\mathrm{e}^x$ 的通解
 ______`,
-      ans: String.raw`记 $y_1=\dfrac{\mathrm{e}^x}{x},y_2=\dfrac{\mathrm{e}^{-x}}{x},y^*=\dfrac{\mathrm{e}^x}{2}$，则
-$$y_1'=\left(\frac1x-\frac1{x^2}\right)\mathrm{e}^x,\quad y_1''=\left(\frac1x-\frac2{x^2}+\frac2{x^3}\right)\mathrm{e}^x,$$
-$$y_2'=\left(-\frac1x-\frac1{x^2}\right)\mathrm{e}^{-x},\quad y_2''=\left(\frac1x+\frac2{x^2}+\frac2{x^3}\right)\mathrm{e}^{-x},$$
-且
-$$xy_1''+2y_1'-xy_1=x\left(\frac1x-\frac2{x^2}+\frac2{x^3}\right)\mathrm{e}^x+2\left(\frac1x-\frac1{x^2}\right)\mathrm{e}^x-x\cdot\frac{\mathrm{e}^x}{x}=0,$$
-$$xy_2''+2y_2'-xy_2=x\left(\frac1x+\frac2{x^2}+\frac2{x^3}\right)\mathrm{e}^{-x}+2\left(-\frac1x-\frac1{x^2}\right)\mathrm{e}^{-x}-x\cdot\frac{\mathrm{e}^{-x}}{x}=0,$$
-故 $y_1$ 与 $y_2$ 是原方程对应的齐次方程的解，易见它们是线性无关的.
-又因 $y^{*'}=y^{*''}=\dfrac{\mathrm{e}^x}{2}$，且
-$$xy^{*''}+2y^{*'}-xy^*=x\cdot\frac{\mathrm{e}^x}{2}+\mathrm{e}^x-x\cdot\frac{\mathrm{e}^x}{2}=\mathrm{e}^x,$$
-故 $y^*$ 是原方程的一个特解. 所以
-$$y=C_1y_1+C_2y_2+y^*=\frac{C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}}x+\frac{\mathrm{e}^x}2$$
-是原方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：记 $y_1=\dfrac{\mathrm{e}^x}{x},y_2=\dfrac{\mathrm{e}^{-x}}{x},y^*=\dfrac{\mathrm{e}^x}{2}$，则。`,
+      ans: String.raw`令$u=xy$，则$u''-u=xy''+2y'-xy=e^x$。$e^x,e^{-x}$为独立齐次解，$u_p=xe^x/2$满足$u_p''-u_p=e^x$。两边除以$x$即得原式。`,
+      exp: String.raw`如果直接对$e^x/x$连续求导，会遇到很多分母。看到$xy''+2y'$可以倒推$(xy)''$，同时消去候选解中的分母，验证就剩下常系数方程。`,
       rubric: []
     },
     {
@@ -139,24 +95,8 @@ $$y=C_1y_1+C_2y_2+y^*=\frac{C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}}x+\frac{\mathrm{e
       q: String.raw`验证：
 $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}+C_3\cos x+C_4\sin x-x^2$（$C_1,C_2,C_3,C_4$ 是任意常数）是方程 $y^{(4)}-y=x^2$ 的通解.
 ______`,
-      ans: String.raw`令 $y_1=\mathrm{e}^x,y_2=\mathrm{e}^{-x},y_3=\cos x,y_4=\sin x$，易见
-$$y_i^{(4)}=y_i,\quad i=1,2,3,4.$$
-故 $y_i\ (i=1,2,3,4)$ 是原方程对应的齐次方程 $y^{(4)}-y=0$ 的解.
-下面说明 $y_i\ (i=1,2,3,4)$ 在它们的定义域 $\mathbf{R}$ 中是线性无关的. 令
-$$k_1\mathrm{e}^x+k_2\mathrm{e}^{-x}+k_3\cos x+k_4\sin x=0,$$
-分别取 $x=0,\dfrac\pi2,-\dfrac\pi2,\pi$，则有
-$$\begin{cases}k_1+k_2+k_3+0=0,\\\mathrm{e}^{\frac\pi2}k_1+\mathrm{e}^{-\frac\pi2}k_2+0+k_4=0,\\\mathrm{e}^{-\frac\pi2}k_1+\mathrm{e}^{\frac\pi2}k_2+0-k_4=0,\\\mathrm{e}^{\pi}k_1+\mathrm{e}^{-\pi}k_2-k_3+0=0.\end{cases}$$
-根据线性代数的知识，经计算，上述齐次线性方程组的系数行列式
-$$\begin{vmatrix}1&1&1&0\\\mathrm{e}^{\frac\pi2}&\mathrm{e}^{-\frac\pi2}&0&1\\\mathrm{e}^{-\frac\pi2}&\mathrm{e}^{\frac\pi2}&0&-1\\\mathrm{e}^{\pi}&\mathrm{e}^{-\pi}&-1&0\end{vmatrix}\neq0,$$
-故齐次线性方程组仅有零解 $k_1=0,k_2=0,k_3=0,k_4=0$. 这说明 $y_1,y_2,y_3,y_4$ 是线性无关的.
-又令 $y^*=-x^2$，则 $y^{*(4)}=0$，且 $y^{*(4)}-y^*=0-(-x^2)=x^2$，故 $y^*$ 是原方程的一个特解. 所以
-$$y=C_1y_1+C_2y_2+C_3y_3+C_4y_4+y^*$$
-$$=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}+C_3\cos x+C_4\sin x+x^2$$
-是原方程的通解.
-\*5. 已知 $y_1(x)=\mathrm{e}^x$ 是齐次线性方程
-$$(2x-1)y''-(2x+1)y'+2y=0$$
-的一个解，求此方程的通解.`,
-      exp: String.raw`分别验证 $y_1,y_2$ 是齐次方程的解且线性无关，再验证 $y^*$ 是非齐次方程的特解。 本题起手：令 $y_1=\mathrm{e}^x,y_2=\mathrm{e}^{-x},y_3=\cos x,y_4=\sin x$，易见。`,
+      ans: String.raw`$r^4-1=(r-1)(r+1)(r^2+1)$给出四个独立齐次解$e^x,e^{-x},\cos x,\sin x$。$(-x^2)^{(4)}-(-x^2)=x^2$，所以加上特解$-x^2$得到全部解。`,
+      exp: String.raw`检查最后一项时，四次求导已把二次式消掉，只有原方程左边的$-y$还在起作用。因此特解的符号要与右边相反。四阶方程还需要四个独立常数。`,
       rubric: []
     }
   ]

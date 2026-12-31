@@ -13,11 +13,11 @@ export default {
 (2) $f(x)$ 在 $x_0$ 的某一去心邻域内有界是 $\lim\limits_{x\to x_0}f(x)$ 存在的______条件，$\lim\limits_{x\to x_0}f(x)$ 存在是 $f(x)$ 在 $x_0$ 的某一去心邻域内有界的______条件；
 (3) $f(x)$ 在 $x_0$ 的某一去心邻域内无界是 $\lim\limits_{x\to x_0}f(x)=\infty$ 的______条件，$\lim\limits_{x\to x_0}f(x)=\infty$ 是 $f(x)$ 在 $x_0$ 的某一去心邻域内无界的______条件；
 (4) $f(x)$ 当 $x\to x_0$ 时的右极限 $f(x_0^+)$ 及左极限 $f(x_0^-)$ 都存在且相等是 $\lim\limits_{x\to x_0}f(x)$ 存在的______条件。`,
-      ans: String.raw`(1) 必要，充分。
-(2) 必要，充分。
-(3) 必要，充分。
-(4) 充分必要。`,
-      exp: String.raw`判断“$A$ 是 $B$ 的什么条件”：$B\Rightarrow A$ 则 $A$ 必要，$A\Rightarrow B$ 则 $A$ 充分。收敛 $\Rightarrow$ 有界，反之不成立；极限存在 $\Rightarrow$ 局部有界，反之不成立；无穷大 $\Rightarrow$ 局部无界，反之不成立。`,
+      ans: String.raw`(1)必要，充分。收敛能管住数列的尾部，剩余有限项也有界。反例$(-1)^n$有界却不收敛。
+(2)必要，充分。取误差1，函数在足够小的去心邻域内离极限不到1。反过来，$\sin(1/x)$在0附近有界却没有极限。
+(3)必要，充分。趋于无穷大意味着走得足够近后，绝对值始终超过给定常数。无界却只要求能超过它。例如$\sin(1/x)/x$在0附近无界，但沿$x=1/(n\pi)$恒为0。
+(4)充分必要。双侧极限存在时，限制到任意一侧仍趋向同一个值。反过来，取两侧允许半径中较小的一个即可同时管住左右。`,
+      exp: String.raw`若只能推出$P\Rightarrow Q$，则$P$足以得到$Q$，而$Q$是$P$必需的。先画箭头，再回到每个空看问的是哪一端。第(3)问尤其要分辨“有一些点”和“所有足够近的点”。`,
       rubric: [
         {text: String.raw`(1) 必要、充分，每空1分`, score: 2},
         {text: String.raw`(2) 必要、充分，每空1分`, score: 2},
@@ -33,16 +33,12 @@ export default {
       q: String.raw`*2. 已知函数
 $$f(x)=\begin{cases}(\cos x)^{-x^2},&0<|x|<\dfrac{\pi}{2},\\a,&x=0\end{cases}$$
 在 $x=0$ 连续，则 $a=$______。`,
-      ans: String.raw`由连续性，$a=f(0)=\lim\limits_{x\to0}f(x)$。写成指数形式：
-$$\lim_{x\to0}(\cos x)^{-x^2}=\exp\left(\lim_{x\to0}-x^2\ln\cos x\right).$$
-当 $x\to0$ 时 $\ln\cos x=\ln[1+(\cos x-1)]\sim\cos x-1\sim-\dfrac{x^2}{2}$，所以
-$$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
-故 $a=e^0=1$。`,
-      exp: String.raw`幂指函数取对数求极限；$\ln\cos x\sim-\dfrac{x^2}{2}$。`,
+      ans: String.raw`连续要求$a$等于附近函数值的极限。这里底数趋于1，指数$-x^2$也趋于0。写成$$ (\cos x)^{-x^2}=\exp[-x^2\ln(\cos x)].$$因为$\cos x\to1$，所以$\ln(\cos x)\to0$，指数中的乘积趋于0，故$a=e^0=1$。`,
+      exp: String.raw`看清$x^2$前的负号。指数整体趋于0，无须按$1^\infty$处理。把幂写成指数与对数的复合，直接用连续性。`,
       rubric: [
-        {text: String.raw`写出 $a=\lim\limits_{x\to0}(\cos x)^{-x^2}$ 并化为指数形式，1分`, score: 1},
-        {text: String.raw`用 $\ln\cos x\sim-\dfrac{x^2}{2}$ 算出指数极限为 $0$，2分`, score: 2},
-        {text: String.raw`得出 $a=1$，1分`, score: 1}
+        {text: String.raw`把连续条件写成极限等于$a$`, score: 1},
+        {text: String.raw`说明底数趋于1且指数趋于0时为何可以取极限`, score: 2},
+        {text: String.raw`求出$a=1$`, score: 1}
       ]
     },
     {
@@ -58,7 +54,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
         String.raw`$f(x)$ 是比 $x$ 低阶的无穷小`
       ],
       ans: 'B',
-      exp: String.raw`$\lim\limits_{x\to0}\dfrac{2^x+3^x-2}{x}=\lim\limits_{x\to0}\dfrac{2^x-1}{x}+\lim\limits_{x\to0}\dfrac{3^x-1}{x}=\ln2+\ln3=\ln6\ne1$，是非零常数，所以同阶但非等价。`,
+      exp: String.raw`写成$(2^x-1)+(3^x-1)$，分别除以$x$，极限是$\ln2+\ln3=\ln6$。它有限且不为0，故同阶。它又不等于1，故不等价。`,
       rubric: [
         {text: '选出正确选项得4分，错选、多选、不选不得分', score: 4}
       ]
@@ -76,7 +72,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
         '连续点'
       ],
       ans: 'B',
-      exp: String.raw`$x\to0^+$ 时 $e^{\frac{1}{x}}\to+\infty$，$f(x)\to1$；$x\to0^-$ 时 $e^{\frac{1}{x}}\to0$，$f(x)\to-1$。左右极限存在但不相等，是跳跃间断点。`,
+      exp: String.raw`从右边靠近0，$e^{1/x}\to+\infty$，分子分母同除以它得右极限1。从左边靠近时，$e^{1/x}\to0$，直接代入得左极限$-1$。两端有限但不相等，这是跳跃间断点。`,
       rubric: [
         {text: '选出正确选项得4分，错选、多选、不选不得分', score: 4}
       ]
@@ -95,7 +91,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
 (2) 由 $0\le\ln x\le1$ 得 $1\le x\le e$，定义域为 $[1,e]$。
 (3) 由 $0\le\arctan x\le1$ 得 $0\le x\le\tan1$，定义域为 $[0,\tan1]$。
 (4) 由 $0\le\cos x\le1$ 得 $2n\pi-\dfrac{\pi}{2}\le x\le2n\pi+\dfrac{\pi}{2}\ (n\in\mathbf{Z})$，定义域为 $\bigcup_{n\in\mathbf{Z}}\left[2n\pi-\dfrac{\pi}{2},2n\pi+\dfrac{\pi}{2}\right]$。`,
-      exp: String.raw`令内层函数的值落在 $[0,1]$ 内解不等式；注意 $\arctan x$ 的单调区间与 $\cos x$ 的周期性。`,
+      exp: String.raw`把四个内层表达式依次放进$0\le u\le1$。前三个能用单调性反解，最后一个先在单位圆上找余弦非负的半圈，再平移整周期。`,
       rubric: [
         {text: String.raw`(1) $(-\infty,0]$，1.5分`, score: 1.5},
         {text: String.raw`(2) $[1,e]$，1.5分`, score: 1.5},
@@ -111,12 +107,10 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
       q: String.raw`*5. 设
 $$f(x)=\begin{cases}0,&x\le0,\\x,&x>0,\end{cases}\quad g(x)=\begin{cases}0,&x\le0,\\-x^2,&x>0,\end{cases}$$
 求 $f[f(x)]$，$g[g(x)]$，$f[g(x)]$，$g[f(x)]$。`,
-      ans: String.raw`由定义，$f(x)\ge0$，$g(x)\le0$ 对一切 $x\in\mathbf{R}$ 成立。
-$f[f(x)]=\begin{cases}0,&f(x)\le0,\\f(x),&f(x)>0,\end{cases}$ 而 $f(x)\ge0$，所以 $f[f(x)]=f(x)$。
-$g[g(x)]=\begin{cases}0,&g(x)\le0,\\-g^2(x),&g(x)>0,\end{cases}$ 而 $g(x)\le0$，所以 $g[g(x)]=0$。
-$f[g(x)]=\begin{cases}0,&g(x)\le0,\\g(x),&g(x)>0,\end{cases}$ 而 $g(x)\le0$，所以 $f[g(x)]=0$。
-$g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ 时 $f(x)=0$，值为 $0=g(x)$；当 $x>0$ 时 $f(x)=x>0$，值为 $-x^2=g(x)$。所以 $g[f(x)]=g(x)$。`,
-      exp: String.raw`先判断内层函数的值域落在哪一段，再代入外层；注意 $f$ 的值恒非负、$g$ 的值恒非正。`,
+      ans: String.raw`$f$保留所有非负输入，负输入变成0。因此$f(x)$再送入$f$不会变，$f(f(x))=f(x)$。
+$g$的输出都不大于0。两个函数一旦接到非正数都给出0，所以$g(g(x))=f(g(x))=0$。
+最后看$g(f(x))$。若$x>0$，内层直接交出$x$。若$x\le0$，内层交出0，而$g(0)=0=g(x)$。合起来$g(f(x))=g(x)$。`,
+      exp: String.raw`先列出$f$和$g$各自输出的正负范围。外层拿到的值若总在同一侧，就不用逐段代入。`,
       rubric: [
         {text: String.raw`$f[f(x)]=f(x)$，1.5分`, score: 1.5},
         {text: String.raw`$g[g(x)]=0$，1.5分`, score: 1.5},
@@ -126,6 +120,7 @@ $g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ �
     },
     {
       id: 'ch1-z-q6',
+      answerFig: 'assets/img/answer-1-z-6.svg',
       point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 6,
@@ -136,7 +131,7 @@ $g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ �
       ans: String.raw`(1) 把 $y=\sin x$ 的图形在 $x$ 轴下方的部分关于 $x$ 轴翻折到上方，$x$ 轴上方的部分不变，得到周期为 $\pi$、值域为 $[0,1]$ 的一串拱形。
 (2) 因为 $\sin|-x|=\sin|x|$ 是偶函数，先画出 $y=\sin x$ 在 $x\ge0$ 的部分，再关于 $y$ 轴对称地翻到 $x<0$ 一侧，得到关于 $y$ 轴对称的波浪形。
 (3) 把 $y=\sin x$ 的振幅放大为 $2$、周期由 $2\pi$ 放大为 $4\pi$，即横坐标伸长到原来的 $2$ 倍、纵坐标伸长到原来的 $2$ 倍。`,
-      exp: String.raw`(1) 绝对值把负值翻正；(2) 自变量取绝对值得到偶函数，保留右侧再对称；(3) $y=A\sin\omega x$ 的振幅为 $|A|$、周期为 $\dfrac{2\pi}{|\omega|}$。`,
+      exp: String.raw`绝对值放在正弦外面会改变纵坐标，放在里面会改变选用哪一边的横坐标。比较$x=3\pi/2$时前两问的高度，就能发现两幅图不一样。`,
       rubric: [
         {text: String.raw`(1) 说明“$x$ 轴下方翻折到上方”并画出正确图形，2分`, score: 2},
         {text: String.raw`(2) 说明偶函数对称性并画出正确图形，2分`, score: 2},
@@ -156,7 +151,7 @@ $$h=\sqrt{R^2-r^2}=\sqrt{R^2-\frac{(2\pi-\alpha)^2R^2}{4\pi^2}}=\frac{\sqrt{4\pi
 所以体积
 $$V=\frac{1}{3}\pi r^2h=\frac{1}{3}\pi\cdot\frac{(2\pi-\alpha)^2R^2}{4\pi^2}\cdot\frac{\sqrt{4\pi\alpha-\alpha^2}}{2\pi}R=\frac{R^3}{24\pi^2}(2\pi-\alpha)^2\sqrt{4\pi\alpha-\alpha^2},$$
 定义域为 $0<\alpha<2\pi$。`,
-      exp: String.raw`剪去扇形后剩余弧长等于底面周长，母线等于圆半径，再用 $h=\sqrt{R^2-r^2}$ 和 $V=\dfrac{1}{3}\pi r^2h$。`,
+      exp: String.raw`沿着纸片剩下的弧摸一圈，卷起来这段弧就是圆锥底面周长。原来铁片的半径变成了母线，不能直接拿它当高。`,
       rubric: [
         {text: String.raw`由弧长等于底面周长求出 $r=\dfrac{(2\pi-\alpha)R}{2\pi}$，2分`, score: 2},
         {text: String.raw`求出高 $h=\dfrac{\sqrt{4\pi\alpha-\alpha^2}}{2\pi}R$，2分`, score: 2},
@@ -172,7 +167,7 @@ $$V=\frac{1}{3}\pi r^2h=\frac{1}{3}\pi\cdot\frac{(2\pi-\alpha)^2R^2}{4\pi^2}\cdo
       ans: String.raw`当 $x\ne3$ 时，
 $$\left|\frac{x^2-x-6}{x-3}-5\right|=\left|\frac{(x-3)(x+2)}{x-3}-5\right|=|x+2-5|=|x-3|.$$
 对任意 $\varepsilon>0$，取 $\delta=\varepsilon$，当 $0<|x-3|<\delta$ 时 $\left|\dfrac{x^2-x-6}{x-3}-5\right|<\varepsilon$，所以极限为 $5$。`,
-      exp: String.raw`约去 $(x-3)$ 后化简为 $|x-3|$，取 $\delta=\varepsilon$。`,
+      exp: String.raw`目标误差里有一个$-5$。把原式约分后再减5，恰好能变成输入与3的距离。注意哪一步用到了$x\ne3$。`,
       rubric: [
         {text: String.raw`约分化简得 $|x-3|$，2分`, score: 2},
         {text: String.raw`取 $\delta=\varepsilon$ 并完成证明，2分`, score: 2}
@@ -192,20 +187,15 @@ $$\left|\frac{x^2-x-6}{x-3}-5\right|=\left|\frac{(x-3)(x+2)}{x-3}-5\right|=|x+2-
 (6) $\lim\limits_{x\to\frac{\pi}{2}}(\sin x)^{\tan x}$；
 (7) $\lim\limits_{x\to a}\dfrac{\ln x-\ln a}{x-a}\ (a>0)$；
 (8) $\lim\limits_{x\to0}\dfrac{x\tan x}{\sqrt{1-x^2}-1}$。`,
-      ans: String.raw`(1) 分子趋于 $1$，分母趋于 $0^+$，所以极限为 $\infty$。
-(2) 有理化：$\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt{x^2+1}+x}=\lim\limits_{x\to+\infty}\dfrac{1}{\sqrt{1+\frac{1}{x^2}}+1}=\dfrac{1}{2}$。
-(3) $\left(\dfrac{2x+3}{2x+1}\right)^{x+1}=\left(1+\dfrac{1}{x+\frac{1}{2}}\right)^{x+1}=\left[\left(1+\dfrac{1}{x+\frac{1}{2}}\right)^{x+\frac{1}{2}}\right]^{\frac{x+1}{x+\frac{1}{2}}}$，底数部分趋于 $e$，指数趋于 $1$，所以极限为 $e$。
-(4) $\tan x-\sin x=\sin x\cdot\dfrac{1-\cos x}{\cos x}\sim\dfrac{x^3}{2}$，所以原式 $=\dfrac{1}{2}$。
-(5) 记 $L=\lim\limits_{x\to0}\left(\dfrac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$，取对数：
-$$\ln L=\lim_{x\to0}\frac{1}{x}\ln\left(1+\frac{a^x+b^x+c^x-3}{3}\right)=\lim_{x\to0}\frac{1}{3}\left(\frac{a^x-1}{x}+\frac{b^x-1}{x}+\frac{c^x-1}{x}\right)=\frac{\ln a+\ln b+\ln c}{3},$$
-所以 $L=(abc)^{\frac{1}{3}}$。
-(6) 令 $t=x-\dfrac{\pi}{2}$，则 $\sin x=\cos t$，$\tan x=-\cot t$，当 $t\to0$ 时 $\ln\cos t\sim-\dfrac{t^2}{2}$，所以
-$$\lim_{x\to\frac{\pi}{2}}\tan x\ln\sin x=\lim_{t\to0}(-\cot t)\ln\cos t=\lim_{t\to0}\frac{-\cos t}{\sin t}\cdot\left(-\frac{t^2}{2}\right)=0,$$
-故原式 $=e^0=1$。
-(7) 令 $x=a+t$，则
-$$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\right)}{t}=\frac{1}{a}\lim_{t\to0}\ln\left(1+\frac{t}{a}\right)^{\frac{a}{t}}=\frac{1}{a}.$$
-(8) 当 $x\to0$ 时 $x\tan x\sim x^2$，$\sqrt{1-x^2}-1\sim-\dfrac{x^2}{2}$，所以原式 $=\lim\limits_{x\to0}\dfrac{x^2}{-\frac{1}{2}x^2}=-2$。`,
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。`,
+      ans: String.raw`(1)分子趋于1，分母从正侧趋于0，故为$+\infty$。
+(2)乘共轭得$\frac{x}{\sqrt{x^2+1}+x}=\frac1{\sqrt{1+1/x^2}+1}\to1/2$。
+(3)底数为$1+\frac1{x+1/2}$，取对数得$(x+1)\ln(1+\frac1{x+1/2})\sim\frac{x+1}{x+1/2}\to1$，所以原式趋于$e$。
+(4)$\tan x-\sin x=\sin x(1-\cos x)/\cos x\sim x^3/2$，极限为$1/2$。
+(5)令$u=(a^x+b^x+c^x-3)/3$，则$$\frac ux=\frac13\left(\frac{a^x-1}x+\frac{b^x-1}x+\frac{c^x-1}x\right)\to\frac{\ln(abc)}3.$$原式的对数为$\ln(1+u)/x$。利用$\ln(1+u)=u+o(u)$，它也趋于$\ln(abc)/3$，还原得$\sqrt[3]{abc}$。若$u$恒为0，原式恒为1。
+(6)令$t=x-\pi/2$。取对数后为$-\cot t\ln\cos t\sim-(1/t)(-t^2/2)\to0$，故极限为1。
+(7)令$t=(x-a)/a$，化为$\frac1a\frac{\ln(1+t)}t\to1/a$。
+(8)分子等价于$x^2$，分母有理化为$-x^2/(\sqrt{1-x^2}+1)$，极限为$-2$。`,
+      exp: String.raw`第(5)(6)问都把幂先取对数。第(5)问拆出三个$a^x-1$这一类的量。第(6)问把角平移到0附近，比较$\ln\cos t$和$\cot t$的阶。`,
       rubric: [
         {text: String.raw`(1) $\infty$，1分`, score: 1},
         {text: String.raw`(2) $\dfrac{1}{2}$，1分`, score: 1},
@@ -228,7 +218,7 @@ $$f(x)=\begin{cases}x\sin\dfrac{1}{x},&x>0,\\a+x^2,&x\le0.\end{cases}$$
       ans: String.raw`在 $(-\infty,0)$ 与 $(0,+\infty)$ 内 $f(x)$ 连续，只需使 $x=0$ 处连续。
 $$\lim_{x\to0^+}f(x)=\lim_{x\to0^+}x\sin\frac{1}{x}=0,\quad \lim_{x\to0^-}f(x)=\lim_{x\to0^-}(a+x^2)=a,\quad f(0)=a.$$
 要连续须 $a=0$。所以取 $a=0$ 时 $f(x)$ 在 $(-\infty,+\infty)$ 内连续。`,
-      exp: String.raw`分段点连续条件：左极限 $=$ 右极限 $=$ 函数值；$x\sin\dfrac{1}{x}$ 是无穷小乘有界量。`,
+      exp: String.raw`右段的正弦没有极限，乘上$x$后振幅却在缩小。先用夹逼算右极限，再和左极限、函数值一起比较。`,
       rubric: [
         {text: String.raw`求右极限 $\lim\limits_{x\to0^+}x\sin\dfrac{1}{x}=0$，1.5分`, score: 1.5},
         {text: String.raw`求左极限与函数值均为 $a$，1.5分`, score: 1.5},
@@ -251,7 +241,7 @@ $$f(x)=\lim\limits_{n\to\infty}\frac{1+x}{1+x^{2n}},$$
 $$f(x)=\begin{cases}1+x,&|x|<1,\\0,&|x|>1\text{ 或 }x=-1,\\1,&x=1.\end{cases}$$
 $x=-1$ 处：左极限 $0$，右极限 $\lim\limits_{x\to-1^+}(1+x)=0$，且 $f(-1)=0$，连续。
 $x=1$ 处：左极限 $\lim\limits_{x\to1^-}(1+x)=2$，右极限 $0$，左右极限不等，所以 $x=1$ 是跳跃间断点（第一类）。`,
-      exp: String.raw`先按 $|x|<1$、$|x|>1$、$x=\pm1$ 求出 $f(x)$ 的表达式，再检查分段点。`,
+      exp: String.raw`$x^{2n}$只认$|x|$，但分子$1+x$能分辨正负。把$-1$和1分开算，不能因为分母对称就断定两处都是间断点。`,
       rubric: [
         {text: String.raw`正确求出分段表达式（含 $x=\pm1$ 的取值），2分`, score: 2},
         {text: String.raw`说明 $x=-1$ 处连续，1分`, score: 1},
@@ -265,12 +255,8 @@ $x=1$ 处：左极限 $\lim\limits_{x\to1^-}(1+x)=2$，右极限 $0$，左右极
       score: 4,
       q: String.raw`12. 证明
 $$\lim_{n\to\infty}\left(\frac{1}{\sqrt{n^2+1}}+\frac{1}{\sqrt{n^2+2}}+\cdots+\frac{1}{\sqrt{n^2+n}}\right)=1.$$`,
-      ans: String.raw`括号内 $n$ 项中，最大项为 $\dfrac{1}{\sqrt{n^2+1}}$，最小项为 $\dfrac{1}{\sqrt{n^2+n}}$，所以
-$$\frac{n}{\sqrt{n^2+n}}<\frac{1}{\sqrt{n^2+1}}+\frac{1}{\sqrt{n^2+2}}+\cdots+\frac{1}{\sqrt{n^2+n}}<\frac{n}{\sqrt{n^2+1}}<1.$$
-而
-$$\lim_{n\to\infty}\frac{n}{\sqrt{n^2+n}}=\lim_{n\to\infty}\frac{1}{\sqrt{1+\frac{1}{n}}}=1,\quad \lim_{n\to\infty}1=1,$$
-由夹逼准则，原极限为 $1$。`,
-      exp: String.raw`$n$ 项和用夹逼准则：用最小项乘 $n$ 作下界，用 $1$ 作上界。`,
+      ans: String.raw`记和为$S_n$。对于$1\le k\le n$，分母随$k$增大，故$$\frac1{\sqrt{n^2+n}}\le\frac1{\sqrt{n^2+k}}\le\frac1{\sqrt{n^2+1}}.$$一共$n$项，求和后再把分母里的$n$提出，得$$\frac1{\sqrt{1+1/n}}\le S_n\le\frac1{\sqrt{1+1/n^2}}.$$两端都趋于1，夹逼即得$S_n\to1$。这里不能把每项的极限0相加，因为项数也随$n$变。`,
+      exp: String.raw`不用把$n$个根号逐个相加。用最大的一项替换全部项，就有了上界。用最小的替换，就有了下界。上下界各自都要乘几次？`,
       rubric: [
         {text: String.raw`写出下界 $\dfrac{n}{\sqrt{n^2+n}}$ 与上界 $1$，2分`, score: 2},
         {text: String.raw`说明下界极限为 $1$，用夹逼准则得出结论，2分`, score: 2}
@@ -285,7 +271,7 @@ $$\lim_{n\to\infty}\frac{n}{\sqrt{n^2+n}}=\lim_{n\to\infty}\frac{1}{\sqrt{1+\fra
       ans: String.raw`设 $f(x)=\sin x+x+1$，则 $f(x)$ 在 $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$ 上连续，且
 $$f\left(-\frac{\pi}{2}\right)=-1-\frac{\pi}{2}+1=-\frac{\pi}{2}<0,\quad f\left(\frac{\pi}{2}\right)=1+\frac{\pi}{2}+1=\frac{\pi}{2}+2>0.$$
 由零点定理，存在 $\xi\in\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 使 $f(\xi)=0$，即 $\sin\xi+\xi+1=0$，所以方程在开区间内至少有一个根。`,
-      exp: String.raw`设 $f(x)=\sin x+x+1$，验证区间两端异号后用零点定理。`,
+      exp: String.raw`把开区间两个端点代入左边，看看符号。虽然根要求在开区间里，检验连续性时用包含两端的闭区间更方便。`,
       rubric: [
         {text: String.raw`设 $f(x)=\sin x+x+1$ 并说明连续，1分`, score: 1},
         {text: String.raw`算出 $f\left(-\dfrac{\pi}{2}\right)=-\dfrac{\pi}{2}<0$，$f\left(\dfrac{\pi}{2}\right)=\dfrac{\pi}{2}+2>0$，2分`, score: 2},
@@ -314,7 +300,7 @@ $$k=\lim_{x\to\infty}\frac{f(x)}{x}=\lim_{x\to\infty}\left(2-\frac{1}{x}\right)e
 $$b=\lim_{x\to\infty}[f(x)-2x]=\lim_{x\to\infty}\left[(2x-1)e^{\frac{1}{x}}-2x\right]=\lim_{x\to\infty}2x\left(e^{\frac{1}{x}}-1\right)-\lim_{x\to\infty}e^{\frac{1}{x}}.$$
 令 $u=\dfrac{1}{x}$，则 $2x\left(e^{\frac{1}{x}}-1\right)=2\cdot\dfrac{e^u-1}{u}\to2$，又 $e^{\frac{1}{x}}\to1$，所以 $b=2-1=1$。
 故斜渐近线为 $y=2x+1$。`,
-      exp: String.raw`距离趋于 $0$ 等价于 $|f(x)-(kx+b)|\to0$；必要性通过“减 $b$ 再除以 $x$”分别求出 $k,b$，充分性反过来。`,
+      exp: String.raw`点到直线的距离只比竖直方向的误差多一个固定因子。把$f(x)$写成$kx+b$加上趋于0的余量，先除以$x$找斜率，再减去$kx$找截距。`,
       rubric: [
         {text: String.raw`(1) 必要性：由 $d\to0$ 得 $f(x)-kx-b\to0$，再分别求出 $b$ 与 $k$，3分`, score: 3},
         {text: String.raw`(1) 充分性：由两式推出 $d\to0$，并说明 $k=0$ 也成立，2分`, score: 2},

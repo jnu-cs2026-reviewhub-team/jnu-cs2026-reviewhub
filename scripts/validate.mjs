@@ -13,8 +13,10 @@ globalThis.localStorage = {
 };
 globalThis.window = { scrollTo: () => {} };
 
-const judge = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/judge.js');
-const { store } = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/store.js');
+const {loadMath} = await import('../framework/math/course.js');
+const judge = await import('../framework/math/core/judge.js');
+const calculus = await loadMath(new URL('高等数学（上）/1267816/高等数学习题网站/web/assets/js/', root));
+const { store } = calculus.local;
 
 function balanced(s) {
   // Remove escaped dollars then check $$ and single $ pairing
@@ -167,6 +169,13 @@ console.log('C bank questions', cTotal, 'OK');
 assert.equal(judge.isRight({ type: 'choice', ans: 'B' }, 'B'), true);
 assert.equal(judge.isRight({ type: 'choice', ans: 'B' }, 'A'), false);
 for (const [std, input] of [
+  [String.raw`$\frac12$`, '.5'],
+  [String.raw`$-\frac{1}2$`, '−0.5'],
+  [String.raw`$\frac\pi2$`, 'π/2'],
+  ['7', '＋７'],
+  ['3', '3.'],
+  [String.raw`$\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}$`, 'BᵀAᵀ'],
+  [String.raw`$R(\boldsymbol{A})$`, 'rank(A)'],
   [String.raw`$\dfrac{3}{4}$`, '3/4'],
   [String.raw`$\dfrac{\pi}{2}$`, 'π/2'],
   [String.raw`$\sqrt{1-x^2}$`, '√(1-x^2)'],
@@ -184,7 +193,7 @@ for (const [std, input] of [
   [String.raw`$\varnothing$`, '∅']
 ]) assert.equal(judge.isRight({ type: 'fill', ans: std }, input), true, 'fill symbol ' + input);
 assert.equal(judge.isRight({ type: 'fill', ans: String.raw`$\dfrac{1}{2}$` }, '-1'), false, 'decimals only equivalent for pure rationals');
-const progress = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/progress.js');
+const progress = calculus.progress;
 assert.equal(progress.scoreOf({ score: 10 }, 'ok'), 10);
 assert.equal(progress.scoreOf({ score: 10 }, 'partial'), 0, 'partial without earned score is 0');
 assert.equal(progress.scoreOf({ score: 10 }, 'partial', 10, 6), 6, 'partial uses earned score');
@@ -215,17 +224,24 @@ assert.equal(ge.all.filter(q => q.type === 'tf').length, 34);
 assert.equal(xe.all.filter(q => q.type === 'fill').length, 72);
 assert.equal(xe.all.filter(q => q.type === 'choice').length, 72);
 assert.equal(xe.all.filter(q => q.type === 'tf').length, 43);
-assert.equal(gsSelfFills.length, 288, 'gaoshu self-assess fills');
+for (const q of [...ge.all, ...xe.all].filter(q => q.type === 'fill')) {
+  const value = judge.normAns(judge.fmtAns(q));
+  if (/^-?\d+(?:\/\d+)?$/.test(value)) {
+    assert.ok(judge.isRight(q, value), q.id + ' 单个数值应能直接判分');
+    assert.ok(!judge.isRight(q, '1/0'), q.id + ' 分母为零不能得分');
+  }
+}
+assert.equal(gsSelfFills.length, 259, 'gaoshu self-assess fills');
 assert.equal(xdSelfFills.length, 61, 'xiandai self-assess fills');
 assert.ok(Math.abs(ge.all.filter(q => q.type === 'choice').length - ge.all.filter(q => q.type === 'fill').length) <= 1, 'gaoshu choice:fill ~1:1');
 assert.ok(Math.abs(xe.all.filter(q => q.type === 'choice').length - xe.all.filter(q => q.type === 'fill').length) <= 1, 'xiandai choice:fill ~1:1');
 assert.ok(ge.all.filter(q => q.type !== 'fill' || q.auto !== false).length / ge.total > 0.35, 'gaoshu auto-judge ratio');
 assert.equal(judge.isSelfAssess(gsSelfFills[0]), true);
 assert.equal(judge.isRight(gsSelfFills[0], judge.fmtAns(gsSelfFills[0])), false, 'self-assess fill never auto-judges');
-const gsData = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js');
+const gsData = calculus.data;
 await gsData.ensureExamData();
-const sessionMod = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/session.js');
-const flow = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/quiz-flow.js');
+const sessionMod = calculus.session;
+const flow = calculus.flow;
 store.progress = {}; store.scores = {}; store.wrong = {}; store.streak = {}; store.fav = {};
 sessionMod.startSession({ ids: [gsSelfFills[0].id], mode: 'practice', title: '自评填空测试', fresh: true });
 flow.revealCalc();
@@ -249,7 +265,7 @@ sessionMod.stopTimer();
 console.log('judge & score OK');
 
 // Sync: encode/decode + monotonic merge
-const sync = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/sync.js');
+const sync = calculus.sync;
 store.progress = { 'ch1-1-q1': 'no', 'ch1-3-q1': 'ok', 'ch2-1-q1': 'partial' };
 store.scores = { 'ch1-1-q1': 0, 'ch1-3-q1': 6, 'ch2-1-q1': 5 };
 store.wrong = { 'ch1-1-q1': 2, 'ch2-1-q1': 1 };
@@ -300,12 +316,12 @@ assert.equal(sync.decodeSyncCode('3.ch1-1-q1:3w2s6f').s['ch1-1-q1'], 3, 'partial
 console.log('sync legacy decode OK');
 
 // Plan exam: 只从改造的客观题考试库抽题，与章节练习原题库分离
-const dataG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js');
+const dataG = calculus.data;
 await dataG.ensureExamData();
 const QMAP_G = dataG.QMAP;
 const EXAM_IDS_G = new Set(ge.all.map(q => q.id));
-const examG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/exam.js');
-const pointsG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/points.js');
+const examG = calculus.exam;
+const pointsG = calculus.points;
 const rng = () => 0.37;
 const CH1 = '第1章 函数与极限';
 let p = examG.planExam({ mode: 'scope', chapters: [CH1], countMode: 'count', count: 10 }, rng);
@@ -367,9 +383,10 @@ assert.equal(p1.ok, 1); assert.ok(p1.rate > 0);
 console.log('planExam & point stats OK');
 
 // xiandai scope + insufficient template error
-const xdData = await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/index.js');
+const linear = await loadMath(new URL('线性代数/1267816/线性代数习题网站/web/assets/js/', root));
+const xdData = linear.data;
 await xdData.ensureExamData();
-const examX = await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/domain/exam.js');
+const examX = linear.exam;
 let px = examX.planExam({ mode: 'scope', chapters: ['第1章 行列式'], countMode: 'count', count: 5 }, rng);
 assert.ok(px.ok && px.count === 5);
 px = examX.planExam({ mode: 'scope', chapters: ['第1章 行列式'], countMode: 'score', totalScore: 50 }, rng);
@@ -403,22 +420,7 @@ const legacy = csync.decodeSyncCode('2.AQ..');
 assert.equal(legacy.p['s1-choice-1'], 'ok', 'v2 decodes by legacy order');
 console.log('C sync v3 & legacy v2 OK');
 
-// Search index matches question banks
-const gIdx = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/search-index.js')).default;
-const xIdx = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/search-index.js')).default;
-const cIdx = (await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/search-index.js')).default;
-const gSets = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/sets.js')).default;
-const xSets = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/sets.js')).default;
-const gObj = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/obj/sets.js')).default;
-const xObj = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/obj/sets.js')).default;
-const cData = await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/index.js');
-assert.deepEqual(gIdx.map(e => e.id).sort(), [...gSets, ...gObj].flatMap(s => s.questions.map(q => q.id)).sort(), 'gaoshu index');
-assert.deepEqual(xIdx.map(e => e.id).sort(), [...xSets, ...xObj].flatMap(s => s.questions.map(q => q.id)).sort(), 'xiandai index');
-assert.deepEqual(cIdx.map(e => e.id).sort(), cData.QUESTIONS.map(q => q.id).sort(), 'C index');
-assert.ok(gIdx.every(e => typeof e.o === 'string' && typeof e.a === 'string'), 'gaoshu index covers options & answers');
-assert.ok(xIdx.every(e => typeof e.o === 'string' && typeof e.a === 'string'), 'xiandai index covers options & answers');
-assert.ok(gIdx.some(e => e.o.length > 0) && gIdx.some(e => e.a.length > 0), 'index fields populated');
-console.log('search index OK', gIdx.length, xIdx.length, cIdx.length);
+await import('./build-search-index.mjs');
 
 // Wrong-book rule: 2 consecutive correct answers to clear
 const qTest = { id: 'ch1-1-q1', score: 10 };
@@ -442,10 +444,10 @@ const cprog = await import(root + 'C语言/woteteow/期末刷题网站/quiz/asse
 cstore.streak = {};
 cstore.progress = {};
 cstore.wrong = { 's1-choice-1': 1 };
-cprog.record({ id: 's1-choice-1' }, true, true);
+cprog.record({ id: 's1-choice-1' }, {ok: true}, true);
 assert.equal(cstore.wrong['s1-choice-1'], 1, 'C one correct keeps wrong item');
 assert.equal(cstore.streak['s1-choice-1'], 1);
-cprog.record({ id: 's1-choice-1' }, true, true);
+cprog.record({ id: 's1-choice-1' }, {ok: true}, true);
 assert.equal(cstore.wrong['s1-choice-1'], undefined, 'C two consecutive correct clears');
 console.log('wrong-book streak rule OK');
 
@@ -481,6 +483,12 @@ for (const [name, dir] of [
     const b = (await import(root + dir + out)).default;
     assert.deepEqual(b, a, name + ' bundle ' + out);
   }
+  const items = (await import(root + dir + 'obj/sets.js')).default.flatMap(s => s.questions);
+  const self = items.filter(q => q.auto === false).length;
+  assert.deepEqual((await import(root + dir + 'obj/meta.js')).default, {
+    total: items.length, quick: items.length - self, self,
+    sourceCount: new Set(items.map(q => q.src).filter(Boolean)).size
+  }, name + ' 首页配套题数量');
 }
 console.log('data bundle OK');
 

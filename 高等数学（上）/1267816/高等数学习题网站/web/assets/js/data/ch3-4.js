@@ -9,11 +9,11 @@ export default {
       type: 'calc',
       score: 6,
       q: String.raw`判定函数 $f(x)=\arctan x-x$ 的单调性。`,
-      ans: String.raw`$f'(x)=\dfrac{1}{1+x^2}-1=-\dfrac{x^2}{1+x^2}\leqslant0$ 且 $f'(x)=0$ 仅在 $x=0$ 时成立. 因此函数 $f(x)=\arctan x-x$ 在 $(-\infty,+\infty)$ 内单调减少.`,
-      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。 本题起手：$f'(x)=\dfrac{1}{1+x^2}-1=-\dfrac{x^2}{1+x^2}\leqslant0$ 且 $f'(x)=0$ 仅在 $x=0$ 时成立。`,
+      ans: String.raw`$f'(x)=1/(1+x^2)-1=-x^2/(1+x^2)$。在0两侧它都为负，只在原点等于0，所以左右两段都严格递减。由于两段在0处连续接上，整个实数轴上严格递减。`,
+      exp: String.raw`把导数通分再判断符号。只有一个点斜率为0，能不能让整条曲线在某段上保持水平？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`化简导数并确定唯一零点`, score: 3},
+        {text: String.raw`说明过零点仍保持严格递减`, score: 3}
       ]
     },
     {
@@ -22,11 +22,11 @@ export default {
       type: 'calc',
       score: 6,
       q: String.raw`判定函数 $f(x)=x+\cos x$ 的单调性。`,
-      ans: String.raw`$f'(x)=1-\sin x\geqslant0$，且当 $x=2n\pi+\dfrac{\pi}{2}\ (n=0,\pm1,\pm2,\cdots)$ 时 $f'(x)=0$. 可以看出在 $(-\infty,+\infty)$ 的任一有限子区间上，使 $f'(x)=0$ 的点只有有限个. 因此函数 $f(x)=x+\cos x$ 在 $(-\infty,+\infty)$ 内单调增加.`,
-      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。 本题起手：$f'(x)=1-\sin x\geqslant0$，且当 $x=2n\pi+\dfrac{\pi}{2}\ (n=0,\pm1,\pm2,\cdots)$ 时 $f'(x)=0$。`,
+      ans: String.raw`$f'(x)=1-\sin x\ge0$，所以函数不减。若有$x_1<x_2$且函数值相等，不减性就迫使它在这整个区间为常数，导数处处为0。但斜率只在$x=\pi/2+2k\pi$处为0，无法铺满一区间。故函数在实数轴上严格递增。`,
+      exp: String.raw`斜率$1-\sin x$有无穷多个零点。要区分零点有无穷多个和某一整段斜率都为0。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`求导并列出导数零点`, score: 3},
+        {text: String.raw`排除常值区间，得到严格递增`, score: 3}
       ]
     },
     {
@@ -42,67 +42,40 @@ export default {
 (6) $y=\sqrt[3]{(2x-a)(a-x)^2}\quad(a>0)$；
 (7) $y=x^n\mathrm{e}^{-x}\quad(n>0,x\geqslant0)$；
 (8) $y=x+|\sin 2x|$。`,
-      ans: String.raw`(1) 函数的定义域为 $(-\infty,+\infty)$，在 $(-\infty,+\infty)$ 内可导，且
-$$y'=6x^2-12x-18=6(x-3)(x+1).$$
-令 $y'=0$，得驻点 $x_1=-1,x_2=3$，这两个驻点把 $(-\infty,+\infty)$ 分成三个部分区间 $(-\infty,-1],[-1,3],[3,+\infty)$.
-当 $-\infty<x<-1$ 及 $3<x<+\infty$ 时，$y'>0$，因此函数在 $(-\infty,-1],[3,+\infty)$ 上单调增加；当 $-1<x<3$ 时，$y'<0$，因此函数在 $[-1,3]$ 上单调减少.
-(2) 函数的定义域为 $(0,+\infty)$，在 $(0,+\infty)$ 内可导，且
-$$y'=2-\frac{8}{x^2}=\frac{2x^2-8}{x^2}=\frac{2(x-2)(x+2)}{x^2}.$$
-令 $y'=0$，得驻点 $x_1=-2$（舍去），$x_2=2$. 它把 $(0,+\infty)$ 分成两个部分区间 $(0,2]$，$[2,+\infty)$.
-当 $0<x<2$ 时，$y'<0$，因此函数在 $(0,2]$ 上单调减少；当 $2<x<+\infty$ 时，$y'>0$，因此函数在 $[2,+\infty)$ 上单调增加.
-(3) 函数除 $x=0$ 外处处可导，且
-$$y'=\frac{-10(12x^2-18x+6)}{(4x^3-9x^2+6x)^2}=\frac{-120\left(x-\frac{1}{2}\right)(x-1)}{(4x^3-9x^2+6x)^2}.$$
-令 $y'=0$，得驻点 $x_1=\dfrac{1}{2},x_2=1$. 这两个驻点把区间 $(-\infty,0)$ 及 $(0,+\infty)$ 分成四个部分区间 $(-\infty,0),\left(0,\dfrac{1}{2}\right],\left[\dfrac{1}{2},1\right],[1,+\infty)$.
-当 $-\infty<x<0,0<x<\dfrac{1}{2},1<x<+\infty$ 时，$y'<0$，因此函数在 $(-\infty,0),\left(0,\dfrac{1}{2}\right],[1,+\infty)$ 内单调减少；当 $\dfrac{1}{2}<x<1$ 时，$y'>0$，因此函数在 $\left[\dfrac{1}{2},1\right]$ 上单调增加.
-(4) 函数在 $(-\infty,+\infty)$ 内可导，
-$$y'=\frac{1}{x+\sqrt{1+x^2}}\left(1+\frac{2x}{2\sqrt{1+x^2}}\right)=\frac{1}{\sqrt{1+x^2}}>0,$$
-因此函数在 $(-\infty,+\infty)$ 内单调增加.
-(5) 函数在 $(-\infty,+\infty)$ 内可导，且
-$$y'=(x+1)^3+(x-1)\cdot3(x+1)^2$$
-$$=(x+1)^2(4x-2)=4(x+1)^2\left(x-\frac{1}{2}\right).$$
-令 $y'=0$，得驻点 $x_1=-1,x_2=\dfrac{1}{2}$，这两个驻点把区间 $(-\infty,+\infty)$ 分成三个部分区间 $(-\infty,-1],\left[-1,\dfrac{1}{2}\right]$ 及 $\left[\dfrac{1}{2},+\infty\right)$.
-当 $-\infty<x<-1$ 及 $-1<x<\dfrac{1}{2}$ 时，$y'<0$，因此函数在 $\left(-\infty,\dfrac{1}{2}\right]$ 上单调减少；当 $\dfrac{1}{2}<x<+\infty$ 时，$y'>0$，因此函数在 $\left[\dfrac{1}{2},+\infty\right)$ 上单调增加.
-(6) 函数在 $x_1=\dfrac{a}{2},x_2=a$ 处不可导且在 $\left(-\infty,\dfrac{a}{2}\right),\left(\dfrac{a}{2},a\right),(a,+\infty)$ 内可导，$y'=\dfrac{-6\left(x-\frac{2a}{3}\right)}{3\sqrt[3]{(2x-a)^2(a-x)}}$.
-令 $y'=0$，得驻点 $x_3=\dfrac{2a}{3}$，这个驻点及 $x_1=\dfrac{a}{2},x_2=a$ 把区间 $(-\infty,+\infty)$ 分成四个部分区间 $\left(-\infty,\dfrac{a}{2}\right],\left[\dfrac{a}{2},\dfrac{2a}{3}\right],\left[\dfrac{2a}{3},a\right],[a,+\infty)$.
-当 $-\infty<x<\dfrac{a}{2}$ 及 $\dfrac{a}{2}<x<\dfrac{2a}{3},a<x<+\infty$ 时，$y'>0$，因此函数在 $\left(-\infty,\dfrac{2a}{3}\right],[a,+\infty)$ 上单调增加；当 $\dfrac{2a}{3}<x<a$ 时，$y'<0$，因此函数在 $\left[\dfrac{2a}{3},a\right]$ 上单调减少.
-(7) 函数在 $[0,+\infty)$ 内可导，且
-$$y'=nx^{n-1}\mathrm{e}^{-x}-x^n\mathrm{e}^{-x}=x^{n-1}\mathrm{e}^{-x}(n-x).$$
-令 $y'=0$，得驻点 $x_1=n$，这个驻点把区间 $[0,+\infty)$ 分成两个部分区间 $[0,n],[n,+\infty)$.
-当 $0<x<n$ 时，$y'>0$，因此函数在 $[0,n]$ 上单调增加；当 $n<x<+\infty$ 时，$y'<0$，因此函数在 $[n,+\infty)$ 上单调减少.
-(8) 函数的定义域为 $(-\infty,+\infty)$，且
-$$y=\begin{cases}x+\sin 2x, & n\pi\leqslant x\leqslant n\pi+\dfrac{\pi}{2},\\[4pt]x-\sin 2x, & n\pi+\dfrac{\pi}{2}<x\leqslant(n+1)\pi\end{cases}\quad(n=0,\pm1,\pm2,\cdots),$$
-$$y'=\begin{cases}1+2\cos 2x, & n\pi<x<n\pi+\dfrac{\pi}{2},\\[4pt]1-2\cos 2x, & n\pi+\dfrac{\pi}{2}<x<(n+1)\pi\end{cases}\quad(n=0,\pm1,\pm2,\cdots),$$
-令 $y'=0$，得驻点 $x=n\pi+\dfrac{\pi}{3}$ 及 $x=n\pi+\dfrac{5\pi}{6}$，按照这些驻点将区间 $(-\infty,+\infty)$ 分成下列部分区间
-$$\left[n\pi,n\pi+\frac{\pi}{3}\right],\left[n\pi+\frac{\pi}{3},n\pi+\frac{\pi}{2}\right],\left[n\pi+\frac{\pi}{2},n\pi+\frac{5\pi}{6}\right],\left[n\pi+\frac{5\pi}{6},(n+1)\pi\right]$$
-$$(n=0,\pm1,\pm2,\cdots).$$
-当 $n\pi<x<n\pi+\dfrac{\pi}{3}$ 时，$y'>0$，因此函数在 $\left[n\pi,n\pi+\dfrac{\pi}{3}\right]$ 上单调增加；
-当 $n\pi+\dfrac{\pi}{3}<x<n\pi+\dfrac{\pi}{2}$ 时，$y'<0$，因此函数在 $\left[n\pi+\dfrac{\pi}{3},n\pi+\dfrac{\pi}{2}\right]$ 上单调减少；
-当 $n\pi+\dfrac{\pi}{2}<x<n\pi+\dfrac{5\pi}{6}$ 时，$y'>0$，因此函数在 $\left[n\pi+\dfrac{\pi}{2},n\pi+\dfrac{5\pi}{6}\right]$ 上单调增加；
-当 $n\pi+\dfrac{5\pi}{6}<x<(n+1)\pi$ 时，$y'<0$，因此函数在 $\left[n\pi+\dfrac{5\pi}{6},(n+1)\pi\right]$ 上单调减少.
-综上可知，函数在 $\left[\dfrac{k\pi}{2},\dfrac{k\pi}{2}+\dfrac{\pi}{3}\right]$ 上单调增加，在 $\left[\dfrac{k\pi}{2}+\dfrac{\pi}{3},\dfrac{k\pi}{2}+\dfrac{\pi}{2}\right]$ 上单调减少 $(k=0,\pm1,\pm2,\cdots)$.`,
-      exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。 本题起手：(1) 函数的定义域为 $(-\infty,+\infty)$，在 $(-\infty,+\infty)$ 内可导，且 $$y'=6x^2-12x-18=6(x-3)(x+1).$$ 令。`,
+      ans: String.raw`(1)$y'=6(x-3)(x+1)$。在$(-\infty,-1]$、$[3,+\infty)$递增，在$[-1,3]$递减。
+(2)$y'=2-8/x^2$，在$(0,2]$递减，在$[2,+\infty)$递增。负根不在定义域内。
+(3)记分母为$D=x(4x^2-9x+6)$，二次因子的判别式为$-15$，故只需排除0。$y'=-120(x-1/2)(x-1)/D^2$，在$[1/2,1]$递增，在$(-\infty,0)$、$(0,1/2]$、$[1,+\infty)$递减。前两段不能跨0合并。
+(4)对数的真数在实数轴上恒正，求导约分后$y'=1/\sqrt{1+x^2}>0$，全程递增。
+(5)$y'=4(x+1)^2(x-1/2)$。在$-1$处只有水平切线，斜率没有变号。故在$(-\infty,1/2]$递减，在$[1/2,+\infty)$递增。
+(6)立方根保序，只需看$u=(2x-a)(a-x)^2$。$u'=2(a-x)(2a-3x)$，因而原函数在$(-\infty,2a/3]$、$[a,+\infty)$递增，在$[2a/3,a]$递减。$x=a/2$虽不可导，却没改变增减方向。
+(7)$x>0$时$y'=x^{n-1}e^{-x}(n-x)$。前两因子为正，故在$[0,n]$递增，在$[n,+\infty)$递减。这里靠连续性补上端点0，不要求那里可导。
+(8)写$x=k\pi/2+t$，其中$0\le t\le\pi/2$，$k$为整数。因$|\sin2x|=\sin2t$，只需研究$t+\sin2t$。其导数$1+2\cos2t$在$t=\pi/3$由正变负。故每段都在$[k\pi/2,k\pi/2+\pi/3]$递增，在$[k\pi/2+\pi/3,(k+1)\pi/2]$递减。`,
+      exp: String.raw`(3)先找定义域的断点。(5)导数的平方因子不会改变正负。(6)立方根严格递增，可直接研究根号内的多项式。(8)先在$[0,\pi/2]$做，再把分段规律平移。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1}
+        {text: String.raw`(1)区分两个驻点内外`, score: 1},
+        {text: String.raw`(2)在正半轴取分界点`, score: 1},
+        {text: String.raw`(3)不能跨越分母零点`, score: 1},
+        {text: String.raw`(4)确认全程递增`, score: 1},
+        {text: String.raw`(5)平方因子不改变增减`, score: 1},
+        {text: String.raw`(6)正确找出两处变向，合并$a/2$两侧`, score: 2},
+        {text: String.raw`(7)取$n$为分界点`, score: 1},
+        {text: String.raw`(8)确定一段内的变向点并平移到所有区间`, score: 2}
       ]
     },
     {
       id: 'ch3-4-q4',
+      fig: ['assets/img/fig3-9.png', 'assets/img/fig3-10.png'],
       point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 8,
       q: String.raw`设函数 $f(x)$ 在定义域内可导，$y=f(x)$ 的图形如图 3-9 所示，则导函数 $f'(x)$ 的图形为图 3-10 中所示的四个图形中的哪一个？`,
-      ans: String.raw`由所给图形知，当 $x<0$ 时，$y=f(x)$ 单调增加，从而 $f'(x)\geqslant0$，故排除（A），（C）；当 $x>0$ 时，随着 $x$ 增大，$y=f(x)$ 先单调增加，然后单调减少，再单调增加，因此随着 $x$ 增大，先有 $f'(x)\geqslant0$，然后 $f'(x)\leqslant0$，继而又有 $f'(x)\geqslant0$，故应选（D）.`,
-      exp: String.raw`由原函数增减定导数符号，由极值点定导数为零，由增减快慢判断导数变化。`,
+      ans: String.raw`图3-9的左半支从左向右一直上升，哪怕函数值为负，斜率仍不为负。图3-10的(a)(c)在负半轴上都有一段低于横轴，可以排除。
+右半支先升到峰顶，再降到谷底，随后又上升。峰顶和谷底之间有一段负斜率，且在靠近$0$的右侧曲线向上。图(b)刚好在零点右侧画成负斜率，图(d)才符合先正、再负、再正的顺序，所以选(d)。`,
+      exp: String.raw`把图3-9横轴以下的部分也看作斜坡，向右走时是上坡还是下坡？再标出右半支两个水平切点，观察导数曲线要怎样穿过横轴。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`用左半支的斜率排除(a)(c)`, score: 3},
+        {text: String.raw`判断右半支的增减顺序及导数零点`, score: 3},
+        {text: String.raw`选(d)并说明(b)错在哪里`, score: 2}
       ]
     },
     {
@@ -116,42 +89,18 @@ $$(n=0,\pm1,\pm2,\cdots).$$
 (3) 当 $0<x<\dfrac{\pi}{2}$ 时，$\sin x+\tan x>2x$；
 (4) 当 $0<x<\dfrac{\pi}{2}$ 时，$\tan x>x+\dfrac{1}{3}x^3$；
 (5) 当 $x>4$ 时，$2^x>x^2$。`,
-      ans: String.raw`(1) 取 $f(t)=1+\dfrac{1}{2}t-\sqrt{1+t},t\in[0,x]$.
-$$f'(t)=\frac{1}{2}-\frac{1}{2\sqrt{1+t}}=\frac{\sqrt{1+t}-1}{2\sqrt{1+t}}>0,\quad t\in(0,x).$$
-因此，函数 $f(t)$ 在 $[0,x]$ 上单调增加，故当 $x>0$ 时，$f(x)>f(0)$，即
-$$1+\frac{1}{2}x-\sqrt{1+x}>1+\frac{1}{2}\cdot0-\sqrt{1+0}=0,$$
-亦即 $1+\dfrac{x}{2}>\sqrt{1+x}\quad(x>0)$.
-(2) 取 $f(t)=1+t\ln(t+\sqrt{1+t^2})-\sqrt{1+t^2},t\in[0,x]$.
-$$f'(t)=\ln(t+\sqrt{1+t^2})+\frac{t}{\sqrt{1+t^2}}-\frac{t}{\sqrt{1+t^2}}=\ln(t+\sqrt{1+t^2})>0,t\in(0,x).$$
-因此，函数 $f(t)$ 在 $[0,x]$ 上单调增加，故当 $x>0$ 时，$f(x)>f(0)$，即
-$$1+x\ln(x+\sqrt{1+x^2})-\sqrt{1+x^2}>1+0-1=0,$$
-亦即 $1+x\ln(x+\sqrt{1+x^2})>\sqrt{1+x^2}\quad(x>0)$.
-(3) 取 $f(x)=\sin x+\tan x-2x,x\in\left(0,\dfrac{\pi}{2}\right)$.
-$$f'(x)=\cos x+\sec^2 x-2,$$
-$$f''(x)=-\sin x+2\sec^2 x\tan x=\sin x(2\sec^3 x-1)>0,\quad x\in\left(0,\frac{\pi}{2}\right).$$
-因此，$f'(x)$ 在 $\left[0,\dfrac{\pi}{2}\right)$ 上单调增加，故当 $x\in\left(0,\dfrac{\pi}{2}\right)$ 时 $f'(x)>f'(0)=0$，从而 $f(x)$ 在 $\left[0,\dfrac{\pi}{2}\right]$ 上单调增加，即 $f(x)>f(0)=0$，亦即
-$$\sin x+\tan x-2x>0,x\in\left(0,\frac{\pi}{2}\right),$$
-所以，$\sin x+\tan x>2x,x\in\left(0,\dfrac{\pi}{2}\right)$.
-(4) 取 $f(x)=\tan x-x-\dfrac{1}{3}x^3,x\in\left[0,\dfrac{\pi}{2}\right)$.
-$$f'(x)=\sec^2 x-1-x^2=\tan^2 x-x^2=(\tan x-x)(\tan x+x).$$
-由
-$$g'(x)=(\tan x-x)'=\sec^2 x-1=\tan^2 x>0$$
-知 $g(x)=\tan x-x$ 在 $\left[0,\dfrac{\pi}{2}\right)$ 上单调增加，即
-$$g(x)=\tan x-x>g(0)=0.$$
-故 $f'(x)>0,x\in\left(0,\dfrac{\pi}{2}\right)$. 从而 $f(x)$ 在 $\left[0,\dfrac{\pi}{2}\right)$ 上单调增加，因此 $f(x)>f(0)$，$x\in\left(0,\dfrac{\pi}{2}\right)$. 即当 $0<x<\dfrac{\pi}{2}$ 时，$\tan x-x-\dfrac{1}{3}x^3>0$. 从而
-$$\tan x>x+\frac{1}{3}x^3\quad\left(0<x<\frac{\pi}{2}\right).$$
-(5) 取 $f(t)=t\ln 2-2\ln t,t\in[4,x]$.
-$$f'(t)=\ln 2-\frac{2}{t}=\frac{\ln 4}{2}-\frac{2}{x}>\frac{\ln \mathrm{e}}{2}-\frac{2}{4}=0,$$
-故当 $x>4$ 时，$f(x)$ 单调增加，从而 $f(x)>f(4)=0$，即
-$$x\ln 2-2\ln x>0,$$
-亦即 $2^x>x^2\ (x>4)$.`,
-      exp: String.raw`移项构造辅助函数，求导判断单调性，再与端点值比较。`,
+      ans: String.raw`(1)两边都为正，平方后左减右为$(1+x/2)^2-(1+x)=x^2/4>0$，故左边较大。
+(2)令$F$为左边减右边，$F(0)=0$。利用$[\ln(x+\sqrt{1+x^2})]'=1/\sqrt{1+x^2}$，乘积求导多出的$x/\sqrt{1+x^2}$与根式的导数相消，留下$F'(x)=\ln(x+\sqrt{1+x^2})>0$，故$F(x)>0$。
+(3)令$G=\sin x+\tan x-2x$。$G(0)=0$，且$$G'=\tan^2x-(1-\cos x)>\sin^2x-(1-\cos x)=\cos x(1-\cos x)>0.$$这里用到$0<\cos x<1$，因此$G(x)>0$。
+(4)因$(\tan x-x)'=\tan^2x>0$且零点处函数值为0，得$\tan x>x$。现在令$H=\tan x-x-x^3/3$，则$H'=(\tan x-x)(\tan x+x)>0$，又$H(0)=0$，故$H(x)>0$。
+(5)两边在4处相等。令$P(x)=x\ln2-2\ln x$，则$P(4)=0$，当$x>4$时$P'(x)=\ln2-2/x>\ln2-1/2>0$。最后一步可由对$\ln t$在$[1,2]$上用中值定理得到。故$P(x)>0$，即$2^x>x^2$。`,
+      exp: String.raw`先找两边相等的起点，再研究哪边增长更快。(3)导数里可以凑出$\tan^2x-(1-\cos x)$。(4)先证$\tan x>x$。(5)指数和幂相比较，取对数会简单得多。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
+        {text: String.raw`(1)同号平方或作差求导`, score: 2},
+        {text: String.raw`(2)看出两项导数相消`, score: 2},
+        {text: String.raw`(3)证明差函数导数为正`, score: 2},
+        {text: String.raw`(4)先建立正切与自变量的大小关系`, score: 2},
+        {text: String.raw`(5)取对数比较并从4出发`, score: 2}
       ]
     },
     {
@@ -160,18 +109,12 @@ $$x\ln 2-2\ln x>0,$$
       type: 'calc',
       score: 6,
       q: String.raw`讨论方程 $\ln x=ax$（其中 $a>0$）有几个实根？`,
-      ans: String.raw`取函数 $f(x)=\ln x-ax,x\in(0,+\infty)$.
-$$f'(x)=\frac{1}{x}-a.$$
-令 $f'(x)=0$，得驻点 $x=\dfrac{1}{a}$.
-当 $0<x<\dfrac{1}{a}$ 时 $f'(x)>0$，因此函数 $f(x)$ 在 $\left(0,\dfrac{1}{a}\right)$ 内单调增加；当 $\dfrac{1}{a}<x<+\infty$ 时 $f'(x)<0$，因此函数 $f(x)$ 在 $\left(\dfrac{1}{a},+\infty\right)$ 内单调减少. 从而 $f\left(\dfrac{1}{a}\right)$ 为最大值，又 $\lim\limits_{x\to0^+}f(x)=-\infty,\lim\limits_{x\to+\infty}f(x)=-\infty$，故
-当 $f\left(\dfrac{1}{a}\right)=\ln\dfrac{1}{a}-1=0$，即 $a=\dfrac{1}{\mathrm{e}}$ 时，曲线 $y=\ln x-ax$ 与 $x$ 轴仅有一个交点，这时，原方程有惟一实根.
-当 $f\left(\dfrac{1}{a}\right)=\ln\dfrac{1}{a}-1>0$，即 $0<a<\dfrac{1}{\mathrm{e}}$ 时，曲线 $y=\ln x-ax$ 与 $x$ 轴有两个交点，这
-时，原方程有两个实根.
-当 $f\left(\dfrac{1}{a}\right)=\ln\dfrac{1}{a}-1<0$，即 $a>\dfrac{1}{\mathrm{e}}$ 时，曲线 $y=\ln x-ax$ 与 $x$ 轴没有交点，这时，原方程没有实根.`,
-      exp: String.raw`设 $f(x)=\sin x-ax$，求导并按 $a$ 的范围讨论单调性与极值，结合端点极限判断交点个数。`,
+      ans: String.raw`因$a>0$，根只能在$x>1$。令$g(x)=(\ln x)/x$，则$g'(x)=(1-\ln x)/x^2$，所以$g$从$g(1)=0$严格上升至$g(e)=1/e$，之后严格下降并趋于0。水平线$y=a$在$0<a<1/e$时与两段各相交一次，有两个实根。$a=1/e$时只在$x=e$接触，有一个实根。$a>1/e$时无实根。`,
+      exp: String.raw`除以$x$后把$a$看成一条水平线。先确定这条线在哪些范围才可能与$y=\ln x/x$相交。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`限定根的范围并找到极大点`, score: 2},
+        {text: String.raw`确认两端行为和两侧单调性`, score: 2},
+        {text: String.raw`按$1/e$分三种情况`, score: 2}
       ]
     },
     {
@@ -181,11 +124,11 @@ $$f'(x)=\frac{1}{x}-a.$$
       score: 6,
       q: String.raw`单调函数的导函数是否必为单调函数？研究下面的例子：
 $$f(x)=x+\sin x.$$`,
-      ans: String.raw`单调函数的导函数不一定是单调函数. 例如函数 $f(x)=x+\sin x$，由于 $f'(x)=1+\cos x\geqslant0$，且 $f'(x)$ 在任何有限区间内只有有限个零点. 因此函数 $f(x)$ 在 $(-\infty,+\infty)$ 内为单调增加函数. 但它的导函数 $f'(x)=1+\cos x$ 在 $(-\infty,+\infty)$ 内却不是单调函数.`,
-      exp: String.raw`求导说明 $f'(x)=1+\cos x\ge0$ 但 $f'(x)$ 不单调，由此否定。`,
+      ans: String.raw`$f'(x)=1+\cos x\ge0$，只有在奇数倍$\pi$处为零，故$f$严格递增。但$f'(0)=2$、$f'(\pi)=0$、$f'(2\pi)=2$，导数先变小再变大。原函数一直上升，不妨碍上升的速度忽快忽慢。`,
+      exp: String.raw`原函数单调只说明导数的符号受到限制。分别算导数在$0,\pi,2\pi$三个点的值，看它一直朝一个方向变吗？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`证明原函数递增`, score: 3},
+        {text: String.raw`用三点或两个区间证明导数不单调`, score: 3}
       ]
     },
     {
@@ -194,16 +137,12 @@ $$f(x)=x+\sin x.$$`,
       type: 'calc',
       score: 8,
       q: String.raw`设 $I$ 为任一无穷区间，函数 $f(x)$ 在区间 $I$ 上连续，$I$ 内可导。试证明：如果 $f(x)$ 在 $I$ 的任一有限的子区间上 $f'(x)\geqslant0$（或 $f'(x)\leqslant0$），且等号仅在有限多个点处成立，那么 $f(x)$ 在区间 $I$ 上单调增加（或单调减少）。`,
-      ans: String.raw`在 $I$ 内任取两点 $x_1,x_2$，不妨设 $x_1<x_2$. 在 $[x_1,x_2]$ 上应用拉格朗日中值定理，得到
-$$f(x_2)-f(x_1)=f'(\xi)(x_2-x_1)\geqslant0$$
-（或 $\leqslant0$），其中 $\xi\in(x_1,x_2)$，即 $f(x_2)\geqslant f(x_1)$（或 $f(x_2)\leqslant f(x_1)$），因此，$f(x)$ 在 $I$ 上单调不减（或单调不增），从而对任一 $x\in[x_1,x_2]$，有
-$$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
-（或 $f(x_2)\leqslant f(x)\leqslant f(x_1)$）.
-若 $f(x_1)=f(x_2)$，则有 $f(x)\equiv f(x_1),x\in[x_1,x_2]$，故 $f'(x)\equiv0,x\in[x_1,x_2]$，这与 $f'(x)=0$ 在 $I$ 的任一有限子区间上仅在有限多个点处成立的假定相矛盾，因此 $f(x_2)>f(x_1)$（或 $f(x_2)<f(x_1)$），即 $f(x)$ 在区间 $I$ 上单调增加（或单调减少）.`,
-      exp: String.raw`在任意有限子区间上用拉格朗日中值定理，说明 $f(x_2)-f(x_1)\ge0$。`,
+      ans: String.raw`只证$f'\ge0$。任取$u<v$属于$I$，在$[u,v]$上用拉格朗日中值定理得$f(v)-f(u)=f'(\xi)(v-u)\ge0$，所以$f$不减。若$f(u)=f(v)$，则对任何$u<t<v$都有$f(u)\le f(t)\le f(v)$，只能处处相等。这就让$f'$在整个$(u,v)$上为0，与有限区间内只有有限个零点矛盾。故$f(u)<f(v)$。若$f'\le0$，把刚才的证明用于$-f$即可。`,
+      exp: String.raw`一次中值定理只能直接得到“不减”。假如两点同高，不减条件会迫使它们之间所有函数值怎样？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`在任意有限区间先证不减`, score: 3},
+        {text: String.raw`说明等号将迫使整段导数为零`, score: 3},
+        {text: String.raw`排除等号并处理反向情况`, score: 2}
       ]
     },
     {
@@ -213,7 +152,7 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
       score: 10,
       q: String.raw`判定下列曲线的凹凸性：
 (1) $y=4x-x^2$；　(2) $y=\mathrm{sh}\,x$；
-(3) $y=x+\dfrac{1}{x}\quad(x>0)$；　(4) $y=\arctan x$。`,
+(3) $y=x+\dfrac{1}{x}\quad(x>0)$；　(4) $y=x\arctan x$。`,
       ans: String.raw`(1) $y'=4-2x,y''=-2<0$. 故曲线 $y=4x-x^2$ 在 $(-\infty,+\infty)$ 内是凸的.
 (2) $y'=\mathrm{ch}\,x,y''=\mathrm{sh}\,x$，令 $y''=0$，得 $x=0$.
 当 $-\infty<x<0$ 时，$y''<0$，曲线 $y=\mathrm{sh}\,x$ 在 $(-\infty,0]$ 上是凸的.
@@ -221,12 +160,12 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
 (3) $y'=1-\dfrac{1}{x^2},y''=\dfrac{2}{x^3}>0(x>0)$，故曲线 $y=x+\dfrac{1}{x}$ 在 $(0,+\infty)$ 内是凹的.
 (4) $y'=\arctan x+\dfrac{x}{1+x^2},y''=\dfrac{1}{1+x^2}+\dfrac{1+x^2-x\cdot2x}{(1+x^2)^2}=\dfrac{2}{(1+x^2)^2}>0$，
 故曲线 $y=x\arctan x$ 在 $(-\infty,+\infty)$ 内是凹的.`,
-      exp: String.raw`求二阶导数，由 $f''$ 的符号判断凹凸区间；$f''=0$ 且两侧变号处为拐点。 本题起手：(1) $y'=4-2x,y''=-2<0$。`,
+      exp: String.raw`先看二阶导数的符号。按本书用语，斜率递增、图像向上弯称为凹，斜率递减、图像向下弯称为凸。(4)别漏掉前面的$x$。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`(1)二次函数的弯曲方向`, score: 2},
+        {text: String.raw`(2)双曲正弦在零点两侧的符号`, score: 3},
+        {text: String.raw`(3)只考虑正半轴`, score: 2},
+        {text: String.raw`(4)积求两次导数并化简`, score: 3}
       ]
     },
     {
@@ -253,14 +192,14 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
 $$y''=12x^2(12\ln x-4)+4x^3\cdot12\frac{1}{x}=144x^2\ln x(x>0).$$
 令 $y''=0$，得 $x=1$.
 当 $0<x<1$ 时，$y''<0$，因此曲线在 $(0,1]$ 上是凸的；当 $1<x<+\infty$ 时，$y''>0$，因此曲线在 $[1,+\infty)$ 上是凹的. 故点 $(1,-7)$ 为拐点.`,
-      exp: String.raw`求二阶导数，由 $f''$ 的符号判断凹凸区间；$f''=0$ 且两侧变号处为拐点。 本题起手：(1) $y'=3x^2-10x+3,y''=6x-10$，令 $y''=0$ 得 $x=\dfrac{5}{3}$。`,
+      exp: String.raw`先从$y''$中去掉始终为正的因子，再判断哪几个零点真的变号。拐点的纵坐标要代回原函数。(6)还要注意对数的定义域。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1}
+        {text: String.raw`(1)三次函数拐点和两侧凹凸`, score: 2},
+        {text: String.raw`(2)从指数积中找变号点`, score: 2},
+        {text: String.raw`(3)二阶导数没有零点`, score: 1},
+        {text: String.raw`(4)两个拐点和中间、外侧的凹凸`, score: 2},
+        {text: String.raw`(5)合并出因子$1-2x$`, score: 2},
+        {text: String.raw`(6)正半轴上由对数定符号`, score: 1}
       ]
     },
     {
@@ -272,22 +211,16 @@ $$y''=12x^2(12\ln x-4)+4x^3\cdot12\frac{1}{x}=144x^2\ln x(x>0).$$
 (1) $\dfrac{1}{2}(x^n+y^n)>\left(\dfrac{x+y}{2}\right)^n\quad(x>0,y>0,x\neq y,n>1)$；
 (2) $\dfrac{\mathrm{e}^x+\mathrm{e}^y}{2}>\mathrm{e}^{\frac{x+y}{2}}\quad(x\neq y)$；
 (3) $x\ln x+y\ln y>(x+y)\ln\dfrac{x+y}{2}\quad(x>0,y>0,x\neq y)$。`,
-      ans: String.raw`(1) 取函数 $f(t)=t^n,t\in(0,+\infty)$.
-$$f'(t)=nt^{n-1},f''(t)=n(n-1)t^{n-2},t\in(0,+\infty).$$
-当 $n>1$ 时 $f''(t)>0,t\in(0,+\infty)$. 因此 $f(t)=t^n$ 在 $(0,+\infty)$ 内图形是凹的，故对任何 $x>0,y>0,x\neq y$, 恒有
-$$\frac{1}{2}[f(x)+f(y)]>f\left(\frac{x+y}{2}\right),$$
-即 $\dfrac{1}{2}(x^n+y^n)>\left(\dfrac{x+y}{2}\right)^n\quad(x>0,y>0,x\neq y,n>1)$.
-(2) 取函数 $f(t)=\mathrm{e}^t,t\in(-\infty,+\infty)$. $f'(t)=\mathrm{e}^t,f''(t)=\mathrm{e}^t>0,t\in(-\infty,+\infty)$. 因此 $f(t)=\mathrm{e}^t$ 在 $(-\infty,+\infty)$ 内图形是凹的，故对任何 $x,y\in(-\infty,+\infty),x\neq y$, 恒有 $\dfrac{1}{2}[f(x)+f(y)]>f\left(\dfrac{x+y}{2}\right)$, 即
-$$\frac{1}{2}(\mathrm{e}^x+\mathrm{e}^y)>\mathrm{e}^{\frac{x+y}{2}}\quad(x\neq y).$$
-(3) 取函数 $f(t)=t\ln t,t\in(0,+\infty),f'(t)=\ln t+1,f''(t)=\dfrac{1}{t}>0$, $t\in(0,+\infty)$, 因此 $f(t)=t\ln t$ 在 $(0,+\infty)$ 内图形是凹的，故对任何 $x,y\in(0,+\infty),x\neq y$, 恒有 $\dfrac{1}{2}[f(x)+f(y)]>f\left(\dfrac{x+y}{2}\right)$, 即
-$$\frac{1}{2}(x\ln x+y\ln y)>\frac{x+y}{2}\ln\frac{x+y}{2},$$
-亦即
-$$x\ln x+y\ln y>(x+y)\ln\frac{x+y}{2}\quad(x\neq y).$$`,
-      exp: String.raw`设对应函数并判断凸性，代入凸函数定义或 Jensen 不等式。`,
+      ans: String.raw`对$f''>0$的函数，曲线在两端点连成的弦的下方。横坐标取中点$m=(x+y)/2$，弦上的高度等于两端函数值的平均，故$x\ne y$时$$\frac{f(x)+f(y)}2>f(m).$$
+(1)选$f(t)=t^n$。正半轴上$f''(t)=n(n-1)t^{n-2}>0$，代入得$(x^n+y^n)/2>m^n$。
+(2)选$f(t)=e^t$。因$f''(t)=e^t>0$，故$(e^x+e^y)/2>e^m$。
+(3)选$f(t)=t\ln t$。由$f''(t)=1/t>0$得$(x\ln x+y\ln y)/2>m\ln m$，再把两边乘2就是原式。`,
+      exp: String.raw`把每个不等式改写成“两个函数值的平均”和“平均数处的函数值”相比较。第三问先把两边除以2，才能看出要选哪个函数。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`说明弦中点与曲线上对应点的严格高低关系`, score: 2},
+        {text: String.raw`(1)验证幂函数二阶导数为正`, score: 3},
+        {text: String.raw`(2)验证指数函数并代入`, score: 2},
+        {text: String.raw`(3)选择$t\ln t$并消去分母2`, score: 3}
       ]
     },
     {
@@ -296,23 +229,13 @@ $$x\ln x+y\ln y>(x+y)\ln\frac{x+y}{2}\quad(x\neq y).$$`,
       type: 'calc',
       score: 6,
       q: String.raw`试证明曲线 $y=\dfrac{x-1}{x^2+1}$ 有三个拐点位于同一直线上。`,
-      ans: String.raw`$y'=\dfrac{(x^2+1)-2x(x-1)}{(x^2+1)^2}=\dfrac{-x^2+2x+1}{(x^2+1)^2}$,
-$$y''=\frac{(-2x+2)(x^2+1)^2-2(x^2+1)\cdot2x(-x^2+2x+1)}{(x^2+1)^4}$$
-$$=\frac{2x^3-6x^2-6x+2}{(x^2+1)^3}$$
-$$=\frac{2(x+1)\left[x-(2-\sqrt3)\right]\left[x-(2+\sqrt3)\right]}{(x^2+1)^3}.$$
-令 $y''=0$, 得 $x_1=-1,x_2=2-\sqrt3,x_3=2+\sqrt3$.
-当 $-\infty<x<-1$ 时，$y''<0$，因此曲线在 $(-\infty,-1]$ 上是凸的；
-当 $-1<x<2-\sqrt3$ 时，$y''>0$，因此曲线在 $[-1,2-\sqrt3]$ 上是凹的；
-当 $2-\sqrt3<x<2+\sqrt3$ 时，$y''<0$，因此曲线在 $[2-\sqrt3,2+\sqrt3]$ 上是凸的；
-当 $2+\sqrt3<x<+\infty$ 时，$y''>0$，因此曲线在 $[2+\sqrt3,+\infty)$ 上是凹的，
-故曲线有三个拐点，分别为 $(-1,-1),\left(2-\sqrt3,\dfrac{1-\sqrt3}{4(2-\sqrt3)}\right),\left(2+\sqrt3,\dfrac{1+\sqrt3}{4(2+\sqrt3)}\right)$.
-由于
-$$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{4(2+\sqrt3)}-(-1)}{2+\sqrt3-(-1)}=\frac{1}{4},$$
-故这三个拐点在一条直线上.`,
-      exp: String.raw`求二阶导数找三个拐点坐标，验证两两斜率相等。`,
+      ans: String.raw`两次求导得$$y'=\frac{-x^2+2x+1}{(x^2+1)^2},\qquad y''=\frac{2(x+1)(x^2-4x+1)}{(x^2+1)^3}.$$分母恒正，分子有三个不同的一次零点$-1,2-\sqrt3,2+\sqrt3$，所以每一处都变号，确有三个拐点。
+要找它们共用的直线，看分子里的三次式如何除以原函数的分母。多项式除法给出$$ (x+1)(x^2-4x+1)=(x-3)(x^2+1)-4(x-1).$$在三个拐点处左边都为0。两边除以$x^2+1$，得$x-3=4y$，故三点共线。`,
+      exp: String.raw`求出二阶导数后保留它的分子多项式。三个拐点的横坐标都让这个多项式为0，可以同时用它们化简$y$，不必代三次根式。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`分解二阶导数分子`, score: 2},
+        {text: String.raw`证明三个零点都变号`, score: 2},
+        {text: String.raw`得到共同直线$4y=x-3$`, score: 2}
       ]
     },
     {
@@ -321,16 +244,12 @@ $$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{
       type: 'calc',
       score: 6,
       q: String.raw`问 $a,b$ 为何值时，点 $(1,3)$ 为曲线 $y=ax^3+bx^2$ 的拐点？`,
-      ans: String.raw`$y'=3ax^2+2bx,y''=6ax+2b=6a\left(x+\dfrac{b}{3a}\right)$.
-令 $y''=0$, 得 $x_0=-\dfrac{b}{3a}$.
-当 $-\infty<x<-\dfrac{b}{3a}$ 时，$y''<0$，因此曲线在 $\left(-\infty,-\dfrac{b}{3a}\right]$ 上是凸的；
-当 $-\dfrac{b}{3a}<x<+\infty$ 时，$y''>0$，因此曲线在 $\left[-\dfrac{b}{3a},+\infty\right)$ 上是凹的；
-当 $x_0=-\dfrac{b}{3a}$ 时，$y_0=a\left(-\dfrac{b}{3a}\right)^3+b\left(-\dfrac{b}{3a}\right)^2=\dfrac{2b^3}{27a^2}$. 由于 $y''$ 在 $x_0$ 的两侧变号，故点 $\left(-\dfrac{b}{3a},\dfrac{2b^3}{27a^2}\right)$ 为曲线的惟一拐点.
-从而要使点 $(1,3)$ 为拐点，则 $\begin{cases}-\dfrac{b}{3a}=1,\\[4pt]\dfrac{2b^3}{27a^2}=3,\end{cases}$ 解得 $a=-\dfrac{3}{2},b=\dfrac{9}{2}$.`,
-      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。 本题起手：$y'=3ax^2+2bx,y''=6ax+2b=6a\left(x+\dfrac{b}{3a}\right)$。`,
+      ans: String.raw`$(1,3)$在曲线上给出$a+b=3$。多项式的二阶导数连续，若在1处改变凹凸，必有$y''(1)=6a+2b=0$。联立得$a=-3/2$、$b=9/2$。这时$y''=9(1-x)$，从正变负，确认$(1,3)$是拐点。`,
+      exp: String.raw`先用点在曲线上、二阶导数在此为零列出两个一次方程。解出系数后再看二阶导数是否变号。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`代入点坐标`, score: 2},
+        {text: String.raw`用二阶导数为零解出两系数`, score: 2},
+        {text: String.raw`代回验证变号`, score: 2}
       ]
     },
     {
@@ -339,14 +258,13 @@ $$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{
       type: 'calc',
       score: 8,
       q: String.raw`试决定曲线 $y=ax^3+bx^2+cx+d$ 中的 $a,b,c,d$，使得 $x=-2$ 处曲线有水平切线，$(1,-10)$ 为拐点，且点 $(-2,44)$ 在曲线上。`,
-      ans: String.raw`$y'=3ax^2+2bx+c,y''=6ax+2b$.
-根据题意有 $y(-2)=44,y'(-2)=0,y(1)=-10,y''(1)=0$, 即
-$$\begin{cases}-8a+4b-2c+d=44,\\12a-4b+c=0,\\a+b+c+d=-10,\\6a+2b=0.\end{cases}$$
-解此方程组得 $a=1,b=-3,c=-24,d=16$.`,
-      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。 本题起手：$y'=3ax^2+2bx+c,y''=6ax+2b$。`,
+      ans: String.raw`以拐点为中心，设$u=x-1$。因$y(1)=-10$、$y''(1)=0$，三次式可写成$y=Au^3+Bu-10$。在$x=-2$处有$u=-3$。水平切线给出$27A+B=0$，点在曲线上又给出$-27A-3B=54$。联立得$A=1,B=-27$。展开为$$y=(x-1)^3-27(x-1)-10=x^3-3x^2-24x+16.$$此时$y''=6(x-1)$确实变号，所以$(a,b,c,d)=(1,-3,-24,16)$。`,
+      exp: String.raw`拐点横坐标是1，改按$x-1$的幂写三次多项式，会立刻确定常数项和二次项。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`用两个点的坐标`, score: 2},
+        {text: String.raw`写出水平切线和二阶导数条件`, score: 2},
+        {text: String.raw`解出四个系数`, score: 3},
+        {text: String.raw`确认二阶导数变号`, score: 1}
       ]
     },
     {
@@ -355,20 +273,12 @@ $$\begin{cases}-8a+4b-2c+d=44,\\12a-4b+c=0,\\a+b+c+d=-10,\\6a+2b=0.\end{cases}$$
       type: 'calc',
       score: 6,
       q: String.raw`试决定 $y=k(x^2-3)^2$ 中 $k$ 的值，使曲线的拐点处的法线通过原点。`,
-      ans: String.raw`$y'=2k(x^2-3)\cdot2x=4kx(x^2-3),y''=4k(x^2-3)+4kx\cdot2x=12k(x-1)(x+1)$.
-令 $y''=0$, 得 $x_1=-1,x_2=1$.
-当 $-\infty<x<-1$ 时，$y''>0$，因此曲线在 $(-\infty,-1]$ 上是凹的；当 $-1<x<1$ 时，$y''<0$，因此曲线在 $[-1,1]$ 上是凸的；当 $1<x<+\infty$ 时，$y''>0$，因此曲线在 $[1,+\infty)$ 上是凹的，从而知 $(-1,4k),(1,4k)$ 为曲线的拐点.
-由 $y'|_{x=-1}=8k$ 知过点 $(-1,4k)$ 的法线方程为
-$$Y-4k=-\frac{1}{8k}(X+1).$$
-要使该法线过原点，则 $(0,0)$ 应满足这方程，将 $X=0,Y=0$ 代入上式，得
-$$k=\pm\frac{\sqrt2}{8}.$$
-由 $y'|_{x=1}=-8k$ 知，过点 $(1,4k)$ 的法线方程为
-$$Y-4k=\frac{1}{8k}(X-1).$$
-同理，要使该法线过原点，将 $X=0,Y=0$ 代入上式得 $k=\pm\dfrac{\sqrt2}{8}$. 所以，当 $k=\pm\dfrac{\sqrt2}{8}$ 时，该曲线的拐点处的法线通过原点.`,
-      exp: String.raw`拐点处二阶导数为零（或不存在）且两侧变号，列方程解参数并验证。 本题起手：$y'=2k(x^2-3)\cdot2x=4kx(x^2-3),y''=4k(x^2-3)+4kx\cdot2x=12k(x-1)(x+1)$。`,
+      ans: String.raw`$k=0$时是直线，没有拐点。$k\ne0$时$y'=4kx(x^2-3)$，$y''=12k(x-1)(x+1)$。两个单根处都变号，故拐点是$(\pm1,4k)$。在$(1,4k)$处切线斜率为$-8k$，过此点和原点的直线斜率为$4k$。垂直要求$(-8k)(4k)=-1$，解得$k=\pm\sqrt2/8$。曲线关于纵轴对称，另一拐点的法线也经过原点。`,
+      exp: String.raw`曲线关于纵轴对称，算出右侧拐点就够了。连结它与原点，如果这条线是法线，斜率乘积应等于多少？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`排除零值并确定两个拐点`, score: 2},
+        {text: String.raw`列出垂直条件`, score: 2},
+        {text: String.raw`保留正负两解并说明另一点也成立`, score: 2}
       ]
     },
     {
@@ -377,11 +287,12 @@ $$Y-4k=\frac{1}{8k}(X-1).$$
       type: 'calc',
       score: 8,
       q: String.raw`设 $y=f(x)$ 在 $x=x_0$ 的某邻域内具有三阶连续导数，如果 $f''(x_0)=0$，而 $f'''(x_0)\neq0$，试问 $(x_0,f(x_0))$ 是否为拐点？为什么？`,
-      ans: String.raw`已知 $f'''(x_0)\neq0$, 不妨设 $f'''(x_0)>0$, 由于 $f'''(x)$ 在 $x=x_0$ 的某个邻域内连续，因此必存在 $\delta>0$, 当 $x\in(x_0-\delta,x_0+\delta)$ 时 $f'''(x)>0$, 故在 $(x_0-\delta,x_0+\delta)$ 内 $f''(x)$ 单调增加. 又已知 $f''(x_0)=0$, 从而当 $x\in(x_0-\delta,x_0)$ 时 $f''(x)<f''(x_0)=0$, 即函数 $f(x)$ 在 $(x_0-\delta,x_0)$ 内的图形是凸的，当 $x\in(x_0,x_0+\delta)$ 时 $f''(x)>f''(x_0)=0$, 即函数 $f(x)$ 在 $(x_0,x_0+\delta)$ 内的图形是凹的，所以点 $(x_0,f(x_0))$ 为曲线的拐点.`,
-      exp: String.raw`由 $f''(x_0)=0$、$f'''(x_0)\ne0$ 知 $f''$ 在 $x_0$ 两侧变号，故为拐点。`,
+      ans: String.raw`是拐点。因为$f''(x_0)=0$，由导数定义有$$\lim_{h\to0}\frac{f''(x_0+h)}h=f'''(x_0)\ne0.$$当$h$足够小时，商的符号固定。把分母$h$乘回去，$h$变号时$f''(x_0+h)$也随之变号。因此曲线在$x_0$两侧凹凸相反。单有$f''(x_0)=0$还不够，例如$x^4$在0处就没有变号。`,
+      exp: String.raw`把$f''$看作一条新曲线，它在$x_0$处经过横轴且斜率不为零。这样的曲线会从横轴一侧穿到另一侧吗？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`由三阶导数非零确定差商符号`, score: 3},
+        {text: String.raw`说明二阶导数在两侧异号`, score: 3},
+        {text: String.raw`据此判定拐点`, score: 2}
       ]
     }
   ]

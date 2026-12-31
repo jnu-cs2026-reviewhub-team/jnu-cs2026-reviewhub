@@ -8,43 +8,21 @@ export default {
       point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 10,
-      q: String.raw`验证：
-(1)2 阶矩阵的全体 $S_1$；
-(2)主对角线上的元素之和等于 0 的 2 阶矩阵的全体 $S_2$；
-(3)2 阶对称矩阵的全体 $S_3$,
-对于矩阵的加法和数乘运算构成线性空间,并写出各个空间的一个基.`,
-      ans: String.raw`(1) 显然 $S_1$ 对于矩阵的加法和数乘是封闭的，并且满足线性运算的八条规律，由定义，$S_1$ 对于矩阵的加法和数乘构成线性空间. 在 $S_1$ 中取向量组
-$$\pi_1:\boldsymbol{E}_{11}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\boldsymbol{E}_{12}=\begin{pmatrix}0&1\\0&0\end{pmatrix},\boldsymbol{E}_{21}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\boldsymbol{E}_{22}=\begin{pmatrix}0&0\\0&1\end{pmatrix}.$$
-那么向量组 $\pi_1$ 线性无关. 事实上，若有
-$$\lambda_{11}\boldsymbol{E}_{11}+\lambda_{12}\boldsymbol{E}_{12}+\lambda_{21}\boldsymbol{E}_{21}+\lambda_{22}\boldsymbol{E}_{22}=\boldsymbol{0}$$
-$$\Rightarrow\begin{pmatrix}\lambda_{11}&\lambda_{12}\\\lambda_{21}&\lambda_{22}\end{pmatrix}=\boldsymbol{O}\Rightarrow\lambda_{ij}=0,i=1,2;j=1,2;$$
-另一方面，对于任意 $\boldsymbol{A}=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}\in S_1$，
-$$\boldsymbol{A}=a_{11}\boldsymbol{E}_{11}+a_{12}\boldsymbol{E}_{12}+a_{21}\boldsymbol{E}_{21}+a_{22}\boldsymbol{E}_{22},$$
-即 $\boldsymbol{A}$ 可由 $\pi_1$ 线性表示. 综上，向量组 $\pi_1$ 是 $S_1$ 的一个基（从而 $S_1$ 的维数为 $4$）.
-(2) 显然 $S_2$ 中矩阵的加法和数乘满足线性运算的八条规律. 又，
-$$\forall\boldsymbol{A}=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\boldsymbol{B}=\begin{pmatrix}x&y\\z&-x\end{pmatrix}\in S_2,\forall\lambda\in\mathbb{R},$$
-(i) $\boldsymbol{A}+\boldsymbol{B}=\begin{pmatrix}a+x&b+y\\c+z&-(a+x)\end{pmatrix}\in S_2$，故 $S_2$ 对加法封闭；
-(ii) $\lambda\boldsymbol{A}=\begin{pmatrix}\lambda a&\lambda b\\\lambda c&-\lambda a\end{pmatrix}\in S_2$，故 $S_2$ 对数乘封闭，由上可知 $S_2$ 对上述线性运算构成线性空间.
-取向量组
-$$\pi_2:\widetilde{\boldsymbol{E}_{11}}=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\boldsymbol{E}_{12}=\begin{pmatrix}0&1\\0&0\end{pmatrix},\boldsymbol{E}_{21}=\begin{pmatrix}0&0\\1&0\end{pmatrix},$$
-与 (1) 类似，可证向量组 $\pi_2$ 线性无关，且
-$\forall\boldsymbol{A}=\begin{pmatrix}a&b\\c&-a\end{pmatrix}\in S_2,\boldsymbol{A}$ 可由 $\pi_2$ 线性表示为
-$$\boldsymbol{A}=a\widetilde{\boldsymbol{E}_{11}}+b\boldsymbol{E}_{12}+c\boldsymbol{E}_{21}.$$
-于是向量组 $\pi_2$ 是 $S_2$ 的一个基（因而其维数为 $3$）.
-(3) 因为对称矩阵的和与数乘仍是对称矩阵，即 $S_3$ 对于矩阵加法和数乘是封闭的，与 (2) 同理，$S_3$ 对于上述线性运算构成线性空间.
-取向量组
-$$\pi_3:\boldsymbol{E}_{11}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\widetilde{\boldsymbol{E}_{12}}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\boldsymbol{E}_{22}=\begin{pmatrix}0&0\\0&1\end{pmatrix},$$
-那么 (i) 向量组 $\pi_3$ 线性无关，事实上，若有
-$$\lambda_{11}\boldsymbol{E}_{11}+\lambda_{12}\widetilde{\boldsymbol{E}_{12}}+\lambda_{22}\boldsymbol{E}_{22}=\boldsymbol{0}$$
-$$\Rightarrow\begin{pmatrix}\lambda_{11}&\lambda_{12}\\\lambda_{12}&\lambda_{22}\end{pmatrix}=\boldsymbol{O}\Rightarrow\lambda_{11}=\lambda_{12}=\lambda_{22}=0;$$
-(ii) $\forall\boldsymbol{A}=\begin{pmatrix}a&b\\b&d\end{pmatrix}\in S_3$，则 $\boldsymbol{A}$ 可由 $\pi_3$ 线性表示为
-$$\boldsymbol{A}=a\boldsymbol{E}_{11}+b\widetilde{\boldsymbol{E}_{12}}+d\boldsymbol{E}_{22},$$
-故向量组 $\pi_3$ 是 $S_3$ 的一个基（从而它的维数为 $3$）.`,
-      exp: String.raw`验证对矩阵加法、数乘封闭并满足线性空间八条公理；再对S1、S2、S3分别取一组基（如E11,E12,E21,E22及对称/迹0的相应线性无关元）。`,
+      q: String.raw`对通常的矩阵加法和数乘，证明下列集合构成线性空间，并各写出一个基。
+(1)全体二阶实矩阵$S_1$。
+(2)主对角线元素和为0的二阶实矩阵$S_2$。
+(3)全体二阶实对称矩阵$S_3$。`,
+      ans: String.raw`记$E_{ij}$为仅第$i$行第$j$列是1、其余位置全为0的二阶矩阵。
+(1)$S_1$的运算逐项进行，等同于四维实向量的加法和数乘。基可取$E_{11},E_{12},E_{21},E_{22}$。
+(2)$S_2$中矩阵有形式$\begin{pmatrix}a&b\\c&-a\end{pmatrix}$，即$a(E_{11}-E_{22})+bE_{12}+cE_{21}$，括号里的矩阵和后两个矩阵组成一组基。
+(3)$S_3$中矩阵为$aE_{11}+b(E_{12}+E_{21})+cE_{22}$，取$E_{11},E_{12}+E_{21},E_{22}$为基。
+后两组表达式的参数都能任取，故含零矩阵，对加法、数乘封闭。每个参数又能从对应位置唯一读出，因此给出的生成组都线性无关。`,
+      exp: String.raw`把一个一般矩阵写出来，先看哪些位置能独立选数。每次只让一个自由参数为1，其余为0，就能读出一组基。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`说明封闭性和线性空间结构`, score: 3},
+        {text: String.raw`写出全体二阶矩阵的一个基`, score: 2},
+        {text: String.raw`正确处理迹为零的约束`, score: 2},
+        {text: String.raw`给出对称矩阵空间的基并说明表示唯一`, score: 3}
       ]
     },
     {
@@ -53,13 +31,12 @@ $$\boldsymbol{A}=a\boldsymbol{E}_{11}+b\widetilde{\boldsymbol{E}_{12}}+d\boldsym
       type: 'calc',
       score: 8,
       q: String.raw`验证：与向量 $(0,0,1)^{\mathrm{T}}$ 不平行的全体 3 维数组向量,对于数组向量的加法和数乘运算不构成线性空间.`,
-      ans: String.raw`事实上，$\begin{pmatrix}1\\0\\1\end{pmatrix}$ 与 $\begin{pmatrix}-1\\0\\1\end{pmatrix}$ 均是 $\mathbb{R}^3$ 中与向量 $\begin{pmatrix}0\\0\\1\end{pmatrix}$ 不平行的向量，但它们的和
-$$\begin{pmatrix}1\\0\\1\end{pmatrix}+\begin{pmatrix}-1\\0\\1\end{pmatrix}=\begin{pmatrix}0\\0\\2\end{pmatrix}$$
-平行于 $(0,0,1)^{\mathrm{T}}$，即该集合对于向量的加法不封闭，故不构成向量空间.`,
-      exp: String.raw`举反例说明加法不封闭：取两个都与(0,0,1)不平行的向量(1,0,1)和(-1,0,1)，其和为(0,0,2)，与(0,0,1)平行，故不构成线性空间。`,
+      ans: String.raw`取$u=(1,0,1)^T$、$v=(-1,0,1)^T$。两者都不与$(0,0,1)^T$平行，但$u+v=(0,0,2)^T$与它平行，不在原集合中。加法不封闭，无法构成线性空间。`,
+      exp: String.raw`找两个向量，让它们的水平分量相消，而竖直分量相加。这样能直接检验加法封闭性。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`构造两个都在集合中的向量`, score: 3},
+        {text: String.raw`相加得出非零的平行向量`, score: 3},
+        {text: String.raw`指出是哪条封闭性不成立`, score: 2}
       ]
     },
     {
@@ -70,19 +47,14 @@ $$\begin{pmatrix}1\\0\\1\end{pmatrix}+\begin{pmatrix}-1\\0\\1\end{pmatrix}=\begi
       q: String.raw`在线性空间 $P[x]_{3}$ 中,下列向量组是否为一个基?
 (1)Ⅰ: $1+x, x+x^{2}, 1+x^{3}, 2+2x+x^{2}+x^{3}$;
 (2)Ⅱ: $-1+x, 1-x^{2}, -2+2x+x^{2}, x^{3}$.`,
-      ans: String.raw`(1) 设 $k_1(1+x)+k_2(x+x^2)+k_3(1+x^3)+k_4(2+2x+x^2+x^3)=\boldsymbol{0}$
-得 $(k_1+k_3+2k_4)+(k_1+k_2+2k_4)x+(k_2+k_3+k_4)x^2+(k_3+k_4)x^3=0$. 因 $1,x,x^2,x^3$ 线性无关，故上式中它们的系数均为 $0$，即有关于未知数 $k_1,k_2,k_3,k_4$ 的齐次方程，其系数矩阵
-$$\begin{pmatrix}1&0&1&2\\1&1&0&2\\0&1&1&1\\0&0&1&1\end{pmatrix}\overset{r}{\sim}\begin{pmatrix}1&0&1&2\\0&1&-1&0\\0&0&1&1\\0&0&0&0\end{pmatrix}$$
-知其秩为 $3$，故齐次方程有非零解，从而向量组 $\mathrm{I}$ 线性相关，不是基；
-(2) 类似地，对于向量组 $\mathrm{II}$，设
-$$k_1(-1+x)+k_2(1-x^2)+k_3(-2+2x+x^2)+k_4x^3=\boldsymbol{0},$$
-因 $1,x,x^2,x^3$ 线性无关可得齐次线性方程
-$$\begin{cases}-k_1+k_2-2k_3=0,\\k_1+2k_3=0,\\-k_2+k_3=0,\\k_4=0,\end{cases}\text{即}\ \begin{pmatrix}-1&1&-2&0\\1&0&2&0\\0&-1&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}k_1\\k_2\\k_3\\k_4\end{pmatrix}=\begin{pmatrix}0\\0\\0\\0\end{pmatrix},$$
-它的系数矩阵秩为 $4$，故只有零解，从而向量组 $\mathrm{II}$ 线性无关，且含 $4$ 个向量，故是 $P[x]_3$ 的一个基.`,
-      exp: String.raw`把多项式按基 $1,x,x^2,x^3$ 的坐标写成 $4$ 维列向量，坐标组组成矩阵算行列式或秩：满秩是基，否则不是。`,
+      ans: String.raw`$P[x]_3$的维数是4，四个多项式成为基等价于它们线性无关。
+(1)前三个相加为$2+2x+x^2+x^3$，恰好是第四个，所以有非平凡关系，不能成基。
+(2)只有最后一个含$x^3$，先把它单独留出。前三个在$1,x,x^2$下的系数矩阵行列式为$\begin{vmatrix}-1&1&-2\\1&0&2\\0&-1&1\end{vmatrix}=-1\ne0$，它们线性无关。再加上$x^3$就有四个独立方向，是一组基。`,
+      exp: String.raw`先检查有没有一个多项式是另外几个的和。若看不出来，就按$1,x,x^2,x^3$的顺序把系数排成列。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`第一问给出非平凡线性关系或秩不足的证据`, score: 4},
+        {text: String.raw`证明第二组线性无关`, score: 4},
+        {text: String.raw`用维数说明何时能成为基`, score: 2}
       ]
     },
     {
@@ -93,13 +65,13 @@ $$\begin{cases}-k_1+k_2-2k_3=0,\\k_1+2k_3=0,\\-k_2+k_3=0,\\k_4=0,\end{cases}\tex
       q: String.raw`在 $\mathbb{R}^{3}$ 中求向量 $\boldsymbol{\alpha}=(7,3,1)^{\mathrm{T}}$ 在基
 $$\boldsymbol{\alpha}_{1}=(1,3,5)^{\mathrm{T}},\ \boldsymbol{\alpha}_{2}=(6,3,2)^{\mathrm{T}},\ \boldsymbol{\alpha}_{3}=(3,1,0)^{\mathrm{T}}$$
 中的坐标.`,
-      ans: String.raw`由定义，向量 $\boldsymbol{\alpha}$ 在基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 中的坐标就是 $\boldsymbol{\alpha}$ 由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示式中的系数，也就是方程 $(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\boldsymbol{x}=\boldsymbol{\alpha}$ 的解. 由于
-$$\begin{aligned}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha})&=\begin{pmatrix}1&6&3&7\\3&3&1&3\\5&2&0&1\end{pmatrix}\xlongequal[r_2\leftrightarrow r_3]{r_1-3r_2}\begin{pmatrix}-8&-3&0&-2\\5&2&0&1\\3&3&1&3\end{pmatrix}\\&\xlongequal[r_1+2r_2,\ r_2-2r_1]{r_3+r_1}\begin{pmatrix}2&1&0&0\\1&0&0&1\\-5&0&1&1\end{pmatrix}\xlongequal[r_3+5r_2]{r_1-2r_2,\ r_1\leftrightarrow r_2}\begin{pmatrix}1&0&0&1\\0&1&0&-2\\0&0&1&6\end{pmatrix},\end{aligned}$$
-于是，$\boldsymbol{\alpha}$ 在所给基中的坐标为 $(1,-2,6)^{\mathrm{T}}$.`,
-      exp: String.raw`把α与α1,α2,α3的坐标组成增广矩阵，行变换成单位阵后最后一列就是α在该基下的坐标。`,
+      ans: String.raw`设$\alpha=u\alpha_1+v\alpha_2+w\alpha_3$。第三行给$5u+2v=1$。由第二行得$w=3-3u-3v$，代入第一行得$8u+3v=2$。
+前式乘3、后式乘2后相减，解得$u=1,v=-2$，再得$w=6$。所求坐标为$(1,-2,6)^T$。代回检查，$\alpha_1-2\alpha_2+6\alpha_3=(7,3,1)^T$。`,
+      exp: String.raw`把所求坐标看作三个基向量前的系数。第三个基向量的末项为0，可先用第三行，再把前两行中的第三个未知量消去。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`把基按列排好并建立方程组`, score: 3},
+        {text: String.raw`解出三个系数`, score: 3},
+        {text: String.raw`按指定基的顺序写出坐标`, score: 2}
       ]
     },
     {
@@ -113,19 +85,15 @@ $$\begin{aligned}
 \boldsymbol{\beta}_{1}&=(3,1,4)^{\mathrm{T}},\ \boldsymbol{\beta}_{2}=(5,2,1)^{\mathrm{T}},\ \boldsymbol{\beta}_{3}=(1,1,-6)^{\mathrm{T}},
 \end{aligned}$$
 试求坐标变换公式.`,
-      ans: String.raw`记 $(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=\boldsymbol{A},(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3)=\boldsymbol{B}$，
-于是有
-$$(\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3)=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\boldsymbol{A}^{-1}\boldsymbol{B},$$
-即从基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 到基 $\boldsymbol{\beta}_1,\boldsymbol{\beta}_2,\boldsymbol{\beta}_3$ 的过渡矩阵为 $\boldsymbol{A}^{-1}\boldsymbol{B}$. 故由定理 2 得坐标变换公式为
-$$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\boldsymbol{B}^{-1}\boldsymbol{A}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}.$$
-用矩阵的初等行变换求 $\boldsymbol{B}^{-1}\boldsymbol{A}$：
-$$\begin{aligned}(\boldsymbol{B},\boldsymbol{A})&=\left(\begin{array}{ccc|ccc}3&5&1&1&2&3\\1&2&1&2&3&7\\4&1&-6&1&3&-2\end{array}\right)\xlongequal{r_1\leftrightarrow r_2}\left(\begin{array}{ccc|ccc}1&2&1&2&3&7\\3&5&1&1&2&3\\4&1&-6&1&3&-2\end{array}\right)\\&\xlongequal[r_3-4r_1]{r_2-3r_1}\left(\begin{array}{ccc|ccc}1&2&1&2&3&7\\0&-1&-2&-5&-7&-18\\0&-7&-10&-7&-9&-30\end{array}\right)\\&\xlongequal[r_3-7r_2]{r_1+2r_2}\left(\begin{array}{ccc|ccc}1&0&-3&-8&-11&-29\\0&1&2&5&7&18\\0&0&4&28&40&96\end{array}\right)\\&\xlongequal[r_1+3r_3]{r_3\div4,\ r_2-2r_3}\left(\begin{array}{ccc|ccc}1&0&0&13&19&43\\0&1&0&-9&-13&-30\\0&0&1&7&10&24\end{array}\right),\end{aligned}$$
-于是所求坐标变换公式为
-$$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\begin{pmatrix}13&19&43\\-9&-13&-30\\7&10&24\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}.$$`,
-      exp: String.raw`由两组基矩阵 $\boldsymbol{A},\boldsymbol{B}$ 求过渡矩阵 $\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}$；坐标关系为原坐标 $=\boldsymbol{P}\cdot$ 新坐标，求出 $\boldsymbol{P}$ 并写出变换式。`,
+      ans: String.raw`记$A=(\alpha_1,\alpha_2,\alpha_3)$，$B=(\beta_1,\beta_2,\beta_3)$，同一向量在两基下的坐标分别为$x,y$。由$Ax=By$，有$x=A^{-1}By$。
+对$(A\mid B)$行变换，让左边成为单位阵，右边即为所求系数矩阵。得到
+$$x=\begin{pmatrix}-12&-26&-11\\6&11&3\\1&3&2\end{pmatrix}y,\qquad y=\begin{pmatrix}13&19&43\\-9&-13&-30\\7&10&24\end{pmatrix}x.$$
+例如前式第一列表示$\beta_1=-12\alpha_1+6\alpha_2+\alpha_3$，代回可检查方向。`,
+      exp: String.raw`先把同一个向量用两组基各写一次。等号两边表示的是同一个向量，坐标列不同，这样就不用背矩阵相乘的次序。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`说明坐标所属的基，写出$Ax=By$`, score: 3},
+        {text: String.raw`正确求出过渡矩阵`, score: 3},
+        {text: String.raw`明确坐标变换的方向`, score: 2}
       ]
     },
     {
@@ -133,40 +101,22 @@ $$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\begin{pmatrix}13&19&43\\-9&-13&-
       point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 10,
-      q: String.raw`在 $\mathbb{R}^{4}$ 中取两个基
-$$\begin{aligned}
-&\begin{cases}
-e_{1}=(1,0,0,0)^{\mathrm{T}},\\
-e_{2}=(0,1,0,0)^{\mathrm{T}},\\
-e_{3}=(0,0,1,0)^{\mathrm{T}},\\
-e_{4}=(0,0,0,1)^{\mathrm{T}},
-\end{cases}
-&&
-\begin{cases}
-\boldsymbol{\alpha}_{1}=(2,1,-1,1)^{\mathrm{T}},\\
-\boldsymbol{\alpha}_{2}=(0,3,1,0)^{\mathrm{T}},\\
-\boldsymbol{\alpha}_{3}=(5,3,2,1)^{\mathrm{T}},\\
-\boldsymbol{\alpha}_{4}=(6,6,1,3)^{\mathrm{T}}.
-\end{cases}
-\end{aligned}$$
-(1)求由前一个基到后一个基的过渡矩阵;
-(2)求向量 $(x_{1},x_{2},x_{3},x_{4})^{\mathrm{T}}$ 在后一个基中的坐标;
-(3)求在两个基中有相同坐标的向量.`,
-      ans: String.raw`(1) 显然有
-$$(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha}_4)=(\boldsymbol{e}_1,\boldsymbol{e}_2,\boldsymbol{e}_3,\boldsymbol{e}_4)\begin{pmatrix}2&0&5&6\\1&3&3&6\\-1&1&2&1\\1&0&1&3\end{pmatrix},$$
-所以过渡矩阵为
-$$\boldsymbol{P}=\begin{pmatrix}2&0&5&6\\1&3&3&6\\-1&1&2&1\\1&0&1&3\end{pmatrix}.$$
-(2) 设向量在后一个基 $\{\boldsymbol{\alpha}_i\}$ 下的坐标为 $(x_1',x_2',x_3',x_4')^{\mathrm{T}}$，则由坐标变换公式，有
-$$\begin{pmatrix}x_1'\\x_2'\\x_3'\\x_4'\end{pmatrix}=\boldsymbol{P}^{-1}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\frac{1}{27}\begin{pmatrix}12&9&-27&-33\\1&12&-9&-23\\9&0&0&-18\\-7&-3&9&26\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}.$$
-(3) 设向量 $\boldsymbol{y}$ 在两个基下有相同的坐标 $(y_1,y_2,y_3,y_4)^{\mathrm{T}}$，由坐标变换公式，并仍记坐标向量 $(y_1,y_2,y_3,y_4)^{\mathrm{T}}$ 为 $\boldsymbol{y}$，则
-$$\boldsymbol{y}=\boldsymbol{P}^{-1}\boldsymbol{y},$$
-即 $(\boldsymbol{P}-\boldsymbol{E})\boldsymbol{y}=\boldsymbol{0}$. 易求得此齐次线性方程系数矩阵的秩 $R(\boldsymbol{P}-\boldsymbol{E})=3$，从而解空间的维数等于 $1$，且 $\boldsymbol{\xi}=(1,1,1,-1)^{\mathrm{T}}$ 为它的一个基础解系. 故所求向量为
-$$k(1,1,1,-1)^{\mathrm{T}},k\ \text{为任意常数}.$$`,
-      exp: String.raw`分别求两组基之间的过渡矩阵 $\boldsymbol{P}=\boldsymbol{A}^{-1}\boldsymbol{B}$；把给定向量在来源基下的坐标乘 $\boldsymbol{P}$（或 $\boldsymbol{P}^{-1}$）得目标基下的坐标。`,
+      q: String.raw`在$\mathbb R^4$中，第一组基是标准基$e_1,e_2,e_3,e_4$。第二组基为
+$$\begin{aligned}\alpha_1&=(2,1,-1,1)^T,&\alpha_2&=(0,3,1,0)^T,\\\alpha_3&=(5,3,2,1)^T,&\alpha_4&=(6,6,1,3)^T.\end{aligned}$$
+(1)求由第一组基到第二组基的过渡矩阵。
+(2)求$x=(x_1,x_2,x_3,x_4)^T$在第二组基下的坐标。
+(3)求在两组基下坐标相同的所有向量。`,
+      ans: String.raw`(1)第一组基就是标准基，故直接把$\alpha_j$排成列，得到
+$$P=\begin{pmatrix}2&0&5&6\\1&3&3&6\\-1&1&2&1\\1&0&1&3\end{pmatrix}.$$
+(2)若新坐标为$y$，则$Py=x$。把$(P\mid E)$化成$(E\mid P^{-1})$，得
+$$y=\frac1{27}\begin{pmatrix}12&9&-27&-33\\1&12&-9&-23\\9&0&0&-18\\-7&-3&9&26\end{pmatrix}x.$$
+(3)坐标相同即$y=x$，故$(P-E)x=0$。行化简后前三个方程为$x_i+x_4=0$，$i=1,2,3$。取$x_4=-t$，得$x=t(1,1,1,-1)^T$，$t\in\mathbb R$。`,
+      exp: String.raw`过渡矩阵的第$j$列是新基向量$\alpha_j$在旧基下的坐标。再设新坐标为$y$，用同一个等式串起后两问。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`按列得到过渡矩阵`, score: 3},
+        {text: String.raw`建立新旧坐标关系并求出逆矩阵`, score: 3},
+        {text: String.raw`把同坐标转成齐次方程`, score: 2},
+        {text: String.raw`求出全部解，包括零向量`, score: 2}
       ]
     },
     {
@@ -181,16 +131,15 @@ $$\boldsymbol{a}_{1}=\begin{pmatrix}1&2\\1&0\end{pmatrix},\
 \boldsymbol{b}_{2}=\begin{pmatrix}2&-1\\4&1\end{pmatrix},$$
 (1)问 $\boldsymbol{b}_{1}$ 能否由 $\boldsymbol{a}_{1},\boldsymbol{a}_{2}$ 线性表示? $\boldsymbol{b}_{2}$ 能否由 $\boldsymbol{a}_{1},\boldsymbol{a}_{2}$ 线性表示?
 (2)求由向量组 $\boldsymbol{a}_{1},\boldsymbol{a}_{2},\boldsymbol{b}_{1},\boldsymbol{b}_{2}$ 所生成的向量空间 $L$ 的维数和一个基.`,
-      ans: String.raw`写出 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2$ 在基 $\begin{pmatrix}1&0\\0&0\end{pmatrix},\begin{pmatrix}0&1\\0&0\end{pmatrix},\begin{pmatrix}0&0\\1&0\end{pmatrix},\begin{pmatrix}0&0\\0&1\end{pmatrix}$ 中的坐标所构成的矩阵
-$$\begin{pmatrix}1&-1&1&2\\2&-1&3&-1\\1&1&3&4\\0&1&1&1\end{pmatrix}\overset{r}{\sim}\begin{pmatrix}1&0&2&-3\\0&1&1&-5\\0&0&0&1\\0&0&0&0\end{pmatrix}$$
-可见 (1) $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1)=R(\boldsymbol{a}_1,\boldsymbol{a}_2)=2$，故 $\boldsymbol{b}_1$ 可由 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 唯一地线性表示为
-$$\boldsymbol{b}_1=2\boldsymbol{a}_1+\boldsymbol{a}_2;$$
-$R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3>R(\boldsymbol{a}_1,\boldsymbol{a}_2)=2$，故 $\boldsymbol{b}_2$ 不能由 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性表示.
-(2) 进一步 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3$，于是 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2$ 线性无关，且可作为由 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_1,\boldsymbol{b}_2$ 所生成空间的一个基，故 $L$ 的维数为 $3$.`,
-      exp: String.raw`取S1的自然基(E11,E12,E21,E22)，写出a1,a2,b1,b2在该基下的坐标列向量，再按坐标组线性表示或求过渡矩阵。`,
+      ans: String.raw`(1)$sa_1+ta_2=\begin{pmatrix}s-t&2s-t\\s+t&t\end{pmatrix}$。对$b_1$，由右下角得$t=1$，由左上角得$s=2$，其余两项相符，所以$b_1=2a_1+a_2$。
+对$b_2$，同样两处给出$t=1,s=3$，但右上角应为5，实际是$-1$，故不能表示。
+(2)$a_1,a_2$非零且不成比例，$b_1$没有增加新方向，$b_2$却不在它们张成的空间内。所以$\dim L=3$，可取基$a_1,a_2,b_2$。`,
+      exp: String.raw`要检验线性表示，不必先把四个矩阵都拉成列向量。写出$sa_1+ta_2$，从右下和左上两个位置先确定系数。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`找到$b_1$的表示`, score: 3},
+        {text: String.raw`说明$b_2$无法表示`, score: 3},
+        {text: String.raw`找出三个独立矩阵`, score: 2},
+        {text: String.raw`说明它们能生成$L$并给出维数`, score: 2}
       ]
     },
     {
@@ -198,19 +147,18 @@ $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3>R(\boldsymbol{a}_1,\bol
       point: ['第6章 线性空间与线性变换', '线性变换及其矩阵'],
       type: 'calc',
       score: 10,
-      q: String.raw`说明 $xOy$ 平面上变换 $T\begin{pmatrix}x\\y\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}$ 的几何意义,其中
-(1)$A=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$；　　　（2）$A=\begin{pmatrix}0&0\\0&1\end{pmatrix}$；
-(3)$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$；　　　（4）$A=\begin{pmatrix}1&0\\-1&1\end{pmatrix}$.`,
-      ans: String.raw`(1) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-x\\y\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 关于 $y$ 轴反射；
-(2) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\y\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 向 $y$ 轴投影；
-(3) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}y\\x\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 关于直线 $y=x$ 反射；
-(4) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}y\\-x\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 先关于直线 $y=x$ 反射，再关于 $x$ 轴反射；或者把向量绕原点顺时针方向旋转 $90^\circ$.`,
-      exp: String.raw`把A作用于(x,y)观察结果：diag(-1,1)是关于y轴的反射；(2)等其余矩阵对照投影、旋转、反射等几何变换说明。`,
+      q: String.raw`说明平面线性变换$T\binom{x}{y}=A\binom{x}{y}$的几何意义。
+$$(1)\ \begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad(2)\ \begin{pmatrix}0&0\\0&1\end{pmatrix},\quad(3)\ \begin{pmatrix}0&1\\1&0\end{pmatrix},\quad(4)\ \begin{pmatrix}0&1\\-1&0\end{pmatrix}.$$`,
+      ans: String.raw`(1)$(x,y)\mapsto(-x,y)$，横坐标变号，关于$y$轴反射。
+(2)$(x,y)\mapsto(0,y)$，所有点沿水平方向落到$y$轴上，是到$y$轴的正交投影。
+(3)$(x,y)\mapsto(y,x)$，交换两个坐标，关于直线$y=x$反射。
+(4)$(x,y)\mapsto(y,-x)$，正$x$轴转到负$y$轴，正$y$轴转到正$x$轴，是绕原点顺时针旋转$90^\circ$。`,
+      exp: String.raw`先写出点$(x,y)$变到哪里。要区分旋转与反射，特别看两个正坐标轴分别转向何处。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`识别关于$y$轴的反射`, score: 3},
+        {text: String.raw`识别向$y$轴的正交投影`, score: 3},
+        {text: String.raw`识别关于$y=x$的反射`, score: 2},
+        {text: String.raw`确定旋转角度和方向`, score: 2}
       ]
     },
     {
@@ -221,17 +169,13 @@ $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3>R(\boldsymbol{a}_1,\bol
       q: String.raw`$n$ 阶对称矩阵的全体 $V$ 对于矩阵的线性运算构成一个 $\dfrac{n(n+1)}{2}$ 维线性空间. 给出 $n$ 阶可逆矩阵 $P$,以 $A$ 表示 $V$ 中的任一元素,试证合同变换
 $$T(A)=P^{\mathrm{T}}AP$$
 是 $V$ 中的线性变换.`,
-      ans: String.raw`$\forall\boldsymbol{A},\boldsymbol{B}\in V,\forall k\in\mathbb{R}$，由变换 $T$ 的定义，有
-$$[T(\boldsymbol{A})]^{\mathrm{T}}=(\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP})^{\mathrm{T}}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP}=T(\boldsymbol{A}),$$
-因此 $T(\boldsymbol{A})\in V$，即 $T$ 是 $V$ 中的变换. 又
-$$T(\boldsymbol{A}+\boldsymbol{B})=\boldsymbol{P}^{\mathrm{T}}(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{P}=\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP}+\boldsymbol{P}^{\mathrm{T}}\boldsymbol{BP}=T(\boldsymbol{A})+T(\boldsymbol{B});$$
-$$T(k\boldsymbol{A})=\boldsymbol{P}^{\mathrm{T}}(k\boldsymbol{A})\boldsymbol{P}=k\boldsymbol{P}^{\mathrm{T}}\boldsymbol{AP}=kT(\boldsymbol{A}).$$
-由线性变换的定义知 $T$ 是 $V$ 中的线性变换.
-注　首先要证明 $T$ 是 $V$ 中的变换才谈得上去证明 $T$ 是线性的.`,
-      exp: String.raw`按线性变换定义验证：T(A+B)=P^T(A+B)P=T(A)+T(B)，T(kA)=P^T(kA)P=kT(A)，故T是V上的线性变换。`,
+      ans: String.raw`若$A^T=A$，则$(P^TAP)^T=P^TA^TP=P^TAP$，所以$T(A)$仍在$V$里。
+对任意$A,B\in V$和实数$s,t$，有$T(sA+tB)=P^T(sA+tB)P=sP^TAP+tP^TBP=sT(A)+tT(B)$。左右两侧乘的矩阵始终固定，因而这是$V$到自身的线性变换。`,
+      exp: String.raw`$T$的输入和输出都是空间里的元素。先确认变换后仍然对称，再用分配律把两个输入的线性组合拆开。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`验证像矩阵仍对称`, score: 3},
+        {text: String.raw`验证加法和数乘或一般线性组合`, score: 3},
+        {text: String.raw`说明变换从$V$映到$V$`, score: 2}
       ]
     },
     {
@@ -244,17 +188,14 @@ $$V_{3}=\left\{\boldsymbol{\alpha}=(a_{2}x^{2}+a_{1}x+a_{0})\mathrm{e}^{x}\mid a
 对于函数的线性运算构成 3 维线性空间. 在 $V_{3}$ 中取一个基
 $$\boldsymbol{\alpha}_{1}=x^{2}\mathrm{e}^{x},\ \boldsymbol{\alpha}_{2}=x\mathrm{e}^{x},\ \boldsymbol{\alpha}_{3}=\mathrm{e}^{x},$$
 求微分运算 D 在这个基下的矩阵.`,
-      ans: String.raw`根据微分运算的规则，容易看出 $\mathrm{D}$ 是 $V_3$ 中的一个线性变换，直接计算基向量在 $\mathrm{D}$ 下的像，即可求得 $\mathrm{D}$ 在上述基下的矩阵：
-$$\mathrm{D}(\boldsymbol{\alpha}_1)=\mathrm{D}(x^2\mathrm{e}^x)=x^2\mathrm{e}^x+2x\mathrm{e}^x=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}1\\2\\0\end{pmatrix},$$
-$$\mathrm{D}(\boldsymbol{\alpha}_2)=\mathrm{D}(x\mathrm{e}^x)=x\mathrm{e}^x+\mathrm{e}^x=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}0\\1\\1\end{pmatrix},$$
-$$\mathrm{D}(\boldsymbol{\alpha}_3)=\mathrm{D}(\mathrm{e}^x)=\mathrm{e}^x=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}0\\0\\1\end{pmatrix}.$$
-于是有
-$$\mathrm{D}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}1&0&0\\2&1&0\\0&1&1\end{pmatrix},$$
-上式中等号右端的矩阵就是 $\mathrm{D}$ 在上述基下的矩阵.`,
-      exp: String.raw`对基向量α1,α2,α3分别求导D(αi)，再把结果用该基线性表示得坐标列；将三列排成矩阵即为D在基下的矩阵。`,
+      ans: String.raw`因$(p(x)e^x)'=(p'(x)+p(x))e^x$，依次得到$D\alpha_1=\alpha_1+2\alpha_2$、$D\alpha_2=\alpha_2+\alpha_3$、$D\alpha_3=\alpha_3$。把三组系数按列放入矩阵，得
+$$[D]=\begin{pmatrix}1&0&0\\2&1&0\\0&1&1\end{pmatrix}.$$
+例如乘第一个单位坐标向量，得到$(1,2,0)^T$，正是第一条求导式的系数。`,
+      exp: String.raw`线性变换矩阵的第$j$列来自第$j$个基函数的导数。求导时要同时考虑多项式和指数因子。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`正确求出三个基函数的导数`, score: 3},
+        {text: String.raw`用原基表示导数`, score: 3},
+        {text: String.raw`系数按列排列`, score: 2}
       ]
     },
     {
@@ -271,16 +212,14 @@ A_{3}=\begin{pmatrix}0&0\\0&1\end{pmatrix},$$
 在 $V_{3}$ 中定义合同变换
 $$T(A)=\begin{pmatrix}1&0\\1&1\end{pmatrix}A\begin{pmatrix}1&1\\0&1\end{pmatrix},$$
 求 $T$ 在基 $A_{1},A_{2},A_{3}$ 下的矩阵.`,
-      ans: String.raw`对于 $i=1,2,3$，把 $\boldsymbol{A}_i$ 看做 $V_3$ 中的向量，并记为 $\boldsymbol{\alpha}_i$，分别计算基向量在 $T$ 下的像如下：
-$$\begin{aligned}T(\boldsymbol{A}_1)&=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\\&=\begin{pmatrix}1&1\\1&1\end{pmatrix}=\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}1\\1\\1\end{pmatrix},\\T(\boldsymbol{A}_2)&=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\\&=\begin{pmatrix}0&1\\1&2\end{pmatrix}=\boldsymbol{\alpha}_2+2\boldsymbol{\alpha}_3=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}0\\1\\2\end{pmatrix},\end{aligned}$$
-$$\begin{aligned}T(\boldsymbol{A}_3)&=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\\&=\begin{pmatrix}0&0\\0&1\end{pmatrix}=\boldsymbol{\alpha}_3=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}0\\0\\1\end{pmatrix},\end{aligned}$$
-从而
-$$T(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\begin{pmatrix}1&0&0\\1&1&0\\1&2&1\end{pmatrix},$$
-即 $T$ 在基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 下的矩阵是 $\begin{pmatrix}1&0&0\\1&1&0\\1&2&1\end{pmatrix}$.`,
-      exp: String.raw`在基A1=[[1,0],[0,0]]、A2=[[0,1],[1,0]]、A3=[[0,0],[0,1]]下分别计算T(Ai)，再把像用该基表示成坐标列，排成矩阵。`,
+      ans: String.raw`在这组基下$A=x_1A_1+x_2A_2+x_3A_3$，坐标就是$(x_1,x_2,x_3)^T$。按题意先右乘再左乘，得到
+$$T(A)=\begin{pmatrix}x_1&x_1+x_2\\x_1+x_2&x_1+2x_2+x_3\end{pmatrix}.$$
+新坐标为$(x_1,x_1+x_2,x_1+2x_2+x_3)^T$。读出系数得$[T]=\begin{pmatrix}1&0&0\\1&1&0\\1&2&1\end{pmatrix}$。中间坐标只取一个非对角元，因为$A_2$已同时包含了两个1。`,
+      exp: String.raw`对称矩阵只有三个自由位置。把左上、右上、右下三个数当作坐标，就可以对一般矩阵只做一次乘法。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`正确识别原矩阵坐标`, score: 2},
+        {text: String.raw`算出合同变换后的三个独立元素`, score: 3},
+        {text: String.raw`写出相应的三阶线性变换矩阵`, score: 3}
       ]
     }
   ]

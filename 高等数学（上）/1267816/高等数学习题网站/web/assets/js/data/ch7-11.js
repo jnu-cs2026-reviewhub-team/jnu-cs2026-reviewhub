@@ -11,23 +11,18 @@ export default {
       q: String.raw`填空：
 (1) $xy'''+2x^2y'^2+x^3y=x^4+1$ 是____阶微分方程；
 (2) 一阶线性微分方程 $y'+P(x)y=Q(x)$ 的通解为________.
-(3) 与积分方程 $y=\displaystyle\int_{x_0}^{x}f(x,y)\mathrm{d}x$ 等价的微分方程初值问题是________________.
+(3) 与积分方程 $y(x)=\displaystyle\int_{x_0}^{x}f(t,y(t))\,dt$ 等价的微分方程初值问题是________________.
 (4) 已知 $y=1,y=x,y=x^2$ 是某二阶非齐次线性微分方程的三个解，则该方程的通解为________________.`,
-      ans: String.raw`(1) 3.
-(2) $y=\mathrm{e}^{-\int P(x)\mathrm{d}x}\left(\int Q(x)\mathrm{e}^{\int P(x)\mathrm{d}x}\mathrm{d}x+C\right)$.
-(3) $y'=f(x,y),y|_{x=x_0}=0$.
-注　1° 方程 $y=\displaystyle\int_{x_0}^x f(x,y)\mathrm{d}x$ 的积分上限 $x$ 是积分方程的变量，它是与 $y$ 相对应的；而积分表达式中 $f(x,y)\mathrm{d}x$ 中的 $x$ 是积分变量，不能将它与积分上限相混淆，故积分方程应理解为 $y=\displaystyle\int_{x_0}^x f(t,y)\mathrm{d}t$.
-2° 由于积分方程 $y=\displaystyle\int_{x_0}^x f(t,y)\mathrm{d}t$ 确定了隐函数 $y=y(x)$，因此积分方程中的 $y$ 取 $y=y(x)$ 后，有恒等式
-$$y(x)=\int_{x_0}^x f[t,y(t)]\mathrm{d}t.$$
-于是上式两端对 $x$ 求导，就得 $y'(x)=f[x,y(x)]$，即 $y'=f(x,y)$. 显然，当 $x=x_0$ 时，$y=\displaystyle\int_{x_0}^{x_0} f(x,y)\mathrm{d}x=0$，即 $y|_{x=x_0}=0$.
-(4) $y=C_1(x-1)+C_2(x^2-1)+1$.
-因为由叠加原理知 $x-1$ 与 $x^2-1$ 是非齐次方程对应的齐次方程的解，且它们是线性无关的，于是根据线性方程通解结构得出以上结论.`,
-      exp: String.raw`阶为最高阶导数的阶数；通解中独立任意常数的个数等于阶数；初值问题与积分方程可求导转化。`,
+      ans: String.raw`(1)最高阶导数是$y'''$，所以是三阶。$(y')^2$只把一阶导数平方了。
+(2)记$\mu=e^{\int P(x)\,dx}$。因$\mu'=P\mu$，方程乘$\mu$便是$(\mu y)'=\mu Q$，故$y=\mu^{-1}(\int\mu Q\,dx+C)$。
+(3)对上限求导得$y'=f(x,y)$。令$x=x_0$，积分上下限相同，故$y(x_0)=0$。反过来从$x_0$积分便回到原式。
+(4)同一非齐次方程的两个解相减，右边消失。$x-1$和$x^2-1$次数不同，线性无关，齐次部分已经齐了。加回特解1，得$y=1+C_1(x-1)+C_2(x^2-1)$。`,
+      exp: String.raw`先分清导数的阶与幂。第(2)问反向用乘积法则，第(3)问别丢掉积分下限提供的信息，第(4)问把三个解两两相减看看。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`分清阶与幂`, score: 2},
+        {text: String.raw`用积分因子写出通解`, score: 3},
+        {text: String.raw`同时给出微分方程和初值`, score: 2},
+        {text: String.raw`取两个独立的差并加回特解`, score: 3}
       ]
     },
     {
@@ -36,21 +31,18 @@ $$y(x)=\int_{x_0}^x f[t,y(t)]\mathrm{d}t.$$
       type: 'calc',
       score: 10,
       q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
-(1) 设非齐次线性微分方程 $y'+P(x)y=Q(x)$ 有两个不同的解：$y_1(x)$ 与 $y_2(x)$，$C$ 为任意
-常数，则该方程的通解是（　　）；
+(1) 设非齐次线性微分方程 $y'+P(x)y=Q(x)$ 有两个不同的解：$y_1(x)$ 与 $y_2(x)$，$C$ 为任意常数，则该方程的通解是（　　）；
 (A) $C[y_1(x)-y_2(x)]$　　　　(B) $y_1(x)+C[y_1(x)-y_2(x)]$
 (C) $C[y_1(x)+y_2(x)]$　　　　(D) $y_1(x)+C[y_1(x)+y_2(x)]$
 (2) 具有特解 $y_1=\mathrm{e}^{-x},y_2=2x\mathrm{e}^{-x},y_3=3\mathrm{e}^x$ 的三阶常系数齐次线性微分方程是（　　）.
 (A) $y'''-y''-y'+y=0$　　　　(B) $y'''+y''-y'-y=0$
 (C) $y'''-6y''+11y'-6y=0$　　　　(D) $y'''-2y''-y'+2y=0$`,
-      ans: String.raw`(1) $y_1(x)-y_2(x)$ 是对应的齐次方程 $y'+P(x)y=0$ 的非零解，所以 $C[y_1(x)-y_2(x)]$ 是齐次方程的通解；由非齐次线性方程解的结构知 $y_1(x)+C[y_1(x)-y_2(x)]$ 是原方程的通解. 故选(B).
-(2) 由题设知 $r=-1$（二重）与 $r=1$ 是所求方程特征方程的根，故特征方程为
-$$(r+1)^2(r-1)=r^3+r^2-r-1=0,$$
-对应的三阶常系数齐次线性微分方程为 $y'''+y''-y'-y=0$. 故选(B).`,
-      exp: String.raw`利用非齐次解与齐次解的关系：两解之差为齐次解，非齐次通解为特解加齐次通解。`,
+      ans: String.raw`(1)选B。把$y_1,y_2$代入左边都得$Q$，相减得零，因此差的任意倍只能给齐次解，还得加回$y_1$。若改成相加，右边会多出$2CQ$。
+(2)选B。$e^{-x}$和$xe^{-x}$同时出现，要求$-1$是二重根。另一个根是1，前面的常数3不改变它。展开$(r+1)^2(r-1)=r^3+r^2-r-1$就得$y'''+y''-y'-y=0$。`,
+      exp: String.raw`第(1)问把选项代入方程左边，看右边能否对任意$C$都等于$Q$。第(2)问先认出重复的特征根，再展开多项式。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`(1)保留一个特解和齐次解的任意倍`, score: 5},
+        {text: String.raw`(2)辨明二重根并展开多项式`, score: 5}
       ]
     },
     {
@@ -61,23 +53,12 @@ $$(r+1)^2(r-1)=r^3+r^2-r-1=0,$$
       q: String.raw`求以下各式所表示的函数为通解的微分方程：
 (1) $(x+C)^2+y^2=1$（其中 $C$ 为任意常数）；
 (2) $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}$（其中 $C_1,C_2$ 为任意常数）.`,
-      ans: String.raw`(1) 将 $(x+C)^2+y^2=1$ 两端关于 $x$ 求导，得
-$$x+C+yy'=0,$$
-即有
-$$C=-x-yy',$$
-将其代入 $(x+C)^2+y^2=1$ 中，得
-$$y^2(1+y'^2)=1.$$
-(2) 将 $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}$ 关于 $x$ 求二次导数，得
-$$\begin{cases}y'=C_1\mathrm{e}^x+2C_2\mathrm{e}^{2x},\\ y''=C_1\mathrm{e}^x+4C_2\mathrm{e}^{2x}.\end{cases}$$
-把以上两式看成是以 $C_1$ 与 $C_2$ 为未知量的线性方程组，解得
-$$C_1=(2y'-y'')\mathrm{e}^{-x},\quad C_2=\frac12(y''-y')\mathrm{e}^{-2x},$$
-代入 $y=C_1\mathrm{e}^x+C_2\mathrm{e}^{2x}$ 中，得
-$$y=(2y'-y'')+\frac12(y''-y'),$$
-即 $y''-3y'+2y=0$.`,
-      exp: String.raw`对通解求导消去任意常数，得到相应阶数的微分方程。`,
+      ans: String.raw`(1)对圆的方程求导，得到$2(x+C)+2yy'=0$。原式里需要的是$(x+C)^2$，直接用$(-yy')^2$替换即可。 $y^2[1+(y')^2]=1$。
+(2)导数减去原函数会消去$C_1e^x$，得到$y'-y=C_2e^{2x}$。剩下的式子求导等于自身的两倍，也就是$y''-y'=2(y'-y)$。 $y''-3y'+2y=0$。`,
+      exp: String.raw`每多一个独立常数，就多求一次导。第(1)问可以把$x+C$当一个整体消去。第(2)问看两个指数能否直接认出特征根。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`(1)对圆的方程求导并消去平移量`, score: 5},
+        {text: String.raw`(2)消去两个指数的系数`, score: 5}
       ]
     },
     {
@@ -91,102 +72,28 @@ $$y=(2y'-y'')+\frac12(y''-y'),$$
 (5) $y''+y'^2+1=0$；　　　　(6) $yy''-y'^2-1=0$；
 (7) $y''+2y'+5y=\sin 2x$；　　　　(8) $y'''+y''-2y'=x(\mathrm{e}^x+4)$；
 *(9) $(y^4-3x^2)\mathrm{d}y+xy\mathrm{d}x=0$；　　　　(10) $y'+x=\sqrt{x^2+y}$.`,
-      ans: String.raw`(1) 将方程化为 $y'+\dfrac yx=2\sqrt{\dfrac yx}$，并令 $\dfrac yx=u$，则方程成为
-$$xu'=2\sqrt u-2u.$$
-分离变量后有
-$$\frac{\mathrm{d}u}{2\sqrt u(1-\sqrt u)}=\frac{\mathrm{d}x}{x},$$
-积分得
-$$\ln|1-\sqrt u|=-\ln|x|+\ln C_1,$$
-即 $x(1-\sqrt u)=C$，代入 $u=\dfrac yx$，得原方程的通解 $x-\sqrt{xy}=C$.
-(2) 原方程可化为 $y'+\dfrac1{x\ln x}y=a\left(1+\dfrac1{\ln x}\right)$，由一阶线性方程的通解公式，得
-$$y=\mathrm{e}^{-\int\frac{\mathrm{d}x}{x\ln x}}\left[\int a\left(1+\frac1{\ln x}\right)\mathrm{e}^{\int\frac{\mathrm{d}x}{x\ln x}}\mathrm{d}x+C\right]$$
-$$=\frac1{\ln x}\left[\int a(\ln x+1)\mathrm{d}x+C\right]=\frac1{\ln x}(ax\ln x+C)$$
-$$=ax+\frac C{\ln x}.$$
-故方程的通解为 $y=ax+\dfrac C{\ln x}$.
-(3) 原方程可表示成 $\dfrac{\mathrm{d}x}{\mathrm{d}y}+\dfrac2y x=\dfrac{2\ln y}{y}$，由一阶线性方程的通解公式，得
-$$x=\mathrm{e}^{-\int\frac2y\mathrm{d}y}\left(\int\frac{2\ln y}{y}\mathrm{e}^{\int\frac2y\mathrm{d}y}\mathrm{d}y+C\right)$$
-$$=\frac1{y^2}\left(\int2y\ln y\mathrm{d}y+C\right)=\frac1{y^2}\left(y^2\ln y-\frac12y^2+C\right)$$
-$$=\ln y-\frac12+\frac C{y^2}.$$
-故方程的通解为 $x=\dfrac C{y^2}+\ln y-\dfrac12$.
-*(4) 原方程为伯努利方程 $y'+xy=x^3y^3$. 该方程两端同除以 $y^3$ 后成为
-$$\frac{y'}{y^3}+x\frac1{y^2}=x^3.$$
-令 $\dfrac1{y^2}=z$，则 $-2\dfrac{y'}{y^3}=z'$，且原方程化为
-$$z'-2xz=-2x^3.$$
-得
-$$z=\mathrm{e}^{\int2x\mathrm{d}x}\left(\int-2x^3\mathrm{e}^{-\int2x\mathrm{d}x}\mathrm{d}x+C\right)=\mathrm{e}^{x^2}\left(-2\int x^3\mathrm{e}^{-x^2}\mathrm{d}x+C\right)$$
-$$=\mathrm{e}^{x^2}\left(x^2\mathrm{e}^{-x^2}+\mathrm{e}^{-x^2}+C\right)=x^2+1+C\mathrm{e}^{x^2}.$$
-代入 $z=\dfrac1{y^2}$，即得原方程的通解
-$$\frac1{y^2}=C\mathrm{e}^{x^2}+x^2+1.$$
-(5) 令 $y'=p$，则 $y''=p'$ 且方程成为
-$$p'+p^2+1=0.$$
-分离变量并积分
-$$\int\frac{\mathrm{d}p}{1+p^2}=-\int\mathrm{d}x,$$
-得 $\arctan p=-x+C_1$，即
-$$y'=p=\tan(-x+C_1),$$
-于是得通解
-$$y=\int-\tan(x-C_1)\mathrm{d}x$$
-$$=\ln|\cos(x-C_1)|+C_2,$$
-或写成 $y=\ln|\cos(x+C_1)|+C_2$.
-(6) 此方程不显含 $x$，令 $y'=p$，则 $y''=p\dfrac{\mathrm{d}p}{\mathrm{d}y}$，且原方程化为
-$$yp\frac{\mathrm{d}p}{\mathrm{d}y}-p^2-1=0.$$
-分离变量
-$$\frac{p\mathrm{d}p}{p^2+1}=\frac{\mathrm{d}y}{y},$$
-积分得
-$$\frac12\ln(p^2+1)=\ln y+\ln C_1,$$
-即 $p^2+1=(C_1y)^2$，故 $p=\pm\sqrt{(C_1y)^2-1}$. 取 $y'=\sqrt{(C_1y)^2-1}$，分离变量并积分
-$$x=\int\mathrm{d}x=\int\frac{\mathrm{d}y}{\sqrt{(C_1y)^2-1}}=\frac1{C_1}\int\frac{\mathrm{d}(C_1y)}{\sqrt{(C_1y)^2-1}}$$
-$$=\frac1{C_1}\{\ln[C_1y+\sqrt{(C_1y)^2-1}]-C_2\},$$
-即 $C_1y=\dfrac{\mathrm{e}^{C_1x+C_2}+\mathrm{e}^{-(C_1x+C_2)}}2$.
-对于 $y'=-\sqrt{(C_1y)^2-1}$，可得相同的结果，故原方程的通解为
-$$y=\frac1{2C_1}(\mathrm{e}^{C_1x+C_2}+\mathrm{e}^{-C_1x-C_2}).$$
-(7) 原方程对应的齐次方程的特征方程为 $r^2+2r+5=0$，有根 $r_{1,2}=-1\pm2\mathrm{i}$，故对应齐次方程的通解为 $Y=\mathrm{e}^{-x}(C_1\cos 2x+C_2\sin 2x)$.
-因 $f(x)=\sin 2x,\lambda+\mathrm{i}\omega=2\mathrm{i}$ 不是特征方程的根，故令 $y^*=A\cos 2x+B\sin 2x$ 是原方程的特解. 将 $y^*$ 代入原方程，可得
-$$(A+4B)\cos 2x+(B-4A)\sin 2x=\sin 2x.$$
-比较系数，得 $\begin{cases}A+4B=0,\\ B-4A=1,\end{cases}$ 即 $A=-\dfrac4{17},B=\dfrac1{17}$，故原方程的通解
-$y^*=-\dfrac4{17}\cos 2x+\dfrac1{17}\sin 2x$.
-故原方程的通解为
-$$y=\mathrm{e}^{-x}(C_1\cos 2x+C_2\sin 2x)-\frac4{17}\cos 2x+\frac1{17}\sin 2x.$$
-(8) 原方程对应的齐次方程的特征方程为 $r^3+r^2-2r=0$，有根 $r_1=0,r_2=1,r_3=-2$，故对应齐次方程的通解为 $Y=C_1+C_2\mathrm{e}^x+C_3\mathrm{e}^{-2x}$.
-对于方程
-$$y'''+y''-2y'=x\mathrm{e}^x,$$
-因 $f_1(x)=x\mathrm{e}^x$，其中 $\lambda=1$ 是特征方程的(单)根，故令 $y_1^*=x(A_1x+B_1)\mathrm{e}^x$，代入①中并消去 $\mathrm{e}^x$，得 $6A_1x+8A_1+3B_1=x$，比较系数得
-$$\begin{cases}6A_1=1,\\ 8A_1+3B_1=0,\end{cases}$$
-即 $A_1=\dfrac16,B_1=-\dfrac49$. 于是 $y_1^*=\left(\dfrac16x^2-\dfrac49x\right)\mathrm{e}^x$.
-对于方程
-$$y'''+y''-2y'=4x,$$
-因 $f_2(x)=4x$，其中 $\lambda=0$ 是特征方程的(单)根，故令 $y_2^*=x(A_2x+B_2)$，代入②中，得 $-4A_2x+2A_2-2B_2=4x$. 比较系数得 $A_2=-1,B_2=-1$. 于是 $y_2^*=-x^2-x$.
-根据线性方程解的叠加原理知 $y^*=y_1^*+y_2^*$ 是原方程的特解，故原方程的通解为
-$$y=Y+y^*=C_1+C_2\mathrm{e}^x+C_3\mathrm{e}^{-2x}+\left(\frac16x^2-\frac49x\right)\mathrm{e}^x-x^2-x.$$
-*(9) 原方程可改写成 $\dfrac{\mathrm{d}x}{\mathrm{d}y}-\dfrac3y x=-y^3x^{-1}$，这是伯努利方程. 在此方程两端同乘以 $x$，得 $x\dfrac{\mathrm{d}x}{\mathrm{d}y}-\dfrac3y x^2=-y^3$.
-令 $x^2=z$，则 $\dfrac{\mathrm{d}z}{\mathrm{d}y}=2x\dfrac{\mathrm{d}x}{\mathrm{d}y}$，且原方程化为
-$$\frac{\mathrm{d}z}{\mathrm{d}y}-\frac6y z=-2y^3,$$
-解得
-$$z=\mathrm{e}^{\int\frac6y\mathrm{d}y}\left(\int-2y^3\mathrm{e}^{-\int\frac6y\mathrm{d}y}\mathrm{d}y+C\right)=y^6\left(\int-\frac2{y^3}\mathrm{d}y+C\right)$$
-$$=y^6\left(\frac1{y^2}+C\right)=y^4+Cy^6.$$
-代入 $z=x^2$，得原方程的通解 $x^2=y^4+Cy^6$.
-(10) 令 $u=\sqrt{x^2+y}$，即 $y=u^2-x^2$，则 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=2u\dfrac{\mathrm{d}u}{\mathrm{d}x}-2x$. 且原方程化为 $2u\dfrac{\mathrm{d}u}{\mathrm{d}x}-x=u$，即 $\dfrac{\mathrm{d}u}{\mathrm{d}x}-\dfrac12\left(\dfrac xu\right)=\dfrac12$.
-又令 $\dfrac ux=v$，即 $u=xv$，则 $\dfrac{\mathrm{d}u}{\mathrm{d}x}=v+x\dfrac{\mathrm{d}v}{\mathrm{d}x}$，且原方程化为
-$$v+x\frac{\mathrm{d}v}{\mathrm{d}x}-\frac1{2v}=\frac12.$$
-分离变量得 $\dfrac{v\mathrm{d}v}{2v^2-v-1}=-\dfrac12\dfrac{\mathrm{d}x}{x}$. 积分
-$$-\frac12\ln|x|=\int\frac{v\mathrm{d}v}{2v^2-v-1}=\frac13\left(\int\frac1{v-1}\mathrm{d}v+\int\frac1{2v+1}\mathrm{d}v\right)$$
-$$=-\frac13\left[\ln|v-1|+\frac12\ln|2v+1|\right]+C_1,$$
-即 $(v-1)^2(2v-1)x^3=C_2(C_2=\mathrm{e}^{-6C_1})$. 代入 $v=\dfrac ux$，得
-$$2u^3-3xu^2+x^3=C_2.$$
-再代入 $u=\sqrt{x^2+y}$，得原方程的通解
-$$2(x^2+y)^{\frac32}-3x(x^2+y)+x^3=C_2,$$
-即 $(x^2+y)^{\frac32}=x^3+\dfrac32xy+C\left(C=\dfrac{C_2}{2}\right)$.`,
-      exp: String.raw`判断类型（可分离、齐次、线性、伯努利），选择相应解法，必要时换元。 本题起手：(1) 将方程化为 $y'+\dfrac yx=2\sqrt{\dfrac yx}$，并令 $\dfrac yx=u$，则方程成为 $$xu'=2\sqrt u-2u.$$ 分离变量后有。`,
+      ans: String.raw`(1)令$z=xy$，则$z'=2\sqrt z$。在$z>0$处有$(\sqrt z)'=1$，故$\sqrt{xy}=x-C$，取$x\ge C$。另有$y=0$，也可以在$x=C$处由$xy=0$接到正值分支。
+(2)两边除以$x$，得到$(y\ln x)'=a(x\ln x)'$。于是$y=ax+C/\ln x$，其中$x>0,\ x\ne1$。若要经过$x=1$，只有$C=0$可行。
+(3)以$y>0$为自变量，得$dx/dy+2x/y=2\ln y/y$。乘$y^2$后$(y^2x)'=2y\ln y$，积分得$x=\ln y-\frac12+C/y^2$，取$\ln y\ne x$的区间。
+(4)先保留$y=0$。对非零解令$z=1/y^2$，可得$z'-2xz=-2x^3$。乘$e^{-x^2}$后右边正是$[(x^2+1)e^{-x^2}]'$，所以$1/y^2=x^2+1+Ce^{x^2}$。
+(5)令$p=y'$，则$p'=-(1+p^2)$。积分得$\arctan p=C_1-x$，再积一次得$y=\ln|\cos(x-C_1)|+C_2$。
+(6)由$yy''=(y')^2+1$知$y$不为零。将两边乘$2y'/y^3$，得到$[((y')^2+1)/y^2]'=0$。设此正数为$k^2$，则$y''=k^2y$。写$y=Ae^{kx}+Be^{-kx}$代回原式得$4k^2AB=1$。等价地，$y=\pm\cosh[k(x-C)]/k,\ k>0$。
+(7)特征根为$-1\pm2i$。试$A\cos2x+B\sin2x$，比较系数得$A+4B=0,\ B-4A=1$，因此$y=e^{-x}(C_1\cos2x+C_2\sin2x)+(\sin2x-4\cos2x)/17$。
+(8)特征多项式$r(r-1)(r+2)$有单根0和1，所以给$xe^x$和$4x$试的特解都要多乘$x$。代入$x(Ax+B)e^x+x(Mx+N)$得$6Ax+8A+3B=x$和$-4Mx+2M-2N=4x$。解得$$y=C_1+C_2e^x+C_3e^{-2x}+\left(\frac{x^2}6-\frac{4x}9\right)e^x-x^2-x.$$
+(9)对$y\ne0$令$z=x^2$，则$dz/dy=2x\,dx/dy$，原式成为$z'-6z/y=-2y^3$。乘$y^{-6}$后积分得$z/y^6=1/y^2+C$，故$x^2=y^4+Cy^6$。另有$y=0$。
+(10)令$u=\sqrt{x^2+y}$，有$2uu'=x+u$，于是$(u-x)'=-(u-x)/(2u)$，$(2u+x)'=(2u+x)/u$。一项取平方再乘另一项，导数恰好为零，得到$(u-x)^2(2u+x)=C$。展开并用$u^2=x^2+y$，可写为$$(x^2+y)^{3/2}=x^3+\tfrac32xy+C_1.$$`,
+      exp: String.raw`先看能不能凑出一个整体的导数。第(1)问左边是$(xy)'$，第(3)(9)问把$x$当作$y$的函数反而容易。第(10)问先把整个根式记成$u$，试着把$u-x$的导数也写出来。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 1},
-        {text: String.raw`第(2)小题正确`, score: 1},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1},
-        {text: String.raw`第(9)小题正确`, score: 1},
-        {text: String.raw`第(10)小题正确`, score: 1}
+        {text: String.raw`(1)把乘积看作未知量并保留零解`, score: 1},
+        {text: String.raw`(2)凑出乘积的导数`, score: 1},
+        {text: String.raw`(3)互换自变量和因变量`, score: 1},
+        {text: String.raw`(4)倒数平方换元并保留零解`, score: 1},
+        {text: String.raw`(5)分离变量后再积分`, score: 1},
+        {text: String.raw`(6)求出一阶关系并满足原式`, score: 1},
+        {text: String.raw`(7)确定三角函数系数`, score: 1},
+        {text: String.raw`(8)分别处理两个单根`, score: 1},
+        {text: String.raw`(9)对平方换元并补零解`, score: 1},
+        {text: String.raw`(10)找到根式与一次项的常量关系`, score: 1}
       ]
     },
     {
@@ -199,62 +106,16 @@ $$2(x^2+y)^{\frac32}-3x(x^2+y)+x^3=C_2,$$
 (2) $y''-ay'^2=0,x=0$ 时 $y=0,y'=-1$；
 (3) $2y''-\sin 2y=0,x=0$ 时 $y=\dfrac{\pi}{2},y'=1$；
 (4) $y''+2y'+y=\cos x,x=0$ 时 $y=0,y'=\dfrac{3}{2}$.`,
-      ans: String.raw`*(1) 原方程可以表示成伯努利方程
-$$\frac{\mathrm{d}x}{\mathrm{d}y}-\frac2y x=-\frac2{y^3}x^2,$$
-即
-$$x^{-2}\frac{\mathrm{d}x}{\mathrm{d}y}-\frac2y x^{-1}=-\frac2{y^3}.$$
-令 $z=x^{-1}$，则 $\dfrac{\mathrm{d}z}{\mathrm{d}y}=-x^{-2}\dfrac{\mathrm{d}x}{\mathrm{d}y}$，且原方程化为一阶线性方程
-$$\frac{\mathrm{d}z}{\mathrm{d}y}+\frac2y z=\frac2{y^3}.$$
-解得
-$$z=\mathrm{e}^{-\int\frac2y\mathrm{d}y}\left(\int\frac2{y^3}\mathrm{e}^{\int\frac2y\mathrm{d}y}\mathrm{d}y+C\right)=\frac1{y^2}\left(\int\frac2y\mathrm{d}y+C\right)$$
-$$=\frac1{y^2}(2\ln|y|+C).$$
-将 $z=x^{-1}$ 代入上式，得 $x^{-1}=\dfrac1{y^2}(2\ln|y|+C)$，即原方程的通解
-$$y^2=x(2\ln|y|+C).$$
-由初值条件 $x=1,y=1$，得 $C=1$，故所求特解为
-$$y^2=x(2\ln|y|+1).$$
-(2) 令 $y'=p$，则原方程化为 $p'-ap^2=0$. 分离变量并积分
-$$\int\frac{\mathrm{d}p}{p^2}=\int a\mathrm{d}x$$
-得
-$$-\frac1p=ax+C_1,$$
-即 $p=-\dfrac1{ax+C_1}$. 代入初值条件 $x=0,p=-1$，得 $C_1=1$，从而有
-$$y'=-\frac1{ax+1},$$
-于是
-$$y=-\int\frac1{ax+1}\mathrm{d}x=-\frac1a\ln(ax+1)+C_2.$$
-代入初值条件 $x=0,y=0$，得 $C_2=0$. 故所求特解为
-$$y=-\frac1a\ln(ax+1).$$
-(3) 在方程 $2y''-\sin 2y=0$ 两端同乘以 $y'$，则有
-$$2y'y''-\sin 2y y'=0,$$
-即
-$$\left(y'^2+\frac12\cos 2y\right)'=0,$$
-于是
-$$y'^2+\frac12\cos 2y=C_1.$$
-代入初值条件 $y=\dfrac\pi2,y'=1$，得 $C_1=\dfrac12$. 故有 $y'^2+\dfrac12\cos 2y=\dfrac12$，即
-$$y'^2=\frac12-\frac12\cos 2y=\sin^2 y,$$
-并因 $y=\dfrac\pi2$ 时，$y'=1$，故上式开方后取
-$$y'=\sin y.$$
-分离变量并积分
-$$\int\frac{\mathrm{d}y}{\sin y}=\int\mathrm{d}x,$$
-得
-$$\ln\tan\frac y2=x+C_2.$$
-代入初值条件 $x=0,y=\dfrac\pi2$，得 $C_2=0$，故所求特解为 $\ln\tan\dfrac y2=x$，即
-$$y=2\arctan \mathrm{e}^x.$$
-(4) 由原方程对应齐次方程的特征方程 $r^2+2r+1=0$，解得 $r_{1,2}=-1$，故对应齐次方程的通解为 $Y=(C_1+C_2x)\mathrm{e}^{-x}$.
-因 $f(x)=\cos x,\lambda+\mathrm{i}\omega=0+\mathrm{i}$ 不是特征方程的根，故令 $y^*=A\cos x+B\sin x$ 是原方程的特解，并代入原方程，得
-$$-2A\sin x+2B\cos x=\cos x.$$
-比较系数得 $A=0,B=\dfrac12$，故 $y^*=\dfrac12\sin x$，且原方程的通解为
-$$y=(C_1+C_2x)\mathrm{e}^{-x}+\frac12\sin x,$$
-并有
-$$y'=(C_2-C_1-C_2x)\mathrm{e}^{-x}+\frac12\cos x.$$
-代入初值条件 $x=0,y=0,y'=\dfrac32$，有
-$$\begin{cases}C_1=0,\\ C_2-C_1+\dfrac12=\dfrac32,\end{cases}$$
-即 $C_1=0,C_2=1$. 故所求特解为
-$$y=x\mathrm{e}^{-x}+\frac12\sin x.$$`,
-      exp: String.raw`判断类型（可分离、齐次、线性、伯努利），选择相应解法，必要时换元。 本题起手：*(1) 原方程可以表示成伯努利方程 $$\frac{\mathrm{d}x}{\mathrm{d}y}-\frac2y x=-\frac2{y^3}x^2,$$ 即。`,
+      ans: String.raw`(1)初始点处$x^2-xy^2=0$，把$x$看成$y$的函数。方程给出$dx/dy=2x/y-2x^2/y^3$。由此$(y^2/x)'=2/y$，从1积分到$y$得$y^2=x(1+2\ln y)$。这条曲线在$(1,1)$处有竖直切线。
+(2)令$p=y'$，则$p'=ap^2$。由$(-1/p)'=a$和$p(0)=-1$得$p=-1/(1+ax)$。再从0积分，$a\ne0$时$y=-\ln(1+ax)/a$，取$1+ax>0$。$a=0$时$y=-x$。
+(3)乘$y'$得$[(y')^2+\frac12\cos2y]'=0$，初值使括号内等于$1/2$。所以$(y')^2=\sin^2 y$，由$y'(0)=1$取$y'=\sin y$。积分得$\ln\tan(y/2)=x$，即$y=2\arctan e^x$。
+(4)齐次解是$(A+Bx)e^{-x}$。因为$\sin x$代入左边只剩$2\cos x$，加上$\sin x/2$就是通解。取$x=0$得$A=0,\ B+1/2=3/2$，故$y=xe^{-x}+\sin x/2$。`,
+      exp: String.raw`第(1)问在初始点直接求$dy/dx$会遇到零分母，改求$dx/dy$。第(3)问先乘$y'$，看能否把两边都写成导数。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 3},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2}
+        {text: String.raw`(1)以纵坐标为自变量并用过点条件`, score: 3},
+        {text: String.raw`(2)求出导数再积分并处理零参数`, score: 2},
+        {text: String.raw`(3)由初始斜率选定平方根的符号`, score: 3},
+        {text: String.raw`(4)重根与正弦特解满足初值`, score: 2}
       ]
     },
     {
@@ -263,19 +124,12 @@ $$y=x\mathrm{e}^{-x}+\frac12\sin x.$$`,
       type: 'calc',
       score: 6,
       q: String.raw`已知某曲线经过点 $(1,1)$，它的切线在纵轴上的截距等于切点的横坐标，求它的方程.`,
-      ans: String.raw`设 $(x,y)$ 为曲线上的点，则曲线在该点处的切线方程为
-$$Y-y=y'(X-x).$$
-切线在纵轴上的截距为 $y-xy'$. 并依题意，有
-$y-xy'=x$，$y|_{x=1}=1$.
-将上述方程写成 $y'-\dfrac1x y=-1$，可解得
-$$y=\mathrm{e}^{\int\frac1x\mathrm{d}x}\left(-\int\mathrm{e}^{-\int\frac1x\mathrm{d}x}\mathrm{d}x+C\right)=x\left(-\int\frac1x\mathrm{d}x+C\right)$$
-$$=x(C-\ln|x|).$$
-代入初值条件 $x=1,y=1$，得 $C=1$. 故所求曲线的方程为
-$$y=x(1-\ln|x|).$$`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：设 $(x,y)$ 为曲线上的点，则曲线在该点处的切线方程为 $$Y-y=y'(X-x).$$ 切线在纵轴上的截距为 $y-xy'$。`,
+      ans: String.raw`在$(x,y)$处的切线为$Y=y+y'(X-x)$。取$X=0$，题意给出$y-xy'=x$。将其改写为$(y/x)'=(xy'-y)/x^2=-1/x$，从1积分到$x$得$y/x-1=-\ln x$，所以$y=x(1-\ln x),\ x>0$。`,
+      exp: String.raw`写切线方程时把切点坐标和切线上任意一点分开。令后者横坐标为零，就能读出截距。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
+        {text: String.raw`把纵截距写成函数值与斜率的关系`, score: 2},
+        {text: String.raw`识别商的导数或解线性方程`, score: 2},
+        {text: String.raw`由过点条件定常数`, score: 2}
       ]
     },
     {
@@ -284,22 +138,12 @@ $$y=x(1-\ln|x|).$$`,
       type: 'calc',
       score: 8,
       q: String.raw`已知某车间的容积为 $30\times30\times6\ \mathrm{m}^3$，其中的空气含 $0.12\%$ 的 $\mathrm{CO}_2$（以容积计算）. 现以含 $\mathrm{CO}_2$ $0.04\%$ 的新鲜空气输入，问每分钟应输入多少，才能在 $30\ \mathrm{min}$ 后使车间空气中 $\mathrm{CO}_2$ 的含量不超过 $0.06\%$？（假定输入的新鲜空气与原有空气很快混合均匀后，以相同的流量排出.）`,
-      ans: String.raw`设每分钟输入 $v(\mathrm{m}^3)$ 的空气，又设在时刻 $t$ 车间中 $\mathrm{CO}_2$ 的浓度为 $x=x(t)(\%)$，则在时间间隔 $[t,t+\mathrm{d}t]$ 内，车间内 $\mathrm{CO}_2$ 的含量的改变量为
-$$30\times30\times6\mathrm{d}x=0.04\times10^{-2}v\mathrm{d}t-vx\mathrm{d}t$$
-即
-$$\frac{\mathrm{d}x}{x-0.0004}=-\frac{v}{5400}\mathrm{d}t,$$
-且 $x|_{t=0}=0.0012$.
-将上述微分方程两端积分，得
-$$\ln(x-0.0004)=-\frac{v}{5400}t+\ln C,$$
-即 $x=0.0004+C\mathrm{e}^{-\frac{v}{5400}t}$. 代入初值条件 $t=0,x=0.0012$，可得 $C=0.0008$. 于是有
-$$x=0.0004+0.0008\mathrm{e}^{-\frac{v}{5400}t}.$$
-依题意，当 $t=30$ 时，$x\le0.0006$，将 $t=30,x=0.0006$ 代入上式，解得
-$$v=180\ln4\approx250(\mathrm{m}^3).$$
-故每分钟至少输入新鲜空气 $250\ \mathrm{m}^3$.`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：设每分钟输入 $v(\mathrm{m}^3)$ 的空气，又设在时刻 $t$ 车间中 $\mathrm{CO}_2$ 的浓度为 $x=x(t)(\%)$，则在时间间隔。`,
+      ans: String.raw`车间容积是$5400\,\mathrm m^3$。设流量为$v$，浓度用体积分数$c(t)$表示。每分钟进入的量减去排出的量给出$5400c'=v(0.0004-c)$。于是$$c(t)-0.0004=0.0008e^{-vt/5400}.$$30分钟后要求浓度差不超过$0.0002$，即$e^{-v/180}\le1/4$，解得$v\ge180\ln4\approx249.53\,\mathrm{m^3/min}$。若流量取整数，至少为每分钟250立方米。`,
+      exp: String.raw`把浓度减去新风中的固定浓度，剩下的差值会按指数衰减。先算30分钟后这部分最多能剩下原来的几分之几。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`按流入量减流出量列方程`, score: 3},
+        {text: String.raw`写出浓度差随时间的变化`, score: 2},
+        {text: String.raw`由上限算出流量下界并向上取整`, score: 3}
       ]
     },
     {
@@ -310,19 +154,13 @@ $$v=180\ln4\approx250(\mathrm{m}^3).$$
       q: String.raw`设可导函数 $\varphi(x)$ 满足
 $$\varphi(x)\cos x+2\int_0^x\varphi(t)\sin t\mathrm{d}t=x+1,$$
 求 $\varphi(x)$.`,
-      ans: String.raw`在方程 $\varphi(x)\cos x+2\int_0^x\varphi(t)\sin t\mathrm{d}t=x+1$ 两端关于 $x$ 求导，得
-$$\varphi'(x)\cos x-\varphi(x)\sin x+2\varphi(x)\sin x=1,$$
-即 $\varphi'+\tan x\cdot\varphi=\sec x$，且在原方程中取 $x=0$ 得 $\varphi(0)=1$.
-由一阶线性方程的通解公式，得
-$$\varphi=\mathrm{e}^{-\int\tan x\mathrm{d}x}\left(\int\sec x\mathrm{e}^{\int\tan x\mathrm{d}x}\mathrm{d}x+C\right)$$
-$$=\cos x\left(\int\sec^2x\mathrm{d}x+C\right)=\cos x(\tan x+C)$$
-$$=\sin x+C\cos x.$$
-代入初值条件 $x=0,\varphi=1$，可得 $C=1$，故
-$$\varphi(x)=\sin x+\cos x.$$`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：在方程 $\varphi(x)\cos x+2\int_0^x\varphi(t)\sin t\mathrm{d}t=x+1$ 两端关于 $x$ 求导，得。`,
+      ans: String.raw`令$x=0$得$\varphi(0)=1$。求导后$\varphi'\cos x+\varphi\sin x=1$。在$\cos x\ne0$的区间内，$(\varphi/\cos x)'=\sec^2x$，故$\varphi=\sin x+C\cos x$。初值给出$C=1$。在$\cos x=0$处，两侧导数均须等于同一个值$-C\sin x$，所以相邻区间的常数也相同。于是$\varphi(x)=\sin x+\cos x$。`,
+      exp: String.raw`求导后把两个含$\varphi(x)\sin x$的项合并。试试看再除以$\cos^2x$，左边是不是一个商的导数。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`由原式得到初值`, score: 2},
+        {text: String.raw`正确合并求导后的两项`, score: 2},
+        {text: String.raw`解一阶方程并定常数`, score: 3},
+        {text: String.raw`说明余弦为零时也成立`, score: 1}
       ]
     },
     {
@@ -331,19 +169,12 @@ $$\varphi(x)=\sin x+\cos x.$$`,
       type: 'calc',
       score: 8,
       q: String.raw`设光滑曲线 $y=\varphi(x)$ 过原点，且当 $x>0$ 时 $\varphi(x)>0$. 对应于 $[0,x]$ 一段曲线的弧长为 $\mathrm{e}^x-1$，求 $\varphi(x)$.`,
-      ans: String.raw`根据题设条件得
-$$\int_0^x\sqrt{1+y'^2}\mathrm{d}x=\mathrm{e}^x-1,\quad y|_{x=0}=0.$$
-在积分方程两端对 $x$ 求导，得
-$$\sqrt{1+y'^2}=\mathrm{e}^x,$$
-即 $y'=\pm\sqrt{\mathrm{e}^{2x}-1}$. 取 $y'=\sqrt{\mathrm{e}^{2x}-1}$，积分得
-$$y=\sqrt{\mathrm{e}^{2x}-1}-\arctan\sqrt{\mathrm{e}^{2x}-1}+C,$$
-由初值条件 $y|_{x=0}=0$ 知 $C=0$，故
-$$y=\sqrt{\mathrm{e}^{2x}-1}-\arctan\sqrt{\mathrm{e}^{2x}-1}.$$
-注：此函数满足题设条件：$x>0$ 时，$y=\varphi(x)>0$. 若取 $y'=-\sqrt{\mathrm{e}^{2x}-1}$，则积分所得的函数不满足这个题设条件.`,
-      exp: String.raw`根据题意列 $y'$ 的关系式或积分方程，求导化为微分方程并确定初值。 本题起手：根据题设条件得 $$\int_0^x\sqrt{1+y'^2}\mathrm{d}x=\mathrm{e}^x-1,\quad y|_{x=0}=0.$$ 在积分方程两端对 $x$。`,
+      ans: String.raw`对$\int_0^x\sqrt{1+[\varphi'(t)]^2}\,dt=e^x-1$求导得$|\varphi'(x)|=\sqrt{e^{2x}-1}$。在$x>0$时右边严格为正，光滑曲线的斜率不能变号。若取负号，从原点出发便落到横轴下方，故只取正号。令$u=\sqrt{e^{2t}-1}$，则$dt=u\,du/(1+u^2)$。于是$$\varphi(x)=\int_0^{\sqrt{e^{2x}-1}}\frac{u^2}{1+u^2}\,du=\sqrt{e^{2x}-1}-\arctan\sqrt{e^{2x}-1}.$$`,
+      exp: String.raw`弧长函数的导数能确定斜率的绝对值。斜率在正半轴上能否变号？再用曲线过原点且在横轴上方决定取哪一支。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`由弧长求出斜率的绝对值`, score: 2},
+        {text: String.raw`论证斜率不变号并选正号`, score: 2},
+        {text: String.raw`换元积分并用过原点条件`, score: 4}
       ]
     },
     {
@@ -355,22 +186,14 @@ $$y=\sqrt{\mathrm{e}^{2x}-1}-\arctan\sqrt{\mathrm{e}^{2x}-1}.$$
 $$W(x)=\begin{vmatrix}y_1(x)&y_2(x)\\ y_1'(x)&y_2'(x)\end{vmatrix}=y_1(x)y_2'(x)-y_1'(x)y_2(x),$$
 证明：(1) $W(x)$ 满足方程 $W'+p(x)W=0$；
 (2) $W(x)=W(x_0)\mathrm{e}^{-\int_{x_0}^{x}p(t)\mathrm{d}t}$.`,
-      ans: String.raw`(1) $W(x)$ 满足方程 $W'+p(x)W=0$；
-(2) $W(x)=W(x_0)\mathrm{e}^{-\int_{x_0}^x p(t)\mathrm{d}t}$.
-证　(1) 依题意，对 $i=1,2$，有
-$$y_i''+p(x)y_i'+q(x)y_i=0,$$
-即 $y_i''+p(x)y_i'=-q(x)y_i$. 于是
-$$\begin{aligned}W'+p(x)W&=(y_1'y_2'+y_1y_2''-y_1''y_2-y_1'y_2')+p(x)(y_1y_2'-y_1'y_2)\\ &=y_1[y_2''+p(x)y_2']-y_2[y_1''+p(x)y_1']\\ &=y_1[-q(x)y_2]-y_2[-q(x)y_1]=0.\end{aligned}$$
-故 $W$ 满足所给微分方程.
-(2) 因 $W'+p(x)W=0$，分离变量得 $\dfrac{\mathrm{d}W}{W}=-p(x)\mathrm{d}x$. 将上式两端分别在
-$[W_0,W]$ 与 $[x_0,x]$ 上积分，得
-$$\ln W-\ln W_0=-\int_{x_0}^x p(x)\mathrm{d}x,$$
-其中 $W_0=W(x_0)$. 于是得
-$$W=W(x_0)\mathrm{e}^{-\int_{x_0}^x p(x)\mathrm{d}x}.$$`,
-      exp: String.raw`对 $W(x)$ 求导化简，用一阶线性方程通解公式或反证法讨论零点与线性无关。`,
+      ans: String.raw`(1)用乘积法则展开，交叉项抵消，得$W'=y_1y_2''-y_1''y_2$。将$y_i''=-py_i'-qy_i$代入，含$q$的两项也抵消，故$W'=-p(y_1y_2'-y_1'y_2)=-pW$。
+(2)令$P(x)=\int_{x_0}^xp(t)\,dt$，则$(e^PW)'=e^P(W'+pW)=0$。所以$e^PW$恒等于它在$x_0$处的值$W(x_0)$，即$$W(x)=W(x_0)e^{-\int_{x_0}^xp(t)\,dt}.$$整个过程不需除以$W$，也包括$W(x_0)=0$的情形。`,
+      exp: String.raw`把行列式展开再求导，两个一阶导数的乘积会抵消。第二问试着乘一个积分因子，这样即使两个解线性相关也能直接算。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`求导消去交叉项`, score: 3},
+        {text: String.raw`代回方程消去零阶项`, score: 2},
+        {text: String.raw`用积分因子得到常量`, score: 3},
+        {text: String.raw`在初始点确定常量`, score: 2}
       ]
     },
     {
@@ -380,28 +203,12 @@ $$W=W(x_0)\mathrm{e}^{-\int_{x_0}^x p(x)\mathrm{d}x}.$$`,
       score: 10,
       q: String.raw`求下列欧拉方程的通解：
 (1) $x^2y''+3xy'+y=0$；　　　　(2) $x^2y''-4xy'+6y=x$.`,
-      ans: String.raw`(1) 令 $x=\mathrm{e}^t$，即 $t=\ln x$，并记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，则原方程可化为
-$$[\mathrm{D}(\mathrm{D}-1)+3\mathrm{D}+1]y=0,$$
-即 $(\mathrm{D}^2+2\mathrm{D}+1)y=0$.
-该方程的特征方程为 $r^2+2r+1=0$，有根 $r_{1,2}=-1$，于是该方程的通解为
-$$y=(C_1+C_2t)\mathrm{e}^{-t},$$
-故原方程的通解为
-$$y=\frac{C_1+C_2\ln x}{x}.$$
-(2) 令 $x=\mathrm{e}^t$，即 $t=\ln x$，并记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，则原方程可化为
-$$[\mathrm{D}(\mathrm{D}-1)-4\mathrm{D}+6]y=\mathrm{e}^t,$$
-即 $(\mathrm{D}^2-5\mathrm{D}+6)y=\mathrm{e}^t$.
-该方程对应齐次方程的特征方程为 $r^2-5r+6=0$，有根 $r_1=2,r_2=3$. 故齐次方程的通解为
-$$Y=C_1\mathrm{e}^{2t}+C_2\mathrm{e}^{3t}.$$
-因 $f(t)=\mathrm{e}^t,\lambda=1$ 不是特征方程的根，故可令 $y^*=A\mathrm{e}^t$ 是非齐次方程的特解. 代入 $(\mathrm{D}^2-5\mathrm{D}+6)y=\mathrm{e}^t$ 中并消去 $\mathrm{e}^t$，得 $A=\dfrac12$，即
-$$y^*=\frac12\mathrm{e}^t.$$
-于是得
-$$y=C_1\mathrm{e}^{2t}+C_2\mathrm{e}^{3t}+\frac12\mathrm{e}^t,$$
-即原方程的通解为
-$$y=C_1x^2+C_2x^3+\frac x2.$$`,
-      exp: String.raw`令 $x=e^t$ 化为常系数方程求解后回代。`,
+      ans: String.raw`(1)在不跨过零点的区间上，取$t=\ln|x|$，则$xy'=y_t,\ x^2y''=y_{tt}-y_t$。原式变为$y_{tt}+2y_t+y=0$，重根$-1$给出$(A+Bt)e^{-t}$。换回$x$，符号可并入常数。 $y=(C_1+C_2\ln|x|)/x,\quad x\ne0$。
+(2)代入幂函数，倍数因子是$r(r-1)-4r+6=(r-2)(r-3)$。取2和3得两个齐次解。一次幂的倍数因子是2，故要产生右边的$x$，只需加$x/2$。 $y=C_1x^2+C_2x^3+x/2,\quad x\ne0$。`,
+      exp: String.raw`两式都能试幂函数。第(1)问若得重根，想想换元后重复根应多乘什么。第(2)问先算左边作用在$x$上的结果。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`(1)二重根配上对数项`, score: 5},
+        {text: String.raw`(2)两个幂函数解及一次特解`, score: 5}
       ]
     },
     {
@@ -412,49 +219,12 @@ $$y=C_1x^2+C_2x^3+\frac x2.$$`,
       q: String.raw`求下列常系数线性微分方程组的通解：
 (1) $\begin{cases}\dfrac{\mathrm{d}x}{\mathrm{d}t}+2\dfrac{\mathrm{d}y}{\mathrm{d}t}+y=0,\\ 3\dfrac{\mathrm{d}x}{\mathrm{d}t}+2x+4\dfrac{\mathrm{d}y}{\mathrm{d}t}+3y=t;\end{cases}$
 (2) $\begin{cases}\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}+2\dfrac{\mathrm{d}x}{\mathrm{d}t}+x+\dfrac{\mathrm{d}y}{\mathrm{d}t}+y=0,\\ \dfrac{\mathrm{d}x}{\mathrm{d}t}+x+\dfrac{\mathrm{d}^2y}{\mathrm{d}t^2}+2\dfrac{\mathrm{d}y}{\mathrm{d}t}+y=\mathrm{e}^t.\end{cases}$`,
-      ans: String.raw`(1) 记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组可表示为
-$$\begin{cases}\mathrm{D}x+(2\mathrm{D}+1)y=0,&①\\ (3\mathrm{D}+2)x+(4\mathrm{D}+3)y=t.&②\end{cases}$$
-则有
-$$\begin{vmatrix}\mathrm{D}&2\mathrm{D}+1\\ 3\mathrm{D}+2&4\mathrm{D}+3\end{vmatrix}x=\begin{vmatrix}0&2\mathrm{D}+1\\ t&4\mathrm{D}+3\end{vmatrix},$$
-即
-$$(2\mathrm{D}^2+4\mathrm{D}+2)x=-t-2.$$
-方程③对应齐次方程的特征方程为 $2r^2+4r+2=0$，有根 $r_{1,2}=-1$. 因 $f(t)=-t-2$，故令 $x^*=At+B$ 是③的特解，代入③中，即得 $A=\dfrac12,B=0$. 故方程③有通解
-$$x=(C_1+C_2t)\mathrm{e}^{-t}+\frac12t.$$
-又由②$-2\times$①可得
-$$y=-(\mathrm{D}+1)x+t$$
-$$=-(C_1+C_2+C_2t)\mathrm{e}^{-t}-\frac12,$$
-故方程组的通解为
-$$\begin{cases}x=(C_1+C_2t)\mathrm{e}^{-t}+\dfrac12t,\\ y=-(C_1+C_2+C_2t)\mathrm{e}^{-t}-\dfrac12.\end{cases}$$
-(2) 记 $\mathrm{D}=\dfrac{\mathrm{d}}{\mathrm{d}t}$，方程组可表示为
-$$\begin{cases}(\mathrm{D}^2+2\mathrm{D}+1)x+(\mathrm{D}+1)y=0,\\ (\mathrm{D}+1)x+(\mathrm{D}^2+2\mathrm{D}+1)y=\mathrm{e}^t,\end{cases}$$
-即
-$$\begin{cases}(\mathrm{D}+1)^2x+(\mathrm{D}+1)y=0,&①\\ (\mathrm{D}+1)x+(\mathrm{D}+1)^2y=\mathrm{e}^t.&②\end{cases}$$
-则有
-$$\begin{vmatrix}(\mathrm{D}+1)^2&\mathrm{D}+1\\ \mathrm{D}+1&(\mathrm{D}+1)^2\end{vmatrix}x=\begin{vmatrix}0&\mathrm{D}+1\\ \mathrm{e}^t&(\mathrm{D}+1)^2\end{vmatrix}.$$
-即
-$$(\mathrm{D}^3+3\mathrm{D}^2+2\mathrm{D})x=-\mathrm{e}^t,$$
-方程③对应齐次方程的特征方程为 $r(r^2+3r+2)=0$，有根 $r_1=0,r_2=-1,r_3=-2$. 而 $f(t)=-\mathrm{e}^t,\lambda=1$ 不是特征方程的根，故令 $x^*=A\mathrm{e}^t$ 是方程③的特解，代入③中并消去 $\mathrm{e}^t$，可得 $A=-\dfrac16$，即 $x^*=-\dfrac16\mathrm{e}^t$，于是方程③的通解为
-$$x=C_1+C_2\mathrm{e}^{-t}+C_3\mathrm{e}^{-2t}-\frac16\mathrm{e}^t.$$
-又由方程①得
-$$\begin{aligned}
-(\mathrm{D}+1)y&=-(\mathrm{D}+1)^2x=-\mathrm{D}^2x-2\mathrm{D}x-x\\
-&=-C_1-C_3\mathrm{e}^{-2t}+\frac23\mathrm{e}^t,
-\end{aligned}$$
-即 $y'+y=-C_1-C_3\mathrm{e}^{-2t}+\dfrac23\mathrm{e}^t$，可解得
-$$\begin{aligned}
-y&=\mathrm{e}^{-\int\mathrm{d}t}\left[\int\left(-C_1-C_3\mathrm{e}^{-2t}+\frac23\mathrm{e}^t\right)\mathrm{e}^{\int\mathrm{d}t}\mathrm{d}t+C_4\right]\\
-&=\mathrm{e}^{-t}\left[\int\left(-C_1\mathrm{e}^t-C_3\mathrm{e}^{-t}+\frac23\mathrm{e}^{2t}\right)\mathrm{d}t+C_4\right]\\
-&=-C_1+C_3\mathrm{e}^{-2t}+\frac13\mathrm{e}^t+C_4\mathrm{e}^{-t}.
-\end{aligned}$$
-故方程组的通解为
-$$\begin{cases}
-x=C_1+C_2\mathrm{e}^{-t}+C_3\mathrm{e}^{-2t}-\dfrac16\mathrm{e}^t,\\[3pt]
-y=C_4\mathrm{e}^{-t}-C_1+C_3\mathrm{e}^{-2t}+\dfrac13\mathrm{e}^t.
-\end{cases}$$`,
-      exp: String.raw`消元化为高阶方程，或用矩阵特征值法求通解。`,
+      ans: String.raw`(1)第二式减去第一式的3倍，得$2x-2y'=t$。把$x=y'+t/2$代入第一式，得$y''+2y'+y=-1/2$。重根$-1$给$(A+Bt)e^{-t}$，常数特解是$-1/2$，再由$y'$求$x$。 $y=(A+Bt)e^{-t}-\frac12,\quad x=(B-A-Bt)e^{-t}+\frac t2$。
+(2)令$u=x+y,\ v=x-y$，两式相加得$u''+3u'+2u=e^t$，相减得$v''+v'=-e^t$。前者特征根$-1,-2$，后者为$0,-1$。分别代入$e^t$，左边倍数为6和2，而右边符号相反。 $x=(u+v)/2,\ y=(u-v)/2$，其中$u=Ae^{-t}+Be^{-2t}+e^t/6,\quad v=C+De^{-t}-e^t/2$。`,
+      exp: String.raw`第(1)问第二式减第一式的3倍，能把$x'$消去。第(2)问两个方程左右对称，尝试分别求和与差。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
+        {text: String.raw`(1)相减消元并由重根求两个函数`, score: 5},
+        {text: String.raw`(2)和差各有两个常数并分别求特解`, score: 5}
       ]
     }
   ]

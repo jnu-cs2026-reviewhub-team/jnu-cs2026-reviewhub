@@ -6,6 +6,7 @@ import { rich } from './format.js';
 import { stopTimer } from '../domain/session.js';
 import { markNav } from '../ui/nav.js';
 import * as oj from './store.js';
+import { cleanOutput } from './output.mjs';
 import { apiAvailable, browserJudge } from './browser-judge.js';
 
 const LABEL = {AC:'通过', WA:'答案错误', CE:'编译错误', RE:'运行错误', TLE:'超时', MLE:'内存超限', OLE:'输出超限'};
@@ -146,8 +147,8 @@ function homeHTML(){
 }
 
 function diffLine(a, b){
-  const x = String(a==null?'':a).replace(/\r\n/g,'\n').split('\n');
-  const y = String(b==null?'':b).replace(/\r\n/g,'\n').split('\n');
+  const x = cleanOutput(a).split('\n');
+  const y = cleanOutput(b).split('\n');
   for(let i=0;i<Math.max(x.length,y.length);i++) if(x[i]!==y[i]) return i+1;
   return 0;
 }
@@ -200,17 +201,8 @@ function sampleResultHTML(){
     if(r.status === 'CE'){
       return `<div class="oj-verdict CE"><b>CE 编译错误</b><span>样例未运行</span></div>${compileInfoHTML(r.compileError)}`;
     }
-    const t = r.tests[0] || {};
-    const ok = t.status === 'AC';
-    let h = `<div class="oj-verdict ${ok?'AC':'WA'}"><b>${ok?'AC 样例通过':'WA 样例未通过'}</b><span>${t.timeMs} ms</span></div>`;
-    if(!ok){
-      const ln = diffLine(t.expected, t.actual);
-      if(ln) h += `<div class="oj-msg">首个不同行：第${ln}行</div>`;
-      h += `<div class="oj-io"><span>预期输出</span><pre>${esc(t.expected==null?'':t.expected)}</pre></div>
-        <div class="oj-io"><span>实际输出</span><pre>${esc(t.actual==null?'':t.actual)}</pre></div>`;
-      if(t.stderr) h += `<div class="oj-io"><span>运行信息</span><pre>${esc(t.stderr)}</pre></div>`;
-    }
-    return h;
+    if(r.status !== 'AC') return judgeResultHTML(r);
+    return `<div class="oj-verdict AC"><b>样例通过</b><span>${r.timeMs} ms</span></div>`;
   }
   return judgeResultHTML(lastResult.data);
 }
@@ -268,21 +260,24 @@ function detailHTML(p){
           <div><span>来源</span><b>${esc(p.source)}</b></div>
         </div>
         <div class="oj-sec"><h3>题目描述</h3><p>${rich(p.description)}</p></div>
+        ${p.trace || p.given ? `<div class="oj-sec"><h3>${p.trace?'阅读程序':'已知数据'}</h3><pre class="oj-sample">${esc(p.trace ? p.code : p.given)}</pre></div>` : ''}
+        ${p.starter ? `<div class="oj-sec"><h3>${p.tags.includes('程序填空')?'补全程序':'待修改的程序'}</h3><pre class="oj-sample">${esc(p.starter)}</pre></div>` : ''}
         <div class="oj-sec"><h3>输入格式</h3><p>${rich(p.input)}</p></div>
         <div class="oj-sec"><h3>输出格式</h3><p>${rich(p.output)}</p></div>
-        ${samples.length ? `<div class="oj-sec"><h3>输入输出样例</h3>
+        ${samples.length ? `<details class="oj-sec" ${p.trace ? '' : 'open'}><summary>${p.trace?'核对输出':'输入输出样例'}</summary>
           ${samples.length > 1 ? '<div class="oj-sample-tabs">' + samples.map((_,i)=>`<button class="${i===st?'on':''}" data-act="oj:sample" data-v="${i}">样例 #${i+1}</button>`).join('') + '</div>' : ''}
           <div class="oj-sample-pair">
             <div><span>输入 #${st+1}</span><pre class="oj-sample">${esc(cur.input || '（无输入）')}</pre></div>
             ${cur.setupFiles ? Object.keys(cur.setupFiles).map(fn=>`<div><span>输入文件${esc(fn)}</span><pre class="oj-sample">${esc(cur.setupFiles[fn])}</pre></div>`).join('') : ''}
-            <div><span>输出 #${st+1}</span><pre class="oj-sample">${esc(cur.output || '（无输出，评测文件）')}</pre></div>
+            ${cur.expectedFiles
+              ? Object.entries(cur.expectedFiles).map(([fn,value])=>`<div><span>输出文件${esc(fn)}</span><pre class="oj-sample">${esc(value)}</pre></div>`).join('')
+              : `<div><span>输出 #${st+1}</span><pre class="oj-sample">${esc(cur.output || '（无输出）')}</pre></div>`}
           </div>
-        </div>` : ''}
-        <div class="oj-sec"><h3>说明/提示</h3>
-          ${p.range ? '<p>'+rich('对于所有测试数据，'+p.range)+'</p>' : ''}
-          ${p.hint ? '<p>'+rich(p.hint)+'</p>' : ''}
-        </div>
-        <div class="oj-sec"><h3>考点</h3><div class="oj-tags">${(p.points||[]).map(t=>'<span class="oj-tag">'+esc(t)+'</span>').join('')}</div></div>
+        </details>` : ''}
+        ${p.range && !p.range.startsWith('固定输出') ? `<div class="oj-sec"><h3>数据范围</h3><p>${rich(p.range)}</p></div>` : ''}
+        ${p.hint ? `<details class="oj-sec"><summary>${p.trace?'看推算过程':'看思路'}</summary><p>${rich(p.hint)}</p></details>` : ''}
+        ${!p.trace && p.code ? `<details class="oj-sec"><summary>对照参考程序</summary><pre class="oj-sample">${esc(p.code)}</pre></details>` : ''}
+        ${p.points?.length ? `<div class="oj-sec"><h3>考点</h3><div class="oj-tags">${p.points.map(t=>'<span class="oj-tag">'+esc(t)+'</span>').join('')}</div></div>` : ''}
       </article>
       <section class="oj-work">
         <div class="card oj-editor">
@@ -295,7 +290,7 @@ function detailHTML(p){
             </div>
           </div>
           <div class="oj-code-wrap">
-            <textarea id="ojCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(oj.draft(p.id))}</textarea>
+            <textarea id="ojCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(oj.draft(p.id,p.starter))}</textarea>
           </div>
         </div>
         <div class="card oj-result" id="ojResult">${sampleResultHTML()}</div>
@@ -484,19 +479,19 @@ async function runJudge(mode){
         tests: judgeMode==='sample' ? p.samples : p.tests});
       if(!j.ok) throw new Error(j.error || '浏览器评测失败');
     }
-    lastResult = {kind: mode==='test' ? 'sample' : 'submit', data:j};
+    if(state.ojDetail === p.id) lastResult = {kind: mode==='test' ? 'sample' : 'submit', data:j};
     if(mode === 'submit'){
       oj.addSubmission({id:'R' + Date.now() + Math.floor(Math.random()*1000), pid:p.id,
         status:j.status, score:j.score, passed:j.passed, total:j.total,
         timeMs:j.timeMs, maxMemoryKb:j.maxMemoryKb, ts:Date.now(), detail:j});
-      render();
+      if(state.ojDetail === p.id || !state.ojDetail) render();
     }
   }catch(e){
-    lastResult = (e.message === 'offline' || e instanceof TypeError) ? {offline:true} : {error:e.message || '请求失败'};
+    if(state.ojDetail === p.id) lastResult = (e.message === 'offline' || e instanceof TypeError) ? {offline:true} : {error:e.message || '请求失败'};
   }
   busy = false;
   const res = document.getElementById('ojResult');
-  if(res) res.innerHTML = sampleResultHTML();
+  if(res && state.ojDetail === p.id) res.innerHTML = sampleResultHTML();
   document.querySelectorAll('[data-act="oj:test"],[data-act="oj:submit"],[data-act="oj:reset"]').forEach(b=>b.disabled = false);
 }
 
@@ -549,11 +544,13 @@ function handleOJClick(act, el){
   if(act === 'oj:reset'){
     const ta = document.getElementById('ojCode');
     if(ta){
-      const code = oj.resetDraft(state.ojDetail);
+      const starter = problems.find(x=>x.id===state.ojDetail).starter;
+      if((cm ? cm.getValue() : ta.value) !== (starter || oj.TEMPLATE) && !confirm('恢复初始代码？本题草稿会被替换。')) return;
+      const code = oj.resetDraft(state.ojDetail, starter);
       ta.value = code;
       if(cm) cm.setValue(code);
       else syncLines();
-      toast('已重置为初始模板');
+      toast('已恢复初始代码');
     }
     return;
   }

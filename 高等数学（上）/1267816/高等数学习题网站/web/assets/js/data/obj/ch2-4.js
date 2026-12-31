@@ -13,10 +13,8 @@ export default {
       q: String.raw`求由下列方程所确定的隐函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
 $y^2-2xy+9=0$
 ______`,
-      ans: String.raw`在方程两端分别对 $x$ 求导，得
-$2yy'-2y-2xy'=0$，
-从而 $y'=\dfrac{y}{y-x}$，其中 $y=y(x)$ 是由方程 $y^2-2xy+9=0$ 所确定的隐函数.`,
-      exp: String.raw`方程两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数，含 $y'$ 的项移到一边解出。 本题起手：在方程两端分别对 $x$ 求导，得 $2yy'-2y-2xy'=0$， 从而 $y'=\dfrac{y}{y-x}$，其中 $y=y(x)$ 是由方程 $y^2-2xy+9=0$。`,
+      ans: String.raw`$\frac y{y-x}$`,
+      exp: String.raw`$xy$里两个因子都在变，所以$(xy)'=y+xy'$。两边求导约去2后得到$yy'-y-xy'=0$，含$y'$的两项合并成$(y-x)y'=y$。`,
       rubric: []
     },
     {
@@ -28,9 +26,9 @@ $2yy'-2y-2xy'=0$，
       q: String.raw`求由下列方程所确定的隐函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
 $x^3+y^3-3axy=0$
 （　）`,
-      opts: [String.raw`$y^2-2xy+9=0$`, String.raw`$3x-4y+6a=0$`, String.raw`$\sqrt2x-4y-1=0$`, String.raw`$x^3+y^3-3axy=0$`],
+      opts: [String.raw`$\frac{x^2-ay}{y^2-ax}$`, String.raw`$\frac{ay-x^2}{y^2}$`, String.raw`$\frac{ay-x^2}{y^2+ax}$`, String.raw`$\frac{ay-x^2}{y^2-ax}$`],
       ans: 'D',
-      exp: String.raw`方程两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数，含 $y'$ 的项移到一边解出。 本题选 D．$x^3+y^3-3axy=0$。`,
+      exp: String.raw`对$x$求导再除以3，得$x^2+y^2y'=a(y+xy')$。把$axy'$移到左侧、$x^2$移到右侧，就能看出分母是$y^2-ax$，分子是$ay-x^2$。`,
       rubric: []
     },
     {
@@ -43,10 +41,8 @@ $x^3+y^3-3axy=0$
       q: String.raw`求由下列方程所确定的隐函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
 $xy=\mathrm{e}^{x+y}$
 ______`,
-      ans: String.raw`在方程两端分别对 $x$ 求导，得
-$y+xy'=\mathrm{e}^{x+y}(1+y')$，
-从而 $y'=\dfrac{\mathrm{e}^{x+y}-y}{x-\mathrm{e}^{x+y}}$，其中 $y=y(x)$ 是由方程 $xy=\mathrm{e}^{x+y}$ 所确定的隐函数.`,
-      exp: String.raw`方程两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数，含 $y'$ 的项移到一边解出。 本题起手：在方程两端分别对 $x$ 求导，得 $y+xy'=\mathrm{e}^{x+y}(1+y')$， 从而。`,
+      ans: String.raw`$\frac{e^{x+y}-y}{x-e^{x+y}}$`,
+      exp: String.raw`左边的导数为$y+xy'$，右边指数里还有一个$y$，故导数为$e^{x+y}(1+y')$。把所有含$y'$的项移到左边，它的系数是$x-e^{x+y}$。`,
       rubric: []
     },
     {
@@ -58,9 +54,9 @@ $y+xy'=\mathrm{e}^{x+y}(1+y')$，
       q: String.raw`求由下列方程所确定的隐函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
 $y=1-x\mathrm{e}^y$.
 （　）`,
-      opts: [String.raw`$y^2-2xy+9=0$`, String.raw`$y=1-x\mathrm{e}^y$`, String.raw`$xy=\mathrm{e}^{x+y}$`, String.raw`$3x-4y+6a=0$`],
+      opts: [String.raw`$-\frac{e^y}{1-xe^y}$`, String.raw`$-\frac{e^y}{1+xe^y}$`, String.raw`$-e^y$`, String.raw`$\frac{e^y}{1+xe^y}$`],
       ans: 'B',
-      exp: String.raw`方程两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数，含 $y'$ 的项移到一边解出。 本题选 B．$y=1-x\mathrm{e}^y$。`,
+      exp: String.raw`对$-xe^y$用乘积法则得$-e^y-xe^yy'$。移项后$(1+xe^y)y'=-e^y$，负号只留在右侧。`,
       rubric: []
     },
     {
@@ -73,12 +69,8 @@ $y=1-x\mathrm{e}^y$.
       q: String.raw`求由下列方程所确定的隐函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $x^2-y^2=1$
 ______`,
-      ans: String.raw`应用隐函数的求导方法，得
-$2x-2yy'=0$，
-于是，$y'=\dfrac{x}{y}$.
-在上式两端再对 $x$ 求导，得
-$y''=\dfrac{y-xy'}{y^2}=\dfrac{y-\dfrac{x^2}{y}}{y^2}=\dfrac{y^2-x^2}{y^3}=-\dfrac{1}{y^3}$.`,
-      exp: String.raw`一阶导数两边再对 $x$ 求导，并把 $y'$ 的表达式代入。 本题起手：应用隐函数的求导方法，得 $2x-2yy'=0$， 于是，$y'=\dfrac{x}{y}$。`,
+      ans: String.raw`$-\frac1{y^3}$`,
+      exp: String.raw`先得$yy'=x$，再求导得$(y')^2+yy''=1$。把$y'=x/y$代回，分子会出现$y^2-x^2$。原式给的是$x^2-y^2=1$，所以分子是$-1$。`,
       rubric: []
     },
     {
@@ -90,9 +82,9 @@ $y''=\dfrac{y-xy'}{y^2}=\dfrac{y-\dfrac{x^2}{y}}{y^2}=\dfrac{y^2-x^2}{y^3}=-\dfr
       q: String.raw`求由下列方程所确定的隐函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $b^2x^2+a^2y^2=a^2b^2$
 （　）`,
-      opts: [String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{3bt^2}{2at}=\dfrac{3b}{2a}t$`, String.raw`$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{-\dfrac{4}{3}\mathrm{e}^{2t}}{-3\mathrm{e}^{-t}}=\dfrac{4}{9}\mathrm{e}^{3t}$`, String.raw`$y''=-\dfrac{b^2}{a^2}\cdot\dfrac{y-xy'}{y^2}=-\dfrac{b^4}{a^2y^3}$`, String.raw`$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\dfrac{1}{t^2}}{t}=\dfrac{1}{t^3}$`],
+      opts: [String.raw`$-\frac{b^2}{a^2y}$`, String.raw`$\frac{b^4}{a^2y^3}$`, String.raw`$-\frac{b^4}{a^2y^3}$`, String.raw`$-\frac{b^2}{a^4y^3}$`],
       ans: 'C',
-      exp: String.raw`一阶导数两边再对 $x$ 求导，并把 $y'$ 的表达式代入。 本题选 C．$y''=-\dfrac{b^2}{a^2}\cdot\dfrac{y-xy'}{y^2}=-\dfrac{b^4}{a^2y^3}$。`,
+      exp: String.raw`由$b^2x+a^2yy'=0$得$y'=-b^2x/(a^2y)$。再求导，$y''=-b^2/(a^2y)-(y')^2/y$。通分后分子中的$a^2y^2+b^2x^2$可以直接换成$a^2b^2$。`,
       rubric: []
     },
     {
@@ -105,12 +97,8 @@ $b^2x^2+a^2y^2=a^2b^2$
       q: String.raw`求由下列方程所确定的隐函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $y=\tan(x+y)$
 ______`,
-      ans: String.raw`应用隐函数的求导方法，得
-$y'=\sec^2(x+y)(1+y')=[1+\tan^2(x+y)](1+y')=(1+y^2)(1+y')$，
-于是
-$y'=\dfrac{1+y^2}{1-(1+y^2)}=-\dfrac{1}{y^2}-1$，
-$y''=\dfrac{2y'}{y^3}=-\dfrac{2(1+y^2)}{y^5}=-2\csc^2(x+y)\cot^3(x+y)$.`,
-      exp: String.raw`一阶导数两边再对 $x$ 求导，并把 $y'$ 的表达式代入。 本题起手：应用隐函数的求导方法，得 $y'=\sec^2(x+y)(1+y')=[1+\tan^2(x+y)](1+y')=(1+y^2)(1+y')$， 于是。`,
+      ans: String.raw`$-\frac{2(1+y^2)}{y^5}$`,
+      exp: String.raw`用$\sec^2(x+y)=1+y^2$，一阶关系变为$y'=(1+y^2)(1+y')$。先解出$y'=-1-y^{-2}$，再求得$y''=2y^{-3}y'$。代回便可消去$y'$。`,
       rubric: []
     },
     {
@@ -119,12 +107,10 @@ $y''=\dfrac{2y'}{y^3}=-\dfrac{2(1+y^2)}{y^5}=-2\csc^2(x+y)\cot^3(x+y)$.`,
       point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'choice',
       score: 3,
-      q: String.raw`求由下列方程所确定的隐函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
-$y=1+x\mathrm{e}^y$.
-（　）`,
-      opts: [String.raw`$$=\frac{\mathrm{e}^yy'+\mathrm{e}^{2y}}{(1-x\mathrm{e}^y)^2}=\frac{\mathrm{e}^{2y}(2-x\mathrm{e}^y)}{(1-x\mathrm{e}^y)^3}.$$`, String.raw`$\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{\dfrac{1}{4}\left(-\dfrac{1}{t^2}+1\right)}{\dfrac{2t}{1+t^2}}=\dfrac{t^4-1}{8t^3}$`, String.raw`$y''=\dfrac{2y'}{y^3}=-\dfrac{2(1+y^2)}{y^5}=-2\csc^2(x+y)\cot^3(x+y)$`, String.raw`$\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{-\dfrac{1}{4}\left(-\dfrac{3}{t^4}-\dfrac{3}{t^2}\right)}{-2t}=-\dfrac{3}{8t^5}\left(1+t^2\right)$`],
+      q: String.raw`设$y=1+xe^y$，则$y''=$（　）。`,
+      opts: [String.raw`$\frac{e^{2y}(3-y)}{(2-y)^3}$`, String.raw`$\frac{e^{2y}(3-y)}{(2-y)^2}$`, String.raw`$\frac{e^y}{2-y}$`, String.raw`$\frac{e^{2y}(1-y)}{(2-y)^3}$`],
       ans: 'A',
-      exp: String.raw`一阶导数两边再对 $x$ 求导，并把 $y'$ 的表达式代入。 正确答案为 A；本题考查：求由下列方程所确定的隐函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$。`,
+      exp: String.raw`由$y'=e^y+xe^yy'$和$xe^y=y-1$得到$y'=e^y/(2-y)$。先对$y$求右端的导数，得到$e^y(3-y)/(2-y)^2$。再乘$y'$才是对$x$的导数，因此分母是三次方。`,
       rubric: []
     },
     {
@@ -137,13 +123,8 @@ $y=1+x\mathrm{e}^y$.
       q: String.raw`用对数求导法求下列函数的导数：
 $y=\left(\dfrac{x}{1+x}\right)^x$
 ______`,
-      ans: String.raw`在 $y=\left(\dfrac{x}{1+x}\right)^x$ 两端取对数，得
-$\ln y=x[\ln x-\ln(1+x)]$.
-在上式两端分别对 $x$ 求导，并注意到 $y=y(x)$，得
-$\dfrac{y'}{y}=[\ln x-\ln(1+x)]+x\left(\dfrac{1}{x}-\dfrac{1}{1+x}\right)=\ln\dfrac{x}{1+x}+\dfrac{1}{1+x}$，
-于是
-$y'=y\left(\ln\dfrac{x}{1+x}+\dfrac{1}{1+x}\right)=\left(\dfrac{x}{1+x}\right)^x\left(\ln\dfrac{x}{1+x}+\dfrac{1}{1+x}\right)$.`,
-      exp: String.raw`两边取绝对值再取对数，用对数性质拆开，两边对 $x$ 求导。 本题起手：在 $y=\left(\dfrac{x}{1+x}\right)^x$ 两端取对数，得 $\ln y=x[\ln x-\ln(1+x)]$。`,
+      ans: String.raw`$y\left(\ln\frac{x}{1+x}+\frac1{1+x}\right)$`,
+      exp: String.raw`底数和指数都在变。取对数得到$\ln y=x\ln\frac{x}{1+x}$，右边求导时第二项为$x(\frac1x-\frac1{1+x})=1/(1+x)$。左边得到的是$y'/y$，最后乘回$y$。`,
       rubric: []
     },
     {
@@ -152,12 +133,10 @@ $y'=y\left(\ln\dfrac{x}{1+x}+\dfrac{1}{1+x}\right)=\left(\dfrac{x}{1+x}\right)^x
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 3,
-      q: String.raw`用对数求导法求下列函数的导数：
-$y=\sqrt[5]{\dfrac{x-5}{\sqrt[5]{x^2+2}}}$
-（　）`,
-      opts: [String.raw`$$=\frac{\arccos x+\arcsin x}{\sqrt{1-x^2}(\arccos x)^2}=\frac{\pi}{2\sqrt{1-x^2}(\arccos x)^2}.$$`, String.raw`$y'=y\left[\dfrac{1}{5(x-5)}-\dfrac{2x}{25(x^2+2)}\right]=\sqrt[5]{\dfrac{x-5}{\sqrt[5]{x^2+2}}}\left[\dfrac{1}{5(x-5)}-\dfrac{2x}{25(x^2+2)}\right]$`, String.raw`$y'=\mathrm{e}^{\arctan\sqrt{x}}\cdot\dfrac{1}{1+(\sqrt{x})^2}\cdot\dfrac{1}{2\sqrt{x}}=\dfrac{1}{2\sqrt{x}(1+x)}\mathrm{e}^{\arctan\sqrt{x}}$`, String.raw`$s'=\dfrac{\cos t(1+\cos t)-(1+\sin t)(-\sin t)}{(1+\cos t)^2}=\dfrac{1+\sin t+\cos t}{(1+\cos t)^2}$`],
+      q: String.raw`设$y=\sqrt[5]{\frac{x-5}{\sqrt[5]{x^2+2}}}$，$x\ne5$，则$y'/y=$（　）。`,
+      opts: [String.raw`$\frac1{5(x-5)}-\frac{2x}{5(x^2+2)}$`, String.raw`$\frac1{5(x-5)}-\frac{2x}{25(x^2+2)}$`, String.raw`$\frac1{x-5}-\frac{2x}{25(x^2+2)}$`, String.raw`$\frac1{5(x-5)}+\frac{2x}{25(x^2+2)}$`],
       ans: 'B',
-      exp: String.raw`两边取绝对值再取对数，用对数性质拆开，两边对 $x$ 求导。 正确答案为 B；本题考查：用对数求导法求下列函数的导数： $y=\sqrt[5]{\dfrac{x-5}{\sqrt[5]{x^2+2}}}$。`,
+      exp: String.raw`分母经历了内外两次开五次方，取对数后系数为$-1/25$。$\ln|y|=\frac15\ln|x-5|-\frac1{25}\ln(x^2+2)$，第二项求导时还要乘$2x$。`,
       rubric: []
     },
     {
@@ -170,13 +149,8 @@ $y=\sqrt[5]{\dfrac{x-5}{\sqrt[5]{x^2+2}}}$
       q: String.raw`用对数求导法求下列函数的导数：
 $y=\dfrac{\sqrt{x+2}(3-x)^4}{(x+1)^5}$
 ______`,
-      ans: String.raw`在 $y=\dfrac{\sqrt{x+2}(3-x)^4}{(x+1)^5}$ 两端取对数，得
-$\ln y=\dfrac{1}{2}\ln(x+2)+4\ln(3-x)-5\ln(1+x)$.
-在上式两端分别对 $x$ 求导，并注意到 $y=y(x)$，得
-$\dfrac{y'}{y}=\dfrac{1}{2}\cdot\dfrac{1}{x+2}+4\cdot\dfrac{(-1)}{3-x}-5\cdot\dfrac{1}{1+x}$，
-于是
-$y'=y\left[\dfrac{1}{2(x+2)}-\dfrac{4}{3-x}-\dfrac{5}{1+x}\right]$.`,
-      exp: String.raw`两边取绝对值再取对数，用对数性质拆开，两边对 $x$ 求导。 本题起手：在 $y=\dfrac{\sqrt{x+2}(3-x)^4}{(x+1)^5}$ 两端取对数，得。`,
+      ans: String.raw`$y\left(\frac1{2(x+2)}-\frac4{3-x}-\frac5{x+1}\right)$，另有$y'(3)=0$。`,
+      exp: String.raw`取$\ln|y|$后，$(3-x)^4$变成$4\ln|3-x|$，内层导数给负号。分母$(x+1)^5$的负号则来自对数之差。$x=3$处不能取对数，回到原式，四次因子求一次导后仍为0。`,
       rubric: []
     },
     {
@@ -185,12 +159,10 @@ $y'=y\left[\dfrac{1}{2(x+2)}-\dfrac{4}{3-x}-\dfrac{5}{1+x}\right]$.`,
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 3,
-      q: String.raw`用对数求导法求下列函数的导数：
-$y=\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}$.
-（　）`,
-      opts: [String.raw`$y'=\dfrac{1}{2\sqrt{1+\ln^2 x}}\cdot2\ln x\cdot\dfrac{1}{x}=\dfrac{\ln x}{x\sqrt{1+\ln^2 x}}$`, String.raw`$y'=\dfrac{1}{2}\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}\left[\dfrac{1}{x}+\cot x-\dfrac{\mathrm{e}^x}{2(1-\mathrm{e}^x)}\right]$`, String.raw`$y'=\dfrac{1}{\sqrt{(\mathrm{e}^{2x})^2-1}}\cdot\mathrm{e}^{2x}\cdot2=\dfrac{2\mathrm{e}^{2x}}{\sqrt{\mathrm{e}^{4x}-1}}$`, String.raw`$y'=2\arcsin x\cdot\dfrac{1}{\sqrt{1-x^2}}=\dfrac{2}{\sqrt{1-x^2}}\arcsin x$`],
+      q: String.raw`设$y=\sqrt{x\sin x\sqrt{1-e^x}}$，$-\pi<x<0$，则$y'/y=$（　）。`,
+      opts: [String.raw`$\frac1{2x}+\frac12\cot x+\frac{e^x}{4(1-e^x)}$`, String.raw`$\frac1{2x}+\frac12\cot x-\frac{e^x}{4(1-e^x)}$`, String.raw`$\frac1{2x}+\frac12\cot x-\frac{e^x}{2(1-e^x)}$`, String.raw`$\frac1x+\cot x-\frac{e^x}{2(1-e^x)}$`],
       ans: 'B',
-      exp: String.raw`两边取绝对值再取对数，用对数性质拆开，两边对 $x$ 求导。 正确答案为 B；本题考查：用对数求导法求下列函数的导数： $y=\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}$.。`,
+      exp: String.raw`这里$x$和$\sin x$都为负，拆对数要写$\ln|x|$和$\ln|\sin x|$。两层根号使$\ln(1-e^x)$的系数为$1/4$，而$(1-e^x)'=-e^x$，故末项为负。`,
       rubric: []
     },
     {
@@ -199,12 +171,10 @@ $y=\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}$.
       point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'choice',
       score: 5,
-      q: String.raw`求下列参数方程所确定的函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
-$\begin{cases}x=at^2,\\[2pt]y=bt^3;\end{cases}$
-（　）`,
-      opts: [String.raw`$y'=\dfrac{1}{\csc x-\cot x}(-\csc x\cot x+\csc^2 x)=\csc x$`, String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{3bt^2}{2at}=\dfrac{3b}{2a}t$`, String.raw`$y'=\dfrac{1}{\sqrt{1-\sin^2 x}}\cos x=\dfrac{\cos x}{|\cos x|}$`, String.raw`$y'=\dfrac{1}{\sec x+\tan x}(\sec x\tan x+\sec^2 x)=\sec x$`],
+      q: String.raw`设$x=at^2,\ y=bt^3$且$at\ne0$，则$dy/dx=$（　）。`,
+      opts: [String.raw`$\frac{3bt^2}{2a}$`, String.raw`$\frac{3bt}{2a}$`, String.raw`$\frac{2a}{3bt}$`, String.raw`$\frac{bt}{a}$`],
       ans: 'B',
-      exp: String.raw`用 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{y'(t)}{x'(t)}$。 正确答案为 B；本题考查：求下列参数方程所确定的函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$。`,
+      exp: String.raw`斜率为$(dy/dt)/(dx/dt)$。分子是$3bt^2$，分母是$2at$。约去一个$t$，还剩一个$t$，不能直接把$y$和$x$相除。`,
       rubric: []
     },
     {
@@ -213,11 +183,9 @@ $\begin{cases}x=at^2,\\[2pt]y=bt^3;\end{cases}$
       point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'fill',
       score: 5,
-      q: String.raw`求下列参数方程所确定的函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
-$\begin{cases}x=\theta(1-\sin\theta),\\[2pt]y=\theta\cos\theta.\end{cases}$
-______`,
-      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}\theta}}{\dfrac{\mathrm{d}x}{\mathrm{d}\theta}}=\dfrac{\cos\theta-\theta\sin\theta}{1-\sin\theta+\theta(-\cos\theta)}=\dfrac{\cos\theta-\theta\sin\theta}{1-\sin\theta-\theta\cos\theta}$`,
-      exp: String.raw`用 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{y'(t)}{x'(t)}$。 本题对应：x=θ(1-sinθ),, [2pt]y=θcosθ.；按上面的公式逐项算完，核对符号与常数。`,
+      q: String.raw`设$x=\theta(1-\sin\theta)$，$y=\theta\cos\theta$。当$\theta=\pi$时，$(1+\pi)\frac{dy}{dx}=$______。`,
+      ans: String.raw`$-1$`,
+      exp: String.raw`乘积求导得$x'=1-\sin\theta-\theta\cos\theta$，$y'=\cos\theta-\theta\sin\theta$。在$\pi$处两者分别为$1+\pi$和$-1$。取$y'/x'$再乘$1+\pi$，得到$-1$。`,
       rubric: []
     },
     {
@@ -226,12 +194,10 @@ ______`,
       point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'choice',
       score: 5,
-      q: String.raw`写出下列曲线在所给参数值相应的点处的切线方程和法线方程：
-$\begin{cases}x=\sin t,\\[2pt]y=\cos 2t,\end{cases}$ 在 $t=\dfrac{\pi}{4}$ 处
-（　）`,
-      opts: [String.raw`$\sqrt2x-4y-1=0$`, String.raw`$3x-4y+6a=0$`, String.raw`$x^3+y^3-3axy=0$`, String.raw`$y^2-2xy+9=0$`],
+      q: String.raw`曲线$x=\sin t,\ y=\cos 2t$在$t=\pi/4$处的切线、法线斜率依次为（　）。`,
+      opts: [String.raw`$(-2\sqrt2,\frac1{2\sqrt2})$`, String.raw`$(\frac1{2\sqrt2},-2\sqrt2)$`, String.raw`$(-\sqrt2,\frac1{\sqrt2})$`, String.raw`$(2\sqrt2,-\frac1{2\sqrt2})$`],
       ans: 'A',
-      exp: String.raw`由参数式求斜率与对应点坐标，再写切线、法线方程。 本题选 A．$\sqrt2x-4y-1=0$。`,
+      exp: String.raw`消去参数得$y=1-2x^2$。在$x=\sqrt2/2$处，切线斜率$-4x=-2\sqrt2$，法线斜率是其负倒数。两条直线都经过$(\sqrt2/2,0)$。`,
       rubric: []
     },
     {
@@ -244,15 +210,8 @@ $\begin{cases}x=\sin t,\\[2pt]y=\cos 2t,\end{cases}$ 在 $t=\dfrac{\pi}{4}$ 处
       q: String.raw`写出下列曲线在所给参数值相应的点处的切线方程和法线方程：
 $\begin{cases}x=\dfrac{3at}{1+t^2},\\[2pt]y=\dfrac{3at^2}{1+t^2},\end{cases}$ 在 $t=2$ 处
 ______`,
-      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\left(\dfrac{3at^2}{1+t^2}\right)'}{\dfrac{3at}{1+t^2}}=\dfrac{\dfrac{3a\left[2t(1+t^2)-t^2\cdot2t\right]}{(1+t^2)^2}}{\dfrac{3a\left[(1+t^2)-t\cdot2t\right]}{(1+t^2)^2}}$
-$=\dfrac{2t}{1-t^2}$，
-$\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{t=2}=-\dfrac{4}{3}$.
-$t=2$ 对应点 $\left(\dfrac{6}{5}a,\dfrac{12}{5}a\right)$. 曲线在点 $\left(\dfrac{6}{5}a,\dfrac{12}{5}a\right)$ 处的切线方程为
-$y-\dfrac{12}{5}a=-\dfrac{4}{3}\left(x-\dfrac{6}{5}a\right)$，
-即 $4x+3y-12a=0$. 法线方程为
-$y-\dfrac{12}{5}a=\dfrac{3}{4}\left(x-\dfrac{6}{5}a\right)$，
-即 $3x-4y+6a=0$.`,
-      exp: String.raw`由参数式求斜率与对应点坐标，再写切线、法线方程。 本题考查：写出下列曲线在所给参数值相应的点处的切线方程和法线方程。`,
+      ans: String.raw`切线$4x+3y-12a=0$，法线$3x-4y+6a=0$。`,
+      exp: String.raw`两个导数都有公因子$3a/(1+t^2)^2$，作比后只剩$2t/(1-t^2)$。代2得到斜率$-4/3$，法线斜率为$3/4$。用切点$(6a/5,12a/5)$分别写点斜式。`,
       rubric: []
     },
     {
@@ -264,9 +223,9 @@ $y-\dfrac{12}{5}a=\dfrac{3}{4}\left(x-\dfrac{6}{5}a\right)$，
       q: String.raw`求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $\begin{cases}x=\dfrac{t^2}{2},\\[2pt]y=1-t;\end{cases}$
 （　）`,
-      opts: [String.raw`$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\dfrac{1}{t^2}}{t}=\dfrac{1}{t^3}$`, String.raw`$y''=\dfrac{2y'}{y^3}=-\dfrac{2(1+y^2)}{y^5}=-2\csc^2(x+y)\cot^3(x+y)$`, String.raw`$\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{-\dfrac{1}{4}\left(-\dfrac{3}{t^4}-\dfrac{3}{t^2}\right)}{-2t}=-\dfrac{3}{8t^5}\left(1+t^2\right)$`, String.raw`$y''=\dfrac{y-xy'}{y^2}=\dfrac{y-\dfrac{x^2}{y}}{y^2}=\dfrac{y^2-x^2}{y^3}=-\dfrac{1}{y^3}$`],
+      opts: [String.raw`$\frac1{t^3}$`, String.raw`$\frac1{t^2}$`, String.raw`$-\frac1{t^3}$`, String.raw`$0$`],
       ans: 'A',
-      exp: String.raw`用 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{y'}{x'}\right)\Big/x'(t)$。 正确答案为 A；本题考查：求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$。`,
+      exp: String.raw`先得$dy/dx=-1/t$，对$t$求导为$1/t^2$。求的是对$x$的二阶导数，还要除以$dx/dt=t$。这就是多出一个$t$的原因。`,
       rubric: []
     },
     {
@@ -279,9 +238,8 @@ $\begin{cases}x=\dfrac{t^2}{2},\\[2pt]y=1-t;\end{cases}$
       q: String.raw`求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $\begin{cases}x=a\cos t,\\[2pt]y=b\sin t;\end{cases}$
 ______`,
-      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{b\cos t}{-a\sin t}=-\dfrac{b}{a}\cot t$，
-$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{-\dfrac{b}{a}\left(-\csc^2t\right)}{-a\sin t}=\dfrac{-b}{a^2\sin^3t}$.`,
-      exp: String.raw`用 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{y'}{x'}\right)\Big/x'(t)$。 本题考查：求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$。`,
+      ans: String.raw`$-\frac b{a^2\sin^3t}$`,
+      exp: String.raw`先算$dy/dx=-b\cot t/a$。对$t$求导得到$b/(a\sin^2t)$，再除以$-a\sin t$，所以分母中正弦是三次方，而且结果带负号。`,
       rubric: []
     },
     {
@@ -293,9 +251,9 @@ $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{\mathrm{d}}{\mathrm{d}t}\lef
       q: String.raw`求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $\begin{cases}x=3\mathrm{e}^{-t},\\[2pt]y=2\mathrm{e}^{t};\end{cases}$
 （　）`,
-      opts: [String.raw`$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\dfrac{1}{t^2}}{t}=\dfrac{1}{t^3}$`, String.raw`$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{-\dfrac{4}{3}\mathrm{e}^{2t}}{-3\mathrm{e}^{-t}}=\dfrac{4}{9}\mathrm{e}^{3t}$`, String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\dfrac{\mathrm{d}y}{\mathrm{d}t}}{\dfrac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{3bt^2}{2at}=\dfrac{3b}{2a}t$`, String.raw`$y''=-\dfrac{b^2}{a^2}\cdot\dfrac{y-xy'}{y^2}=-\dfrac{b^4}{a^2y^3}$`],
+      opts: [String.raw`$-\frac49e^{3t}$`, String.raw`$\frac49e^{3t}$`, String.raw`$-\frac43e^{2t}$`, String.raw`$\frac49e^{2t}$`],
       ans: 'B',
-      exp: String.raw`用 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{y'}{x'}\right)\Big/x'(t)$。 正确答案为 B；本题考查：求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$。`,
+      exp: String.raw`$xy=6$，所以直接用$y=6/x$比连续对参数求导更短。两次求导得$12/x^3$，代入$x=3e^{-t}$就得到$12e^{3t}/27$。`,
       rubric: []
     },
     {
@@ -305,11 +263,9 @@ $\begin{cases}x=3\mathrm{e}^{-t},\\[2pt]y=2\mathrm{e}^{t};\end{cases}$
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
-$\begin{cases}x=f'(t),\\[2pt]y=tf'(t)-f(t),\end{cases}$ 设 $f'(t)$ 存在且不为零
-______`,
-      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{f'(t)+tf''(t)-f'(t)}{f''(t)}=t$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{1}{f''(t)}$.`,
-      exp: String.raw`用 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{y'}{x'}\right)\Big/x'(t)$。 本题起手：$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{f'(t)+tf''(t)-f'(t)}{f''(t)}=t$。`,
+      q: String.raw`设$x=f'(t)$，$y=tf'(t)-f(t)$，且$f''(t)$存在并且不为零。则$d^2y/dx^2=$______。`,
+      ans: String.raw`$\frac1{f''(t)}$`,
+      exp: String.raw`给$y$求导时，$f'(t)$和$-f'(t)$抵消，余下$tf''(t)$。除以$x'(t)=f''(t)$，得到$dy/dx=t$。再对$x$求导就是$dt/dx=1/f''(t)$。`,
       rubric: []
     },
     {
@@ -321,9 +277,9 @@ ______`,
       q: String.raw`求下列参数方程所确定的函数的三阶导数 $\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}$：
 $\begin{cases}x=1-t^2,\\[2pt]y=t-t^3;\end{cases}$
 （　）`,
-      opts: [String.raw`$\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{\dfrac{1}{4}\left(-\dfrac{1}{t^2}+1\right)}{\dfrac{2t}{1+t^2}}=\dfrac{t^4-1}{8t^3}$`, String.raw`$y''=\dfrac{2y'}{y^3}=-\dfrac{2(1+y^2)}{y^5}=-2\csc^2(x+y)\cot^3(x+y)$`, String.raw`$\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{-\dfrac{1}{4}\left(-\dfrac{3}{t^4}-\dfrac{3}{t^2}\right)}{-2t}=-\dfrac{3}{8t^5}\left(1+t^2\right)$`, String.raw`$y''=\dfrac{y-xy'}{y^2}=\dfrac{y-\dfrac{x^2}{y}}{y^2}=\dfrac{y^2-x^2}{y^3}=-\dfrac{1}{y^3}$`],
+      opts: [String.raw`$\frac{3(1+t^2)}{8t^5}$`, String.raw`$-\frac{3(1+t^2)}{4t^4}$`, String.raw`$-\frac{3(1+t^2)}{8t^5}$`, String.raw`$-\frac{3(1-t^2)}{8t^5}$`],
       ans: 'C',
-      exp: String.raw`对二阶导数再对 $t$ 求导并除以 $x'(t)$。 正确答案为 C；本题考查：求下列参数方程所确定的函数的三阶导数 $\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}$。`,
+      exp: String.raw`从$dy/dx=(3t-1/t)/2$开始，每次对$t$求导后除以$-2t$。二阶是$-(t^{-3}+3t^{-1})/4$，再做一次得到$-3(t^{-5}+t^{-3})/8$。`,
       rubric: []
     },
     {
@@ -336,10 +292,8 @@ $\begin{cases}x=1-t^2,\\[2pt]y=t-t^3;\end{cases}$
       q: String.raw`求下列参数方程所确定的函数的三阶导数 $\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}$：
 $\begin{cases}x=\ln(1+t^2),\\[2pt]y=t-\arctan t.\end{cases}$
 ______`,
-      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1-\dfrac{1}{1+t^2}}{\dfrac{2t}{1+t^2}}=\dfrac{t}{2}$，
-$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{1}{2}}{\dfrac{2t}{1+t^2}}=\dfrac{1+t^2}{4t}=\dfrac{1}{4}\left(\dfrac{1}{t}+t\right)$，
-$\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{\dfrac{1}{4}\left(-\dfrac{1}{t^2}+1\right)}{\dfrac{2t}{1+t^2}}=\dfrac{t^4-1}{8t^3}$.`,
-      exp: String.raw`对二阶导数再对 $t$ 求导并除以 $x'(t)$。 本题起手：$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1-\dfrac{1}{1+t^2}}{\dfrac{2t}{1+t^2}}=\dfrac{t}{2}$。`,
+      ans: String.raw`$\frac{t^4-1}{8t^3}$`,
+      exp: String.raw`$y'(t)=t^2/(1+t^2)$与$x'(t)=2t/(1+t^2)$作比得$t/2$。再对$x$求导得$(t+1/t)/4$。最后把$(1-1/t^2)/4$除以$2t/(1+t^2)$，分子出现平方差$(t^2-1)(t^2+1)$。`,
       rubric: []
     }
   ]

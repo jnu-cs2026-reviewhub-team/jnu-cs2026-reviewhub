@@ -9,10 +9,10 @@ export default {
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`当 $x\to0$ 时，$2x-x^2$ 与 $x^2-x^3$ 相比，哪一个是高阶无穷小？`,
+      q: String.raw`当$x\to0$时，比较$2x-x^2$与$x^2-x^3$，其中高阶无穷小是（　）。`,
       opts: [String.raw`$x^2-x^3$`, String.raw`两者同阶但非等价`, String.raw`两者等价`, String.raw`$2x-x^2$`],
       ans: 'A',
-      exp: String.raw`求两者之比的极限，极限为 $0$ 则分子是分母的高阶无穷小。`,
+      exp: String.raw`$2x-x^2=x(2-x)$，而$x^2-x^3=x^2(1-x)$。后者除以前者还多出一个$x$，商趋于0，所以后者消失得更快。`,
       rubric: []
     },
     {
@@ -24,7 +24,7 @@ export default {
       q: String.raw`当 $x\to0$ 时，$(1-\cos x)^2$ 与 $\sin^2x$ 相比（　）。`,
       opts: [String.raw`两者等价`, String.raw`前者是比后者高阶的无穷小`, String.raw`两者同阶但不等价`, String.raw`后者是比前者高阶的无穷小`],
       ans: 'B',
-      exp: String.raw`用等价无穷小代换 $\dfrac{1-\cos x}{x^2/2}\to1$ 与 $\dfrac{\sin x}{x}\to1$，再求比值极限。`,
+      exp: String.raw`$1-\cos x$本身约为$x^2/2$，外面还有平方。于是前者相当于$x^4/4$，后者相当于$x^2$。前后之比趋于0。`,
       rubric: []
     },
     {
@@ -34,9 +34,9 @@ export default {
       type: 'choice',
       score: 2,
       q: String.raw`当 $x\to1$ 时，$1-x$ 与 $1-x^3$ 的关系是（　）。`,
-      opts: [String.raw`等价但不同阶`, String.raw`同阶但不等价`, String.raw`同阶且等价`, String.raw`既不同阶也不等价`],
+      opts: [String.raw`前者比后者高阶`, String.raw`同阶但不等价`, String.raw`同阶且等价`, String.raw`后者比前者高阶`],
       ans: 'B',
-      exp: String.raw`同阶看比值极限是否为非零常数，等价看比值极限是否为 $1$；先因式分解再约分。`,
+      exp: String.raw`$1-x^3=(1-x)(1+x+x^2)$，后一个因子趋于3。两者相差一个趋于3的倍数，同阶成立，等价要求的倍数1却不成立。`,
       rubric: []
     },
     {
@@ -46,13 +46,9 @@ export default {
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`4. 证明：当 $x\to0$ 时，有
-$\arctan x\sim x$
-______`,
-      ans: String.raw`令 $x=\tan t$，则 $t=\arctan x$，当 $x\to0$ 时 $t\to0$。于是
-$$\lim_{x\to0}\frac{\arctan x}{x}=\lim_{t\to0}\frac{t}{\tan t}=\lim_{t\to0}\left(\frac{t}{\sin t}\cdot\cos t\right)=1,$$
-所以 $\arctan x\sim x\ (x\to0)$。`,
-      exp: String.raw`(1) 用换元把反三角函数化为三角函数；(2) 化为 $\dfrac{1-\cos x}{\cos x}$，再用 $1-\cos x\sim\dfrac{x^2}{2}$。 本题起手：令 $x=\tan t$，则 $t=\arctan x$，当 $x\to0$ 时 $t\to0$。`,
+      q: String.raw`令$t=\arctan x$，将$\dfrac{\arctan x}x$改写成只含$t$的正弦、余弦和$t$本身的式子，结果为______。`,
+      ans: String.raw`$\dfrac{t\cos t}{\sin t}$`,
+      exp: String.raw`$x=\tan t=\sin t/\cos t$，除以它要取倒数。$x\to0$时$t\to0$，$t/\sin t$和$\cos t$都趋于1，从而$\arctan x\sim x$。`,
       rubric: []
     },
     {
@@ -61,12 +57,10 @@ $$\lim_{x\to0}\frac{\arctan x}{x}=\lim_{t\to0}\frac{t}{\tan t}=\lim_{t\to0}\left
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 2,
-      q: String.raw`4. 证明：当 $x\to0$ 时，有
-$\sec x-1\sim\dfrac{x^2}{2}$
-（　）`,
-      opts: [String.raw`$\sec x-1\sim\dfrac{x^2}{2}\ (x\to0)$`, String.raw`$\alpha\sim\gamma$`, String.raw`$\arctan x\sim x\ (x\to0)$`, String.raw`$\alpha\sim\alpha$`],
+      q: String.raw`当$x\to0$时，$\sec x-1$等价于（　）。`,
+      opts: [String.raw`$x^2/2$`, String.raw`$-x^2/2$`, String.raw`$x$`, String.raw`$2x^2$`],
       ans: 'A',
-      exp: String.raw`(1) 用换元把反三角函数化为三角函数；(2) 化为 $\dfrac{1-\cos x}{\cos x}$，再用 $1-\cos x\sim\dfrac{x^2}{2}$。 本题选 A．$\sec x-1\sim\dfrac{x^2}{2}\ (x\to0)$。`,
+      exp: String.raw`通分得$(1-\cos x)/\cos x$。分母趋于1，分子$2\sin^2(x/2)\sim2(x/2)^2=x^2/2$，符号为正。`,
       rubric: []
     },
     {
@@ -74,13 +68,13 @@ $\sec x-1\sim\dfrac{x^2}{2}$
       src: 'ch1-7-q5',
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 2,
       q: String.raw`5. 利用等价无穷小的性质，求下列极限：
 $\lim\limits_{x\to0}\dfrac{\tan3x}{2x}$
 ______`,
-      ans: String.raw`当 $x\to0$ 时 $\tan3x\sim3x$，所以 $\lim\limits_{x\to0}\dfrac{\tan3x}{2x}=\lim\limits_{x\to0}\dfrac{3x}{2x}=\dfrac{3}{2}$。`,
-      exp: String.raw`乘除因子可直接用等价无穷小代换，加减项不能直接代换；$\tan x-\sin x$、$\sqrt[n]{1+\Box}-1\sim\dfrac{\Box}{n}$ 是常用等价关系。 本题起手：当 $x\to0$ 时 $\tan3x\sim3x$，所以。`,
+      ans: String.raw`$\frac32$`,
+      exp: String.raw`$\tan u\sim u$中的$u$是整个角$3x$，不能漏掉3。分子换成$3x$后与分母$2x$相比即可。`,
       rubric: []
     },
     {
@@ -89,12 +83,10 @@ ______`,
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'choice',
       score: 2,
-      q: String.raw`5. 利用等价无穷小的性质，求下列极限：
-$\lim\limits_{x\to0}\dfrac{\sin(x^n)}{(\sin x)^m}$（$n,m$ 为正整数）
-（　）`,
-      opts: [String.raw`$$\lim_{x\to0}\frac{\sin(x^n)}{(\sin x)^m}=\lim_{x\to0}\frac{x^n}{x^m}=\begin{cases}0, & n>m,\\ 1, & n=m,\\ \infty, & n<m.\end{cases}$$`, String.raw`$\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt{x^2+1}+x}=\lim\limits_{x\to+\infty}\dfrac{1}{\sqrt{1+\frac{1}{x^2}}+1}=\dfrac{1}{2}$`, String.raw`$\lim\limits_{x\to4}\dfrac{(x-4)(x-2)}{(x-4)(x-1)}=\lim\limits_{x\to4}\dfrac{x-2}{x-1}=\dfrac{2}{3}$`, String.raw`$$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\right)}{t}=\frac{1}{a}\lim_{t\to0}\ln\left(1+\frac{t}{a}\right)^{\frac{a}{t}}=\frac{1}{a}.$$`],
+      q: String.raw`设$m,n$为正整数。当$x\to0$时，$\dfrac{\sin(x^n)}{(\sin x)^m}$趋于0的充要条件是（　）。`,
+      opts: [String.raw`$n>m$`, String.raw`$n=m$`, String.raw`$n<m$`, String.raw`$n\ge m$`],
       ans: 'A',
-      exp: String.raw`乘除因子可直接用等价无穷小代换，加减项不能直接代换；$\tan x-\sin x$、$\sqrt[n]{1+\Box}-1\sim\dfrac{\Box}{n}$ 是常用等价关系。 正确答案为 A；本题考查：利用等价无穷小的性质，求下列极限： $\lim\limits_{x\to0}\dfrac{\sin(x^n)}{(\sin x)^m}$。`,
+      exp: String.raw`把比式写成$\frac{\sin(x^n)}{x^n}\left(\frac{x}{\sin x}\right)^m x^{n-m}$。前两因子都趋于1，只有最后的幂次为正，结果才会趋于0。`,
       rubric: []
     },
     {
@@ -102,13 +94,13 @@ $\lim\limits_{x\to0}\dfrac{\sin(x^n)}{(\sin x)^m}$（$n,m$ 为正整数）
       src: 'ch1-7-q5',
       point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 2,
       q: String.raw`5. 利用等价无穷小的性质，求下列极限：
 $\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{\sin^3x}$
 ______`,
-      ans: String.raw`分子 $\tan x-\sin x=\sin x\left(\dfrac{1}{\cos x}-1\right)=\sin x\cdot\dfrac{1-\cos x}{\cos x}\sim x\cdot\dfrac{x^2}{2}=\dfrac{x^3}{2}$，分母 $\sin^3x\sim x^3$，所以原式 $=\lim\limits_{x\to0}\dfrac{\frac{1}{2}x^3}{x^3}=\dfrac{1}{2}$。`,
-      exp: String.raw`乘除因子可直接用等价无穷小代换，加减项不能直接代换；$\tan x-\sin x$、$\sqrt[n]{1+\Box}-1\sim\dfrac{\Box}{n}$ 是常用等价关系。 本题起手：分子 $\tan x-\sin x=\sin x\left(\dfrac{1}{\cos x}-1\right)=\sin x\cdot\dfrac{1-\cos x}{\cos x}\sim x\cdot\dfrac{x^2}{2}=\dfrac{x^3}{2}$。`,
+      ans: String.raw`$\frac12$`,
+      exp: String.raw`先化为$\frac{1-\cos x}{\cos x\sin^2x}$，再用$\sin^2x=(1-\cos x)(1+\cos x)$约分。只剩$1/[\cos x(1+\cos x)]$，可直接代入0。`,
       rubric: []
     },
     {
@@ -120,9 +112,9 @@ ______`,
       q: String.raw`5. 利用等价无穷小的性质，求下列极限：
 $\lim\limits_{x\to0}\dfrac{\sin x-\tan x}{(\sqrt[3]{1+x^2}-1)(\sqrt{1+\sin x}-1)}$
 （　）`,
-      opts: [String.raw`$\lim\limits_{x\to\infty}\left(2-\dfrac{1}{x}+\dfrac{1}{x^2}\right)=2-0+0=2$`, String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`, String.raw`$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$`, String.raw`$\lim\limits_{x\to0}\dfrac{4x^2-2x+1}{3x+2}=\dfrac{1}{2}$`],
+      opts: [String.raw`$3$`, String.raw`$-1/3$`, String.raw`$-3$`, String.raw`$0$`],
       ans: 'C',
-      exp: String.raw`乘除因子可直接用等价无穷小代换，加减项不能直接代换；$\tan x-\sin x$、$\sqrt[n]{1+\Box}-1\sim\dfrac{\Box}{n}$ 是常用等价关系。 本题选 C．$=\lim\limits_{x\to0}\dfrac{-\frac{1}{2}x^3}{\frac{1}{6}x^3}=-3$。`,
+      exp: String.raw`$\sin x-\tan x=-\sin x(1-\cos x)/\cos x\sim-x^3/2$。两个根式之差的因子分别等价于$x^2/3$和$x/2$，所以分母约为$x^3/6$。三次幂相消，系数之比为$-3$。`,
       rubric: []
     },
     {
@@ -130,13 +122,11 @@ $\lim\limits_{x\to0}\dfrac{\sin x-\tan x}{(\sqrt[3]{1+x^2}-1)(\sqrt{1+\sin x}-1)
       src: 'ch1-7-q6',
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'fill',
-      auto: false,
+      auto: true,
       score: 1,
-      q: String.raw`6. 证明无穷小的等价关系具有下列性质：
-$\alpha\sim\alpha$（自反性）
-______`,
-      ans: String.raw`因为 $\lim\dfrac{\alpha}{\alpha}=1$，所以 $\alpha\sim\alpha$。`,
-      exp: String.raw`等价即比值极限为 $1$，用极限的四则运算法则。 本题起手：因为 $\lim\dfrac{\alpha}{\alpha}=1$，所以 $\alpha\sim\alpha$。`,
+      q: String.raw`在$\alpha$非零的去心邻域中，验证$\alpha\sim\alpha$需要计算$\lim\dfrac{\alpha}{\alpha}=$______。`,
+      ans: String.raw`$1$`,
+      exp: String.raw`同一个非零函数与自己相除，商在趋近过程中始终为1。$\alpha$自身趋于0，不能据此把商直接写成$0/0$再运算。`,
       rubric: []
     },
     {
@@ -145,12 +135,10 @@ ______`,
       point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 1,
-      q: String.raw`6. 证明无穷小的等价关系具有下列性质：
-若 $\alpha\sim\beta$，则 $\beta\sim\alpha$（对称性）
-（　）`,
-      opts: [String.raw`$\arctan x\sim x\ (x\to0)$`, String.raw`$\alpha\sim\gamma$`, String.raw`$\beta\sim\alpha$`, String.raw`$\alpha\sim\alpha$`],
+      q: String.raw`已知$\alpha\sim\beta$，下面哪一步直接证明$\beta\sim\alpha$？（　）`,
+      opts: [String.raw`$\lim(\alpha-\beta)=0$`, String.raw`$\lim(\alpha+\beta)=0$`, String.raw`$\lim\dfrac{\beta}{\alpha}=\dfrac1{\lim(\alpha/\beta)}=1$`, String.raw`$\lim\alpha=\lim\beta=0$`],
       ans: 'C',
-      exp: String.raw`等价即比值极限为 $1$，用极限的四则运算法则。 本题选 C．$\beta\sim\alpha$。`,
+      exp: String.raw`等价要求比值趋于1，已有的比值极限为1，非零，所以能取倒数。其余三条对$x$和$x^2$也成立，这两个无穷小却不同阶。`,
       rubric: []
     },
     {
@@ -160,13 +148,9 @@ ______`,
       type: 'fill',
       auto: false,
       score: 1,
-      q: String.raw`6. 证明无穷小的等价关系具有下列性质：
-若 $\alpha\sim\beta$，$\beta\sim\gamma$，则 $\alpha\sim\gamma$（传递性）
-______`,
-      ans: String.raw`由 $\alpha\sim\beta$、$\beta\sim\gamma$ 得 $\lim\dfrac{\alpha}{\beta}=1$，$\lim\dfrac{\beta}{\gamma}=1$，于是
-$$\lim\frac{\alpha}{\gamma}=\lim\left(\frac{\alpha}{\beta}\cdot\frac{\beta}{\gamma}\right)=\lim\frac{\alpha}{\beta}\cdot\lim\frac{\beta}{\gamma}=1,$$
-所以 $\alpha\sim\gamma$。`,
-      exp: String.raw`等价即比值极限为 $1$，用极限的四则运算法则。 本题起手：由 $\alpha\sim\beta$、$\beta\sim\gamma$ 得 $\lim\dfrac{\alpha}{\beta}=1$。`,
+      q: String.raw`若$\alpha\sim\beta,\ \beta\sim\gamma$，把$\alpha/\gamma$拆成两个已知极限的比值之积，应写成______。`,
+      ans: String.raw`$\dfrac{\alpha}{\beta}\dfrac{\beta}{\gamma}$`,
+      exp: String.raw`插入同一个中间量$\beta$后，两个因子正好对应题设给出的两组等价关系。它们都趋于1，乘积也趋于1。`,
       rubric: []
     }
   ]

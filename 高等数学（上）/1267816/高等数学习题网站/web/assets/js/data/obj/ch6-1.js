@@ -13,12 +13,8 @@ export default {
       q: String.raw`求由下列各组曲线所围成的图形的面积：
 $y=\dfrac{1}{2}x^2$ 与 $x^2+y^2=8$（两部分都要计算）
 ______`,
-      ans: String.raw`如图 6-2，先计算图形 $D_1$（阴影部分）的面积，容易求得 $y=\dfrac12x^2$ 与 $x^2+y^2=8$ 的交点为 $(-2,2)$ 和 $(2,2)$. 取 $x$ 为积分变量，则 $x$ 的变化范围为 $[-2,2]$，相应于 $[-2,2]$ 上的任一小区间 $[x,x+\mathrm{d}x]$ 的窄条面积近似于高为 $\sqrt{8-x^2}-\dfrac12x^2$、底为 $\mathrm{d}x$ 的窄矩形的面积，因此有
-$$A_1=\int_{-2}^2\left(\sqrt{8-x^2}-\frac12x^2\right)\mathrm{d}x=2\int_0^2\left(\sqrt{8-x^2}-\frac12x^2\right)\mathrm{d}x$$
-$$=2\left[\frac{x}{2}\sqrt{8-x^2}+4\arcsin\frac{x}{2\sqrt2}-\frac16x^3\right]_0^2=2\pi+\frac43,$$
-图形 $D_2$ 的面积为
-$$A_2=\pi(2\sqrt2)^2-\left(2\pi+\frac43\right)=6\pi-\frac43.$$`,
-      exp: String.raw`求交点，判断上下曲线，取 $x$（或 $y$）为积分变量积分 $\int|y_上-y_下|\,\mathrm{d}x$。 本题起手：如图 6-2，先计算图形 $D_1$（阴影部分）的面积，容易求得 $y=\dfrac12x^2$ 与 $x^2+y^2=8$ 的交点为 $(-2,2)$ 和 $(2,2)$。`,
+      ans: String.raw`抛物线上方的面积为$2\pi+4/3$，另一块为$6\pi-4/3$。`,
+      exp: String.raw`联立得交点$(\pm2,2)$。上面一块是$\int_{-2}^2(\sqrt{8-x^2}-x^2/2)\,dx$。第一项可拆成圆心角为$\pi/2$的扇形和底为$4$、高为$2$的三角形，得$2\pi+4$。扣掉抛物线下的$8/3$，再用整圆面积$8\pi$减去这块就得到另一块。`,
       rubric: []
     },
     {
@@ -31,9 +27,8 @@ $$A_2=\pi(2\sqrt2)^2-\left(2\pi+\frac43\right)=6\pi-\frac43.$$`,
       q: String.raw`求由下列各组曲线所围成的图形的面积：
 $y=\dfrac{1}{x}$ 与直线 $y=x$ 及 $x=2$
 ______`,
-      ans: String.raw`如图 6-3，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[1,2]$，相应于 $[1,2]$ 上的任一小区间 $[x,x+\mathrm{d}x]$ 的窄条面积近似于高为 $x-\dfrac1x$、底为 $\mathrm{d}x$ 的窄矩形的面积，因此有
-$$A=\int_1^2\left(x-\frac1x\right)\mathrm{d}x=\left[\frac12x^2-\ln x\right]_1^2=\frac32-\ln2.$$`,
-      exp: String.raw`求交点，判断上下曲线，取 $x$（或 $y$）为积分变量积分 $\int|y_上-y_下|\,\mathrm{d}x$。 本题起手：如图 6-3，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[1,2]$，相应于 $[1,2]$ 上的任一小区间 $[x,x+\mathrm{d}x]$ 的窄条面积近似于高为。`,
+      ans: String.raw`$3/2-\ln2$`,
+      exp: String.raw`直线与双曲线交于$x=\pm1$，但与$x=2$围成封闭区域的是正支。$1<x<2$时直线在上，面积为$\int_1^2(x-1/x)\,dx=[x^2/2-\ln x]_1^2$。`,
       rubric: []
     },
     {
@@ -46,9 +41,8 @@ $$A=\int_1^2\left(x-\frac1x\right)\mathrm{d}x=\left[\frac12x^2-\ln x\right]_1^2=
       q: String.raw`求由下列各组曲线所围成的图形的面积：
 $y=\mathrm{e}^x,y=\mathrm{e}^{-x}$ 与直线 $x=1$
 ______`,
-      ans: String.raw`如图 6-4，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,1]$，相应于 $[0,1]$ 上的任一小区间 $[x,x+\mathrm{d}x]$ 的窄条面积近似于高为 $\mathrm{e}^x-\mathrm{e}^{-x}$、底为 $\mathrm{d}x$ 的窄矩形的面积，因此有
-$$A=\int_0^1(\mathrm{e}^x-\mathrm{e}^{-x})\mathrm{d}x=\mathrm{e}+\frac1{\mathrm{e}}-2.$$`,
-      exp: String.raw`求交点，判断上下曲线，取 $x$（或 $y$）为积分变量积分 $\int|y_上-y_下|\,\mathrm{d}x$。 本题起手：如图 6-4，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,1]$，相应于 $[0,1]$ 上的任一小区间 $[x,x+\mathrm{d}x]$ 的窄条面积近似于高为。`,
+      ans: String.raw`$e+e^{-1}-2$`,
+      exp: String.raw`两条曲线在$x=0$相交。向右走，$e^x$上升，$e^{-x}$下降，故面积为$\int_0^1(e^x-e^{-x})\,dx$。原函数是$e^x+e^{-x}$，代下限时要减去两个$1$。`,
       rubric: []
     },
     {
@@ -61,9 +55,8 @@ $$A=\int_0^1(\mathrm{e}^x-\mathrm{e}^{-x})\mathrm{d}x=\mathrm{e}+\frac1{\mathrm{
       q: String.raw`求由下列各组曲线所围成的图形的面积：
 $y=\ln x,y$ 轴与直线 $y=\ln a,y=\ln b\ (b>a>0)$.
 ______`,
-      ans: String.raw`如图 6-5，取 $y$ 为积分变量，则 $y$ 的变化范围为 $[\ln a,\ln b]$，相应于 $[\ln a,\ln b]$ 上的任一小区间 $[y,y+\mathrm{d}y]$ 的窄条面积近似于高为 $\mathrm{d}y$、底为 $\mathrm{e}^y$ 的窄矩形的面积，因此有
-$$A=\int_{\ln a}^{\ln b}\mathrm{e}^y\mathrm{d}y=\left[\mathrm{e}^y\right]_{\ln a}^{\ln b}=b-a.$$`,
-      exp: String.raw`求交点，判断上下曲线，取 $x$（或 $y$）为积分变量积分 $\int|y_上-y_下|\,\mathrm{d}x$。 本题起手：如图 6-5，取 $y$ 为积分变量，则 $y$ 的变化范围为 $[\ln a,\ln b]$，相应于 $[\ln a,\ln b]$ 上的任一小区间 $[y,y+\mathrm{d}y]$。`,
+      ans: String.raw`$b-a$`,
+      exp: String.raw`沿水平方向切，左边界是纵轴，右边界是$x=e^y$。水平条长始终为正，即使$\ln a<0$也不用拆段。面积$\int_{\ln a}^{\ln b}e^y\,dy=[e^y]_{\ln a}^{\ln b}$。`,
       rubric: []
     },
     {
@@ -72,11 +65,9 @@ $$A=\int_{\ln a}^{\ln b}\mathrm{e}^y\mathrm{d}y=\left[\mathrm{e}^y\right]_{\ln a
       point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'fill',
       score: 3,
-      q: String.raw`求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积：
-$y=x^2,x=y^2$，绕 $y$ 轴
-______`,
-      ans: String.raw`$V=\displaystyle\int_0^1\left[\pi(\sqrt{y})^2-\pi(y^2)^2\right]\mathrm{d}y=\frac3{10}\pi$`,
-      exp: String.raw`绕 $x$ 轴用 $V=\pi\int y^2\mathrm{d}x$；绕 $y$ 轴可用柱壳法 $V=2\pi\int xy\,\mathrm{d}x$，先画图定积分限。 本题考查：求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积： $y=x^2,x=y^2$，绕 $y$ 轴。`,
+      q: String.raw`曲线$y=x^2,x=y^2$围成的图形绕$y$轴旋转，设体积为$V$，则$V/\pi=$______。`,
+      ans: String.raw`$\frac{3}{10}$`,
+      exp: String.raw`将曲线写成$x=\sqrt y$和$x=y^2$。在$0<y<1$上前者更远，旋转一周得到圆环，除去$\pi$后的面积是两半径的平方差$y-y^4$。积分为$1/2-1/5=3/10$。`,
       rubric: []
     },
     {
@@ -89,9 +80,8 @@ ______`,
       q: String.raw`求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积：
 $y=\arcsin x,x=1,y=0$，绕 $x$ 轴
 ______`,
-      ans: String.raw`$V=\displaystyle\int_0^1\pi(\arcsin x)^2\mathrm{d}x=\left[\pi x(\arcsin x)^2\right]_0^1-2\pi\int_0^1\frac{x}{\sqrt{1-x^2}}\arcsin x\mathrm{d}x$
-$$=\frac{\pi^3}{4}-2\pi\left\{\left[-\sqrt{1-x^2}\arcsin x\right]_0^1+\int_0^1\mathrm{d}x\right\}=\frac{\pi^3}{4}-2\pi.$$`,
-      exp: String.raw`绕 $x$ 轴用 $V=\pi\int y^2\mathrm{d}x$；绕 $y$ 轴可用柱壳法 $V=2\pi\int xy\,\mathrm{d}x$，先画图定积分限。 本题考查：求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积： $y=\arcsin x,x=1,y=0$，绕 $x$ 轴。`,
+      ans: String.raw`$\pi^3/4-2\pi$`,
+      exp: String.raw`用半径$\arcsin x$的圆盘，得$V=\pi\int_0^1(\arcsin x)^2\,dx$。令$x=\sin t$，反三角函数变回$t$，得到$\pi\int_0^{\pi/2}t^2\cos t\,dt$。两次分部积分后代入$\pi[t^2\sin t+2t\cos t-2\sin t]_0^{\pi/2}$。`,
       rubric: []
     },
     {
@@ -104,11 +94,8 @@ $$=\frac{\pi^3}{4}-2\pi\left\{\left[-\sqrt{1-x^2}\arcsin x\right]_0^1+\int_0^1\m
       q: String.raw`求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积：
 $x^2+(y-5)^2=16$，绕 $x$ 轴
 ______`,
-      ans: String.raw`该立体为由曲线 $y=5+\sqrt{16-x^2},x=-4,x=4,y=0$ 所围成图形绕 $x$ 轴旋转所得立体减去由曲线 $y=5-\sqrt{16-x^2},x=-4,x=4,y=0$ 所围成图形绕 $x$ 轴旋转所得立体，因此体积为
-$$V=\int_{-4}^4\pi(5+\sqrt{16-x^2})^2\mathrm{d}x-\int_{-4}^4\pi(5-\sqrt{16-x^2})^2\mathrm{d}x$$
-$$=\int_{-4}^420\pi\sqrt{16-x^2}\mathrm{d}x$$
-$$\stackrel{x=4\sin t}{=}\int_{-\frac\pi2}^{\frac\pi2}320\pi\cos^2t\mathrm{d}t=640\pi\int_0^{\frac\pi2}\cos^2t\mathrm{d}t=160\pi^2.$$`,
-      exp: String.raw`绕 $x$ 轴用 $V=\pi\int y^2\mathrm{d}x$；绕 $y$ 轴可用柱壳法 $V=2\pi\int xy\,\mathrm{d}x$，先画图定积分限。 本题起手：该立体为由曲线 $y=5+\sqrt{16-x^2},x=-4,x=4,y=0$ 所围成图形绕 $x$ 轴旋转所得立体减去由曲线。`,
+      ans: String.raw`$160\pi^2$`,
+      exp: String.raw`圆心高$5$，半径只有$4$，转出来中间有孔。令$h=\sqrt{16-x^2}$，横截面面积为$\pi[(5+h)^2-(5-h)^2]=20\pi h$。$h$从$-4$到$4$的积分为半圆面积$8\pi$。`,
       rubric: []
     },
     {
@@ -121,13 +108,8 @@ $$\stackrel{x=4\sin t}{=}\int_{-\frac\pi2}^{\frac\pi2}320\pi\cos^2t\mathrm{d}t=6
       q: String.raw`求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积：
 摆线 $x=a(t-\sin t),y=a(1-\cos t)$ 的一拱，$y=0$，绕直线 $y=2a$.
 ______`,
-      ans: String.raw`该立体可看作由直线 $y=2a,y=0,x=0,x=2\pi a$ 所围成的图形绕 $y=2a$ 旋转所得的圆柱体减去由摆线以及直线 $y=2a,x=0,x=2\pi a$ 所围成的图形绕 $y=2a$ 旋转所得的立体，记摆线上的点为 $(x,y)$，则体积为
-$$V=\pi(2a)^2(2\pi a)-\int_0^{2\pi a}\pi(2a-y)^2\mathrm{d}x=8\pi^2a^3-\int_0^{2\pi a}\pi(2a-y)^2\mathrm{d}x,$$
-再根据摆线的参数方程进行换元，即作换元 $x=a(t-\sin t)$，此时 $y=a(1-\cos t)$，因此有
-$$V=8\pi^2a^3-\int_0^{2\pi}\pi\left[2a-a(1-\cos t)\right]^2a(1-\cos t)\mathrm{d}t$$
-$$=8\pi^2a^3-\pi a^3\int_0^{2\pi}(1+\cos t-\cos^2t-\cos^3t)\mathrm{d}t$$
-$$=8\pi^2a^3-4\pi a^3\int_0^{\frac\pi2}\sin^2t\mathrm{d}t=7\pi^2a^3.$$`,
-      exp: String.raw`绕 $x$ 轴用 $V=\pi\int y^2\mathrm{d}x$；绕 $y$ 轴可用柱壳法 $V=2\pi\int xy\,\mathrm{d}x$，先画图定积分限。 本题起手：该立体可看作由直线 $y=2a,y=0,x=0,x=2\pi a$ 所围成的图形绕 $y=2a$ 旋转所得的圆柱体减去由摆线以及直线 $y=2a,x=0,x=2\pi a$ 所围成的图形绕。`,
+      ans: String.raw`$7\pi^2a^3$`,
+      exp: String.raw`转轴在摆线上方，所以最远的是横轴，外半径$2a$。内半径为$2a-y=a(1+\cos t)$，再乘$dx=a(1-\cos t)\,dt$，得$V=\pi a^3\int_0^{2\pi}[4-(1+\cos t)^2](1-\cos t)\,dt$。奇次余弦的积分为零，剩下$3+\cos^2t$的积分为$7\pi$。`,
       rubric: []
     },
     {
@@ -139,7 +121,7 @@ $$=8\pi^2a^3-4\pi a^3\int_0^{\frac\pi2}\sin^2t\mathrm{d}t=7\pi^2a^3.$$`,
       q: String.raw`底面是半径为 $R$ 的圆，垂直于底面上一条固定直径的所有截面都是等边三角形的立体体积为（　）。`,
       opts: [String.raw`$\sqrt{3}R^3$`, String.raw`$\dfrac{4\sqrt{3}}{3}R^3$`, String.raw`$\dfrac{2\sqrt{3}}{3}R^3$`, String.raw`$\dfrac{4}{3}\pi R^3$`],
       ans: 'B',
-      exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。 本题选 B．$\dfrac{4\sqrt{3}}{3}R^3$。`,
+      exp: String.raw`横截三角形的边长是圆中的整条弦$2\sqrt{R^2-x^2}$。代入等边三角形面积公式，得到$\sqrt3(R^2-x^2)$。再沿直径从$-R$积到$R$，得$4\sqrt3 R^3/3$。若只从$0$积到$R$，算到的恰好是一半。`,
       rubric: [],
       fig: 'assets/img/fig6-23.png'
     },
@@ -149,10 +131,10 @@ $$=8\pi^2a^3-4\pi a^3\int_0^{\frac\pi2}\sin^2t\mathrm{d}t=7\pi^2a^3.$$`,
       point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'choice',
       score: 2,
-      q: String.raw`曲线 $y=\sin x\ (0\leqslant x\leqslant\pi)$ 与 $x$ 轴所围图形绕 $y$ 轴旋转所得旋转体的体积为______。`,
-      opts: [String.raw`$0.18k$`, String.raw`$2\pi^2$`, String.raw`$\dfrac{v_0}{g}$`, String.raw`$(2,4)$`],
+      q: String.raw`曲线$y=\sin x\ (0\le x\le\pi)$与$x$轴所围图形绕$y$轴旋转所得的体积为（　）。`,
+      opts: [String.raw`$\pi^2/2$`, String.raw`$2\pi^2$`, String.raw`$\pi^2$`, String.raw`$4\pi^2$`],
       ans: 'B',
-      exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。 本题选 B．$2\pi^2$。`,
+      exp: String.raw`绕纵轴时，竖条转出的柱壳周长为$2\pi x$，高为$\sin x$。所以$V=2\pi\int_0^\pi x\sin x\,dx=2\pi[-x\cos x+\sin x]_0^\pi=2\pi^2$。$\pi^2/2$是绕横轴才会得到的结果。`,
       rubric: []
     },
     {
@@ -165,9 +147,8 @@ $$=8\pi^2a^3-4\pi a^3\int_0^{\frac\pi2}\sin^2t\mathrm{d}t=7\pi^2a^3.$$`,
       q: String.raw`设由抛物线 $y=2x^2$ 和直线 $x=a,x=2$ 及 $y=0$ 所围成的平面图形为 $D_1$，由抛物线 $y=2x^2$ 和直线 $x=a$ 及 $y=0$ 所围成的平面图形为 $D_2$，其中 $0<a<2$（图6-24）.
 试求 $D_1$ 绕 $x$ 轴旋转而成的旋转体体积 $V_1$，$D_2$ 绕 $y$ 轴旋转而成的旋转体体积 $V_2$
 ______`,
-      ans: String.raw`$V_1=\pi\displaystyle\int_a^2(2x^2)^2\mathrm{d}x=\frac{4\pi}{5}(32-a^5)$；
-$$V_2=\pi a^2\cdot2a^2-\pi\int_0^{2a^2}\frac{y}{2}\mathrm{d}y=2\pi a^4-\pi a^4=\pi a^4.$$`,
-      exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。 本题起手：$V_1=\pi\displaystyle\int_a^2(2x^2)^2\mathrm{d}x=\frac{4\pi}{5}(32-a^5)$。`,
+      ans: String.raw`$V_1=\frac{4\pi}5(32-a^5)$，$V_2=\pi a^4$。`,
+      exp: String.raw`$D_1$从$a$延伸到$2$，绕横轴的竖条形成圆盘，体积为$\pi\int_a^2(2x^2)^2\,dx$。$D_2$从$0$到$a$，绕纵轴的竖条形成柱壳，体积为$2\pi\int_0^ax(2x^2)\,dx$。两个积分的半径不同。`,
       rubric: [],
       fig: 'assets/img/fig6-24.png'
     },
@@ -179,13 +160,10 @@ $$V_2=\pi a^2\cdot2a^2-\pi\int_0^{2a^2}\frac{y}{2}\mathrm{d}y=2\pi a^4-\pi a^4=\
       auto: false,
       score: 5,
       q: String.raw`设由抛物线 $y=2x^2$ 和直线 $x=a,x=2$ 及 $y=0$ 所围成的平面图形为 $D_1$，由抛物线 $y=2x^2$ 和直线 $x=a$ 及 $y=0$ 所围成的平面图形为 $D_2$，其中 $0<a<2$（图6-24）.
-问当 $a$ 为何值时，$V_1+V_2$ 取得最大值？试求此最大值.
+$D_1$绕$x$轴、$D_2$绕$y$轴各转一周，所得体积分别为$V_1,V_2$。求使$V_1+V_2$最大的$a$和相应的最大值。
 ______`,
-      ans: String.raw`设
-$$V=V_1+V_2=\frac{4\pi}{5}(32-a^5)+\pi a^4,$$
-由 $V'=4\pi a^3(1-a)=0$，解得区间 $(0,2)$ 内惟一驻点 $a=1$.
-当 $0<a<1$ 时，$V'>0$；当 $a>1$ 时，$V'<0$. 因此 $a=1$ 是极大值点也是最大值点，此时 $V_1+V_2$ 取得最大值 $\dfrac{129}{5}\pi$.`,
-      exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。 本题起手：设 $$V=V_1+V_2=\frac{4\pi}{5}(32-a^5)+\pi a^4,$$ 由 $V'=4\pi a^3(1-a)=0$，解得区间 $(0,2)$ 内惟一驻点 $a=1$。`,
+      ans: String.raw`$a=1$，此时最大值为$129\pi/5$。`,
+      exp: String.raw`分界右移时，右边圆盘体积减少，左边柱壳体积增加。总量$V=\pi\int_a^24x^4\,dx+2\pi\int_0^a2x^3\,dx$，故$V'=4\pi a^3(1-a)$。在$0<a<2$内，导数只在$1$处由正转负，代回得$4\pi(32-1)/5+\pi$。`,
       rubric: [],
       fig: 'assets/img/fig6-24.png'
     },
@@ -195,10 +173,10 @@ $$V=V_1+V_2=\frac{4\pi}{5}(32-a^5)+\pi a^4,$$
       point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'choice',
       score: 2,
-      q: String.raw`星形线 $x=a\cos^3 t,\ y=a\sin^3 t$ 的全长为______。`,
-      opts: [String.raw`$-1$`, String.raw`$6a$`, String.raw`$12$`, String.raw`$17$`],
+      q: String.raw`星形线$x=a\cos^3 t,\ y=a\sin^3 t\ (a>0)$的全长为（　）。`,
+      opts: [String.raw`$3a/2$`, String.raw`$6a$`, String.raw`$3a$`, String.raw`$12a$`],
       ans: 'B',
-      exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。 本题选 B．$6a$。`,
+      exp: String.raw`第一象限的速率为$\sqrt{(x')^2+(y')^2}=3a\sin t\cos t$。从$0$到$\pi/2$积得$3a/2$，仅是一段。四个象限的弧长相同，全长为$6a$。`,
       rubric: [],
       fig: 'assets/img/fig6-25.png'
     },
@@ -208,10 +186,10 @@ $$V=V_1+V_2=\frac{4\pi}{5}(32-a^5)+\pi a^4,$$
       point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'choice',
       score: 2,
-      q: String.raw`对数螺线 $\rho=\mathrm{e}^{a\theta}$ 相应于 $0\leqslant\theta\leqslant\varphi$ 的一段弧长为______。`,
-      opts: [String.raw`$\dfrac{\sqrt{1+a^2}}{a}\left(\mathrm{e}^{a\varphi}-1\right)$`, String.raw`$\dfrac{x^3}{6}+\dfrac{1}{2}x^2\sin x+x\cos x-\sin x+C$`, String.raw`$-\dfrac{1}{2}\left(x^2-\dfrac{3}{2}\right)\cos2x+\dfrac{x}{2}\sin2x+C$`, String.raw`$-\dfrac{2}{17}\mathrm{e}^{-2x}\left(\cos\dfrac{x}{2}+4\sin\dfrac{x}{2}\right)+C$`],
+      q: String.raw`对数螺线$\rho=e^{a\theta}\ (a\ne0)$在$0\le\theta\le\varphi$上的弧长为（　）。`,
+      opts: [String.raw`$\frac{\sqrt{1+a^2}}a(e^{a\varphi}-1)$`, String.raw`$\frac{e^{a\varphi}-1}a$`, String.raw`$\sqrt{1+a^2}(e^{a\varphi}-1)$`, String.raw`$\frac{\sqrt{1+a^2}}a e^{a\varphi}$`],
       ans: 'A',
-      exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。 本题选 A．$\dfrac{\sqrt{1+a^2}}{a}\left(\mathrm{e}^{a\varphi}-1\right)$。`,
+      exp: String.raw`极坐标下$ds=\sqrt{\rho^2+(\rho')^2}\,d\theta$，其中$\rho'=a\rho$。所以要积的是$\sqrt{1+a^2}e^{a\theta}$。求原函数要除以$a$，代入下限还要减去$e^0=1$这一项。`,
       rubric: []
     },
     {
@@ -220,10 +198,10 @@ $$V=V_1+V_2=\frac{4\pi}{5}(32-a^5)+\pi a^4,$$
       point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'choice',
       score: 2,
-      q: String.raw`心形线 $\rho=a(1+\cos\theta)$ 的全长为______。`,
-      opts: [String.raw`$-1$`, String.raw`$12$`, String.raw`$8a$`, String.raw`$17$`],
+      q: String.raw`心形线$\rho=a(1+\cos\theta)\ (a>0)$的全长为（　）。`,
+      opts: [String.raw`$0$`, String.raw`$4a$`, String.raw`$8a$`, String.raw`$2\pi a$`],
       ans: 'C',
-      exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。 本题选 C．$8a$。`,
+      exp: String.raw`用极坐标弧长公式得到$ds=2a|\cos(\theta/2)|\,d\theta$。从$0$到$\pi$的上半段长$4a$，下半段也一样。漏绝对值会使两段相消，得到不可能的零长度。`,
       rubric: []
     }
   ]

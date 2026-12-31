@@ -12,7 +12,7 @@ export default {
       q: String.raw`数列 $\{x_n\}$ 有界是数列 $\{x_n\}$ 收敛的（　）。`,
       opts: [String.raw`充分必要条件`, String.raw`充分而不必要条件`, String.raw`必要而不充分条件`, String.raw`既不充分也不必要条件`],
       ans: 'C',
-      exp: String.raw`判断“$A$ 是 $B$ 的什么条件”：$B\Rightarrow A$ 则 $A$ 必要，$A\Rightarrow B$ 则 $A$ 充分。收敛 $\Rightarrow$ 有界，反之不成立；极限存在 $\Rightarrow$ 局部有界，反之不成立；无穷大 $\Rightarrow$ 局部无界，反之不成立。`,
+      exp: String.raw`收敛后尾部挤在极限附近，开头有限项也有界，故有界必需。反过来$(-1)^n$一直在界内，却没有极限，所以有界不够。`,
       rubric: []
     },
     {
@@ -24,7 +24,7 @@ export default {
       q: String.raw`设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时，有（　）。`,
       opts: [String.raw`$f(x)$ 与 $x$ 同阶但非等价无穷小`, String.raw`$f(x)$ 是比 $x$ 高阶的无穷小`, String.raw`$f(x)$ 是比 $x$ 低阶的无穷小`, String.raw`$f(x)$ 与 $x$ 是等价无穷小`],
       ans: 'A',
-      exp: String.raw`$\lim\limits_{x\to0}\dfrac{2^x+3^x-2}{x}=\lim\limits_{x\to0}\dfrac{2^x-1}{x}+\lim\limits_{x\to0}\dfrac{3^x-1}{x}=\ln2+\ln3=\ln6\ne1$，是非零常数，所以同阶但非等价。`,
+      exp: String.raw`用$\lim_{x\to0}(a^x-1)/x=\ln a$分两项算，得$f(x)/x\to\ln6$。同阶允许任意非零有限常数，等价才要求比值趋于1。`,
       rubric: []
     },
     {
@@ -36,7 +36,7 @@ export default {
       q: String.raw`设 $f(x)=\dfrac{e^{\frac{1}{x}}-1}{e^{\frac{1}{x}}+1}$，则 $x=0$ 是 $f(x)$ 的（　）。`,
       opts: [String.raw`连续点`, String.raw`可去间断点`, String.raw`跳跃间断点`, String.raw`第二类间断点`],
       ans: 'C',
-      exp: String.raw`$x\to0^+$ 时 $e^{\frac{1}{x}}\to+\infty$，$f(x)\to1$；$x\to0^-$ 时 $e^{\frac{1}{x}}\to0$，$f(x)\to-1$。左右极限存在但不相等，是跳跃间断点。`,
+      exp: String.raw`对$x\to0^+$，分子分母同除以$e^{1/x}$，极限是1。对$x\to0^-$，指数函数趋于0，极限为$-1$。两个单侧极限存在却不同，所以是第一类中的跳跃间断点。`,
       rubric: []
     },
     {
@@ -45,12 +45,10 @@ export default {
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 2,
-      q: String.raw`*4. 设 $f(x)$ 的定义域是 $[0,1]$，求下列函数的定义域：
-$f(e^x)$
-（　）`,
-      opts: [String.raw`$[0,+\infty)$`, String.raw`$(-\infty,1)$`, String.raw`$(-\infty,0]$`, String.raw`$(0,+\infty)$`],
+      q: String.raw`设$f$的定义域为$[0,1]$，则$f(e^x)$的定义域为（　）。`,
+      opts: [String.raw`$[0,+\infty)$`, String.raw`$(-\infty,0)$`, String.raw`$(-\infty,0]$`, String.raw`$[0,1]$`],
       ans: 'C',
-      exp: String.raw`令内层函数的值落在 $[0,1]$ 内解不等式；注意 $\arctan x$ 的单调区间与 $\cos x$ 的周期性。 本题选 C．$(-\infty,0]$。`,
+      exp: String.raw`$e^x$已经大于0，只需$e^x\le1=e^0$。指数函数递增，解得$x\le0$，其中$x=0$送入的正是允许的端点1。`,
       rubric: []
     },
     {
@@ -60,11 +58,9 @@ $f(e^x)$
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*4. 设 $f(x)$ 的定义域是 $[0,1]$，求下列函数的定义域：
-$f(\ln x)$
-______`,
-      ans: String.raw`由 $0\le\ln x\le1$ 得 $1\le x\le e$，定义域为 $[1,e]$。`,
-      exp: String.raw`令内层函数的值落在 $[0,1]$ 内解不等式；注意 $\arctan x$ 的单调区间与 $\cos x$ 的周期性。 本题起手：由 $0\le\ln x\le1$ 得 $1\le x\le e$，定义域为 $[1,e]$。`,
+      q: String.raw`设$f$的定义域为$[0,1]$，则$f(\ln x)$的定义域为______。`,
+      ans: String.raw`$[1,e]$`,
+      exp: String.raw`写出$0\le\ln x\le1$，三边取指数后顺序不变，得到$e^0\le x\le e^1$，也自动满足对数定义条件。`,
       rubric: []
     },
     {
@@ -73,12 +69,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 2,
-      q: String.raw`*4. 设 $f(x)$ 的定义域是 $[0,1]$，求下列函数的定义域：
-$f(\arctan x)$
-（　）`,
-      opts: [String.raw`$(-\infty,0]$`, String.raw`$[0,\tan1]$`, String.raw`$(-\infty,1)$`, String.raw`$(0,+\infty)$`],
+      q: String.raw`设$f$的定义域为$[0,1]$，则$f(\arctan x)$的定义域是（　）。`,
+      opts: [String.raw`$[0,\arctan1]$`, String.raw`$[0,\tan1]$`, String.raw`$[0,1]$`, String.raw`$[0,\pi/2)$`],
       ans: 'B',
-      exp: String.raw`令内层函数的值落在 $[0,1]$ 内解不等式；注意 $\arctan x$ 的单调区间与 $\cos x$ 的周期性。 本题选 B．$[0,\tan1]$。`,
+      exp: String.raw`$0\le\arctan x\le1$中的1是弧度，且小于$\pi/2$。在主值区间两端取正切，得到$0\le x\le\tan1$。`,
       rubric: []
     },
     {
@@ -88,11 +82,9 @@ $f(\arctan x)$
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*4. 设 $f(x)$ 的定义域是 $[0,1]$，求下列函数的定义域：
-$f(\cos x)$
-______`,
-      ans: String.raw`由 $0\le\cos x\le1$ 得 $2n\pi-\dfrac{\pi}{2}\le x\le2n\pi+\dfrac{\pi}{2}\ (n\in\mathbf{Z})$，定义域为 $\bigcup_{n\in\mathbf{Z}}\left[2n\pi-\dfrac{\pi}{2},2n\pi+\dfrac{\pi}{2}\right]$。`,
-      exp: String.raw`令内层函数的值落在 $[0,1]$ 内解不等式；注意 $\arctan x$ 的单调区间与 $\cos x$ 的周期性。 本题起手：由 $0\le\cos x\le1$ 得 $2n\pi-\dfrac{\pi}{2}\le x\le2n\pi+\dfrac{\pi}{2}\ (n\in\mathbf{Z})$，定义域为。`,
+      q: String.raw`设$f$的定义域为$[0,1]$，则$f(\cos x)$的定义域为______。`,
+      ans: String.raw`$\displaystyle\bigcup_{k\in\mathbb Z}[2k\pi-\pi/2,2k\pi+\pi/2]$`,
+      exp: String.raw`余弦最多为1，剩下的要求是非负。单位圆右半边对应$[-\pi/2,\pi/2]$，加上所有整周期，端点的余弦是0，也能取。`,
       rubric: []
     },
     {
@@ -101,12 +93,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 2,
-      q: String.raw`*6. 利用 $y=\sin x$ 的图形作出下列函数的图形：
-$y=|\sin x|$
-（　）`,
-      opts: [String.raw`$(-2,2)$`, String.raw`$[0,1]$`, String.raw`$[2,4]$`, String.raw`$[1,e]$`],
+      q: String.raw`将$y=\sin x$的图像改为$y=|\sin x|$，新函数的值域为（　）。`,
+      opts: [String.raw`$[-1,1]$`, String.raw`$[0,1]$`, String.raw`$(-1,1)$`, String.raw`$[0,2]$`],
       ans: 'B',
-      exp: String.raw`(1) 绝对值把负值翻正；(2) 自变量取绝对值得到偶函数，保留右侧再对称；(3) $y=A\sin\omega x$ 的振幅为 $|A|$、周期为 $\dfrac{2\pi}{|\omega|}$。 本题选 B．$[0,1]$。`,
+      exp: String.raw`下半部分向上翻折，纵坐标变成原来高度的绝对值，最低点为0，最高点仍为1。取绝对值没有把振幅加倍。`,
       rubric: []
     },
     {
@@ -116,11 +106,9 @@ $y=|\sin x|$
       type: 'fill',
       auto: false,
       score: 2,
-      q: String.raw`*6. 利用 $y=\sin x$ 的图形作出下列函数的图形：
-$y=\sin|x|$
-______`,
-      ans: String.raw`因为 $\sin|-x|=\sin|x|$ 是偶函数，先画出 $y=\sin x$ 在 $x\ge0$ 的部分，再关于 $y$ 轴对称地翻到 $x<0$ 一侧，得到关于 $y$ 轴对称的波浪形。`,
-      exp: String.raw`(1) 绝对值把负值翻正；(2) 自变量取绝对值得到偶函数，保留右侧再对称；(3) $y=A\sin\omega x$ 的振幅为 $|A|$、周期为 $\dfrac{2\pi}{|\omega|}$。 本题起手：因为 $\sin|-x|=\sin|x|$ 是偶函数，先画出 $y=\sin x$ 在 $x\ge0$ 的部分，再关于 $y$ 轴对称地翻到 $x<0$ 一侧，得到关于 $y$ 轴对称的波浪形。`,
+      q: String.raw`保留$y=\sin x$在$x\ge0$的部分，要得到$y=\sin|x|$的左半图，应将所保留部分关于______对称。`,
+      ans: String.raw`$y$轴`,
+      exp: String.raw`输入为$-t$与$t$时，先取绝对值都变成$t$，所以相反的横坐标对应相同高度。这正是左右镜像。`,
       rubric: []
     },
     {
@@ -129,12 +117,10 @@ ______`,
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 2,
-      q: String.raw`*6. 利用 $y=\sin x$ 的图形作出下列函数的图形：
-$y=2\sin\dfrac{x}{2}$
-（　）`,
-      opts: [String.raw`$G$`, String.raw`$2$`, String.raw`$H$`, String.raw`$y$`],
+      q: String.raw`$y=2\sin(x/2)$的振幅和最小正周期依次是（　）。`,
+      opts: [String.raw`$2,\pi$`, String.raw`$2,4\pi$`, String.raw`$1,4\pi$`, String.raw`$1/2,2\pi$`],
       ans: 'B',
-      exp: String.raw`(1) 绝对值把负值翻正；(2) 自变量取绝对值得到偶函数，保留右侧再对称；(3) $y=A\sin\omega x$ 的振幅为 $|A|$、周期为 $\dfrac{2\pi}{|\omega|}$。 本题选 B．$2$。`,
+      exp: String.raw`外面的2使高度翻倍。要让角$x/2$走完$2\pi$，横坐标要走$4\pi$。两个2管的是不同方向。`,
       rubric: []
     },
     {
@@ -147,8 +133,8 @@ $y=2\sin\dfrac{x}{2}$
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to1}\dfrac{x^2-x+1}{(x-1)^2}$
 ______`,
-      ans: String.raw`分子趋于 $1$，分母趋于 $0^+$，所以极限为 $\infty$。`,
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题起手：分子趋于 $1$，分母趋于 $0^+$，所以极限为 $\infty$。`,
+      ans: String.raw`$+\infty$`,
+      exp: String.raw`在1处分子取1，附近保持为正。分母是平方，在两侧都从正值趋于0，因而没有左右异号的问题。`,
       rubric: []
     },
     {
@@ -160,9 +146,9 @@ ______`,
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to+\infty}x(\sqrt{x^2+1}-x)$
 （　）`,
-      opts: [String.raw`$$\lim_{x\to0}\frac{\sin(x^n)}{(\sin x)^m}=\lim_{x\to0}\frac{x^n}{x^m}=\begin{cases}0, & n>m,\\ 1, & n=m,\\ \infty, & n<m.\end{cases}$$`, String.raw`$\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt{x^2+1}+x}=\lim\limits_{x\to+\infty}\dfrac{1}{\sqrt{1+\frac{1}{x^2}}+1}=\dfrac{1}{2}$`, String.raw`$$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\right)}{t}=\frac{1}{a}\lim_{t\to0}\ln\left(1+\frac{t}{a}\right)^{\frac{a}{t}}=\frac{1}{a}.$$`, String.raw`$\lim\limits_{x\to4}\dfrac{(x-4)(x-2)}{(x-4)(x-1)}=\lim\limits_{x\to4}\dfrac{x-2}{x-1}=\dfrac{2}{3}$`],
+      opts: [String.raw`$0$`, String.raw`$1/2$`, String.raw`$1$`, String.raw`$+\infty$`],
       ans: 'B',
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 正确答案为 B；本题考查：求下列极限： $\lim\limits_{x\to+\infty}x(\sqrt{x^2+1}-x)$。`,
+      exp: String.raw`先利用平方差消去两个大数的差。分子变为$x$，分母为$\sqrt{x^2+1}+x$，再同除以$x>0$，得$1/(\sqrt{1+1/x^2}+1)\to1/2$。`,
       rubric: []
     },
     {
@@ -175,8 +161,8 @@ $\lim\limits_{x\to+\infty}x(\sqrt{x^2+1}-x)$
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to\infty}\left(\dfrac{2x+3}{2x+1}\right)^{x+1}$
 ______`,
-      ans: String.raw`$\left(\dfrac{2x+3}{2x+1}\right)^{x+1}=\left(1+\dfrac{1}{x+\frac{1}{2}}\right)^{x+1}=\left[\left(1+\dfrac{1}{x+\frac{1}{2}}\right)^{x+\frac{1}{2}}\right]^{\frac{x+1}{x+\frac{1}{2}}}$，底数部分趋于 $e$，指数趋于 $1$，所以极限为 $e$。`,
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题考查：求下列极限： $\lim\limits_{x\to\infty}\left(\dfrac{2x+3}{2x+1}\right)^{x+1}$。`,
+      ans: String.raw`$e$`,
+      exp: String.raw`底数减去1是$2/(2x+1)$，它与指数$x+1$的乘积趋于1。对原式取对数，用$\ln(1+u)\sim u$即得对数极限为1，原式趋于$e$。`,
       rubric: []
     },
     {
@@ -188,9 +174,9 @@ ______`,
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{x^3}$
 （　）`,
-      opts: [String.raw`$1\times2=2$`, String.raw`$=e^0=1$`, String.raw`$=\dfrac{1}{2}$`, String.raw`$\infty$`],
+      opts: [String.raw`$0$`, String.raw`$-1/2$`, String.raw`$1/2$`, String.raw`$1$`],
       ans: 'C',
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题选 C．$=\dfrac{1}{2}$。`,
+      exp: String.raw`先提$\sin x$，分子变成$\sin x(1-\cos x)/\cos x$。三个因子分别相当于$x$、$x^2/2$、1，正好抵消分母的三次幂。`,
       rubric: []
     },
     {
@@ -203,10 +189,8 @@ $\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{x^3}$
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to0}\left(\dfrac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}\ (a>0,b>0,c>0)$
 ______`,
-      ans: String.raw`记 $L=\lim\limits_{x\to0}\left(\dfrac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$，取对数：
-$$\ln L=\lim_{x\to0}\frac{1}{x}\ln\left(1+\frac{a^x+b^x+c^x-3}{3}\right)=\lim_{x\to0}\frac{1}{3}\left(\frac{a^x-1}{x}+\frac{b^x-1}{x}+\frac{c^x-1}{x}\right)=\frac{\ln a+\ln b+\ln c}{3},$$
-所以 $L=(abc)^{\frac{1}{3}}$。`,
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题考查：第9题第5小问。`,
+      ans: String.raw`$\sqrt[3]{abc}$`,
+      exp: String.raw`令$u=(a^x+b^x+c^x-3)/3$，则$u/x\to(\ln a+\ln b+\ln c)/3$。原幂的对数为$\ln(1+u)/x$，与$u/x$有相同极限。取指数就得到三数的几何平均值。`,
       rubric: []
     },
     {
@@ -218,9 +202,9 @@ $$\ln L=\lim_{x\to0}\frac{1}{x}\ln\left(1+\frac{a^x+b^x+c^x-3}{3}\right)=\lim_{x
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to\frac{\pi}{2}}(\sin x)^{\tan x}$
 （　）`,
-      opts: [String.raw`$=\dfrac{1}{2}$`, String.raw`$\omega$`, String.raw`$=e^0=1$`, String.raw`$1\times2=2$`],
+      opts: [String.raw`$0$`, String.raw`$e$`, String.raw`$1$`, String.raw`左右极限不等`],
       ans: 'C',
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题选 C．$=e^0=1$。`,
+      exp: String.raw`置$t=x-\pi/2$。取对数得$-\cot t\ln\cos t$，其中$\cot t\sim1/t$，$\ln\cos t\sim-t^2/2$。相乘后趋于0，即使左右符号不同也都趋于0。还原得1。`,
       rubric: []
     },
     {
@@ -233,9 +217,8 @@ $\lim\limits_{x\to\frac{\pi}{2}}(\sin x)^{\tan x}$
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to a}\dfrac{\ln x-\ln a}{x-a}\ (a>0)$
 ______`,
-      ans: String.raw`令 $x=a+t$，则
-$$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\right)}{t}=\frac{1}{a}\lim_{t\to0}\ln\left(1+\frac{t}{a}\right)^{\frac{a}{t}}=\frac{1}{a}.$$`,
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题考查：求下列极限： $\lim\limits_{x\to a}\dfrac{\ln x-\ln a}{x-a}\ (a>0)$。`,
+      ans: String.raw`$1/a$`,
+      exp: String.raw`把分子合成$\ln(x/a)$，再令$t=x/a-1$。此时$x-a=at$，化成$\frac1a\frac{\ln(1+t)}t\to1/a$。`,
       rubric: []
     },
     {
@@ -247,9 +230,9 @@ $$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\
       q: String.raw`9. 求下列极限：
 $\lim\limits_{x\to0}\dfrac{x\tan x}{\sqrt{1-x^2}-1}$
 （　）`,
-      opts: [String.raw`$=\lim\limits_{x\to0}\dfrac{x^2}{-\frac{1}{2}x^2}=-2$`, String.raw`$=\lim\limits_{n\to\infty}\dfrac{n(n-1)}{2n^2}=\dfrac{1}{2}$`, String.raw`$=\lim\limits_{x\to0}\dfrac{\frac{1}{2}x^3}{x^3}=\dfrac{1}{2}$`, String.raw`$\lim\limits_{n\to\infty}\sqrt{1+\dfrac{1}{n}}=1$`],
+      opts: [String.raw`$-2$`, String.raw`$2$`, String.raw`$-1/2$`, String.raw`$0$`],
       ans: 'A',
-      exp: String.raw`(1) 先判断类型；(2) 根式有理化；(3)(5)(6) 幂指函数取对数或凑第二个重要极限；(4)(8) 等价无穷小；(7) 换元后凑 $\ln(1+\Box)/\Box$。 本题选 A．$=\lim\limits_{x\to0}\dfrac{x^2}{-\frac{1}{2}x^2}=-2$。`,
+      exp: String.raw`分母乘共轭后等于$-x^2/(\sqrt{1-x^2}+1)$，原式变成$-(\tan x/x)(\sqrt{1-x^2}+1)$。负号和趋于2的根式和都要保留。`,
       rubric: []
     },
     {
@@ -259,19 +242,9 @@ $\lim\limits_{x\to0}\dfrac{x\tan x}{\sqrt{1-x^2}-1}$
       type: 'fill',
       auto: false,
       score: 4,
-      q: String.raw`14. 如果存在直线 $L:y=kx+b$，使得当 $x\to\infty$（或 $x\to+\infty$，$x\to-\infty$）时，曲线 $y=f(x)$ 上的动点 $M(x,y)$ 到直线 $L$ 的距离 $d(M,L)\to0$，则称 $L$ 为曲线 $y=f(x)$ 的渐近线。当直线 $L$ 的斜率 $k\ne0$ 时，称 $L$ 为斜渐近线。
-证明：直线 $L:y=kx+b$ 为曲线 $y=f(x)$ 的渐近线的充分必要条件是
-$$k=\lim_{x\to\infty}\frac{f(x)}{x},\quad b=\lim_{x\to\infty}[f(x)-kx]$$
-（极限过程也可换为 $x\to+\infty$ 或 $x\to-\infty$）
-______`,
-      ans: String.raw`只证 $x\to+\infty$ 的情形，其余类似。
-必要性：设 $L:y=kx+b$ 是曲线 $y=f(x)$ 当 $x\to+\infty$ 时的渐近线，则 $d(M,L)\to0$。点 $M(x,f(x))$ 到直线 $kx-y+b=0$ 的距离为
-$$d=\frac{|f(x)-(kx+b)|}{\sqrt{1+k^2}},$$
-所以 $d\to0$ 等价于 $\lim\limits_{x\to+\infty}[f(x)-kx-b]=0$。于是
-$$\lim_{x\to+\infty}[f(x)-kx]=\lim_{x\to+\infty}\{[f(x)-kx-b]+b\}=b,$$
-$$\lim_{x\to+\infty}\frac{f(x)}{x}=\lim_{x\to+\infty}\left\{\frac{1}{x}[f(x)-kx]+k\right\}=k.$$
-充分性：若上述两式成立，则 $b=\lim\limits_{x\to+\infty}[f(x)-kx]$，即 $\lim\limits_{x\to+\infty}[f(x)-kx-b]=0$，从而 $d=\dfrac{|f(x)-kx-b|}{\sqrt{1+k^2}}\to0$，所以 $L$ 是渐近线。$k=0$ 时上述推导同样适用，得到水平渐近线。`,
-      exp: String.raw`距离趋于 $0$ 等价于 $|f(x)-(kx+b)|\to0$；必要性通过“减 $b$ 再除以 $x$”分别求出 $k,b$，充分性反过来。 本题起手：只证 $x\to+\infty$ 的情形，其余类似。`,
+      q: String.raw`已知$y=kx+b$是曲线$y=f(x)$在$x\to+\infty$时的渐近线，用$f$写出求$k$和$b$的两个极限，填______。`,
+      ans: String.raw`$k=\lim_{x\to+\infty}f(x)/x,\quad b=\lim_{x\to+\infty}[f(x)-kx]$`,
+      exp: String.raw`距离趋于0等价于$f(x)-kx-b\to0$。所以$f(x)-kx$趋于$b$。再把$f(x)$除以$x$，有限的截距和趋于0的误差都被除掉，只剩斜率。`,
       rubric: []
     },
     {
@@ -280,12 +253,10 @@ $$\lim_{x\to+\infty}\frac{f(x)}{x}=\lim_{x\to+\infty}\left\{\frac{1}{x}[f(x)-kx]
       point: ['第1章 函数与极限', '函数'],
       type: 'choice',
       score: 4,
-      q: String.raw`14. 如果存在直线 $L:y=kx+b$，使得当 $x\to\infty$（或 $x\to+\infty$，$x\to-\infty$）时，曲线 $y=f(x)$ 上的动点 $M(x,y)$ 到直线 $L$ 的距离 $d(M,L)\to0$，则称 $L$ 为曲线 $y=f(x)$ 的渐近线。当直线 $L$ 的斜率 $k\ne0$ 时，称 $L$ 为斜渐近线。
-求曲线 $y=(2x-1)e^{\frac{1}{x}}$ 的斜渐近线
-（　）`,
-      opts: [String.raw`$y=2x+1$`, String.raw`$[0,1]$`, String.raw`$[1,e]$`, String.raw`$(-2,2)$`],
+      q: String.raw`曲线$y=(2x-1)e^{1/x}$的斜渐近线是（　）。`,
+      opts: [String.raw`$y=2x+1$`, String.raw`$y=2x-1$`, String.raw`$y=2x$`, String.raw`$y=x+1$`],
       ans: 'A',
-      exp: String.raw`距离趋于 $0$ 等价于 $|f(x)-(kx+b)|\to0$；必要性通过“减 $b$ 再除以 $x$”分别求出 $k,b$，充分性反过来。 本题选 A．$y=2x+1$。`,
+      exp: String.raw`先算$y/x=(2-1/x)e^{1/x}\to2$。再看$y-2x=2x(e^{1/x}-1)-e^{1/x}$。第一项趋于2而不是0，故截距是$2-1=1$。`,
       rubric: []
     }
   ]

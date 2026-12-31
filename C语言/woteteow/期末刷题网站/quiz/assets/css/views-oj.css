@@ -75,6 +75,8 @@
 .oj-info span{font-size:12px;color:var(--dim)}
 .oj-info b{font-family:var(--sans);font-size:12.5px;color:var(--txt);font-weight:600;overflow-wrap:anywhere}
 .oj-sec{margin-bottom:16px}
+.oj-sec summary{color:var(--cyan);cursor:pointer}
+.oj-sec[open] summary{margin-bottom:6px}
 .oj-sec:last-child{margin-bottom:0}
 .oj-sec h3{font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:6px}
 .oj-sec p{font-size:14px;color:var(--txt-2);overflow-wrap:anywhere;white-space:pre-wrap}

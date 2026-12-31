@@ -9,10 +9,10 @@ export default {
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 2,
-      q: String.raw`设 $y=2x^2+\ln x$，则 $y''=$______。`,
-      opts: [String.raw`$4-\dfrac{1}{x^2}$`, String.raw`$(2,4)$`, String.raw`$207360$`, String.raw`$x-y+1=0$`],
+      q: String.raw`设 $y=2x^2+\ln x$，则 $y''=$（　）。`,
+      opts: [String.raw`$4-\frac1{x^2}$`, String.raw`$4+\frac1{x^2}$`, String.raw`$4+\frac1x$`, String.raw`$4x+\frac1x$`],
       ans: 'A',
-      exp: String.raw`先求一阶导数，再对结果求导，注意乘积、指数、三角函数的导数符号。`,
+      exp: String.raw`第一步得到$4x+1/x$，第二步把$1/x$当成$x^{-1}$，求导后变成$-x^{-2}$。分式项的符号在第二次才变负。`,
       rubric: []
     },
     {
@@ -21,10 +21,10 @@ export default {
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 2,
-      q: String.raw`设 $f(x)=(x+10)^6$，则 $f'''(2)=$______。`,
-      opts: [String.raw`$\dfrac{v_0}{g}$`, String.raw`$(2,4)$`, String.raw`$4-\dfrac{1}{x^2}$`, String.raw`$207360$`],
+      q: String.raw`设 $f(x)=(x+10)^6$，则 $f'''(2)=$（　）。`,
+      opts: [String.raw`$1728$`, String.raw`$51840$`, String.raw`$103680$`, String.raw`$207360$`],
       ans: 'D',
-      exp: String.raw`逐次求导到三阶，再代入 $x=2$。`,
+      exp: String.raw`$x+10$的导数为1，连续降幂三次，系数为$6\times5\times4=120$，剩下$(x+10)^3$。代入2后还要算$120\times12^3$。`,
       rubric: []
     },
     {
@@ -37,10 +37,8 @@ export default {
       q: String.raw`设 $f''(x)$ 存在，求下列函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
 $y=f(x^2)$
 ______`,
-      ans: String.raw`$y'=f'(x^2)\cdot2x=2xf'(x^2)$,
-$$y''=2f'(x^2)+2xf''(x^2)\cdot2x$$
-$$=2f'(x^2)+4x^2f''(x^2).$$`,
-      exp: String.raw`一阶用复合求导，二阶再对一阶结果求导，注意乘积法则。 本题起手：$y'=f'(x^2)\cdot2x=2xf'(x^2)$, $$y''=2f'(x^2)+2xf''(x^2)\cdot2x$$ $$=2f'(x^2)+4x^2f''(x^2).$$。`,
+      ans: String.raw`$2f'(x^2)+4x^2 f''(x^2)$`,
+      exp: String.raw`先有$y'=2xf'(x^2)$。再次求导时，前面的$2x$给出$2f'(x^2)$，而给$f'(x^2)$求导时还要乘一个$2x$，因此第二项含$4x^2$。`,
       rubric: []
     },
     {
@@ -49,12 +47,10 @@ $$=2f'(x^2)+4x^2f''(x^2).$$`,
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 5,
-      q: String.raw`设 $f''(x)$ 存在，求下列函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
-$y=\ln[f(x)]$.
-（　）`,
-      opts: [String.raw`$$y''=-\frac{3}{2}\cdot(1-x^2)^{-\frac{5}{2}}\cdot(-2x)=\frac{3x}{(1-x^2)^{5/2}}.$$`, String.raw`$y'=\dfrac{1}{2\sqrt{a^2-x^2}}(-2x)=-\dfrac{x}{\sqrt{a^2-x^2}}$`, String.raw`$y'=-\mathrm{e}^{-x}(x^2-2x+3)+\mathrm{e}^{-x}(2x-2)=\mathrm{e}^{-x}(-x^2+4x-5)$`, String.raw`$y'=\dfrac{f'(x)}{f(x)}, y''=\dfrac{f''(x)f(x)-f'^2(x)}{f^2(x)}$`],
+      q: String.raw`设$f(x)>0$且二阶可导，$y=\ln f(x)$。以下省略函数自变量，$y''=$（　）。`,
+      opts: [String.raw`$\frac{f''}{f'}$`, String.raw`$\frac{f''}{f}$`, String.raw`$\frac{ff''+(f')^2}{f^2}$`, String.raw`$\frac{ff''-(f')^2}{f^2}$`],
       ans: 'D',
-      exp: String.raw`一阶用复合求导，二阶再对一阶结果求导，注意乘积法则。 本题选 D．$y'=\dfrac{f'(x)}{f(x)}, y''=\dfrac{f''(x)f(x)-f'^2(x)}{f^2(x)}$。`,
+      exp: String.raw`一阶导数是$f'/f$。再按商法则，分子先算$f''f$，再减掉$f'$乘分母的导数$f'$，所以第二项必须是负的平方。`,
       rubric: []
     },
     {
@@ -63,11 +59,9 @@ $y=\ln[f(x)]$.
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'fill',
       score: 5,
-      q: String.raw`试从 $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac{1}{y'}$ 导出：
-$\dfrac{\mathrm{d}^2x}{\mathrm{d}y^2}=\dfrac{-y''}{(y')^3}$
-______`,
-      ans: String.raw`$\dfrac{\mathrm{d}^2x}{\mathrm{d}y^2}=\dfrac{\mathrm{d}}{\mathrm{d}y}\left(\dfrac{\mathrm{d}x}{\mathrm{d}y}\right)=\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{1}{y'}\right)\dfrac{\mathrm{d}x}{\mathrm{d}y}=-\dfrac{y''}{(y')^2}\cdot\dfrac{1}{y'}=-\dfrac{y''}{(y')^3}$`,
-      exp: String.raw`由 $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac1{y'}$，再对 $y$ 求导时用 $\dfrac{\mathrm{d}}{\mathrm{d}y}=\dfrac1{y'}\dfrac{\mathrm{d}}{\mathrm{d}x}$。 本题考查：试从 $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac{1}{y'}$。`,
+      q: String.raw`设$y=f(x)$二阶可导且$y'\ne0$，其反函数满足$\frac{d^2x}{dy^2}=-y''/(y')^k$，则$k=$______。`,
+      ans: String.raw`$3$`,
+      exp: String.raw`从$dx/dy=1/y'$出发，先对$x$求导得$-y''/(y')^2$。要的是对$y$求导，还须乘$dx/dy=1/y'$，分母因此多出一个$y'$。`,
       rubric: []
     },
     {
@@ -76,12 +70,10 @@ ______`,
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 5,
-      q: String.raw`试从 $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac{1}{y'}$ 导出：
-$\dfrac{\mathrm{d}^3x}{\mathrm{d}y^3}=\dfrac{3(y'')^2-y'y'''}{(y')^5}$.
-（　）`,
-      opts: [String.raw`$=-\dfrac{1}{2}\mathrm{e}^{-\frac{x}{2}}(\cos 3x+6\sin 3x)$`, String.raw`$$=\frac{2\cdot(-1)^n n!}{(1+x)^{n+1}}.$$`, String.raw`$$=\frac{3(y'')^2-y'y'''}{(y')^5}.$$`, String.raw`$=2x\ln x\cos x+x\cos x-x^2\ln x\sin x$`],
+      q: String.raw`设$y=f(x)$三阶可导且$y'\ne0$。已知$\frac{d^2x}{dy^2}=-\frac{y''}{(y')^3}$，则$\frac{d^3x}{dy^3}=$（　）。`,
+      opts: [String.raw`$-\frac{y'''}{(y')^4}$`, String.raw`$\frac{3(y'')^2-y'y'''}{(y')^4}$`, String.raw`$\frac{3(y'')^2-y'y'''}{(y')^5}$`, String.raw`$\frac{3(y'')^2+y'y'''}{(y')^5}$`],
       ans: 'C',
-      exp: String.raw`由 $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac1{y'}$，再对 $y$ 求导时用 $\dfrac{\mathrm{d}}{\mathrm{d}y}=\dfrac1{y'}\dfrac{\mathrm{d}}{\mathrm{d}x}$。 本题选 C．$$=\frac{3(y'')^2-y'y'''}{(y')^5}.$$。`,
+      exp: String.raw`先对$x$求$-y''(y')^{-3}$的导数，得$-y'''/(y')^3+3(y'')^2/(y')^4$。再整体乘$1/y'$换成对$y$求导，通分后的分母是五次方。`,
       rubric: []
     },
     {
@@ -91,9 +83,9 @@ $\dfrac{\mathrm{d}^3x}{\mathrm{d}y^3}=\dfrac{3(y'')^2-y'y'''}{(y')^5}$.
       type: 'choice',
       score: 3,
       q: String.raw`质点沿 $x$ 轴运动的速度为 $\dfrac{\mathrm{d}x}{\mathrm{d}t}=f(x)$，则其加速度为（　）。`,
-      opts: [String.raw`$f(x)$`, String.raw`$f'(x)$`, String.raw`$f''(x)f(x)$`, String.raw`$f'(x)f(x)$`],
+      opts: [String.raw`$f'(x)$`, String.raw`$f''(x)$`, String.raw`$[f(x)]^2$`, String.raw`$f'(x)f(x)$`],
       ans: 'D',
-      exp: String.raw`由 $v=\dfrac{\mathrm{d}x}{\mathrm{d}t}=f(x)$，用链式法则 $a=\dfrac{\mathrm{d}v}{\mathrm{d}x}\cdot\dfrac{\mathrm{d}x}{\mathrm{d}t}$。`,
+      exp: String.raw`题目给的是位置到速度的关系，加速度要对时间求导。$a=\frac d{dt}f(x(t))=f'(x)x'(t)$，再把$x'(t)$换回$f(x)$。只填$f'(x)$就少算了位置随时间的变化。`,
       rubric: []
     },
     {
@@ -106,12 +98,8 @@ $\dfrac{\mathrm{d}^3x}{\mathrm{d}y^3}=\dfrac{3(y'')^2-y'y'''}{(y')^5}$.
       q: String.raw`求下列函数所指定的阶的导数：
 $y=\mathrm{e}^x\cos x$，求 $y^{(4)}$
 ______`,
-      ans: String.raw`利用莱布尼茨公式 $(uv)^{(n)}=\sum\limits_{k=0}^{n}C_n^k u^{(n-k)}v^{(k)}$，其中，$C_n^k=\dfrac{n(n-1)(n-2)\cdots(n-k+1)}{k!}$.
-$$\left(\mathrm{e}^x\cos x\right)^{(4)}=\left(\mathrm{e}^x\right)^{(4)}\cos x+4\left(\mathrm{e}^x\right)'''(\cos x)'+\frac{4\cdot3}{2!}\left(\mathrm{e}^x\right)''(\cos x)''+$$
-$$\frac{4\cdot3\cdot2}{3!}\left(\mathrm{e}^x\right)'(\cos x)'''+\mathrm{e}^x(\cos x)^{(4)}$$
-$$=\mathrm{e}^x\cos x-4\mathrm{e}^x\sin x+6\mathrm{e}^x(-\cos x)+4\mathrm{e}^x\sin x+\mathrm{e}^x\cos x$$
-$$=-4\mathrm{e}^x\cos x.$$`,
-      exp: String.raw`用莱布尼茨公式或先求几阶找规律；$x^2\cdot 2^x$ 对 $x^2$ 用莱布尼茨公式。 本题起手：利用莱布尼茨公式 $(uv)^{(n)}=\sum\limits_{k=0}^{n}C_n^k u^{(n-k)}v^{(k)}$，其中。`,
+      ans: String.raw`$-4e^x\cos x$`,
+      exp: String.raw`两阶一组比连写四排短。先求出$(e^x\cos x)''=-2e^x\sin x$，再利用$(e^x\sin x)''=2e^x\cos x$，两个系数相乘为$-4$。`,
       rubric: []
     },
     {
@@ -120,12 +108,10 @@ $$=-4\mathrm{e}^x\cos x.$$`,
       point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'choice',
       score: 5,
-      q: String.raw`求下列函数所指定的阶的导数：
-$y=x^2\sin 2x$，求 $y^{(50)}$.
-（　）`,
-      opts: [String.raw`$y'=\dfrac{1}{\sec x+\tan x}(\sec x\tan x+\sec^2 x)=\sec x$`, String.raw`$=\dfrac{\mathrm{sh}\ x(\mathrm{ch}^2 x-1)}{\mathrm{ch}^3 x}=\dfrac{\mathrm{sh}^3 x}{\mathrm{ch}^3 x}=\mathrm{th}^3 x$`, String.raw`$$y^{(n)}=\frac{(-1)^{n-2}(n-2)!}{x^{n-1}}\quad(n\geqslant2).$$`, String.raw`$$=2^{50}\left(-x^2\sin 2x+50x\cos 2x+\frac{1\ 225}{2}\sin 2x\right).$$`],
+      q: String.raw`设$y=x^2\sin 2x$，若$y^{(50)}=2^{50}[(a-x^2)\sin 2x+bx\cos 2x]$，则$(a,b)=$（　）。`,
+      opts: [String.raw`$(1225,50)$`, String.raw`$(\frac{1225}2,-50)$`, String.raw`$(2450,100)$`, String.raw`$(\frac{1225}2,50)$`],
       ans: 'D',
-      exp: String.raw`用莱布尼茨公式或先求几阶找规律；$x^2\cdot 2^x$ 对 $x^2$ 用莱布尼茨公式。 本题选 D．$$=2^{50}\left(-x^2\sin 2x+50x\cos 2x+\frac{1\ 225}{2}\sin 2x\right).$$。`,
+      exp: String.raw`$x^2$被求导一次的项是$50(2x)2^{49}\cos 2x$，所以$b=50$。被求导两次的项是$\binom{50}2\cdot2\cdot2^{48}\sin 2x$。提出$2^{50}$后系数为$1225/2$，再高阶的多项式导数都为零。`,
       rubric: []
     },
     {
@@ -138,11 +124,8 @@ $y=x^2\sin 2x$，求 $y^{(50)}$.
       q: String.raw`求下列函数的 $n$ 阶导数的一般表达式：
 $y=x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_{n-1}x+a_n$（$a_1,a_2,\cdots,a_n$ 都是常数）
 ______`,
-      ans: String.raw`$y'=nx^{n-1}+a_1(n-1)x^{n-2}+a_2(n-2)x^{n-3}+\cdots+a_{n-1}$,
-$$y''=n(n-1)x^{n-2}+a_1(n-1)(n-2)x^{n-3}+\cdots+a_{n-2},$$
-$$\cdots\cdots$$
-$$y^{(n)}=n(n-1)(n-2)\cdots3\cdot2\cdot1=n!.$$`,
-      exp: String.raw`逐阶求导找规律，归纳写出 $y^{(n)}$；多项式、指数、三角乘幂分别处理。 本题起手：$y'=nx^{n-1}+a_1(n-1)x^{n-2}+a_2(n-2)x^{n-3}+\cdots+a_{n-1}$。`,
+      ans: String.raw`$n!$`,
+      exp: String.raw`每个低于$n$次的项都在第$n$次求导前变成了常数或0。只有首项$x^n$贡献$n(n-1)\cdots1$，因此结果与各个$a_i$无关。`,
       rubric: []
     },
     {
@@ -154,9 +137,9 @@ $$y^{(n)}=n(n-1)(n-2)\cdots3\cdot2\cdot1=n!.$$`,
       q: String.raw`求下列函数的 $n$ 阶导数的一般表达式：
 $y=\sin^2 x$
 （　）`,
-      opts: [String.raw`$$=2f'(x^2)+4x^2f''(x^2).$$`, String.raw`$y'=f'(x^2)2x=2xf'(x^2)$`, String.raw`$$=-2^{n-1}\cos\left(2x+\frac{n\pi}{2}\right).$$`, String.raw`$y'=\dfrac{2x\cos 2x-\sin 2x}{x^2}$`],
+      opts: [String.raw`$2^{n-1}\cos(2x+n\pi/2)$`, String.raw`$-2^n\cos(2x+n\pi/2)$`, String.raw`$-2^{n-1}\cos(2x+n\pi/2)$`, String.raw`$-2^{n-1}\cos(2x-n\pi/2)$`],
       ans: 'C',
-      exp: String.raw`逐阶求导找规律，归纳写出 $y^{(n)}$；多项式、指数、三角乘幂分别处理。 本题选 C．$$=-2^{n-1}\cos\left(2x+\frac{n\pi}{2}\right).$$。`,
+      exp: String.raw`先写成$\frac12-\frac12\cos 2x$。每次求导都让角度增加$\pi/2$，同时乘2，连做$n$次后系数为$-\frac12\cdot2^n$。用$n=1$能验出符号应当给出$\sin 2x$。`,
       rubric: []
     },
     {
@@ -166,12 +149,9 @@ $y=\sin^2 x$
       type: 'fill',
       auto: false,
       score: 3,
-      q: String.raw`求下列函数的 $n$ 阶导数的一般表达式：
-$y=x\ln x$
-______`,
-      ans: String.raw`$y'=\ln x+x\cdot\dfrac{1}{x}=\ln x+1, y''=\dfrac{1}{x}$,
-$$y^{(n)}=\frac{(-1)^{n-2}(n-2)!}{x^{n-1}}\quad(n\geqslant2).$$`,
-      exp: String.raw`逐阶求导找规律，归纳写出 $y^{(n)}$；多项式、指数、三角乘幂分别处理。 本题起手：$y'=\ln x+x\cdot\dfrac{1}{x}=\ln x+1, y''=\dfrac{1}{x}$。`,
+      q: String.raw`设$y=x\ln x$，当$n\ge2$时，$y^{(n)}=$______。`,
+      ans: String.raw`$\frac{(-1)^{n-2}(n-2)!}{x^{n-1}}$`,
+      exp: String.raw`从$y''=1/x$开始最简单，还需对$x^{-1}$求$n-2$次导数。系数依次乘$-1,-2,\ldots,-(n-2)$。用$n=2$代回要得到$1/x$，这能检查阶乘下标。`,
       rubric: []
     },
     {
@@ -183,9 +163,9 @@ $$y^{(n)}=\frac{(-1)^{n-2}(n-2)!}{x^{n-1}}\quad(n\geqslant2).$$`,
       q: String.raw`求下列函数的 $n$ 阶导数的一般表达式：
 $y=x\mathrm{e}^x$.
 （　）`,
-      opts: [String.raw`$y^{(n)}=(n+x)\mathrm{e}^x$`, String.raw`$=\dfrac{1}{1+2\mathrm{sh}^2 x}$`, String.raw`$$=-4\mathrm{e}^x\cos x.$$`, String.raw`$$=\sin x\cdot\ln\tan x.$$`],
+      opts: [String.raw`$(x+n)e^x$`, String.raw`$nx e^x$`, String.raw`$(x+1)^ne^x$`, String.raw`$(nx+1)e^x$`],
       ans: 'A',
-      exp: String.raw`逐阶求导找规律，归纳写出 $y^{(n)}$；多项式、指数、三角乘幂分别处理。 本题选 A．$y^{(n)}=(n+x)\mathrm{e}^x$。`,
+      exp: String.raw`求一次得到$(x+1)e^x$。若现在是$(x+k)e^x$，再求一次，第一因子求导会多出一个$e^x$，于是括号变成$x+k+1$。`,
       rubric: []
     }
   ]

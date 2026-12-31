@@ -1,0 +1,225 @@
+{
+  "id": "xiandai",
+  "title": "线性代数习题集",
+  "name": "线性代数",
+  "summary": "同济第六版第1至6章。148道课后题、187道客观题，第6章默认选学。",
+  "order": 3,
+  "author": "1267816",
+  "entry": "线性代数/1267816/线性代数习题网站/web/",
+  "repo": "线性代数/1267816/线性代数习题网站",
+  "tags": [
+    "课后题",
+    "模拟考试"
+  ],
+  "topics": [
+    {
+      "id": "det",
+      "title": "行列式计算",
+      "chapter": "第1章 行列式",
+      "note": "计算行列式时，目标是让一行或一列只剩一个非零项。优先把某行的倍数加到另一行，这一步不改变行列式。若有公共因子，先提到外面。",
+      "example": "$D=\\begin{vmatrix}2&1\\\\4&5\\end{vmatrix}$。第二行减去第一行的2倍，就剩$(0,3)$。三角行列式只乘对角线，$D=2\\times3=6$。",
+      "links": [
+        {
+          "title": "3Blue1Brown讲行列式的几何意义",
+          "url": "https://www.3blue1brown.com/lessons/determinant/"
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "行列式概念与性质",
+      "chapter": "第1章 行列式",
+      "requires": [
+        "det"
+      ],
+      "note": "行列式是一个数。交换两行使它变号，一行乘常数会让这个数乘同一常数。先认出哪些行相同、成比例或能由其他行表示，有时不用展开就能求值。",
+      "example": "若一个三阶行列式的第三列等于前两列之和，从第三列依次减去前两列就会出现零列，所以它等于0。"
+    },
+    {
+      "id": "multiply",
+      "title": "矩阵运算与转置",
+      "chapter": "第2章 矩阵及其运算",
+      "note": "先看尺寸。$A$有$n$列，$B$有$n$行时才能算$AB$。结果的第$i,j$项由$A$的第$i$行和$B$的第$j$列对应相乘再相加。",
+      "example": "$A$为$2\\times3$，$B$为$3\\times4$，所以$AB$是$2\\times4$，$BA$却没有定义。转置后要交换次序，$(AB)^T=B^TA^T$。",
+      "links": [
+        {
+          "title": "3Blue1Brown讲矩阵与线性变换",
+          "url": "https://www.3blue1brown.com/lessons/linear-transformations/"
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "title": "逆矩阵与伴随矩阵",
+      "chapter": "第2章 矩阵及其运算",
+      "requires": [
+        "properties",
+        "multiply"
+      ],
+      "note": "要把矩阵从等式一边消掉，先确认它可逆，再决定逆矩阵该乘在哪边。方阵可逆等价于行列式非零，伴随矩阵满足$AA^*=|A|I$。",
+      "example": "$XA=B$中，$A$在右边。两侧同右乘$A^{-1}$才有$X=BA^{-1}$。写成$A^{-1}B$一般不能代回原式。",
+      "links": [
+        {
+          "title": "3Blue1Brown讲逆矩阵与零空间",
+          "url": "https://www.3blue1brown.com/lessons/inverse-matrices/"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "title": "分块矩阵与矩阵方程",
+      "chapter": "第2章 矩阵及其运算",
+      "requires": [
+        "multiply",
+        "inverse"
+      ],
+      "note": "按题中已有的零块、单位块或重复结构分块。分块乘法和普通行列相乘类似，但每一步都要检查块的尺寸和先后次序。",
+      "example": "解$AXB=C$，左乘$A^{-1}$先去掉左边的$A$，右乘$B^{-1}$再去掉右边的$B$，得到$X=A^{-1}CB^{-1}$。"
+    },
+    {
+      "id": "rank",
+      "title": "初等变换与矩阵的秩",
+      "chapter": "第3章 矩阵的初等变换与线性方程组",
+      "requires": [
+        "multiply"
+      ],
+      "note": "行变换相当于用可逆操作重新组织方程，不会制造或删去独立约束。化成阶梯形后，数非零行或主元就得到秩。",
+      "example": "$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$的第二行减去第一行的2倍后变为零，只有一个主元，秩为1。非零行要在阶梯形里数。"
+    },
+    {
+      "id": "systems",
+      "title": "线性方程组的解",
+      "chapter": "第3章 矩阵的初等变换与线性方程组",
+      "requires": [
+        "rank"
+      ],
+      "note": "先比较系数矩阵和增广矩阵的秩。有矛盾行就无解。若无矛盾，再看主元数与未知数个数相差多少，差值就是自由变量数。",
+      "example": "$x+y=1$和$2x+2y=2$只提供一条约束。令$y=t$就得$x=1-t$。把第二个等号右边改成3，消元后出现$0=1$，立刻无解。",
+      "links": [
+        {
+          "title": "MIT线性代数课的方程组图解与练习",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-geometry-of-linear-equations/"
+        }
+      ]
+    },
+    {
+      "id": "dependence",
+      "title": "向量组的线性相关性",
+      "chapter": "第4章 向量组的线性相关性",
+      "requires": [
+        "systems"
+      ],
+      "note": "把待判断的向量排成列，用它们组成齐次方程$Ax=0$。有非零解就能用一组不全为零的系数把向量组合成零。",
+      "example": "若$\\alpha_3=\\alpha_1+\\alpha_2$，直接得到系数$(1,1,-1)^T$。已经找到了非零解，无需再算行列式。"
+    },
+    {
+      "id": "basis",
+      "title": "向量组的秩与最大无关组",
+      "chapter": "第4章 向量组的线性相关性",
+      "requires": [
+        "rank",
+        "dependence"
+      ],
+      "note": "列向量组的秩是能选出的最大无关组的大小。行变换不改变列之间的线性关系，所以可以在阶梯形里找主元列编号，再回原矩阵取向量。",
+      "example": "主元在第1、3列，就选原来的$\\alpha_1,\\alpha_3$。如果取的是消元后的两列，它们可能已不是题目给出的向量。"
+    },
+    {
+      "id": "solutions",
+      "title": "线性方程组解的结构",
+      "chapter": "第4章 向量组的线性相关性",
+      "requires": [
+        "systems",
+        "basis"
+      ],
+      "note": "齐次方程的基础解系有$n-r(A)$个向量。非齐次方程若有特解，任意两个解之差都满足齐次方程，所以通解是一组特解加整个齐次解空间。",
+      "example": "$x+y=3$可取特解$(3,0)^T$。齐次方程$x+y=0$的解为$t(-1,1)^T$。两者相加得到$(3-t,t)^T$，代回总成立。"
+    },
+    {
+      "id": "subspace",
+      "title": "向量空间",
+      "chapter": "第4章 向量组的线性相关性",
+      "requires": [
+        "basis"
+      ],
+      "note": "判断一个集合是不是子空间，先查零向量，再检查加法与数乘是否封闭。要找维数，可以把一般向量按自由参数拆成若干固定向量的线性组合。",
+      "example": "集合$x+y=1$没有零向量，立刻排除。改成$x+y=0$后，任一向量都能写成$t(1,-1)^T$，维数为1。"
+    },
+    {
+      "id": "orthogonal",
+      "title": "内积与正交化",
+      "chapter": "第5章 相似矩阵及二次型",
+      "requires": [
+        "basis"
+      ],
+      "note": "正交化的关键是减掉旧方向上的投影。对第二个向量先减去它沿第一个向量的分量，得到垂直方向，最后再把长度调成1。",
+      "example": "$(1,1)$在$(1,0)$方向上的投影是$(1,0)$，减掉以后剩$(0,1)$。检查点积为0，就知道两方向已经正交。",
+      "links": [
+        {
+          "title": "3Blue1Brown讲点积与投影",
+          "url": "https://www.3blue1brown.com/lessons/dot-products/"
+        }
+      ]
+    },
+    {
+      "id": "eigen",
+      "title": "特征值与特征向量",
+      "chapter": "第5章 相似矩阵及二次型",
+      "requires": [
+        "properties",
+        "systems"
+      ],
+      "note": "特征向量经过矩阵作用后只发生数倍变化。$Ax=\\lambda x$移项得到$(A-\\lambda I)x=0$，要求$x\\ne0$，所以先解特征方程，再逐个求零空间。",
+      "example": "$A=\\operatorname{diag}(2,3)$时，$(1,0)^T$被放大2倍。向量$(1,1)^T$变成$(2,3)^T$，两个分量缩放不同，就不是特征向量。",
+      "links": [
+        {
+          "title": "3Blue1Brown讲特征向量",
+          "url": "https://www.3blue1brown.com/lessons/eigenvalues/"
+        }
+      ]
+    },
+    {
+      "id": "diagonal",
+      "title": "相似矩阵与对角化",
+      "chapter": "第5章 相似矩阵及二次型",
+      "requires": [
+        "basis",
+        "eigen"
+      ],
+      "note": "将特征向量排成矩阵$P$的列，逐列计算得到$AP=P\\Lambda$。只有凑足$n$个线性无关的特征向量，$P$才可逆，才能写成$P^{-1}AP=\\Lambda$。",
+      "example": "$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$只有特征值1。解$(A-I)x=0$得$x_2=0$，只有一个独立方向，不能对角化。重根本身还不能判定结果。"
+    },
+    {
+      "id": "quadratic",
+      "title": "二次型与正定性",
+      "chapter": "第5章 相似矩阵及二次型",
+      "requires": [
+        "orthogonal",
+        "diagonal"
+      ],
+      "note": "把二次型写成$x^TAx$时，交叉项由对称的两个位置共同产生，所以系数要平分。判断正定可依次检查顺序主子式是否都为正。",
+      "example": "$2x^2+2xy+3y^2$对应$\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}$，两个顺序主子式为2和5，都为正。若写成两个2，交叉项就变成了$4xy$。"
+    },
+    {
+      "id": "coordinates",
+      "title": "线性空间与基",
+      "chapter": "第6章 线性空间与线性变换",
+      "requires": [
+        "subspace"
+      ],
+      "optional": true,
+      "note": "坐标是在指定基下展开向量得到的系数。换基时向量本身不变，变化的是表示它的那列数。把基向量排成列就能将坐标还原为原向量。",
+      "example": "在基$(1,0),(1,1)$下，$(3,2)=1(1,0)+2(1,1)$，所以坐标为$(1,2)^T$，并非原先的$(3,2)^T$。"
+    },
+    {
+      "id": "transform",
+      "title": "线性变换及其矩阵",
+      "chapter": "第6章 线性空间与线性变换",
+      "requires": [
+        "coordinates"
+      ],
+      "optional": true,
+      "note": "确定一个线性变换，只要知道它在每个基向量上的像。把这些像在目标基下的坐标依次排成列，就得到了变换矩阵。",
+      "example": "平面逆时针旋转90°，两个标准基分别变成$(0,1)$和$(-1,0)$。按列写出$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$。若按行写，旋转方向就反了。"
+    }
+  ]
+}

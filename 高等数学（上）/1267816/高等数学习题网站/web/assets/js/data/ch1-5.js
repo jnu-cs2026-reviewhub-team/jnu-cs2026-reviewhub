@@ -38,7 +38,7 @@ export default {
 (13) $\lim\limits_{n\to\infty}\dfrac{1}{5}\left(1+\dfrac{1}{n}\right)\left(1+\dfrac{2}{n}\right)\left(1+\dfrac{3}{n}\right)=\dfrac{1}{5}$。
 (14) 通分：
 $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{-(x+2)}{1+x+x^2}=-1.$$`,
-      exp: String.raw`先判断是否属于“$\dfrac{0}{0}$”“$\dfrac{\infty}{\infty}$”等未定式：能代入就代入，不能代入就约去零因子、有理化或同除以最高次幂。`,
+      exp: String.raw`先把14个式子分开处理。分母极限非零的直接算，遇到$0/0$就找共同因子，变量趋于无穷时用最高次项比较。第(14)问两项分别发散，把它们放进同一个分式才看得见抵消。`,
       rubric: [
         {text: String.raw`(1)(2)(4)(5)(6)(10) 直接代入或简单化简后求值正确，每问1分`, score: 6},
         {text: String.raw`(3)(7)(8)(9)(12)(13) 约分或同除最高次幂后求值正确，每问1分`, score: 6},
@@ -54,14 +54,15 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
 (1) $\lim\limits_{x\to2}\dfrac{x^3+2x^2}{(x-2)^2}$；
 (2) $\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}$；
 (3) $\lim\limits_{x\to\infty}(2x^3-x+1)$。`,
-      ans: String.raw`(1) 因为 $\lim\limits_{x\to2}\dfrac{(x-2)^2}{x^3+2x^2}=\dfrac{0}{16}=0$，所以 $\lim\limits_{x\to2}\dfrac{x^3+2x^2}{(x-2)^2}=\infty$。
-(2) 因为 $\lim\limits_{x\to\infty}\dfrac{2x+1}{x^2}=\lim\limits_{x\to\infty}\left(\dfrac{2}{x}+\dfrac{1}{x^2}\right)=0$，所以 $\lim\limits_{x\to\infty}\dfrac{x^2}{2x+1}=\infty$。
-(3) 因为 $\lim\limits_{x\to\infty}\dfrac{1}{2x^3-x+1}=\lim\limits_{x\to\infty}\dfrac{\frac{1}{x^3}}{2-\frac{1}{x^2}+\frac{1}{x^3}}=0$，所以 $\lim\limits_{x\to\infty}(2x^3-x+1)=\infty$。`,
-      exp: String.raw`“$\dfrac{1}{\infty}=0$”型：先说明倒数的极限为 $0$，再得原式为无穷大。`,
+      ans: String.raw`(1)$x\to2$时分子趋于16，分母从两侧都以正值趋于0，商趋于$+\infty$。
+(2)写成$\frac{x}{2+1/x}$。分母趋于2，分子向两端分别趋于正、负无穷。
+(3)提出$x^3$得到$x^3(2-1/x^2+1/x^3)$，括号内趋于2，符号和增长方向由$x^3$决定。
+后两问在$x\to+\infty$时趋于$+\infty$，在$x\to-\infty$时趋于$-\infty$。合写为$x\to\infty$时函数趋于$\infty$，表示绝对值无限增大。`,
+      exp: String.raw`先问绝对值会不会无限增大，再单独看符号。平方在零点两侧同号，奇次幂在正负两端异号，所以别把三个结果都写成正无穷。`,
       rubric: [
-        {text: String.raw`(1) 说明倒数极限为 $0$ 并得原极限为 $\infty$，1分`, score: 1},
-        {text: String.raw`(2) 同法得 $\infty$，1分`, score: 1},
-        {text: String.raw`(3) 同法得 $\infty$，1分`, score: 1}
+        {text: String.raw`判明分母从正侧趋零`, score: 1},
+        {text: String.raw`把商的增长与$x/2$比较，说明两端符号`, score: 1},
+        {text: String.raw`提出最高次幂并说明两端趋势`, score: 1}
       ]
     },
     {
@@ -74,7 +75,7 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
 (2) $\lim\limits_{x\to\infty}\dfrac{\arctan x}{x}$。`,
       ans: String.raw`(1) 因为 $x^2\to0\ (x\to0)$，而 $\left|\sin\dfrac{1}{x}\right|\le1$ 有界，所以 $\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}=0$。
 (2) 因为 $\dfrac{1}{x}\to0\ (x\to\infty)$，而 $|\arctan x|<\dfrac{\pi}{2}$ 有界，所以 $\lim\limits_{x\to\infty}\dfrac{\arctan x}{x}=0$。`,
-      exp: String.raw`无穷小乘有界量仍是无穷小。`,
+      exp: String.raw`不必求$\sin(1/x)$自身的极限。找出每个乘积中有界的因子，用常数压住它，观察剩下的因子。`,
       rubric: [
         {text: String.raw`(1) 用“无穷小×有界量”得 $0$，1分`, score: 1},
         {text: String.raw`(2) 用“无穷小×有界量”得 $0$，1分`, score: 1}
@@ -90,18 +91,15 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
 (2) $b_n<c_n,\ n\in\mathbf{N}_+$；
 (3) $\lim\limits_{n\to\infty}a_nc_n$ 不存在；
 (4) $\lim\limits_{n\to\infty}b_nc_n$ 不存在。`,
-      ans: String.raw`(1) 错。取 $a_n=\dfrac{1}{n}$，$b_n=\dfrac{n}{n+1}$，则 $a_1=1>\dfrac{1}{2}=b_1$。
-(2) 错。取 $b_n=\dfrac{n}{n+1}$，$c_n=n-1$，都是非负数列且 $b_n\to1$，$c_n\to\infty$，但 $b_1=\dfrac{1}{2}>0=c_1$。
-(3) 错。取 $a_n=\dfrac{1}{n^2}$，$c_n=n$，则 $a_nc_n=\dfrac{1}{n}\to0$，极限存在。
-(4) 对。若 $\lim\limits_{n\to\infty}b_nc_n=L$ 存在，由于 $b_n\to1$，当 $n$ 充分大时 $b_n\ne0$，于是
-$$\lim_{n\to\infty}c_n=\lim_{n\to\infty}\frac{b_nc_n}{b_n}=\frac{L}{1}=L,$$
-与 $c_n\to\infty$ 矛盾，所以 $b_nc_n$ 的极限不存在。`,
-      exp: String.raw`极限只控制“充分靠后”的项，不能推出对一切 $n$ 成立；无穷大乘趋于 $1$ 的量仍是无穷大，可用反证法。`,
+      ans: String.raw`(1)错。令$a_n=2/n,b_n=1$，第一项已经违反$a_n<b_n$。
+(2)错。令$b_n=1,c_n=n-1$，有$c_1=0$。前两问把“充分大的$n$”换成了“所有$n$”，极限管不到开头的例外。
+(3)错。取$a_n=1/n,c_n=n$，乘积恒为1。若改成$a_n=1/n^2$，乘积还会趋于0。
+(4)对，这里的存在指有有限极限。因为$b_n\to1$，最终$b_n>1/2$。于是$b_nc_n\ge c_n/2\to+\infty$，不可能收敛到有限数。`,
+      exp: String.raw`第(1)(2)问只改第一项，极限变不变？后两问的区别在于$b_n$最终与0隔着一段距离，$a_n$却能抵消$c_n$的增长。`,
       rubric: [
-        {text: String.raw`(1) 判断错误并给出反例，1分`, score: 1},
-        {text: String.raw`(2) 判断错误并给出非负反例，1分`, score: 1},
-        {text: String.raw`(3) 判断错误并给出反例，1分`, score: 1},
-        {text: String.raw`(4) 判断正确并用反证法说明，1分`, score: 1}
+        {text: String.raw`前两问各给一个满足极限条件的非负反例`, score: 2},
+        {text: String.raw`构造乘积有有限极限的例子`, score: 1},
+        {text: String.raw`说明$b_nc_n$为何必然增大到正无穷`, score: 1}
       ]
     },
     {
@@ -116,7 +114,7 @@ $$\lim_{n\to\infty}c_n=\lim_{n\to\infty}\frac{b_nc_n}{b_n}=\frac{L}{1}=L,$$
       ans: String.raw`(1) 对。若 $\lim[f(x)+g(x)]$ 存在，则 $g(x)=[f(x)+g(x)]-f(x)$ 的极限也存在，与已知矛盾。
 (2) 错。取 $f(x)=\mathrm{sgn}\,x$，$g(x)=-\mathrm{sgn}\,x$，在 $x\to0$ 时两者的极限都不存在，但 $f(x)+g(x)=0$ 的极限存在。
 (3) 错。取 $f(x)=x$，$g(x)=\sin\dfrac{1}{x}$。当 $x\to0$ 时 $\lim f(x)=0$ 存在，$\lim g(x)$ 不存在，但 $f(x)g(x)=x\sin\dfrac{1}{x}\to0$，极限存在。`,
-      exp: String.raw`和的极限法则要求两个极限都存在；乘法中若存在极限的那个因子为 $0$，可能“压住”不存在的因子。`,
+      exp: String.raw`若和收敛，可以用减法反推出另一项收敛。若积收敛，同样的思路要用除法，先想想哪个极限值会让这一步失效。`,
       rubric: [
         {text: String.raw`(1) 判断正确并给出理由，1分`, score: 1},
         {text: String.raw`(2) 判断错误并给出反例，1分`, score: 1},
@@ -136,7 +134,7 @@ $$f(x)=A+\alpha,\quad g(x)=B+\beta,$$
 $$f(x)g(x)=(A+\alpha)(B+\beta)=AB+(A\beta+B\alpha+\alpha\beta).$$
 常数乘无穷小仍是无穷小，两个无穷小之积仍是无穷小，所以 $A\beta$、$B\alpha$、$\alpha\beta$ 都是无穷小，它们的和 $A\beta+B\alpha+\alpha\beta$ 也是无穷小。因此
 $$\lim f(x)g(x)=AB=\lim f(x)\cdot\lim g(x).$$`,
-      exp: String.raw`把函数写成“极限值+无穷小”，展开后逐项判断是否为无穷小。`,
+      exp: String.raw`把$f$写成目标值$A$加误差，把$g$写成$B$加误差。展开乘积后圈出唯一不含误差的那一项，剩下各项为什么都会消失？`,
       rubric: [
         {text: String.raw`写出 $f(x)=A+\alpha$，$g(x)=B+\beta$（$\alpha,\beta$ 为无穷小），2分`, score: 2},
         {text: String.raw`展开为 $AB+(A\beta+B\alpha+\alpha\beta)$，1分`, score: 1},

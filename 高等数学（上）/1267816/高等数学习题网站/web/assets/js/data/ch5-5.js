@@ -13,24 +13,21 @@ export default {
 (3)$\displaystyle\int_1^{+\infty}\sin\frac{1}{x^2}\mathrm{d}x$；　（4）$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{1+x|\sin x|}$；
 (5)$\displaystyle\int_1^{+\infty}\frac{x\arctan x}{1+x^3}\mathrm{d}x$；　（6）$\displaystyle\int_1^2\frac{\mathrm{d}x}{(\ln x)^3}$；
 (7)$\displaystyle\int_0^1\frac{x^4}{\sqrt{1-x^4}}\mathrm{d}x$；　（8）$\displaystyle\int_1^2\frac{\mathrm{d}x}{\sqrt[3]{x^2-3x+2}}$.`,
-      ans: String.raw`(1) 由于 $\displaystyle\lim_{x\to+\infty}x^2\cdot\frac{x^2}{x^4+x^2+1}=1$，因此 $\displaystyle\int_0^{+\infty}\frac{x^2}{x^4+x^2+1}\mathrm{d}x$ 收敛.
-(2) 由于 $\displaystyle\lim_{x\to+\infty}x^{\frac{5}{3}}\cdot\frac{1}{x\sqrt[3]{x^2+1}}=1$，因此 $\displaystyle\int_1^{+\infty}\frac{\mathrm{d}x}{x\sqrt[3]{x^2+1}}$ 收敛.
-(3) 由于 $\displaystyle\lim_{x\to+\infty}x^2\cdot\sin\frac{1}{x^2}=1$，因此 $\displaystyle\int_1^{+\infty}\sin\frac{1}{x^2}\mathrm{d}x$ 收敛.
-(4) 由于当 $x\geqslant0$ 时，$\dfrac{1}{1+x|\sin x|}\geqslant\dfrac{1}{1+x}$，且 $\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{1+x}$ 发散，因此 $\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{1+x|\sin x|}$ 发散.
-(5) 由于 $\displaystyle\lim_{x\to+\infty}x^2\cdot\frac{x\arctan x}{1+x^3}=\frac{\pi}{2}$，因此 $\displaystyle\int_1^{+\infty}\frac{\arctan x}{1+x^3}\mathrm{d}x$ 收敛.
-(6) $x=1$ 是被积函数的瑕点. 由于 $\displaystyle\lim_{x\to1^+}(x-1)\cdot\frac{1}{(\ln x)^3}=+\infty$，因此 $\displaystyle\int_1^2\frac{\mathrm{d}x}{(\ln x)^3}$ 发散.
-(7) $x=1$ 是被积函数的瑕点. 由于 $\displaystyle\lim_{x\to1^-}(1-x)^{\frac12}\cdot\frac{x^4}{\sqrt{1-x^4}}=\frac{1}{2}$，因此 $\displaystyle\int_0^1\frac{x^4\mathrm{d}x}{\sqrt{1-x^4}}$ 收敛.
-(8) 被积函数有两个瑕点：$x=1$，$x=2$. 由于 $\displaystyle\lim_{x\to1^+}(x-1)^{\frac13}\frac{1}{\sqrt[3]{x^2-3x+2}}=-1$，因此 $\displaystyle\int_1^{1.5}\frac{\mathrm{d}x}{\sqrt[3]{x^2-3x+2}}$ 收敛；又因为 $\displaystyle\lim_{x\to2^-}(x-2)^{\frac13}\frac{1}{\sqrt[3]{x^2-3x+2}}=1$，因此 $\displaystyle\int_{1.5}^2\frac{\mathrm{d}x}{\sqrt[3]{x^2-3x+2}}$ 收敛，故 $\displaystyle\int_1^2\frac{\mathrm{d}x}{\sqrt[3]{x^2-3x+2}}$ 收敛.`,
-      exp: String.raw`与 $p$ 积分比较，用比较判别法或极限形式判断收敛性。`,
+      ans: String.raw`在无穷远，$x^{-p}$可积要求$p>1$。靠近有限端点$a$时，$|x-a|^{-p}$可积要求$p<1$。
+(1)在$0$附近连续，在无穷远与$x^{-2}$等价，收敛。
+(2)$\sqrt[3]{x^2+1}\sim x^{2/3}$，连同前面的$x$给出$x^{-5/3}$，收敛。
+(3)$1/x^2\to0$，所以$\sin(1/x^2)\sim1/x^2$，收敛。
+(4)$|\sin x|\le1$使$\frac1{1+x|\sin x|}\ge\frac1{1+x}$。较小的函数积分已经发散，原积分发散。
+(5)$\arctan x\to\pi/2$，分子还有因子$x$，整体与$\pi/(2x^2)$等价，收敛。
+(6)当$x\to1^+$时，$\ln x\sim x-1$，被积函数与$(x-1)^{-3}$等价，发散。
+(7)$1-x^4=(1-x)(1+x+x^2+x^3)$，故在$1$附近与$\frac1{2\sqrt{1-x}}$等价，收敛。
+(8)两端都要查。取绝对值得$[(x-1)(2-x)]^{-1/3}$，在$1$和$2$附近分别与$(x-1)^{-1/3}$和$(2-x)^{-1/3}$等价，两端都可积，绝对收敛。`,
+      exp: String.raw`先确定在哪儿出问题，再找同阶的幂函数。无穷远和有限端点对幂次的要求正好相反。第(4)问不必追着振荡的正弦求极限。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1}
+        {text: String.raw`无穷远处的等价估计(1)至(3)`, score: 3},
+        {text: String.raw`振荡函数下界和反正切极限(4)(5)`, score: 2},
+        {text: String.raw`有限端点的同阶幂(6)(7)`, score: 2},
+        {text: String.raw`分别检查两端并判断绝对收敛(8)`, score: 3}
       ]
     },
     {
@@ -41,10 +38,11 @@ export default {
       q: String.raw`设反常积分 $\displaystyle\int_1^{+\infty}f^2(x)\mathrm{d}x$ 收敛，证明反常积分 $\displaystyle\int_1^{+\infty}\frac{f(x)}{x}\mathrm{d}x$ 绝对收敛.`,
       ans: String.raw`因为 $\left|\dfrac{f(x)}{x}\right|\leqslant\dfrac{f^2(x)+\frac{1}{x^2}}{2}$，由于 $\displaystyle\int_1^{+\infty}f^2(x)\mathrm{d}x$ 收敛，$\displaystyle\int_1^{+\infty}\frac{1}{x^2}\mathrm{d}x$ 也收敛，因此
 $\displaystyle\int_1^{+\infty}\left|\frac{f(x)}{x}\right|\mathrm{d}x$ 收敛，即 $\displaystyle\int_1^{+\infty}\frac{f(x)}{x}\mathrm{d}x$ 绝对收敛.`,
-      exp: String.raw`由 $|f|\cdot\dfrac1x\le\dfrac12\left(f^2+\dfrac1{x^2}\right)$，用比较判别法证明绝对收敛。`,
+      exp: String.raw`已知$f^2$可积，而$1/x$的平方也可积。把$\lvert f(x)\rvert$和$1/x$看成两个数，试着用平方和控制它们的积。`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`用平方和控制绝对值`, score: 4},
+        {text: String.raw`判断两个平方项均可积`, score: 2},
+        {text: String.raw`比较得绝对收敛`, score: 2}
       ]
     },
     {
@@ -65,11 +63,11 @@ $$\int_0^1\left(\ln\frac{1}{x}\right)^p\mathrm{d}x=\int_{+\infty}^0-u^p\mathrm{e
 当 $n>0$ 时，$\displaystyle\int_0^{+\infty}x^m\mathrm{e}^{-x^n}\mathrm{d}x=\int_0^{+\infty}\frac{1}{n}u^{\frac{m+1}{n}-1}\mathrm{e}^{-u}\mathrm{d}u=\frac{1}{n}\Gamma\left(\frac{m+1}{n}\right)$，
 当 $n<0$ 时，$\displaystyle\int_0^{+\infty}x^m\mathrm{e}^{-x^n}\mathrm{d}x=\int_{+\infty}^0\frac{1}{n}u^{\frac{m+1}{n}-1}\mathrm{e}^{-u}\mathrm{d}u=-\frac{1}{n}\Gamma\left(\frac{m+1}{n}\right)$，
 故 $\displaystyle\int_0^{+\infty}x^m\mathrm{e}^{-x^n}\mathrm{d}x=\frac{1}{|n|}\Gamma\left(\frac{m+1}{n}\right)$，当 $\dfrac{m+1}{n}>0$ 时收敛.`,
-      exp: String.raw`换元化为 $\Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\mathrm{d}x$ 的形式，并写出收敛范围。`,
+      exp: String.raw`目标是凑出$e^{-u}u^{s-1}$。先按指数选$u$，再把微分贡献的幂次算进去。第(3)问先想$n<0$时哪个端点对应无穷大。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`幂代换读出参数与系数`, score: 3},
+        {text: String.raw`对数代换并确定下端可积范围`, score: 3},
+        {text: String.raw`正负幂的积分方向和收敛条件`, score: 4}
       ]
     },
     {
@@ -78,12 +76,12 @@ $$\int_0^1\left(\ln\frac{1}{x}\right)^p\mathrm{d}x=\int_{+\infty}^0-u^p\mathrm{e
       type: 'calc',
       score: 8,
       q: String.raw`证明 $\Gamma\left(\dfrac{2k+1}{2}\right)=\dfrac{1\cdot3\cdot5\cdot\cdots\cdot(2k-1)\sqrt{\pi}}{2^k}$，其中 $k\in\mathbf{N}_+$.`,
-      ans: String.raw`$\displaystyle\Gamma\left(\frac{2k+1}{2}\right)=\frac{2k-1}{2}\Gamma\left(\frac{2k-1}{2}\right)=\frac{2k-1}{2}\cdot\frac{2k-3}{2}\Gamma\left(\frac{2k-3}{2}\right)$
-$$=\frac{2k-1}{2}\cdot\frac{2k-3}{2}\cdot\cdots\cdot\frac{1}{2}\Gamma\left(\frac{1}{2}\right)=\frac{1\cdot3\cdot5\cdot\cdots\cdot(2k-1)}{2^k}\sqrt{\pi}.$$`,
-      exp: String.raw`用 $\Gamma(s+1)=s\Gamma(s)$ 逐次化简；倍量公式用换元与对称性证明。 本题考查：第4题。`,
+      ans: String.raw`用$\Gamma(s+1)=s\Gamma(s)$逐次降阶，$k$次后得到$\Gamma(k+\tfrac12)=\left(\prod_{j=1}^k\frac{2j-1}{2}\right)\Gamma(\tfrac12)$。代入$\Gamma(\tfrac12)=\sqrt\pi$，分母有$k$个$2$，故结果为$\frac{(2k-1)!!}{2^k}\sqrt\pi$。`,
+      exp: String.raw`$\Gamma$函数的参数每降$1$就能提出一个因子。从$k+1/2$倒着数到$1/2$，一共需要几步？`,
       rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
+        {text: String.raw`递推至半整数初值`, score: 3},
+        {text: String.raw`整理奇数连乘与分母`, score: 3},
+        {text: String.raw`代入半整数初值`, score: 2}
       ]
     },
     {
@@ -94,18 +92,14 @@ $$=\frac{2k-1}{2}\cdot\frac{2k-3}{2}\cdot\cdots\cdot\frac{1}{2}\Gamma\left(\frac
       q: String.raw`证明以下各式（其中 $n\in\mathbf{N}_+$）：
 (1)$2\cdot4\cdot6\cdot\cdots\cdot2n=2^n\Gamma(n+1)$；　（2）$1\cdot3\cdot5\cdot\cdots\cdot(2n-1)=\dfrac{\Gamma(2n)}{2^{n-1}\Gamma(n)}$；
 (3)$\sqrt{\pi}\Gamma(2n)=2^{2n-1}\Gamma(n)\Gamma\left(n+\dfrac{1}{2}\right)$（勒让德(Legendre)倍量公式）.`,
-      ans: String.raw`(1) $2\cdot4\cdot6\cdot\cdots\cdot(2n)=2^nn!=2^n\Gamma(n+1)$.
-(2) $1\cdot3\cdot5\cdot\cdots\cdot(2n-1)=\dfrac{(2n-1)!}{2\cdot4\cdot6\cdot\cdots\cdot(2n-2)}=\dfrac{\Gamma(2n)}{2^{n-1}(n-1)!}=\dfrac{\Gamma(2n)}{2^{n-1}\Gamma(n)}$.
-(3) 因为 $\sqrt{\pi}\Gamma(2n)=(2n-1)!\sqrt{\pi}$，
-$$\Gamma(n)\Gamma\left(n+\frac12\right)=(n-1)!\frac{1\cdot3\cdot5\cdot\ldots\cdot(2n-1)\sqrt{\pi}}{2^n}$$
-$$=\frac{2\cdot4\cdot6\cdot\ldots\cdot(2n-2)}{2^{n-1}}\cdot\frac{1\cdot3\cdot5\cdot\ldots\cdot(2n-1)\sqrt{\pi}}{2^n}$$
-$$=\frac{(2n-1)!}{2^{2n-1}}\sqrt{\pi},$$
-因此结论成立.`,
-      exp: String.raw`用 $\Gamma(s+1)=s\Gamma(s)$ 逐次化简；倍量公式用换元与对称性证明。 本题起手：(1) $2\cdot4\cdot6\cdot\cdots\cdot(2n)=2^nn!=2^n\Gamma(n+1)$。`,
+      ans: String.raw`(1)每个偶数提出一个$2$，得到$2^nn!=2^n\Gamma(n+1)$。
+(2)$(2n-1)!$里只有$n-1$个偶数，除去它们，奇数积为$(2n-1)!!=\frac{(2n-1)!}{2^{n-1}(n-1)!}=\frac{\Gamma(2n)}{2^{n-1}\Gamma(n)}$。
+(3)由半整数递推，$\Gamma(n+\tfrac12)=\frac{(2n-1)!!}{2^n}\sqrt\pi$。代入第(2)问，得$\Gamma(n+\tfrac12)=\frac{\Gamma(2n)\sqrt\pi}{2^{2n-1}\Gamma(n)}$，移项即得所证等式。`,
+      exp: String.raw`把$(2n-1)!$拆成奇数积和偶数积。第(3)问把第(2)问的奇数积再用上一题的半整数公式表示。`,
       rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
+        {text: String.raw`从偶数积提出公因子`, score: 3},
+        {text: String.raw`用阶乘除去偶数积`, score: 3},
+        {text: String.raw`代入半整数公式整理倍量关系`, score: 4}
       ]
     }
   ]

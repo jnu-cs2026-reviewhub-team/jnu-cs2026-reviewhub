@@ -1,0 +1,61 @@
+/* 8. 响应式：断点覆盖，必须最后加载。 */
+/* ============ 响应式 ============ */
+@media(max-width:1040px){
+  .type-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .quiz-wrap{grid-template-columns:1fr;padding-bottom:32px}
+  .quiz-wrap>.quiz-side{display:none}
+  .sheet-grid{grid-template-columns:repeat(10,1fr)}
+  .sheet-fab{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);
+    background:var(--bg-soft);color:var(--txt);font-family:inherit;font-size:13px;cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .sheet-fab b{font-family:var(--sans);color:var(--cyan);font-weight:600}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero-actions .btn{width:100%}
+  .topbar-in{height:58px;gap:10px}
+  .nav button{padding:7px 9px;font-size:12.5px}
+  .brand small{display:none}
+
+  .type-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .mine-grid{grid-template-columns:1fr}
+  .qcard{padding:20px 18px}
+  .qstem{font-size:15.5px}
+  .result-head{padding:24px 20px;gap:22px}
+
+  .code{font-size:12px;padding:13px 14px}
+  .tf-row{grid-template-columns:1fr}
+}
+
+@media(max-width:380px){
+  .quiz-main .quiz-nav .btn {padding:12px 10px;font-size:14px}
+  .quiz-main .quiz-nav .btn.ghost {padding-inline:2px;border:0}
+  .quiz-main .quiz-nav {gap:4px}
+}
+
+/* ============ 手机端触控尺寸与首页首屏 ============ */
+@media(max-width:760px){
+  .btn.sm{min-height:40px;padding:9px 13px}
+  .qhead .fav{min-width:40px;min-height:40px;display:grid;place-items:center;padding:0}
+  .qhead .report-link{min-height:40px}
+  .sheet-fab{min-height:44px;padding:10px 16px}
+  .report-link{min-height:40px}
+  .sheet-grid{grid-template-columns:repeat(6,1fr);gap:8px}
+  .sheet-grid button{aspect-ratio:auto;height:44px;min-height:44px;font-size:12.5px}
+  .sp-filter,.sp-select,.sp-input{min-height:40px}
+  .qr-toc a{min-height:40px;display:inline-flex;align-items:center;padding:8px 13px}
+  .si-pt{min-height:30px;display:inline-flex;align-items:center}
+  .book-item .ft .report-link,.review-item .rh .report-link{margin-left:auto}
+  .home-wrap .block-mine{margin-top:36px}
+  .home-wrap footer{padding-top:36px}
+  /* 手机端关闭大范围毛玻璃，降低滚动掉帧；颜色令牌不变 */
+  .card{backdrop-filter:none}
+  .topbar{backdrop-filter:none}
+}
+@media(max-width:360px){
+  .sheet-grid{grid-template-columns:repeat(5,1fr)}
+}

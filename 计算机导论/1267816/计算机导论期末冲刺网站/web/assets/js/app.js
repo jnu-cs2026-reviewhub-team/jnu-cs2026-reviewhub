@@ -1,5 +1,13 @@
+import { afterPractice } from '../../../../../../framework/notices.js';
+import { practiceFrame, practiceOptions, practiceMeta, restoreWork } from '../../../../../../framework/practice.js';
+import { chapterRow, launch } from '../../../../../../framework/ui.js';
+import { installStudy } from '../../../../../../framework/native.js';
+import { openProgress } from '../../../../../../framework/progress.js';
 import { BANK } from './data.js';
-import { judgeSql, sqlResultHTML } from './sqljudge.js';
+import { judgeSql, sqlResultHTML, resultTable } from './sqljudge.js';
+
+import { markBlanks, objScore, objCorrect, examQuestions, recordOutcome } from './grading.js';
+import { seedsFor } from './sql-tests.js';
 
 const META = BANK.meta;
 const CHAPTERS = BANK.chapters;
@@ -9,16 +17,11 @@ const CHMAP = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
 const QMAP = Object.fromEntries(QS.map(q => [q.id, q]));
 
 const KEY = 'jidao.v1';
-const DEF = { wrong: {}, wrongStreak: {}, fav: {}, progress: {}, drafts: {}, attempts: {} };
-let store = Object.assign({}, DEF, loadStore());
-['wrong', 'wrongStreak', 'fav', 'progress', 'drafts', 'attempts'].forEach(k => {
-  if (!store[k] || typeof store[k] !== 'object' || Array.isArray(store[k])) store[k] = {};
-});
-function loadStore() {
-  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
-}
+const {store, persist} = openProgress(KEY, {wrongStreak: {}, drafts: {}});
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  store.exam = exam;
+  store.resultOpen = view === 'result';
+  persist();
 }
 
 const SUBJECTIVE = new Set(['noun', 'comp', 'short', 'sqlwrite']);
@@ -33,18 +36,15 @@ const app = document.getElementById('app');
 let view = 'home';
 let viewArg = null;
 let session = null;
-let exam = null;
+let exam = store.exam ?? null;
+if (exam && !exam.result) view = 'exam';
+if (exam?.result && store.resultOpen) view = 'result';
 let timerId = null;
 let examSel = new Set(CHAPTERS.map(c => c.id));
 const searchState = { term: '', ch: '', type: '' };
 
 /* ---------------- 基础工具 ---------------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = s => String(s == null ? '' : s)
-  .trim().toLowerCase()
-  .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 65248))
-  .replace(/\s+/g, '')
-  .replace(/[。；，、]/g, '');
 const fmtNum = n => String(Math.round(Number(n || 0) * 100) / 100);
 const priClass = p => PRI_CLASS[p] || 'aware';
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -84,13 +84,6 @@ function settleAsk(v) {
   const r = askResolve; askResolve = null;
   if (r) r(v);
 }
-function setTheme(t) {
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem('reviewhub.nav.theme', t); } catch (e) {}
-  const btn = document.getElementById('themeBtn');
-  if (btn) btn.textContent = t === 'dark' ? '◐' : '◑';
-}
-function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
 function wrongCount() { return Object.keys(store.wrong).length; }
 function favCount() { return Object.keys(store.fav).length; }
 function doneCount() { return Object.keys(store.progress).length; }
@@ -104,6 +97,9 @@ function validResume() {
 }
 function saveResume() {
   if (!session || session.done || !session.ids.length) return;
+  if (validResume() && store.resume !== session && session.idx === 0 &&
+      !Object.keys(session.submitted).length && !Object.keys(session.drafts).length &&
+      !Object.keys(session.sel).length && !Object.keys(session.revealed).length) return;
   store.resume = session;
   save();
 }
@@ -115,25 +111,53 @@ function selfFull(q) { return q.rubric.reduce((a, it) => a + Number(it.p), 0); }
 const REPO_ISSUE_URL = 'https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/issues/new';
 function reportUrl(site, q) {
   const id = q && q.id ? q.id : '';
-  const title = '[题目纠错] ' + site + (id ? ' · ' + id : '');
+  const title = '[题目纠错] ' + site + (id ? ' ' + id : '');
   const page = location.href.split('#')[0];
-  const body = ['站点：' + site, id ? ('题目 ID：' + id) : '', '页面：' + page, '', '问题描述（题面 / 答案 / 解析哪里不对）：', ''].filter(Boolean).join('\n');
+  const body = ['站点：' + site, id ? ('题号：' + id) : '', '页面：' + page, '', '问题描述（题面 / 答案 / 解析哪里不对）：', ''].filter(Boolean).join('\n');
   return REPO_ISSUE_URL + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
 }
 
-function badges(q) {
+function badges(q,practice=false) {
   let h = '';
-  if (q.ch === 'sql') h += `<button type="button" class="chip link" data-act="go" data-v="sql">SQL上机</button>`;
-  else h += `<button type="button" class="chip link" data-act="chapter" data-ch="${q.ch}">第${q.ch}章</button>`;
+  if (!practice && q.ch === 'sql') h += `<button type="button" class="chip link" data-act="go" data-v="sql">SQL上机</button>`;
+  else if (q.ch !== 'sql') h += `<button type="button" class="chip link" data-act="chapter" data-ch="${q.ch}">第${q.ch}章</button>`;
   h += `<span class="chip">${esc(q.point)}</span>`;
-  if (q.priority === '重点') h += `<span class="badge core">重点</span>`;
-  if (String(q.origin).startsWith('AI')) h += `<span class="badge origin">AI原创</span>`;
+  let tags = '';
+  if (q.priority === '重点') tags += `<span class="badge core">重点</span>`;
+  if (String(q.origin).startsWith('AI')) tags += `<span class="badge origin">AI原创</span>`;
+  const report = `<a class="report-link" href="${reportUrl('计算机导论期末冲刺站', q)}" target="_blank" rel="noopener">纠错</a>`;
+  if (practice) return practiceMeta(typeLabel(q),tags,h,report);
+  h += tags;
   h += `<span class="chip">${esc(typeLabel(q))}</span>`;
-  h += `<a class="report-link" href="${reportUrl('计算机导论期末冲刺站', q)}" target="_blank" rel="noopener">纠错</a>`;
-  return h;
+  return h + report;
 }
 function stemHTML(q) {
-  return `<div class="q-stem">${esc(q.q)}</div>` + (q.type === 'sqlwrite' && q.schema ? `<pre class="code-block">${esc(q.schema)}</pre>` : '');
+  let html = `<div class="q-stem">${esc(q.q)}</div>`;
+  if (q.schema) html += `<pre class="code-block">${esc(q.schema)}</pre>`;
+  for (const name of q.tables || []) html += `<b>${esc(name)}</b>${resultTable(BANK.tables[name])}`;
+  if (q.query) html += `<pre class="code-block">${esc(q.query)}</pre>`;
+  if (q.type === 'sqlwrite' && q.id !== 'sql-write-1') {
+    html += `<details><summary>查看测试数据</summary>${seedsFor(q).map((sql, i) =>
+      `<h4>第${i + 1}组</h4><pre class="code-block">${esc(sql)}</pre>`).join('')}</details>`;
+  }
+  return html;
+}
+
+function answerHTML(q) {
+  return (q.answerTable ? resultTable(q.answerTable) : '') + esc(q.ans);
+}
+
+function reviewHTML(q) {
+  return stemHTML(q) + (q.opts || []).map((o, i) => `<div class="exp">${String.fromCharCode(65 + i)}. ${esc(o)}</div>`).join('');
+}
+
+function regradeHTML(q, values, accepted, mode) {
+  if (q.type !== 'fill') return '';
+  return markBlanks(q, values).map((ok, i) => {
+    if (ok || !String(values[i] || '').trim()) return '';
+    const undo = accepted?.[i];
+    return `<button type="button" class="btn sm" data-act="accept-fill" data-mode="${mode}" data-qid="${q.id}" data-i="${i}">第${i + 1}空${undo ? '撤销给分' : '我的写法也对'}</button>`;
+  }).join('');
 }
 function answerDisplay(q, user) {
   if (q.type === 'fill') {
@@ -149,45 +173,6 @@ function userHasAnswer(q, ans, fillAns) {
     return v.some(x => String(x || '').trim() !== '');
   }
   return !!ans;
-}
-
-/* ---------------- 判分与记录 ---------------- */
-function fillOk(q, vals) {
-  vals = vals || [];
-  return q.blanks.every((acc, i) => acc.some(a => norm(a) === norm(vals[i] || '')));
-}
-function objCorrect(q, ans) {
-  if (q.type === 'fill') return fillOk(q, ans);
-  if (q.type === 'multi') return String(ans || '').split('').sort().join('') === q.ans.split('').sort().join('');
-  return ans === q.ans;
-}
-function objScore(q, ans, each) {
-  if (q.type === 'fill') return fillOk(q, ans) ? each : 0;
-  if (q.type === 'multi') {
-    const user = String(ans || '');
-    if (!user) return 0;
-    const full = q.ans.split('').sort().join('');
-    const u = user.split('').sort().join('');
-    if (u === full) return each;
-    if ([...u].every(c => q.ans.includes(c))) return each / 2;
-    return 0;
-  }
-  return ans === q.ans ? each : 0;
-}
-function recordOutcome(q, ok) {
-  store.attempts[q.id] = (store.attempts[q.id] || 0) + 1;
-  if (ok) {
-    store.progress[q.id] = 'ok';
-    if (store.wrong[q.id]) {
-      store.wrongStreak[q.id] = (store.wrongStreak[q.id] || 0) + 1;
-      if (store.wrongStreak[q.id] >= 2) { delete store.wrong[q.id]; delete store.wrongStreak[q.id]; }
-    }
-  } else {
-    if (store.progress[q.id] !== 'ok') store.progress[q.id] = 'partial';
-    store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
-    store.wrongStreak[q.id] = 0;
-  }
-  save();
 }
 
 /* ---------------- 列表构建 ---------------- */
@@ -248,11 +233,8 @@ function buildList(scope, val, filter) {
 
 async function startSession(list, title, back = null) {
   if (!list.length) { toast('当前范围内没有题目'); return; }
-  if (exam && !exam.result) {
-    if (!await askConfirm('模拟考试尚未交卷，离开将结束本次考试，确定离开吗？')) return;
-    exam = null; stopTimer();
-  }
-  session = { ids: list.map(q => q.id), idx: 0, sel: {}, fillAns: {}, submitted: {}, revealed: {}, rubric: {}, scores: {}, title, back, done: false };
+  session = { ids: list.map(q => q.id), idx: 0, sel: {}, drafts: {}, accepted: {}, submitted: {}, revealed: {}, rubric: {}, scores: {}, title, back, done: false };
+  restoreWork(store, validResume(), session, session.ids);
   view = 'practice'; viewArg = null;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -260,7 +242,8 @@ async function startSession(list, title, back = null) {
 
 /* ---------------- 视图：导航与首页 ---------------- */
 function renderNav() {
-  const navItems = [['home', '题库'], ['sql', 'SQL上机'], ['keylist', '重点考点'], ['exam', '模拟考试'], ['wrong', '错题本'], ['fav', '收藏']];
+  const navItems = [['home', '题库'], ['sql', 'SQL上机'], ['keylist', '考点'], ['exam', '模拟考试'], ['wrong', '错题本'], ['fav', '收藏']]
+    .filter(([key]) => view !== 'home' || key !== 'exam');
   let active = view;
   if (view === 'chapter' || view === 'chapters' || view === 'types' || view === 'search') active = 'home';
   if (view === 'result' || view === 'paper') active = 'exam';
@@ -270,54 +253,26 @@ function renderNav() {
   }
   document.getElementById('nav').innerHTML = navItems.map(([k, label]) =>
     `<button type="button" data-act="go" data-v="${k}" class="${active === k ? 'on' : ''}">${label}${k === 'wrong' && wrongCount() ? `(${wrongCount()})` : ''}${k === 'fav' && favCount() ? `(${favCount()})` : ''}</button>`
-  ).join('') + `<button type="button" class="icon-btn" id="themeBtn" data-act="theme" title="切换浅色或深色" aria-label="切换主题">${document.documentElement.dataset.theme === 'dark' ? '◐' : '◑'}</button>`;
+  ).join('');
 }
 
 function chapterCard(c) {
   const qs = QS.filter(q => q.ch === c.id);
-  const types = new Set(qs.map(q => q.type));
-  const core = qs.filter(q => q.priority === '重点').length;
   const done = qs.filter(q => store.progress[q.id]).length;
   const wrong = qs.filter(q => store.wrong[q.id]).length;
-  const pct = qs.length ? Math.round(done / qs.length * 100) : 0;
-  return `<article class="card set-card" data-act="chapter" data-ch="${c.id}">
-    <div class="no">${String(c.id).padStart(2, '0')}</div>
-    <h3>${esc(c.name)}</h3>
-    <div class="sub">${c.priority ? `<span class="pri-tag core">${esc(c.priority)}</span>` : ''}${qs.length}题</div>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="set-foot"><span>已练${done}/${qs.length}</span>${wrong ? `<span>错题${wrong}</span>` : ''}</div>
-    <button type="button" class="btn ${done ? '' : 'primary'}">${done ? '继续练习' : '开始练习'}</button>
-  </article>`;
-}
-
-function resumeBarHTML(rs) {
-  if (!rs) return '';
-  const answered = Object.keys(rs.submitted || {}).length;
-  return `<div class="card resume-bar">
-    <div class="rb-ic">▶</div>
-    <div class="rb-txt">
-      <h4>上次没做完：${esc(rs.title || '练习')}</h4>
-      <p>停在第${Math.min((rs.idx || 0) + 1, rs.ids.length)}/${rs.ids.length}题，已答${answered}题</p>
-    </div>
-    <div class="rb-act">
-      <button type="button" class="btn primary" data-act="resume-session">继续答题 →</button>
-      <button type="button" class="btn sm ghost" data-act="discard-resume">放弃</button>
-    </div>
-  </div>`;
+  return chapterRow({
+    title: '第' + c.id + '章 ' + c.name, done, total:qs.length, subtitle:wrong ? wrong + '道错题' : c.priority,
+    act: `data-act="chapter" data-ch="${c.id}"`
+  });
 }
 
 function homeHTML() {
   const total = QS.length;
   const done = doneCount(), ok = okCount(), wrong = wrongCount(), fav = favCount();
-  const mastery = total ? ok / total : 0;
-  const pct = Math.round(mastery * 100);
-  const circ = 2 * Math.PI * 56;
-  const dash = circ * (1 - mastery);
   const rs = validResume();
-  const ringTitle = pct >= 80 ? '状态很好，稳住' : pct >= 40 ? '进度过半，继续推进' : '从第一题开始吧';
+  const next = CHAPTERS.find(c => QS.some(q => q.ch === c.id && !store.progress[q.id]));
   const typeCards = TYPE_ORDER.map(t => {
     const all = QS.filter(q => q.ch !== 'sql' && q.type === t);
-    const d = all.filter(q => store.progress[q.id]).length;
     return `<button type="button" class="type-card" data-act="start" data-scope="type" data-val="${t}">
       <div class="ic c-${t}">${TYPE_TAG[t]}</div>
       <h4>${TYPE_LABEL[t]}</h4>
@@ -325,55 +280,27 @@ function homeHTML() {
       <span class="acc">→</span>
     </button>`;
   }).join('');
-  return `<section class="hero">
-    <div>
-      <h1>${total}道题，<br><span>按重点刷透。</span></h1>
-      <div class="hero-actions">
-        ${rs ? `<button type="button" class="btn primary" data-act="resume-session">继续上次进度 →</button>`
-             : `<button type="button" class="btn primary" data-act="start" data-scope="ch" data-val="1">开始第一章 →</button>`}
-        <button type="button" class="btn" data-act="start" data-scope="random">随机20题</button>
-        <button type="button" class="btn" data-act="go" data-v="search">搜索题目</button>
-        <button type="button" class="btn" data-act="go" data-v="exam">模拟考试</button>
-      </div>
-    </div>
-    <div class="card hero-stats">
-      <div class="ring-wrap">
-        <div class="ring">
-          <svg width="132" height="132" viewBox="0 0 132 132">
-            <defs><linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3EE9FF"/><stop offset="60%" stop-color="#8FB4FF"/><stop offset="100%" stop-color="#A08CFF"/></linearGradient></defs>
-            <circle class="track" cx="66" cy="66" r="56" stroke-width="9"/>
-            <circle class="bar" cx="66" cy="66" r="56" stroke-width="9" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"/>
-          </svg>
-          <div class="ring-txt"><b>${pct}<span style="font-size:13px">%</span></b><small>掌握度</small></div>
-        </div>
-        <div class="ring-info">
-          <h3>${ringTitle}</h3>
-          <p>已掌握${ok}/${total}题</p>
-        </div>
-      </div>
-      <div class="mini-stats">
-        <div class="mini"><b>${done}</b><span>已练题数</span></div>
-        <div class="mini"><b>${ok}</b><span>已掌握</span></div>
-        <div class="mini"><b>${wrong}</b><span>错题</span></div>
-      </div>
-    </div>
-  </section>
-  ${resumeBarHTML(rs)}
-  <section class="block">
-    <div class="card exam-entry">
-      <div>
-        <h3>模拟考试</h3>
-        <p>按7大题组卷，满分100分，限时${META.exam.minutes}分钟。</p>
-      </div>
-      <div class="ee-act">
-        <button type="button" class="btn primary" data-act="go" data-v="exam">组一份模拟卷 →</button>
-        <button type="button" class="btn" data-act="go" data-v="paper">练习卷自测</button>
-      </div>
-    </div>
-  </section>
+  const upcoming = next ? '第' + next.id + '章 ' + next.name : '各章已练完';
+  const home = launch({
+    title: rs ? rs.title : upcoming,
+    summary: rs ? '第' + (rs.idx + 1) + '/' + rs.ids.length + '题' :
+      next ? '本章还有' + QS.filter(q => q.ch === next.id && !store.progress[q.id]).length + '题没练' : '可以做一份整卷，或单独练SQL。',
+    primary: rs ? '<button data-resume class="btn primary" data-act="resume-session">继续答题</button>' :
+      next ? `<button class="btn primary" data-act="start" data-scope="ch" data-val="${next.id}">${done ? '继续练习' : '开始第一章'}</button>` :
+      '<button class="btn primary" data-act="go" data-v="sql">练SQL</button>',
+    discard: rs ? '<button class="btn ghost" data-act="discard-resume">放弃</button>' : '',
+    search: 'data-act="go" data-v="search"',
+    tools: `<button data-act="start" data-scope="random">随机20题</button>
+      <button data-act="go" data-v="paper">练习卷自测</button>
+      <button data-act="go" data-v="exam">模拟考试</button>`,
+    progress: `<span>${done ? '已练'+done+'/' : '共'}${total}题</span>${done ? '<span>答对'+ok+'题</span>' : ''}
+      ${wrong ? '<button data-act="go" data-v="wrong">错题'+wrong+'</button>' : ''}
+      ${exam?.result ? `<button data-act="go" data-v="result">上次成绩${fmtNum(resultTotals().total)}/${exam.result.fullScore}，查看答卷</button>` : ''}`
+  });
+  return `${home}
   <section class="block">
     <div class="sec-head"><div><h2>按章节练习</h2></div></div>
-    <div class="set-grid">${CHAPTERS.map(chapterCard).join('')}</div>
+    <div class="rh-chapters">${CHAPTERS.map(chapterCard).join('')}</div>
   </section>
   <section class="block">
     <div class="sec-head"><div><h2>专项突破</h2></div></div>
@@ -407,7 +334,7 @@ function chaptersHTML() {
   return `<section class="page-head">
       <h1>按章节练习</h1>
     </section>
-    <div class="section"><div class="set-grid">${CHAPTERS.map(chapterCard).join('')}</div></div>`;
+    <div class="section"><div class="rh-chapters">${CHAPTERS.map(chapterCard).join('')}</div></div>`;
 }
 
 function chapterHTML(ch) {
@@ -477,8 +404,8 @@ function sqlHTML() {
   ];
   return `<section class="hero">
     <div>
-      <h1>SQL上机<br><span>按模块练透。</span></h1>
-      <p class="lead">MySQL五个重点：创建表、插入数据、查询、更新、删除。</p>
+      <h1>SQL上机</h1>
+      <p class="lead">写SQL时用浏览器里的SQLite运行。标有MySQL的语法题按MySQL作答。</p>
       <div class="hero-actions">
         <button type="button" class="btn primary" data-act="start" data-scope="sql" data-val="all">练全部（${all.length}）</button>
         <button type="button" class="btn" data-act="go" data-v="home">返回题库</button>
@@ -558,11 +485,10 @@ function paperIntroHTML() {
 }
 
 function examPool() {
-  const chs = [...examSel];
   const out = {};
   let ok = true;
   META.blueprint.forEach(b => {
-    const n = QS.filter(q => q.type === b.type && q.ch !== 'sql' && chs.includes(q.ch)).length;
+    const n = examQuestions(QS, b.type, examSel).length;
     out[b.type] = { have: n, need: b.count, ok: n >= b.count };
     if (n < b.count) ok = false;
   });
@@ -571,7 +497,7 @@ function examPool() {
 
 function examSetupHTML() {
   const pool = examPool();
-  const cards = META.blueprint.map(b => `<div class="stat"><b>${b.count}题</b><span>${esc(b.name)}，每题${fmtNum(b.each)}分</span></div>`).join('');
+  const cards = META.blueprint.map(b => `<div class="stat"><b>${b.count}题</b><span>${esc(b.name)}，${b.type === 'fill' ? '每空1分' : `每题${fmtNum(b.each)}分`}</span></div>`).join('');
   const chBoxes = CHAPTERS.map(c => {
     const on = examSel.has(c.id);
     return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-input="exam-ch" value="${c.id}" ${on ? 'checked' : ''}><span>第${c.id}章 ${esc(c.name)}</span></label>`;
@@ -612,9 +538,8 @@ function buildExam(mode) {
       sections.push({ type: t, name: bp.name, each: bp.each, note: bp.note || '', questions: qids, max: qids.length * bp.each });
     });
   } else {
-    const chs = [...examSel];
     META.blueprint.forEach(b => {
-      const pool = QS.filter(q => q.type === b.type && q.ch !== 'sql' && chs.includes(q.ch));
+      const pool = examQuestions(QS, b.type, examSel);
       const picked = sample(pool, b.count);
       sections.push({ type: b.type, name: b.name, each: b.each, note: b.note || '', questions: picked.map(q => q.id), max: b.count * b.each });
     });
@@ -641,8 +566,8 @@ function startTimer() {
     if (el) { el.textContent = fmtTime(left); el.classList.toggle('warn', left < 10 * 60 * 1000); }
     if (left <= 0) finishExam(true);
   };
-  paint();
   timerId = setInterval(paint, 1000);
+  paint();
 }
 function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
 
@@ -655,6 +580,11 @@ function examAnswered(it) {
   if (SUBJECTIVE.has(q.type)) return !!(exam.drafts[q.id] || '').trim();
   return !!exam.answers[q.id];
 }
+function updateAnswerCard() {
+  const button = document.querySelector(`[data-act="exam-jump"][data-i="${exam.idx}"]`);
+  button.classList.toggle('done', examAnswered(exam.order[exam.idx]));
+}
+
 function examOptBtn(q, k, text, sel) {
   let cls = 'opt';
   if (q.type === 'multi') { if (sel.includes(k)) cls += ' sel'; }
@@ -664,16 +594,15 @@ function examOptBtn(q, k, text, sel) {
 
 function examHTML() {
   if (!exam) return examSetupHTML();
-  if (exam.result) return resultHTML();
+  if (exam.result) return examSetupHTML();
   const item = exam.order[exam.idx];
   if (!item) return examSetupHTML();
   const q = QMAP[item.qid];
   const sec = exam.sections[item.si];
   const total = exam.order.length;
   const left = Math.max(0, exam.endAt - Date.now());
-  let body = `<div class="q-meta">${badges(q)}<span class="chip">${esc(sec.name)}</span><span class="chip">本题${fmtNum(sec.each)}分</span><span class="chip">第${exam.idx + 1}题/共${total}题</span></div>`;
-  body += `<div class="q-stem">${esc(q.q)}</div>`;
-  if (q.type === 'sqlwrite' && q.schema) body += `<pre class="code-block">${esc(q.schema)}</pre>`;
+  let body = `<div class="q-meta"><span class="chip">${esc(sec.name)}</span><span class="chip">本题${fmtNum(sec.each)}分</span><span class="chip">第${exam.idx + 1}题/共${total}题</span></div>`;
+  body += stemHTML(q);
   if (q.type === 'fill') {
     const vals = exam.fillAns[q.id] || [];
     body += `<div class="fill-list">${q.blanks.map((_, i) => `<div class="fill-row"><label for="ef-${q.id}-${i}">第${i + 1}空</label><input id="ef-${q.id}-${i}" type="text" autocomplete="off" data-input="exam-fill" data-qid="${q.id}" data-i="${i}" value="${esc(vals[i] || '')}"></div>`).join('')}</div>`;
@@ -704,7 +633,7 @@ function examHTML() {
         <div class="q-nav">
           <button type="button" class="btn sm ghost" data-act="exam-prev" ${exam.idx === 0 ? 'disabled' : ''}>← 上一题</button>
           <button type="button" class="btn sm" data-act="exam-next" ${exam.idx === total - 1 ? 'disabled' : ''}>下一题 →</button>
-          <span class="hint">${q.type === 'multi' ? '多选题：少选得1分，多选不得分' : SUBJECTIVE.has(q.type) ? '主观题交卷后对照要点自评' : ''}</span>
+          <span class="hint">${q.type === 'multi' ? '多选题：少选得1分，多选不得分' : SUBJECTIVE.has(q.type) ? '主观题交卷后对照要点自评' : q.type === 'fill' ? '每空1分' : ''}</span>
         </div>
       </section>
     </div>${side}</div>`;
@@ -712,14 +641,15 @@ function examHTML() {
 
 async function finishExam(auto = false) {
   if (!exam || exam.result) return;
-  if (!auto) {
+  if (auto) settleAsk(false);
+  else {
     const un = exam.order.filter(it => !examAnswered(it)).length;
-    if (!await askConfirm(`确定交卷吗？当前还有${un}题未作答。`)) return;
+    if (!await askConfirm(`确定交卷吗？还有${un}题没答。`)) return;
   }
   stopTimer();
   const result = {
     mode: exam.mode, auto, submittedAt: Date.now(), sections: [], details: {}, self: {}, each: {},
-    objective: 0, fullScore: 0
+    fullScore: 0
   };
   exam.sections.forEach(s => {
     let secScore = 0;
@@ -728,29 +658,18 @@ async function finishExam(auto = false) {
       result.each[qid] = s.each;
       if (SUBJECTIVE.has(q.type)) {
         result.self[qid] = { checks: q.rubric.map(() => false), saved: false, score: 0 };
-        result.details[qid] = { user: exam.drafts[qid] || '', ok: false, score: 0, self: true };
+        result.details[qid] = { user: exam.drafts[qid] || '', score: 0 };
       } else {
-        let user, ok = false, score = 0, touched = false;
-        if (q.type === 'fill') {
-          user = (exam.fillAns[qid] || []).slice();
-          touched = user.some(x => String(x || '').trim() !== '');
-          ok = touched && fillOk(q, user);
-          score = objScore(q, user, s.each);
-        } else {
-          user = exam.answers[qid] || '';
-          touched = !!user;
-          ok = touched && objCorrect(q, user);
-          score = objScore(q, user, s.each);
-        }
-        if (touched) recordOutcome(q, score === s.each);
+        const user = q.type === 'fill' ? (exam.fillAns[qid] || []) : exam.answers[qid] || '';
+        const score = objScore(q, user, s.each);
+        if (userHasAnswer(q, user)) recordOutcome(store, exam, qid, score === s.each);
         secScore += score;
-        result.details[qid] = { user, ok, score, self: false };
+        result.details[qid] = { user, score };
       }
     });
     result.sections.push({ type: s.type, name: s.name, each: s.each, max: s.max, questions: s.questions, score: secScore });
     result.fullScore += s.max;
   });
-  result.objective = result.sections.reduce((a, s) => a + s.score, 0);
   exam.result = result;
   exam.submitted = true;
   view = 'result';
@@ -772,8 +691,7 @@ function resultTotals() {
     const d = r.details[qid];
     return a + (d ? d.score : 0);
   }, 0));
-  const selfTotal = secScores.reduce((a, b) => a + b, 0) - r.objective;
-  return { secScores, selfTotal, total: r.objective + selfTotal };
+  return { secScores, total: secScores.reduce((a, b) => a + b, 0) };
 }
 function refreshResultTotals() {
   if (!exam || !exam.result) return;
@@ -786,6 +704,30 @@ function refreshResultTotals() {
   });
 }
 
+function saveSelfGrade(id) {
+  const r = exam.result;
+  const st = r.self[id];
+  const score = resultSelfScore(id);
+  st.saved = true;
+  r.details[id].score = score;
+  recordOutcome(store, exam, id, score === r.each[id]);
+  save();
+  document.querySelector(`[data-act="save-self"][data-qid="${id}"]`).hidden = true;
+  const badge = document.querySelector(`[data-self-status="${id}"]`);
+  badge.className = 'badge ok';
+  badge.textContent = '已自评';
+  document.querySelector(`[data-self-total="${id}"]`).textContent = fmtNum(score);
+  document.getElementById('resultWrong').textContent = `错题本（${wrongCount()}）`;
+  document.querySelector('[data-act="retry-exam"]').hidden = missedQuestions().length === 0;
+  refreshResultTotals();
+  renderNav();
+}
+
+function missedQuestions() {
+  const r = exam.result;
+  return exam.order.filter(({ qid }) => r.details[qid].score < r.each[qid]).map(it => QMAP[it.qid]);
+}
+
 function resultHTML() {
   const r = exam.result;
   if (!r) return examSetupHTML();
@@ -793,22 +735,23 @@ function resultHTML() {
   const modeLabel = r.mode === 'paper' ? '练习卷自测' : '模拟考试';
   const selfQs = exam.order.map(it => QMAP[it.qid]).filter(q => SUBJECTIVE.has(q.type));
   const objQs = exam.order.map(it => QMAP[it.qid]).filter(q => !SUBJECTIVE.has(q.type));
+  const missed = missedQuestions();
   const selfHTML = selfQs.length ? `<div class="section">
-    <div class="sec-head"><h2>主观题参考答案与自评</h2><p>逐要点勾选，点“保存本题自评”记录错题</p></div>
+    <div class="sec-head"><h2>主观题参考答案与自评</h2><p>勾选后自动计分</p></div>
     ${selfQs.map(q => {
       const st = r.self[q.id];
+      const draft = r.details[q.id].user.trim();
       const fullS = selfFull(q);
       const score = resultSelfScore(q.id);
       return `<section class="card q-card" data-self-card="${q.id}">
-        <div class="q-meta">${badges(q)}<span class="badge ${st.saved ? 'ok' : 'origin'}" data-self-status="${q.id}">${st.saved ? '已自评' : '待自评'}</span><span class="chip">本题${fmtNum(fullS)}分</span></div>
-        <div class="q-stem">${esc(q.q)}</div>
-        ${q.type === 'sqlwrite' && q.schema ? `<pre class="code-block">${esc(q.schema)}</pre>` : ''}
-        <div class="feedback"><b>参考答案</b><div class="exp">${esc(q.ans)}</div>${q.exp ? `<div class="src">思路：${esc(q.exp)}</div>` : ''}<div class="src">来源：${esc(q.source)}</div></div>
-        ${q.type === 'sqlwrite' ? `<div class="q-actions"><button type="button" class="btn sm" data-act="exam-sql-judge" data-qid="${q.id}" ${st.saved ? 'disabled' : ''}>运行我的作答并判分</button></div><div id="examSqlResult-${q.id}">${(exam.sqlMsg && exam.sqlMsg[q.id]) ? sqlResultHTML(exam.sqlMsg[q.id]) : ''}</div>` : ''}
-        <ul class="rubric">${q.rubric.map((it, i) => `<li><input type="checkbox" id="rs-${q.id}-${i}" data-input="result-rubric" data-qid="${q.id}" data-i="${i}" ${st.checks[i] ? 'checked' : ''}><label class="r-text" for="rs-${q.id}-${i}">${esc(it.t)}</label><span class="r-point">${fmtNum(it.p)}分</span></li>`).join('')}</ul>
-        <div class="self-total">自评合计：<span data-self-total="${q.id}">${fmtNum(score)}</span> / ${fmtNum(fullS)} 分
-          <button type="button" class="btn sm primary" data-act="save-self" data-qid="${q.id}" ${st.saved ? 'disabled' : ''} style="margin-left:10px">${st.saved ? '已保存' : '保存本题自评'}</button>
-        </div>
+        <div class="q-meta">${badges(q)}<span class="badge ${st.saved ? 'ok' : 'origin'}" data-self-status="${q.id}">${st.saved ? '已自评' : draft ? '待自评' : '未作答'}</span><span class="chip">本题${fmtNum(fullS)}分</span></div>
+        ${stemHTML(q)}
+        <div class="feedback"><b>你的答案</b><div class="exp">${esc(draft || '未作答')}</div></div>
+        <div class="feedback"><b>参考答案</b><div class="exp">${answerHTML(q)}</div><div class="exp">${esc(q.exp)}</div></div>
+        ${draft ? `<ul class="rubric">${q.rubric.map((it, i) => `<li><input type="checkbox" id="rs-${q.id}-${i}" data-input="result-rubric" data-qid="${q.id}" data-i="${i}" ${st.checks[i] ? 'checked' : ''}><label class="r-text" for="rs-${q.id}-${i}">${esc(it.t)}</label><span class="r-point">${fmtNum(it.p)}分</span></li>`).join('')}</ul>
+        <div class="self-total">自评合计：<span data-self-total="${q.id}">${fmtNum(score)}</span> / ${fmtNum(fullS)}分
+          <button type="button" class="btn sm" data-act="save-self" data-qid="${q.id}" ${st.saved ? 'hidden' : ''}>记为0分</button>
+        </div>` : ''}
       </section>`;
     }).join('')}
   </div>` : '';
@@ -822,9 +765,9 @@ function resultHTML() {
       const txt = d.score >= each ? '答对' : d.score > 0 ? '部分正确' : answered ? '答错' : '未答';
       return `<div class="card list-item">
         <div class="q-meta">${badges(q)}<span class="chip">${esc(r.sections.find(s => s.questions.includes(q.id)).name)}</span><span class="badge ${cls}">${txt}，${fmtNum(d.score)}/${fmtNum(each)}分</span></div>
-        <div class="q-stem">${esc(q.q)}</div>
-        ${q.type === 'sqlwrite' && q.schema ? `<pre class="code-block">${esc(q.schema)}</pre>` : ''}
-        <div class="hint">你的答案：${esc(answerDisplay(q, d.user))}；正确答案：${esc(q.ans)}</div>
+        ${reviewHTML(q)}
+        <div class="hint">你的答案：${esc(answerDisplay(q, d.user))}，正确答案：${esc(q.ans)}</div>
+        ${regradeHTML(q, d.user, d.accepted, 'exam')}
         <div class="feedback" style="margin-top:8px"><div class="exp">${esc(q.exp)}</div><div class="src">来源：${esc(q.source)}</div></div>
       </div>`;
     }).join('')}
@@ -835,8 +778,9 @@ function resultHTML() {
     <div class="result-split">${r.sections.map((s, si) => `<span class="res-chip" data-res-chip="${si}">${esc(s.name)} ${fmtNum(totals.secScores[si])} / ${s.max}</span>`).join('')}</div>
     <div class="q-actions">
       <button type="button" class="btn primary" data-act="go" data-v="home">回首页</button>
+      <button type="button" class="btn" data-act="retry-exam" ${missed.length ? '' : 'hidden'}>重做未满分题</button>
       <button type="button" class="btn" data-act="reset-exam">再考一次</button>
-      <button type="button" class="btn sm ghost" data-act="go" data-v="wrong">错题本（${wrongCount()}）</button>
+      <button type="button" class="btn sm ghost" data-act="go" data-v="wrong" id="resultWrong">错题本（${wrongCount()}）</button>
     </div>
   </section>
   ${selfHTML}
@@ -844,27 +788,10 @@ function resultHTML() {
 }
 
 /* ---------------- 视图：练习 ---------------- */
-function optBtn(q, k, text, sel, submitted, ok) {
-  let cls = 'opt';
-  if (q.type === 'multi') {
-    if (sel.includes(k)) cls += ' sel';
-    if (submitted) {
-      if (q.ans.includes(k)) cls += ' right';
-      else if (sel.includes(k)) cls += ' wrong';
-    }
-    return `<button type="button" class="${cls}" data-act="pick-opt" data-k="${esc(k)}"><span class="k">${esc(k)}${sel.includes(k) ? '✓' : ''}</span><span class="txt">${esc(text)}</span></button>`;
-  }
-  if (sel === k) cls += ' sel';
-  if (submitted) {
-    if (q.ans === k) cls += ' right';
-    else if (sel === k) cls += ' wrong';
-  }
-  return `<button type="button" class="${cls}" data-act="pick-opt" data-k="${esc(k)}"><span class="k">${esc(k)}</span>${k === '对' || k === '错' ? '' : `<span class="txt">${esc(text)}</span>`}</button>`;
-}
-
 function practiceBackLabel() {
   const b = session && session.back;
-  if (!b) return '退出练习';
+  if (!b) return '返回首页';
+  if (b.v === 'result') return '返回答卷';
   return `返回${{ home: '首页', chapters: '章节', chapter: '章节', types: '题型', sql: 'SQL上机', keylist: '重点考点', wrong: '错题本', fav: '收藏', search: '搜索' }[b.v] || ''}`;
 }
 
@@ -880,7 +807,7 @@ function practiceHTML() {
       const q = QMAP[id];
       if (!session.submitted[id]) return;
       if (SUBJECTIVE.has(q.type)) { if ((session.scores[id] || 0) >= selfFull(q) - 1e-9) selfFullCount++; }
-      else if (objCorrect(q, session.sel[id])) objOk++;
+      else if (objCorrect(q, session.sel[id], session.accepted[id])) objOk++;
     });
     return `<section class="card q-card">
       <h2 style="font-size:20px">练习完成</h2>
@@ -892,7 +819,8 @@ function practiceHTML() {
         <div class="card stat"><b>${selfFullCount}</b><span>主观题满分</span></div>
       </div>
       <div class="q-actions">
-        <button type="button" class="btn primary" data-act="restart-session">再练一遍</button>
+        ${total > objOk + selfFullCount ? '<button type="button" class="btn primary" data-act="retry-session">重做错题和跳过的题</button>' : ''}
+        <button type="button" class="btn" data-act="restart-session">再练一遍</button>
         <button type="button" class="btn" data-act="exit-practice">${practiceBackLabel()}</button>
         <button type="button" class="btn sm ghost" data-act="go" data-v="home">回首页</button>
       </div>
@@ -900,43 +828,40 @@ function practiceHTML() {
   }
   const q = curQ();
   const total = session.ids.length;
-  const pct = Math.round(session.idx / total * 100);
   const submitted = !!session.submitted[q.id];
   const sel = SUBJECTIVE.has(q.type) ? '' : (q.type === 'fill' ? (session.sel[q.id] || []) : (session.sel[q.id] || ''));
-  const ok = submitted && !SUBJECTIVE.has(q.type) && objCorrect(q, sel);
-  let body = `<div class="q-meta">${badges(q)}<span class="chip">第${session.idx + 1}题/共${total}题</span></div>`;
-  body += `<div class="q-stem">${esc(q.q)}</div>`;
-  if (q.type === 'sqlwrite' && q.schema) body += `<pre class="code-block">${esc(q.schema)}</pre>`;
+  const ok = submitted && !SUBJECTIVE.has(q.type) && objCorrect(q, sel, session.accepted[q.id]);
+  let body = badges(q,true);
+  body += stemHTML(q);
 
   if (q.type === 'fill') {
     const vals = session.sel[q.id] || [];
+    const marks = markBlanks(q, vals, session.accepted[q.id]);
     body += `<div class="fill-list">${q.blanks.map((_, i) => {
       let cls = '';
-      if (submitted) cls = ok ? ' ok' : ' bad';
-      const right = submitted && !ok ? `<span class="right-ans">正确：${esc(q.blanks[i].join('或'))}</span>` : '';
+      if (submitted) cls = marks[i] ? ' ok' : ' bad';
+      const right = submitted && !marks[i] && !q.unordered ? `<span class="right-ans">正确：${esc(q.blanks[i][0])}</span>` : '';
       return `<div class="fill-row"><label for="pf-${q.id}-${i}">第${i + 1}空</label><input id="pf-${q.id}-${i}" class="${cls}" type="text" autocomplete="off" data-input="practice-fill" data-qid="${q.id}" data-i="${i}" value="${esc(vals[i] || '')}" ${submitted ? 'disabled' : ''}>${right}</div>`;
     }).join('')}</div>`;
-  } else if (q.type === 'tf') {
-    body += `<div class="tf-row">${['对', '错'].map(k => optBtn(q, k, k, sel, submitted, ok)).join('')}</div>`;
-  } else if (q.type === 'choice' || q.type === 'multi') {
-    body += `<div class="opts">${q.opts.map((o, i) => optBtn(q, String.fromCharCode(65 + i), o, sel, submitted, ok)).join('')}</div>`;
+  } else if (!SUBJECTIVE.has(q.type)) {
+    body += practiceOptions(q,sel,submitted);
   } else {
-    const draft = store.drafts[q.id] || '';
+    const draft = session.drafts[q.id] || '';
     const revealed = !!session.revealed[q.id];
     const checks = session.rubric[q.id] || q.rubric.map(() => false);
     const fullS = selfFull(q);
     const curScore = q.rubric.reduce((a, it, i) => a + (checks[i] ? Number(it.p) : 0), 0);
-    const draftPh = q.type === 'sqlwrite' ? '在此写出 SQL 语句，可带分号，支持多条语句' : '草稿区：先写下要点，再对照参考答案自评，草稿只保存在本机浏览器';
-    body += `<textarea class="${q.type === 'sqlwrite' ? 'code' : ''}" data-input="practice-draft" data-qid="${q.id}" placeholder="${draftPh}">${esc(draft)}</textarea>`;
+    const draftPh = q.type === 'sqlwrite' ? '写下SQL语句，可以用分号分隔多条语句' : '先写下你的答案，再对照要点自评';
+    body += `<textarea class="${q.type === 'sqlwrite' ? 'code' : ''}" data-input="practice-draft" data-qid="${q.id}" placeholder="${draftPh}" ${submitted ? 'readonly' : ''}>${esc(draft)}</textarea>`;
     if (q.type === 'sqlwrite') {
       const jr = session.sqlMsg && session.sqlMsg[q.id];
-      body += `<div class="q-actions"><button type="button" class="btn primary" data-act="practice-sql-judge" data-qid="${q.id}" ${submitted ? 'disabled' : ''}>${submitted ? '已通过判题' : '运行并判分'}</button><button type="button" class="btn" data-act="toggle-reveal">${revealed ? '收起参考答案与评分要点' : '查看参考答案与评分要点'}</button></div>`;
+      body += `<div class="q-actions"><button type="button" class="btn primary" data-act="practice-sql-judge" data-qid="${q.id}" ${submitted ? 'disabled' : ''}>${submitted ? '已评分' : '运行并判分'}</button><button type="button" class="btn" data-act="toggle-reveal">${revealed ? '收起参考答案与评分要点' : '查看参考答案与评分要点'}</button></div>`;
       body += `<div id="practiceSqlResult-${q.id}">${jr ? sqlResultHTML(jr) : ''}</div>`;
     } else {
       body += `<div class="q-actions"><button type="button" class="btn ${revealed ? '' : 'primary'}" data-act="toggle-reveal">${revealed ? '收起参考答案与评分要点' : '查看参考答案与评分要点'}</button></div>`;
     }
     if (revealed) {
-      body += `<div class="ref-answer">${q.type === 'sqlwrite' ? `<pre>${esc(q.ans)}</pre>` : esc(q.ans)}</div>`;
+      body += `<div class="ref-answer">${q.type === 'sqlwrite' ? `<pre>${esc(q.ans)}</pre>` : answerHTML(q)}</div>`;
       if (q.exp) body += `<div class="feedback"><b>思路与易错点</b><div class="exp">${esc(q.exp)}</div></div>`;
       body += `<ul class="rubric">${q.rubric.map((it, i) => `<li><input type="checkbox" id="pr-${q.id}-${i}" data-input="practice-rubric" data-qid="${q.id}" data-i="${i}" ${checks[i] ? 'checked' : ''} ${submitted ? 'disabled' : ''}><label class="r-text" for="pr-${q.id}-${i}">${esc(it.t)}</label><span class="r-point">${fmtNum(it.p)}分</span></li>`).join('')}</ul>`;
       body += `<div class="self-total">自评合计：<span id="practiceSelfTotal">${fmtNum(curScore)}</span> / ${fmtNum(fullS)} 分
@@ -945,45 +870,32 @@ function practiceHTML() {
     if (submitted) {
       const sc = session.scores[q.id] || 0;
       const isFull = sc >= fullS - 1e-9;
-      body += `<div class="feedback ${isFull ? 'ok' : 'bad'}"><b>${isFull ? (q.type === 'sqlwrite' ? 'SQL 判题通过（满分）' : '自评满分') : '自评未满分'}：${fmtNum(sc)} / ${fmtNum(fullS)} 分</b><div class="exp">${isFull ? '已记录下来；若在错题本中，连续两次自评满分后移出。' : '已记入错题本，连续两次自评满分后移出。'}</div><div class="src">来源：${esc(q.source)}</div></div>`;
+      body += `<div class="feedback ${isFull ? 'ok' : 'bad'}"><b>${session.sqlMsg?.[q.id]?.ok ? 'SQL运行通过' : '自评'}：${fmtNum(sc)} / ${fmtNum(fullS)}分</b>${!isFull ? '，已记入错题本' : ''}</div>`;
     }
   }
   if (submitted && !SUBJECTIVE.has(q.type)) {
     const ans = session.sel[q.id];
     let title = ok ? '回答正确' : '回答错误';
-    if (!ok && q.type === 'multi') {
+    if (q.type === 'fill') {
+      if (!ok && objScore(q, ans, 1, session.accepted[q.id]) > 0) title = '部分正确';
+      body += regradeHTML(q, ans, session.accepted[q.id], 'practice');
+    }
+    if (!ok && q.type === 'multi' && ans) {
       const u = String(ans || '');
       if (u && [...u].every(c => q.ans.includes(c))) title = '部分正确（少选）';
     }
     body += `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${title}，正确答案：${esc(q.ans)}</b><div class="exp">${esc(q.exp)}</div><div class="src">来源：${esc(q.source)}</div></div>`;
   }
-  const nextLabel = session.idx === total - 1 ? '完成练习' : '下一题 →';
-  const nextBtn = SUBJECTIVE.has(q.type) || submitted
-    ? `<button type="button" class="btn primary" data-act="next-q">${nextLabel}</button>`
-    : '';
-  return `<div class="toolbar">
-      <button type="button" class="btn sm ghost" data-act="exit-practice">← ${practiceBackLabel()}</button>
-      <span class="chip">${esc(session.title)}</span>
-      <button type="button" class="btn sm ghost" data-act="toggle-fav" data-id="${q.id}">${store.fav[q.id] ? '★ 已收藏' : '☆ 收藏'}</button>
-    </div>
-    <div class="progress"><i style="width:${pct}%"></i></div>
-    <section class="card q-card">
-      ${body}
-      <div class="q-actions">${!SUBJECTIVE.has(q.type) && !submitted ? '<button type="button" class="btn primary" data-act="submit-q">提交答案</button>' : ''}${nextBtn}</div>
-      <div class="q-nav">
-        <button type="button" class="btn sm ghost" data-act="prev-q" ${session.idx === 0 ? 'disabled' : ''}>← 上一题</button>
-        <span class="hint">${session.idx + 1} / ${total}</span>
-        <button type="button" class="btn sm ghost" data-act="finish-session">结束练习</button>
-      </div>
-    </section>`;
+  const back = `<button class="btn sm ghost" data-act="exit-practice">← ${practiceBackLabel()}</button>`;
+  return practiceFrame({session,total,q,body,back,favorite:!!store.fav[q.id],written:SUBJECTIVE.has(q.type)});
 }
 
 function submitCurrent() {
   const q = curQ();
-  if (!q || SUBJECTIVE.has(q.type)) return;
+  if (!q || SUBJECTIVE.has(q.type) || session.submitted[q.id]) return;
   let ans;
   if (q.type === 'fill') {
-    const vals = (session.sel[q.id] || []).map(v => String(v || '').trim());
+    const vals = q.blanks.map((_, i) => (session.sel[q.id]?.[i] || '').trim());
     if (vals.some(v => !v)) { toast('请填写所有空'); return; }
     ans = vals;
   } else {
@@ -994,7 +906,7 @@ function submitCurrent() {
   session.submitted[q.id] = true;
   session.result = session.result || {};
   session.result[q.id] = ok;
-  recordOutcome(q, ok);
+  recordOutcome(store, session, q.id, ok);
   render();
 }
 
@@ -1007,11 +919,10 @@ function listHTML(kind) {
   return `<div class="sec-head"><h2>${title}</h2><p>共${list.length}题</p></div>
     ${list.length ? `<div class="toolbar"><button type="button" class="btn primary sm" data-act="start" data-scope="${kind}" data-val="">开始练${title}（${list.length}）</button></div>` : ''}
     ${list.length ? list.map(q => {
-      const preview = SUBJECTIVE.has(q.type) ? `参考答案：${esc(String(q.ans).slice(0, 140))}${String(q.ans).length > 140 ? '…' : ''}` : `答案：${esc(q.ans)}。${esc(q.exp)}`;
+      const preview = `<details><summary>看答案和解析</summary><div class="exp">${answerHTML(q)}</div><div class="exp">${esc(q.exp)}</div></details>`;
       return `<div class="card list-item">
         <div class="q-meta">${badges(q)}</div>
-        <div class="q-stem">${esc(q.q)}</div>
-        ${q.type === 'sqlwrite' && q.schema ? `<pre class="code-block">${esc(q.schema)}</pre>` : ''}
+        ${reviewHTML(q)}
         <div class="hint">${preview}</div>
         <div class="q-actions">
           <button type="button" class="btn sm" data-act="start" data-scope="single" data-val="${q.id}">单题练习</button>
@@ -1033,7 +944,7 @@ function searchHTML() {
       if (ch && ch !== 'sql' && q.ch !== Number(ch)) return false;
       if (ty && q.type !== ty) return false;
       if (term) {
-        const hay = [q.q, q.ans, q.exp, q.point, q.source, q.origin, q.schema || '',
+        const hay = [q.q, q.ans, q.exp, q.point, q.source, q.origin, q.id, q.schema || '', q.query || '',
           q.blanks ? q.blanks.flat().join(' ') : '',
           q.rubric ? q.rubric.map(r => r.t).join(' ') : '',
           ...(q.opts || [])].join(' ').toLowerCase();
@@ -1042,7 +953,7 @@ function searchHTML() {
       return true;
     });
   }
-  const shown = results.slice(0, 80);
+  const shown = results;
   return `<div class="toolbar"><button type="button" class="btn sm ghost" data-act="go" data-v="home">← 返回题库</button></div>
     <div class="sec-head" style="margin-top:20px"><h2>搜索题库</h2><p>题干、选项、答案、解析、考点与来源</p></div>
     <div class="toolbar">
@@ -1057,12 +968,12 @@ function searchHTML() {
         ${[...TYPE_ORDER, 'sqlwrite'].map(t => `<option value="${t}" ${ty === t ? 'selected' : ''}>${TYPE_LABEL[t]}</option>`).join('')}
       </select>
       <button type="button" class="btn primary sm" data-act="do-search">搜索</button>
-      ${active ? `<span class="chip">共${results.length}题${results.length > 80 ? '（显示前80题）' : ''}</span>` : ''}
+      ${active ? `<span class="chip">共${results.length}题</span>` : ''}
     </div>
     ${active ? (shown.length ? shown.map(q => `<div class="card list-item">
         <div class="q-meta">${badges(q)}</div>
-        <div class="q-stem">${esc(q.q)}</div>
-        <div class="hint">${SUBJECTIVE.has(q.type) ? `参考答案：${esc(String(q.ans).slice(0, 120))}${String(q.ans).length > 120 ? '…' : ''}` : `答案：${esc(q.ans)}`}</div>
+        ${reviewHTML(q)}
+        <details><summary>看答案和解析</summary><div class="exp">${answerHTML(q)}</div><div class="exp">${esc(q.exp)}</div></details>
         <div class="q-actions"><button type="button" class="btn sm" data-act="start" data-scope="single" data-val="${q.id}">打开题目</button></div>
       </div>`).join('') : '<div class="card empty">没有匹配的题目，换个关键词或放宽筛选。</div>') : '<div class="card empty">输入关键词，或选择章节、题型后点搜索。</div>'}`;
 }
@@ -1106,6 +1017,7 @@ function importSyncCode(code) {
 
 /* ---------------- 渲染入口 ---------------- */
 function render() {
+  if (exam || store.exam) save();
   renderNav();
   let html = '';
   if (view === 'home') html = homeHTML();
@@ -1117,7 +1029,7 @@ function render() {
   else if (view === 'exam') html = examHTML();
   else if (view === 'result') html = resultHTML();
   else if (view === 'practice') {
-    if (session && !session.done) saveResume(); else if (session) clearResume();
+    if (session && !session.done) saveResume(); else if (session === store.resume) clearResume();
     html = practiceHTML();
   }
   else if (view === 'wrong') html = listHTML('wrong');
@@ -1125,12 +1037,13 @@ function render() {
   else if (view === 'search') html = searchHTML();
   else html = homeHTML();
   app.innerHTML = `<main class="wrap">${html}</main>`;
+  if (view === 'practice' && session?.done) afterPractice(Object.keys(session.submitted).length, session.ids.length, 'practice', app.querySelector('.q-card'));
 }
 
 /* ---------------- 事件 ---------------- */
 async function leaveExamIfNeeded(targetView) {
   if (exam && !exam.result && targetView !== 'exam' && targetView !== 'result') {
-    if (!await askConfirm('模拟考试尚未交卷，离开将结束本次考试，确定离开吗？')) return false;
+    if (!await askConfirm('放弃这次考试？已填答案将清空。刷新页面可以继续计时作答。')) return false;
     exam = null; stopTimer();
   }
   return true;
@@ -1158,29 +1071,22 @@ document.addEventListener('click', async e => {
   if (act === 'ask-cancel') { settleAsk(false); return; }
   if (act === 'go') {
     const v = btn.dataset.v;
-    if (v === 'exam' && exam && exam.result) exam = null;
     if (!await leaveExamIfNeeded(v)) return;
-    if (exam && exam.result && v !== 'result' && v !== 'exam') exam = null;
+    if (v === 'result' && !exam?.result) return;
     view = v; viewArg = null;
     if (v === 'exam' && exam && !exam.result) startTimer();
+    if (v !== 'practice') session = null;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
-  if (act === 'theme') { toggleTheme(); return; }
   if (act === 'chapter') {
     if (!await leaveExamIfNeeded('chapter')) return;
-    if (exam && exam.result) exam = null;
     view = 'chapter'; viewArg = Number(btn.dataset.ch);
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (act === 'start') {
-    if (exam && !exam.result) {
-      if (!await askConfirm('模拟考试尚未交卷，离开将结束本次考试，确定离开吗？')) return;
-      exam = null; stopTimer();
-    }
-    if (exam && exam.result) exam = null;
     const scope = btn.dataset.scope, val = btn.dataset.val || '', filter = btn.dataset.filter || 'all';
     const built = buildList(scope, val, filter);
     let back = null;
@@ -1197,7 +1103,7 @@ document.addEventListener('click', async e => {
   }
   if (act === 'exit-practice') {
     const back = session && session.back;
-    clearResume();
+    if (!session.done) saveResume();
     session = null;
     if (back) { view = back.v; viewArg = back.arg != null ? back.arg : null; }
     else { view = 'home'; viewArg = null; }
@@ -1220,6 +1126,25 @@ document.addEventListener('click', async e => {
     return;
   }
   if (act === 'submit-q') { submitCurrent(); return; }
+  if (act === 'accept-fill') {
+    const { qid, i, mode } = btn.dataset;
+    const q = QMAP[qid];
+    const inExam = mode === 'exam';
+    const d = inExam ? exam.result.details[qid] : null;
+    const flags = inExam ? (d.accepted ??= []) : (session.accepted[qid] ??= []);
+    flags[i] = !flags[i];
+    if (inExam) {
+      const each = exam.result.each[qid];
+      d.score = objScore(q, d.user, each, flags);
+      recordOutcome(store, exam, qid, d.score === each);
+    } else {
+      const ok = objCorrect(q, session.sel[qid], flags);
+      session.result[qid] = ok;
+      recordOutcome(store, session, qid, ok);
+    }
+    render();
+    return;
+  }
   if (act === 'toggle-reveal') {
     if (!session) return;
     const q = curQ();
@@ -1233,20 +1158,23 @@ document.addEventListener('click', async e => {
     if (!q || q.type !== 'sqlwrite' || session.submitted[q.id]) return;
     const box = document.getElementById('practiceSqlResult-' + q.id);
     const ta = document.querySelector(`[data-input="practice-draft"][data-qid="${q.id}"]`);
-    const sql = ta ? ta.value : (store.drafts[q.id] || '');
-    store.drafts[q.id] = sql; save();
+    const sql = ta ? ta.value : (session.drafts[q.id] || '');
+    if (!sql.trim()) { toast('请先写下SQL语句'); return; }
+    const run = session;
+    session.drafts[q.id] = sql; saveResume();
     if (box) box.innerHTML = sqlResultHTML({ loading: true });
     btn.disabled = true;
     const res = await judgeSql(q, sql, q.ans);
     btn.disabled = false;
+    if (session !== run || view !== 'practice' || run.done || curQ() !== q || run.drafts[q.id] !== sql || run.submitted[q.id]) return;
     session.sqlMsg = session.sqlMsg || {};
     session.sqlMsg[q.id] = res;
     if (res.ok) {
       session.rubric[q.id] = q.rubric.map(() => true);
       session.scores[q.id] = selfFull(q);
       session.submitted[q.id] = true;
-      recordOutcome(q, true);
-      toast('SQL 判题通过，已记为满分');
+      recordOutcome(store, session, q.id, true);
+      toast('SQL判题通过，已记为满分');
     } else {
       toast(res.error && res.error.startsWith('SQL') ? 'SQL 执行出错，请查看反馈' : '未通过判题，可修改后重试');
     }
@@ -1257,12 +1185,13 @@ document.addEventListener('click', async e => {
     if (!session) return;
     const q = curQ();
     if (!q || session.submitted[q.id]) return;
+    if (!session.drafts[q.id]?.trim()) { toast('请先写下你的答案'); return; }
     const checks = session.rubric[q.id] || q.rubric.map(() => false);
     const score = q.rubric.reduce((a, it, i) => a + (checks[i] ? Number(it.p) : 0), 0);
     const fullS = selfFull(q);
     session.scores[q.id] = score;
     session.submitted[q.id] = true;
-    recordOutcome(q, score >= fullS - 1e-9);
+    recordOutcome(store, session, q.id, score === fullS);
     render();
     return;
   }
@@ -1283,12 +1212,11 @@ document.addEventListener('click', async e => {
     if (session) { session.done = true; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     return;
   }
-  if (act === 'restart-session') {
-    if (session) {
-      session.idx = 0; session.sel = {}; session.fillAns = {}; session.submitted = {}; session.revealed = {};
-      session.rubric = {}; session.scores = {}; session.done = false; session.result = {}; session.sqlMsg = {};
-      render(); window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  if (act === 'restart-session' || act === 'retry-session') {
+    const list = session.ids.map(id => QMAP[id]).filter(q =>
+      act === 'restart-session' || !session.submitted[q.id] ||
+      (SUBJECTIVE.has(q.type) ? session.scores[q.id] < selfFull(q) : !session.result[q.id]));
+    await startSession(list, session.title, session.back);
     return;
   }
   if (act === 'toggle-fav') {
@@ -1312,7 +1240,7 @@ document.addEventListener('click', async e => {
   }
   if (act === 'start-exam') {
     if (!examPool().ok) { toast('题池不足，请多选章节'); return; }
-    if (!await askConfirm(`开始模拟考试？限时${META.exam.minutes}分钟，刷新页面或离开会结束本次考试。`)) return;
+    if (!await askConfirm(`开始模拟考试？限时${META.exam.minutes}分钟，刷新后继续计时。`)) return;
     buildExam('exam');
     view = 'exam';
     render(); startTimer();
@@ -1320,7 +1248,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (act === 'start-paper') {
-    if (!await askConfirm(`开始练习卷自测？限时${META.exam.minutes}分钟，刷新页面或离开会结束本次考试。`)) return;
+    if (!await askConfirm(`开始练习卷自测？限时${META.exam.minutes}分钟，刷新后继续计时。`)) return;
     buildExam('paper');
     view = 'exam';
     render(); startTimer();
@@ -1361,59 +1289,22 @@ document.addEventListener('click', async e => {
   if (act === 'exam-submit') { await finishExam(false); return; }
   if (act === 'reset-exam') {
     const mode = exam && exam.result ? exam.result.mode : 'exam';
-    exam = null;
     view = mode === 'paper' ? 'paper' : 'exam';
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
-  if (act === 'exam-sql-judge') {
-    if (!exam || !exam.result) return;
-    const qid = btn.dataset.qid;
-    const q = QMAP[qid], st = exam.result.self[qid], det = exam.result.details[qid];
-    if (!q || q.type !== 'sqlwrite' || !st || !det) return;
-    const box = document.getElementById('examSqlResult-' + qid);
-    if (box) box.innerHTML = sqlResultHTML({ loading: true });
-    btn.disabled = true;
-    const res = await judgeSql(q, det.user || '', q.ans);
-    btn.disabled = false;
-    exam.sqlMsg = exam.sqlMsg || {};
-    exam.sqlMsg[qid] = res;
-    if (res.ok) {
-      st.checks = q.rubric.map(() => true);
-      st.score = selfFull(q);
-      document.querySelectorAll(`[data-input="result-rubric"][data-qid="${qid}"]`).forEach(c => { c.checked = true; });
-      const tot = document.querySelector(`[data-self-total="${qid}"]`);
-      if (tot) tot.textContent = fmtNum(st.score);
-      refreshResultTotals();
-      toast('SQL 判题通过，评分要点已全部勾选，记得点「保存本题自评」');
-    } else {
-      toast(res.error && res.error.startsWith('SQL') ? 'SQL 执行出错，请查看反馈' : '未通过判题，可修改后重来');
-    }
-    if (box) box.innerHTML = sqlResultHTML(res);
+  if (act === 'retry-exam') {
+    await startSession(missedQuestions(), '重做未满分题', {v: 'result'});
     return;
   }
   if (act === 'save-self') {
-    if (!exam || !exam.result) return;
-    const qid = btn.dataset.qid;
-    const q = QMAP[qid], st = exam.result.self[qid];
-    if (!q || !st) return;
-    st.score = resultSelfScore(qid);
-    st.saved = true;
-    const ok = st.score >= selfFull(q) - 1e-9;
-    recordOutcome(q, ok);
-    btn.disabled = true; btn.textContent = '已保存';
-    const badge = document.querySelector(`[data-self-status="${qid}"]`);
-    if (badge) { badge.className = 'badge ok'; badge.textContent = '已自评'; }
-    refreshResultTotals();
-    renderNav();
-    toast(ok ? '已记录为满分' : '已记入错题本');
+    saveSelfGrade(btn.dataset.qid);
     return;
   }
   if (act === 'resume-session') {
     const r = validResume();
     if (!r) { toast('没有可继续的练习'); return; }
-    if (exam && !exam.result) { exam = null; stopTimer(); }
-    session = Object.assign({ sel: {}, fillAns: {}, submitted: {}, revealed: {}, rubric: {}, scores: {} }, r);
+    session = store.resume = Object.assign({ sel: {}, drafts: { ...store.drafts }, accepted: {}, submitted: {}, revealed: {}, rubric: {}, scores: {} }, r);
     view = 'practice'; viewArg = null;
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
@@ -1466,13 +1357,16 @@ document.addEventListener('input', e => {
     const arr = session.sel[qid] || [];
     arr[i] = el.value;
     session.sel[qid] = arr;
+    saveResume();
     return;
   }
   if (el.matches('[data-input="practice-draft"]')) {
-    store.drafts[el.dataset.qid] = el.value;
-    save();
+    session.drafts[el.dataset.qid] = el.value;
+    saveResume();
     if (session) {
       const q0 = QMAP[el.dataset.qid];
+      const runBtn = document.querySelector('[data-act="practice-sql-judge"]');
+      if (runBtn && runBtn.disabled) { runBtn.disabled = false; document.getElementById('practiceSqlResult-' + q0.id).innerHTML = ''; }
       if (q0 && q0.type === 'sqlwrite' && session.sqlMsg && session.sqlMsg[el.dataset.qid]) {
         delete session.sqlMsg[el.dataset.qid];
         const box = document.getElementById('practiceSqlResult-' + el.dataset.qid);
@@ -1489,6 +1383,7 @@ document.addEventListener('input', e => {
     const arr = session.rubric[qid] || q.rubric.map(() => false);
     arr[i] = el.checked;
     session.rubric[qid] = arr;
+    saveResume();
     const score = q.rubric.reduce((a, it, idx) => a + (arr[idx] ? Number(it.p) : 0), 0);
     const totalEl = document.getElementById('practiceSelfTotal');
     if (totalEl) totalEl.textContent = fmtNum(score);
@@ -1500,11 +1395,15 @@ document.addEventListener('input', e => {
     const arr = exam.fillAns[qid] || [];
     arr[i] = el.value;
     exam.fillAns[qid] = arr;
+    save();
+    updateAnswerCard();
     return;
   }
   if (el.matches('[data-input="exam-draft"]')) {
     if (!exam || exam.result) return;
     exam.drafts[el.dataset.qid] = el.value;
+    save();
+    updateAnswerCard();
     return;
   }
   if (el.matches('[data-input="exam-ch"]')) {
@@ -1519,17 +1418,7 @@ document.addEventListener('input', e => {
     const st = exam.result.self[qid];
     if (!st) return;
     st.checks[i] = el.checked;
-    st.score = resultSelfScore(qid);
-    if (st.saved) {
-      st.saved = false;
-      const saveBtn = document.querySelector(`[data-act="save-self"][data-qid="${qid}"]`);
-      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '保存本题自评'; }
-      const badge = document.querySelector(`[data-self-status="${qid}"]`);
-      if (badge) { badge.className = 'badge origin'; badge.textContent = '待自评'; }
-    }
-    const totalEl = document.querySelector(`[data-self-total="${qid}"]`);
-    if (totalEl) totalEl.textContent = fmtNum(st.score);
-    refreshResultTotals();
+    saveSelfGrade(qid);
     return;
   }
 });
@@ -1541,10 +1430,20 @@ document.addEventListener('change', e => {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && askResolve) { settleAsk(false); return; }
-  if (e.key === 'Enter' && e.target && e.target.id === 'searchInput') {
+  if (!e.isComposing && e.key === 'Enter' && e.target && e.target.id === 'searchInput') {
     e.preventDefault();
     doSearch();
   }
 });
 
 render();
+installStudy({
+  id: 'jidao', store, persist, bank: () => QS,
+  start: (ids, title) => startSession(ids.map(id => QMAP[id]), title, {v:'home'}),
+  more: {label: '本章习题', open(t) {
+    view = t.unit === 'sql' ? 'sql' : 'chapter';
+    viewArg = t.unit;
+    render(); window.scrollTo(0, 0);
+  }}
+});
+if (exam && !exam.result) startTimer();

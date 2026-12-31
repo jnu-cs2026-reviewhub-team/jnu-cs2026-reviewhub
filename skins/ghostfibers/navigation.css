@@ -1,0 +1,61 @@
+@import "./layout.css";
+@import "./theme.css";
+
+@media(max-width:480px){.theme-credit{white-space:normal;text-align:center}}
+
+
+/* root topbar unified actions, title, nav bold, back-to-top */
+header.topbar .brand{font-size:17px;font-weight:700;letter-spacing:-.01em}
+header.topbar .nav a{font-weight:700;color:var(--text)}
+header.topbar .top-act{gap:8px}
+header.topbar .top-act .theme-toggle,header.topbar .top-act .skin-toggle,header.topbar .top-act .nav-btn{height:34px;min-height:34px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;line-height:1;border-radius:8px;box-sizing:border-box}
+header.topbar .top-act .theme-toggle{width:34px;padding:0}
+header.topbar .top-act .theme-toggle svg{width:16px;height:16px}
+#ghost-back-top{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(24,24,28,.88);color:#f1f3f8;font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background .18s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#ghost-back-top.show{opacity:1;transform:none;pointer-events:auto}
+#ghost-back-top:hover{background:rgba(38,38,44,.96)}
+#ghost-back-top svg{width:15px;height:15px;display:block}
+html[data-theme="light"] #ghost-back-top{background:rgba(255,255,255,.94);color:#111827;border-color:rgba(15,23,42,.16);box-shadow:0 10px 26px -14px rgba(15,23,42,.35)}
+html[data-theme="light"] #ghost-back-top:hover{background:#fff}
+@media(max-width:600px){#ghost-back-top{right:14px;bottom:14px;height:36px;padding:0 12px;font-size:12.5px}}
+
+.target-cursor__label{max-width:calc(100vw - 12px);overflow:hidden;text-overflow:ellipsis}
+
+html[data-theme="dark"] .nav-btn-solid:hover,html[data-theme="dark"] .btn-go:hover{color:var(--on-solid)}
+.target-cursor__dot{transition:opacity .12s linear}
+
+/* 深浅切换：沿用「小花园」的平滑颜色过渡，点击即刻渐变、无遮罩 */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --topbar-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.42)}
+@property --navbtn-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.25)}
+@property --btn-outline-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.3)}
+@property --btn-ghost-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.24)}
+@property --card-bg-top{syntax:'<color>';inherits:true;initial-value:rgba(16,16,22,.58)}
+@property --card-bg-bottom{syntax:'<color>';inherits:true;initial-value:rgba(8,8,12,.48)}
+@property --card-bg-hover-top{syntax:'<color>';inherits:true;initial-value:rgba(24,24,32,.66)}
+@property --card-bg-hover-bottom{syntax:'<color>';inherits:true;initial-value:rgba(12,12,18,.56)}
+@property --footer-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.28)}
+@property --shade-radial{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.30)}
+@property --shade-top{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.28)}
+@property --shade-mid{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.04)}
+@property --shade-bottom{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.24)}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.10)}
+@property --topbar-line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.07)}
+html{
+  transition:--bg .32s ease,--topbar-bg .32s ease,--navbtn-bg .32s ease,
+    --btn-outline-bg .32s ease,--btn-ghost-bg .32s ease,
+    --card-bg-top .32s ease,--card-bg-bottom .32s ease,
+    --card-bg-hover-top .32s ease,--card-bg-hover-bottom .32s ease,
+    --footer-bg .32s ease,--shade-radial .32s ease,--shade-top .32s ease,
+    --shade-mid .32s ease,--shade-bottom .32s ease,--line .32s ease,--topbar-line .32s ease;
+}
+html,body,.page-shade,.topbar,.course-card,.btn,.nav-btn,.theme-toggle,.skin-toggle,.tag,footer,#ghost-back-top,
+.mark svg,.hero-title,.hero-lead,.foot-links a,.course-card::before,
+.target-cursor__corner,.target-cursor__dot,.target-cursor__label{
+  transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease,opacity .32s ease;
+}
+.course-card{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .32s ease,box-shadow .32s ease,opacity .32s ease}
+.btn{transition:background-color .32s ease,border-color .32s ease,color .32s ease,transform .18s}
+@media(prefers-reduced-motion:reduce){
+  html,html *{transition:none!important}
+}

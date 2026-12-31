@@ -1,13 +1,7 @@
-/* ============================================================
- * 主题配置文件（换肤入口 1 / 2）
- * 深浅两套动态光丝与鼠标光标参数都在这里；配色在 src/theme.css
- * 换肤只需替换 src/theme.js + src/theme.css 两个文件
- * 参数说明见 THEME_GUIDE.md
- * ============================================================ */
+// 导航与所有课程共用光丝参数。导航配色见theme.css。
 
 export const theme = {
   name: 'ghost-fibers',
-  defaultMode: 'dark',
 
   // 页脚右下角署名
   credit: '该主题与UI设计由woteteow参考React Bits与个人设计制成',

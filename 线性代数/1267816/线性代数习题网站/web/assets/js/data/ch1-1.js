@@ -13,23 +13,16 @@ export default {
 (2) $\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}$；
 (3) $\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}$；
 (4) $\begin{vmatrix}x&y&x+y\\y&x+y&x\\x+y&x&y\end{vmatrix}$。`,
-      ans: String.raw`(1) 主对角线三项之和减去副对角线三项之和：
-$$2\times(-4)\times3+0\times(-1)\times(-1)+1\times1\times8-\left[1\times(-4)\times(-1)+0\times1\times3+2\times(-1)\times8\right]$$
-$$=-24+0+8-(4+0-16)=-16+12=-4.$$
-(2) 主对角线方向三项都是 $abc$，副对角线方向三项都是 $c^3$ 或 $a^3$ 或 $b^3$：
-$$D=acb+bac+cba-c^3-a^3-b^3=3abc-a^3-b^3-c^3.$$
-(3) 对角线法则展开：
-$$D=1\cdot b\cdot c^2+1\cdot c\cdot a^2+1\cdot a\cdot b^2-1\cdot b\cdot a^2-1\cdot c\cdot b^2-1\cdot a\cdot c^2$$
-$$=c^2(b-a)+ab(b-a)-c(b^2-a^2)=(a-b)(b-c)(c-a).$$
-(4) 对角线法则展开：
-$$D=x(x+y)y+yx(x+y)+(x+y)yx-(x+y)^3-x^3-y^3$$
-$$=3xy(x+y)-(x^3+3x^2y+3xy^2+y^3)-x^3-y^3=-2(x^3+y^3).$$`,
-      exp: String.raw`三阶行列式的对角线法则：$a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32}$。`,
+      ans: String.raw`(1)两组三项分别为$-24+0+8=-16$和$4+0-16=-12$，相减得$-4$。
+(2)沿右下方向每项都是$abc$，另一组分别是三个立方，故得$3abc-a^3-b^3-c^3$。
+(3)展开得$bc^2+ca^2+ab^2-ba^2-ac^2-cb^2$。按$c$的幂次合并为$(b-a)[c^2-(a+b)c+ab]=(b-a)(c-a)(c-b)$。
+(4)在第(2)问令$a=x,b=y,c=x+y$，得$3xy(x+y)-x^3-y^3-(x+y)^3=-2(x^3+y^3)$。`,
+      exp: String.raw`每问都先写三条向右下的乘积之和，再减去三条向左下的乘积之和。第(4)问可以直接借用第(2)问的式子。`,
       rubric: [
-        {text: String.raw`(1) 结果 $-4$，2分`, score: 2},
-        {text: String.raw`(2) 结果 $3abc-a^3-b^3-c^3$，2分`, score: 2},
-        {text: String.raw`(3) 结果 $(a-b)(b-c)(c-a)$，2分`, score: 2},
-        {text: String.raw`(4) 结果 $-2(x^3+y^3)$，2分`, score: 2}
+        {text: String.raw`第一问正确处理两组乘积的符号`, score: 2},
+        {text: String.raw`第二问合并三个相同乘积`, score: 2},
+        {text: String.raw`第三问展开或因式分解正确`, score: 2},
+        {text: String.raw`第四问消去混合项`, score: 2}
       ]
     },
     {
@@ -44,22 +37,20 @@ $$=3xy(x+y)-(x^3+3x^2y+3xy^2+y^3)-x^3-y^3=-2(x^3+y^3).$$`,
 (4) $2\ 4\ 1\ 3$；
 (5) $1\ 3\ \cdots\ (2n-1)\ 2\ 4\ \cdots\ (2n)$；
 (6) $1\ 3\ \cdots\ (2n-1)\ (2n)\ (2n-2)\ \cdots\ 2$。`,
-      ans: String.raw`(1) 标准排列，逆序数为 $0$。
-(2) 各元素的逆序数依次为 $0,1,1,2$，逆序数为 $0+1+1+2=4$。
-(3) 各元素的逆序数依次为 $0,0,2,3$，逆序数为 $5$。
-(4) 各元素的逆序数依次为 $0,0,2,1$，逆序数为 $3$。
-(5) 前 $n$ 位奇数逆序数均为 $0$；后面偶数 $2,4,\cdots,2n$ 的逆序数依次为 $n-1,n-2,\cdots,0$，故逆序数为
-$$(n-1)+(n-2)+\cdots+0=\frac{n(n-1)}{2}.$$
-(6) 前 $n$ 位奇数与第 $n+1$ 位的 $2n$ 逆序数均为 $0$；之后的 $2n-2,2n-4,\cdots,2$ 的逆序数依次为 $2,4,\cdots,2(n-1)$，故逆序数为
-$$2+4+\cdots+2(n-1)=n(n-1).$$`,
-      exp: String.raw`一个元素的逆序数等于它前面比它大的数的个数，总逆序数为各元素逆序数之和。`,
+      ans: String.raw`(1)从小到大排列，逆序数为0。
+(2)4的右侧有三个较小数，3的右侧还有2，合计$3+1=4$。
+(3)3和4右侧各有两个较小数，2右侧还有1，合计$2+2+1=5$。
+(4)2右侧有1，4右侧有1和3，合计$1+2=3$。
+(5)奇数和偶数各自递增。奇数$2k-1$后面比它小的偶数有$k-1$个，合计$0+1+\cdots+(n-1)=n(n-1)/2$。
+(6)奇数已递增。每个$2k-1$右侧有$k-1$个较小偶数，共$n(n-1)/2$对。偶数倒序排列，内部另有$\binom n2$对，合计$n(n-1)$。`,
+      exp: String.raw`给每个数记一笔，数它右侧有几个比它小的数。后两问把逆序对分成奇偶之间和偶数内部两类。`,
       rubric: [
-        {text: String.raw`(1) $0$，1分`, score: 1},
-        {text: String.raw`(2) $4$，1分`, score: 1},
-        {text: String.raw`(3) $5$，1分`, score: 1},
-        {text: String.raw`(4) $3$，1分`, score: 1},
-        {text: String.raw`(5) $\dfrac{n(n-1)}{2}$，1分`, score: 1},
-        {text: String.raw`(6) $n(n-1)$，1分`, score: 1}
+        {text: String.raw`第一问为0`, score: 1},
+        {text: String.raw`第二问为4`, score: 1},
+        {text: String.raw`第三问为5`, score: 1},
+        {text: String.raw`第四问为3`, score: 1},
+        {text: String.raw`第五问正确统计奇偶之间的逆序对`, score: 1},
+        {text: String.raw`第六问补上偶数内部的逆序对`, score: 1}
       ]
     },
     {
@@ -68,14 +59,12 @@ $$2+4+\cdots+2(n-1)=n(n-1).$$`,
       type: 'calc',
       score: 4,
       q: String.raw`3. 写出四阶行列式中含有因子 $a_{11}a_{23}$ 的项。`,
-      ans: String.raw`四阶行列式的项由取自不同行、不同列的四个元素相乘，并附以符号 $(-1)^{t}$，其中 $t$ 为列标排列的逆序数。已取 $a_{11},a_{23}$，剩下第 $3,4$ 行只能取第 $2,4$ 列的元素，有两种取法：
-取 $a_{32}a_{44}$ 时，列标排列为 $1324$，逆序数为 $1$，符号为负，项为 $-a_{11}a_{23}a_{32}a_{44}$；
-取 $a_{34}a_{42}$ 时，列标排列为 $1342$，逆序数为 $2$，符号为正，项为 $a_{11}a_{23}a_{34}a_{42}$。
-所以含有 $a_{11}a_{23}$ 的项为 $-a_{11}a_{23}a_{32}a_{44}$ 与 $a_{11}a_{23}a_{34}a_{42}$。`,
-      exp: String.raw`确定剩余行、列后枚举取法，再用列标排列的逆序数定符号。`,
+      ans: String.raw`第3、4行只能选第2、4列，交换这两列的分配方式，恰有两项。
+列标$1324$有一个逆序对，对应$-a_{11}a_{23}a_{32}a_{44}$。列标$1342$有两个逆序对，对应$+a_{11}a_{23}a_{34}a_{42}$。`,
+      exp: String.raw`已用第1、2行和第1、3列。给余下两行分配没用过的两列，再看整个列标排列的奇偶性。`,
       rubric: [
-        {text: String.raw`写出项 $-a_{11}a_{23}a_{32}a_{44}$ 并说明符号，2分`, score: 2},
-        {text: String.raw`写出项 $a_{11}a_{23}a_{34}a_{42}$ 并说明符号，2分`, score: 2}
+        {text: String.raw`确定列标$1324$并判为负号`, score: 2},
+        {text: String.raw`确定列标$1342$并判为正号`, score: 2}
       ]
     },
     {
@@ -90,27 +79,20 @@ $$2+4+\cdots+2(n-1)=n(n-1).$$`,
 (4) $\begin{vmatrix}1&1&1\\a&b&c\\b+c&c+a&a+b\end{vmatrix}$；
 (5) $\begin{vmatrix}a&1&0&0\\-1&b&1&0\\0&-1&c&1\\0&0&-1&d\end{vmatrix}$；
 (6) $\begin{vmatrix}1&2&3&4\\1&3&4&1\\1&4&1&2\\1&1&2&3\end{vmatrix}$。`,
-      ans: String.raw`(1) 交换第 $1,2$ 行并提出负号，再把第 $1$ 列下方消为零：
-$$D=-\begin{vmatrix}1&2&0&2\\0&-7&2&-4\\0&-15&2&-20\\0&1&1&7\end{vmatrix}.$$
-交换第 $2,4$ 行消去负号，再以第 $2$ 行消元得第 $3,4$ 行分别为 $(0,0,17,85)$ 与 $(0,0,9,45)$，两行成比例，所以 $D=0$。
-(2) 把第 $1$ 行加到第 $2$ 行，第 $2$ 行变为 $(5,0,6,2)$，与第 $4$ 行相同，所以 $D=0$。
-(3) 第 $1,2,3$ 行分别提取公因子 $a,d,f$，第 $1,2,3$ 列再分别提取 $b,c,e$：
-$$D=abcdef\begin{vmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{vmatrix}.$$
-把第 $1$ 行加到第 $2,3$ 行，得 $\begin{vmatrix}-1&1&1\\0&0&2\\0&2&0\end{vmatrix}=4$，所以 $D=4abcdef$。
-(4) 把第 $3$ 行加到第 $2$ 行，第 $2$ 行变为 $(a+b+c)(1,1,1)$，与第 $1$ 行成比例，所以 $D=0$。
-(5) 作 $r_1+ar_2$，第 $1$ 行变为 $(0,1+ab,a,0)$，再按第 $1$ 列展开（该列只有 $(2,1)$ 元为 $-1$）：
-$$D=\begin{vmatrix}1+ab&a&0\\-1&c&1\\0&-1&d\end{vmatrix}=(1+ab)\begin{vmatrix}c&1\\-1&d\end{vmatrix}-a\begin{vmatrix}-1&1\\0&d\end{vmatrix}$$
-$$=(1+ab)(1+cd)+ad.$$
-(6) 作 $r_2-r_1$、$r_3-r_1$、$r_4-r_1$，再按第 $1$ 列展开：
-$$D=\begin{vmatrix}1&1&-3\\2&-2&-2\\-1&-1&-1\end{vmatrix}=1\cdot(2-2)-1\cdot(-2-2)+(-3)\cdot(-2-2)=16.$$`,
-      exp: String.raw`用行（列）变换把行列式化为上三角形或出现成比例的行（列）；提出公因子、交换两行要变号。`,
+      ans: String.raw`(1)比较前两列的差和后两列，发现$2(C_1-C_2)=5C_3-C_4$，两边都是$(6,-2,10,-2)^T$。四列相关，故值为0。
+(2)$R_4=R_1+R_2$，故值为0。
+(3)各行依次提出$a,d,f$，各列提出$b,c,e$，剩下主对角元为$-1$、其余为1的三阶行列式。展开得4，原式为$4abcdef$。
+(4)$R_2+R_3=(a+b+c)R_1$，故值为0。
+(5)记左上角的$k$阶行列式为$D_k$。末行的$-1$与代数余子式的负号抵消，故$D_2=ab+1$，$D_3=cD_2+a$，$D_4=dD_3+D_2=(1+ab)(1+cd)+ad$。
+(6)前三行各减末行，沿第一列展开。唯一非零元在第4行，故有负号，得$-\begin{vmatrix}1&1&1\\2&2&-2\\3&-1&-1\end{vmatrix}$。后两行分别减去第一行的2倍和3倍，得$-\begin{vmatrix}0&-4\\-4&-4\end{vmatrix}=16$。`,
+      exp: String.raw`前四问先看行或列之间的关系，有公因子就提出来。第(5)问按末行展开能看到小一阶的同类式子。第(6)问先用末行消去第一列的三个1。`,
       rubric: [
-        {text: String.raw`(1) 化为成比例的两行，结果 $0$，2分`, score: 2},
-        {text: String.raw`(2) 发现两行相同，结果 $0$，2分`, score: 2},
-        {text: String.raw`(3) 提出 $abcdef$ 并算出结果 $4abcdef$，2分`, score: 2},
-        {text: String.raw`(4) 说明第 $2$ 行与第 $1$ 行成比例，结果 $0$，2分`, score: 2},
-        {text: String.raw`(5) 结果 $(1+ab)(1+cd)+ad$，2分`, score: 2},
-        {text: String.raw`(6) 结果 $16$，2分`, score: 2}
+        {text: String.raw`第一问证出相关或化出零行、零列`, score: 2},
+        {text: String.raw`第二问说明行关系`, score: 2},
+        {text: String.raw`第三问提出因子并算出常数4`, score: 2},
+        {text: String.raw`第四问说明行或列相关`, score: 2},
+        {text: String.raw`第五问正确展开得到含参表达式`, score: 2},
+        {text: String.raw`第六问展开符号和数值正确`, score: 2}
       ]
     },
     {
@@ -121,20 +103,16 @@ $$D=\begin{vmatrix}1&1&-3\\2&-2&-2\\-1&-1&-1\end{vmatrix}=1\cdot(2-2)-1\cdot(-2-
       q: String.raw`5. 求解下列方程：
 (1) $\begin{vmatrix}x+1&2&-1\\2&x+1&1\\-1&1&x+1\end{vmatrix}=0$；
 (2) $\begin{vmatrix}1&1&1&1\\x&a&b&c\\x^2&a^2&b^2&c^2\\x^3&a^3&b^3&c^3\end{vmatrix}=0$，其中 $a,b,c$ 互不相等。`,
-      ans: String.raw`(1) 把第 $2$ 行加到第 $1$ 行，提出公因子 $x+3$：
-$$(x+3)\begin{vmatrix}1&1&0\\2&x+1&1\\-1&1&x+1\end{vmatrix}.$$
-再作 $c_2-c_1$，按第 $1$ 行展开：
-$$(x+3)\begin{vmatrix}x-1&1\\2&x+1\end{vmatrix}=(x+3)(x^2-3).$$
-令其为零，得 $x_1=-3$，$x_2=\sqrt3$，$x_3=-\sqrt3$。
-(2) 左式是 $4$ 阶范德蒙德行列式，其值为
-$$(x-a)(x-b)(x-c)(a-b)(a-c)(b-c).$$
-因为 $a,b,c$ 互不相等，$a-b,a-c,b-c$ 都不为零，所以 $x=a$ 或 $x=b$ 或 $x=c$。`,
-      exp: String.raw`(1) 三行之和相同，先相加提公因子再降阶；(2) 直接套用范德蒙德行列式公式。`,
+      ans: String.raw`(1)将第二列加到第一列，第一列变成$(x+3,x+3,0)^T$。再让第二行减第一行，沿第一列展开，得到
+$$(x+3)\begin{vmatrix}x-1&2\\1&x+1\end{vmatrix}=(x+3)(x^2-3).$$
+因此$x=-3$或$x=\pm\sqrt3$。提取因子时要保留$x+3=0$这个可能。
+(2)范德蒙德行列式等于$(a-x)(b-x)(c-x)(b-a)(c-a)(c-b)$。后三个因子由条件保证非零，所以解恰为$x=a,b,c$。`,
+      exp: String.raw`第一问的前两列相加后，末项为0且前两项相同。第二问是范德蒙德行列式，哪两列相等会让它为零？`,
       rubric: [
-        {text: String.raw`(1) 提出 $x+3$ 并化为 $(x+3)(x^2-3)$，2分`, score: 2},
-        {text: String.raw`(1) 求出 $x=-3,\pm\sqrt3$，2分`, score: 2},
-        {text: String.raw`(2) 写出范德蒙德行列式结果，2分`, score: 2},
-        {text: String.raw`(2) 由 $a,b,c$ 互不相等得 $x=a,b,c$，2分`, score: 2}
+        {text: String.raw`第一问分解成一次因子与二次因子`, score: 2},
+        {text: String.raw`给出三个根`, score: 2},
+        {text: String.raw`正确识别或展开范德蒙德行列式`, score: 2},
+        {text: String.raw`说明第二问没有其他根`, score: 2}
       ]
     },
     {
@@ -148,30 +126,18 @@ $$(x-a)(x-b)(x-c)(a-b)(a-c)(b-c).$$
 (3) $\begin{vmatrix}a^2&(a+1)^2&(a+2)^2&(a+3)^2\\b^2&(b+1)^2&(b+2)^2&(b+3)^2\\c^2&(c+1)^2&(c+2)^2&(c+3)^2\\d^2&(d+1)^2&(d+2)^2&(d+3)^2\end{vmatrix}=0$；
 (4) $\begin{vmatrix}1&1&1&1\\a&b&c&d\\a^2&b^2&c^2&d^2\\a^4&b^4&c^4&d^4\end{vmatrix}=(a-b)(a-c)(a-d)(b-c)(b-d)(c-d)(a+b+c+d)$；
 (5) $\begin{vmatrix}x&-1&0&0\\0&x&-1&0\\0&0&x&-1\\a_0&a_1&a_2&a_3\end{vmatrix}=a_3x^3+a_2x^2+a_1x+a_0$。`,
-      ans: String.raw`(1) 作 $c_1-c_3$、$c_2-c_3$，第 $3$ 行变为 $(0,0,1)$，按第 $3$ 行展开：
-$$D=\begin{vmatrix}a^2-b^2&ab-b^2\\2(a-b)&a-b\end{vmatrix}=(a-b)^2(a+b)-2b(a-b)^2=(a-b)^3.$$
-(2) 按第 $1$ 列把左式拆成 $aD_1+bD_2$。
-对 $D_1$（第 $1$ 列是 $x,y,z$），作 $c_3-bc_1$ 得第 $3$ 列 $a(z,x,y)$，再作 $c_2-bc_3$ 得第 $2$ 列 $a(y,z,x)$，所以 $D_1=a^2D_0$，其中 $D_0=\begin{vmatrix}x&y&z\\y&z&x\\z&x&y\end{vmatrix}$。
-对 $D_2$（第 $1$ 列是 $y,z,x$），作 $c_2-ac_1$ 得第 $2$ 列 $b(z,x,y)$，再作 $c_3-ac_2$ 得第 $3$ 列 $b(x,y,z)$，所以 $D_2=b^2\begin{vmatrix}y&z&x\\z&x&y\\x&y&z\end{vmatrix}=b^2D_0$（三行循环置换不改变行列式）。
-故左式 $=a\cdot a^2D_0+b\cdot b^2D_0=(a^3+b^3)D_0$。
-(3) 作列变换 $c_4-c_3$、$c_3-c_2$、$c_2-c_1$，各列变为一次差；再作 $c_4-c_3$、$c_3-c_2$，最后两列都成为 $(2,2,2,2)^{\mathrm{T}}$，两列成比例，所以行列式为 $0$。
-(4) 作 $r_4-a^2r_3$、$r_3-ar_2$、$r_2-ar_1$，再按第 $1$ 列展开并分别从第 $2,3,4$ 列提出 $(b-a),(c-a),(d-a)$：
-$$D=(b-a)(c-a)(d-a)\begin{vmatrix}1&1&1\\b&c&d\\b^2(b+a)&c^2(c+a)&d^2(d+a)\end{vmatrix}.$$
-再作 $r_3-b(b+a)r_2$、$r_2-br_1$，第 $2,3$ 行分别出现公因子 $(c-b),(d-b)$：
-$$D=(b-a)(c-a)(d-a)(c-b)(d-b)\left[d(d+a+b)-c(c+a+b)\right].$$
-而 $d(d+a+b)-c(c+a+b)=(d-c)(a+b+c+d)$，所以
-$$D=(b-a)(c-a)(d-a)(c-b)(d-b)(d-c)(a+b+c+d),$$
-与右式相等（两边六个差因子的符号恰好相同）。
-(5) 按第 $1$ 列展开：第 $1$ 行元素 $x$ 的代数余子式是同样形式的 $3$ 阶行列式（把 $a_0,a_1,a_2,a_3$ 换成 $a_1,a_2,a_3$），第 $4$ 行元素 $a_0$ 的代数余子式为 $(-1)^{4+1}\begin{vmatrix}-1&0&0\\x&-1&0\\0&x&-1\end{vmatrix}=(-1)\cdot(-1)=1$。记 $D_k$ 为同形式 $k$ 阶行列式，则 $D_4=xD_3+a_0$，同理 $D_3=xD_2+a_1$，$D_2=xD_1+a_2$，而 $D_1=a_3$。逐次代入得 $D_4=a_3x^3+a_2x^2+a_1x+a_0$。`,
-      exp: String.raw`(1)(3) 用列差把行列式化简；(2) 按列拆分后分别提公因子，注意循环置换不改变行列式；(4) 仿照范德蒙德行列式的降阶方法；(5) 按第 $1$ 列递推展开。`,
+      ans: String.raw`(1)前两列各减第三列，沿末行展开，得$(a-b)^2\begin{vmatrix}a+b&b\\2&1\end{vmatrix}=(a-b)^3$。
+(2)记右侧行列式的列为$u,v,w$。左侧的列是$au+bv,av+bw,aw+bu$。逐列拆开，凡同时选到$a$和$b$的项都有两列重复，余下$a^3\det(u,v,w)+b^3\det(v,w,u)$。轮换三列相当于交换两次，故两行列式相等。
+(3)对任意$t$，$(t+3)^2-3(t+2)^2+3(t+1)^2-t^2=0$。这正是$C_4-3C_3+3C_2-C_1=0$，故值为0。
+(4)缺少三次项，就找一个同时适用于四列的等式。令$s=a+b+c+d$，展开$(t-a)(t-b)(t-c)(t-d)=t^4-st^3+ut^2+vt+w$。当$t=a,b,c,d$时左边为零，所以末行可用前三行消成$s(a^3,b^3,c^3,d^3)$。提出$s$后即标准范德蒙德行列式。六个差全改符号不影响乘积，得到所证式。
+(5)按第一列展开，左下角$a_0$的代数余子式为$(-1)^5(-1)^3=1$。余下的三阶式仍有相同结构，继续展开得$a_0+x[a_1+x(a_2+xa_3)]$，即右式。`,
+      exp: String.raw`第(2)问按列拆开，先删掉有两列相同的项。第(3)问试相邻列作差。第(4)问和标准范德蒙德行列式只差最后一行，想办法用前三行消掉四次项。`,
       rubric: [
-        {text: String.raw`(1) 正确作列变换并化简为 $(a-b)^3$，3分`, score: 3},
-        {text: String.raw`(2) 按第 $1$ 列拆成 $aD_1+bD_2$，1分`, score: 1},
-        {text: String.raw`(2) 分别算出 $D_1=a^2D_0$、$D_2=b^2D_0$ 并合并，2分`, score: 2},
-        {text: String.raw`(3) 两次列差后得到两列相同，结论为 $0$，3分`, score: 3},
-        {text: String.raw`(4) 化出三阶行列式并提取 $(b-a)(c-a)(d-a)$，2分`, score: 2},
-        {text: String.raw`(4) 继续提取 $(c-b)(d-b)$ 并算出最后一个因子 $(d-c)(a+b+c+d)$，1分`, score: 1},
-        {text: String.raw`(5) 按第 $1$ 列展开得到递推关系 $D_4=xD_3+a_0$ 并完成，3分`, score: 3}
+        {text: String.raw`第一问提取三个差因子`, score: 3},
+        {text: String.raw`第二问说明混合项消失且轮换同号`, score: 3},
+        {text: String.raw`第三问找出列之间的线性关系`, score: 3},
+        {text: String.raw`第四问得到范德蒙德乘积及额外因子`, score: 3},
+        {text: String.raw`第五问处理对展开符号和各次项`, score: 3}
       ]
     },
     {
@@ -182,15 +148,13 @@ $$D=(b-a)(c-a)(d-a)(c-b)(d-b)(d-c)(a+b+c+d),$$
       q: String.raw`7. 设 $n$ 阶行列式 $D=\det(a_{ij})$，把 $D$ 上下翻转、或逆时针旋转 $90^\circ$、或依副对角线翻转，依次得
 $$D_1=\begin{vmatrix}a_{n1}&\cdots&a_{nn}\\\vdots&&\vdots\\a_{11}&\cdots&a_{1n}\end{vmatrix},\quad D_2=\begin{vmatrix}a_{1n}&\cdots&a_{nn}\\\vdots&&\vdots\\a_{11}&\cdots&a_{n1}\end{vmatrix},\quad D_3=\begin{vmatrix}a_{nn}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{11}\end{vmatrix},$$
 证明 $D_1=D_2=(-1)^{\frac{n(n-1)}{2}}D$，$D_3=D$。`,
-      ans: String.raw`记 $s=\dfrac{n(n-1)}{2}$。把一列（行）次序完全颠倒，可以通过相邻两列（行）对换实现，共需 $(n-1)+(n-2)+\cdots+1=s$ 次对换，所以每颠倒一次行序或列序，行列式乘以 $(-1)^s$。
-$D_1$ 是把 $D$ 的行序颠倒所得，故 $D_1=(-1)^sD$。
-$D_2$ 的行依次是 $D$ 的第 $n,n-1,\cdots,1$ 列，即先转置再把行序颠倒：$D_2=(-1)^sD^{\mathrm{T}}=(-1)^sD$。
-$D_3$ 是把 $D$ 的行序与列序同时颠倒（相当于旋转 $180^\circ$）：$D_3=(-1)^s\cdot(-1)^sD=(-1)^{2s}D=D$。`,
-      exp: String.raw`数清把顺序完全颠倒需要多少次相邻对换；$D^{\mathrm{T}}=D$。`,
+      ans: String.raw`把$n$行完全倒排，每对行都颠倒一次，等价于$N=\binom n2$次相邻交换。记$s=(-1)^N$。
+上下翻转只倒排行，故$D_1=sD$。逆时针旋转$90^\circ$可先转置再倒排行，故$D_2=sD$。沿副对角线翻转可先转置，再把行序和列序各倒排一次，故$D_3=s^2D=D$。`,
+      exp: String.raw`几何操作可以拆成转置、倒排行、倒排列。转置不改值，倒排的符号只取决于有多少对次序颠倒。`,
       rubric: [
-        {text: String.raw`说明颠倒行序需 $\dfrac{n(n-1)}{2}$ 次对换并得 $D_1=(-1)^{\frac{n(n-1)}{2}}D$，3分`, score: 3},
-        {text: String.raw`说明 $D_2$ 先转置再颠倒行序并得 $D_2=(-1)^{\frac{n(n-1)}{2}}D$，3分`, score: 3},
-        {text: String.raw`说明 $D_3$ 行列同时颠倒并得 $D_3=D$，2分`, score: 2}
+        {text: String.raw`算出完全倒排的符号`, score: 3},
+        {text: String.raw`分解逆时针旋转并算出符号`, score: 3},
+        {text: String.raw`说明副对角线翻转的两次变号因子抵消`, score: 2}
       ]
     },
     {
@@ -202,46 +166,26 @@ $D_3$ 是把 $D$ 的行序与列序同时颠倒（相当于旋转 $180^\circ$）
 (1) $D_n=\begin{vmatrix}a&&&1\\&\ddots&&\\&&\ddots&\\1&&&a\end{vmatrix}$，其中对角线上元素都是 $a$，未写出的元素都是 $0$；
 (2) $D_n=\begin{vmatrix}x&a&\cdots&a\\a&x&\cdots&a\\\vdots&\vdots&&\vdots\\a&a&\cdots&x\end{vmatrix}$；
 (3) $D_{n+1}=\begin{vmatrix}a^n&(a-1)^n&\cdots&(a-n)^n\\a^{n-1}&(a-1)^{n-1}&\cdots&(a-n)^{n-1}\\\vdots&\vdots&&\vdots\\a&a-1&\cdots&a-n\\1&1&\cdots&1\end{vmatrix}$；
-(4) $D_{2n}=\begin{vmatrix}a_n&&&&&b_n\\&\ddots&&&&\cdot^{\cdot^{\cdot}}&\\&&a_1&b_1&&&\\&&c_1&d_1&&&\\&\cdot^{\cdot^{\cdot}}&&&&\ddots&\\c_n&&&&&&d_n\end{vmatrix}$，其中未写出的元素都是 $0$；
+(4) $D_{2n}=\begin{vmatrix}a_n&&&&&b_n\\&\ddots&&&\cdot^{\cdot^{\cdot}}&\\&&a_1&b_1&&\\&&c_1&d_1&&\\&\cdot^{\cdot^{\cdot}}&&&\ddots&\\c_n&&&&&d_n\end{vmatrix}$，其中未写出的元素都是 $0$；
 (5) $D_n=\begin{vmatrix}1+a_1&a_1&\cdots&a_1\\a_2&1+a_2&\cdots&a_2\\\vdots&\vdots&&\vdots\\a_n&a_n&\cdots&1+a_n\end{vmatrix}$；
 (6) $D_n=\det(a_{ij})$，其中 $a_{ij}=|i-j|$；
 (7) $D_n=\begin{vmatrix}1+a_1&1&\cdots&1\\1&1+a_2&\cdots&1\\\vdots&\vdots&&\vdots\\1&1&\cdots&1+a_n\end{vmatrix}$，其中 $a_1a_2\cdots a_n\ne0$。`,
-      ans: String.raw`(1) 当 $n\ge3$ 时，第 $2$ 行只有 $(2,2)$ 元为 $a$，按第 $2$ 行展开得 $D_n=aD_{n-1}$，反复递推得 $D_n=a^{n-2}D_2=a^{n-2}(a^2-1)$。$n=2$ 时 $D_2=a^2-1$，公式仍成立。所以 $D_n=a^{n-2}(a^2-1)$。
-(2) 把第 $2,3,\cdots,n$ 行都加到第 $1$ 行，第 $1$ 行每列都等于 $x+(n-1)a$，提出公因子：
-$$D_n=[x+(n-1)a]\begin{vmatrix}1&1&\cdots&1\\a&x&\cdots&a\\\vdots&\vdots&&\vdots\\a&a&\cdots&x\end{vmatrix}.$$
-再作 $r_i-ar_1\ (i=2,\cdots,n)$，化为上三角行列式，对角线元素为 $1,x-a,\cdots,x-a$，所以
-$$D_n=[x+(n-1)a](x-a)^{n-1}.$$
-(3) 把行序与列序同时颠倒（行列式值不变），各列依次变为 $a-n,a-n+1,\cdots,a$，成为范德蒙德行列式：
-$$D_{n+1}=\prod_{1\le i<j\le n+1}\left[(a-n+j-1)-(a-n+i-1)\right]=\prod_{1\le i<j\le n+1}(j-i)=1!\,2!\cdots n!.$$
-(4) 取第 $1$ 行与第 $2n$ 行作拉普拉斯展开。这两行只在第 $1,2n$ 列有非零元素，二阶子式为 $\begin{vmatrix}a_n&b_n\\c_n&d_n\end{vmatrix}=a_nd_n-b_nc_n$，其代数余子式符号为 $(-1)^{1+2n+1+2n}=1$，余子式正是 $D_{2(n-1)}$。所以
-$$D_{2n}=(a_nd_n-b_nc_n)D_{2(n-1)}.$$
-由 $D_2=a_1d_1-b_1c_1$ 递推得
-$$D_{2n}=\prod_{k=1}^{n}(a_kd_k-b_kc_k).$$
-(5) 把第 $2,3,\cdots,n$ 行都加到第 $1$ 行，第 $1$ 行每列都等于 $1+a_1+\cdots+a_n$，提出后得
-$$D_n=(1+a_1+\cdots+a_n)\begin{vmatrix}1&1&\cdots&1\\a_2&1+a_2&\cdots&a_2\\\vdots&\vdots&&\vdots\\a_n&a_n&\cdots&1+a_n\end{vmatrix}.$$
-再作 $r_i-a_i r_1\ (i=2,\cdots,n)$，第 $i$ 行变为只有第 $i$ 列为 $1$，其余为 $0$，行列式为 $1$。所以
-$$D_n=1+a_1+a_2+\cdots+a_n.$$
-(6) 从最后一行起，每行减去上一行（$r_i-r_{i-1}$，$i=n,n-1,\cdots,2$），得
-$$D_n=\begin{vmatrix}0&1&2&\cdots&n-1\\1&-1&-1&\cdots&-1\\1&1&-1&\cdots&-1\\\vdots&\vdots&\vdots&&\vdots\\1&1&1&\cdots&-1\end{vmatrix}.$$
-再作 $c_j-c_1\ (j=2,\cdots,n)$，然后对第 $3,\cdots,n$ 行作 $r_i-r_2$，得
-$$D_n=-\det M,\quad M=\begin{vmatrix}1&2&\cdots&n-1\\2&0&\cdots&0\\2&2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\2&2&\cdots&2\end{vmatrix}_{(n-1)\text{阶}},$$
-其中 $M$ 的第 $1$ 行是 $1,2,\cdots,n-1$，第 $i$ 行（$i\ge3$）前 $i-2$ 个元素为 $2$、其余为 $0$。按最后一列展开得 $\det M=(-1)^{n}(n-1)2^{n-2}$，所以
-$$D_n=(-1)^{n-1}(n-1)2^{n-2}.$$
-(7) 作 $r_i-r_1\ (i=2,\cdots,n)$，得
-$$D_n=\begin{vmatrix}1+a_1&1&\cdots&1\\-a_1&a_2&&\\\vdots&&\ddots&\\-a_1&&&a_n\end{vmatrix}.$$
-再作 $c_1+\dfrac{a_1}{a_i}c_i\ (i=2,\cdots,n)$，第 $1$ 列除 $(1,1)$ 元外全变为 $0$，$(1,1)$ 元为
-$$b=1+a_1+a_1\sum_{i=2}^{n}\frac{1}{a_i}=a_1\left(1+\sum_{i=1}^{n}\frac{1}{a_i}\right).$$
-右下方为对角阵 $\mathrm{diag}(a_2,\cdots,a_n)$，所以
-$$D_n=ba_2\cdots a_n=a_1a_2\cdots a_n\left(1+\sum_{i=1}^{n}\frac{1}{a_i}\right).$$`,
-      exp: String.raw`(1)(5)(7) 先制造相同行（列）再提公因子，然后化为三角形；(2) 各行之和相同；(3) 颠倒行列次序化为范德蒙德行列式；(4) 用拉普拉斯展开建立递推；(6) 先作行差再作列差，化为一个特殊的下三角型行列式。`,
+      ans: String.raw`(1)中间$n-2$行只有对角元非零，依次展开只剩两个角，得$a^{n-2}(a^2-1)$。
+(2)把其余行加到首行，提出公因子$x+(n-1)a$后首行全为1。各列从第二列起减第一列，沿首行展开得$[x+(n-1)a](x-a)^{n-1}$。
+(3)同时倒排行、列，两次符号相消。得到节点$a-n,a-n+1,\ldots,a$的范德蒙德行列式。每个新节点与之前节点的差依次为$k,k-1,\ldots,1$，故得$\prod_{k=1}^n k!$。
+(4)把行和列都按首末、次首次末的顺序配对，符号相消。新矩阵由$n$个二阶块沿对角排列，故得$\prod_{k=1}^n(a_kd_k-b_kc_k)$。
+(5)第$j$列为$e_j+u$，其中$u=(a_1,\ldots,a_n)^T$。按列拆开，含两个$u$的项为零。全选$e_j$得1，仅第$j$列选$u$得$a_j$，总和为$1+\sum a_j$。
+(6)从下往上做$R_i-R_{i-1}$，再从右往左做$C_j-C_{j-1}$。左上角为0，首行和首列其余位置全为1，右下块为$-2E_{n-1}$。把其余各行的一半加到首行，首行只剩$(n-1)/2$。故得$\frac{n-1}2(-2)^{n-1}=(-1)^{n-1}(n-1)2^{n-2}$。
+(7)第$j$列可写成$a_je_j+\mathbf1$，其中$\mathbf1$是全1列。按列展开时，选两列全1向量会让行列式为零，因此最多选一列全1向量，得$\prod_i a_i+\sum_j\prod_{i\ne j}a_i=(\prod_i a_i)(1+\sum_i1/a_i)$。`,
+      exp: String.raw`第(2)、(5)问的列和都相同。第(4)问试把首尾两个序号放在一起。第(6)问里的绝对值沿行、列各做一次相邻差，折点以外会全部消失。`,
       rubric: [
-        {text: String.raw`(1) 递推得 $D_n=a^{n-2}(a^2-1)$，3分`, score: 3},
-        {text: String.raw`(2) 各行加到第 $1$ 行提出 $x+(n-1)a$，化为三角形得 $(x-a)^{n-1}$，3分`, score: 3},
-        {text: String.raw`(3) 颠倒行列次序化为范德蒙德行列式并算出 $1!2!\cdots n!$，3分`, score: 3},
-        {text: String.raw`(4) 用拉普拉斯展开得递推 $D_{2n}=(a_nd_n-b_nc_n)D_{2(n-1)}$，并写出连乘积，3分`, score: 3},
-        {text: String.raw`(5) 提出 $1+\sum a_i$ 后化出单位三角阵，结果 $1+\sum a_i$，3分`, score: 3},
-        {text: String.raw`(6) 行差、列差化简后算出 $(-1)^{n-1}(n-1)2^{n-2}$，3分`, score: 3},
-        {text: String.raw`(7) 提出 $a_1\cdots a_n$ 后化为三角形，结果 $a_1\cdots a_n\left(1+\sum\dfrac{1}{a_i}\right)$，3分`, score: 3}
+        {text: String.raw`第一问保留角上的二阶行列式`, score: 3},
+        {text: String.raw`第二问得到公因子和剩余幂次`, score: 3},
+        {text: String.raw`第三问得到阶乘之积`, score: 3},
+        {text: String.raw`第四问正确组合二阶块并确定符号`, score: 3},
+        {text: String.raw`第五问正确求出常数项与各一次项`, score: 3},
+        {text: String.raw`第六问正确求出差分后的行列式`, score: 3},
+        {text: String.raw`第七问保留每个变量的贡献`, score: 3}
       ]
     },
     {
@@ -251,15 +195,15 @@ $$D_n=ba_2\cdots a_n=a_1a_2\cdots a_n\left(1+\sum_{i=1}^{n}\frac{1}{a_i}\right).
       score: 5,
       q: String.raw`9. 设 $D=\begin{vmatrix}3&1&-1&2\\-5&1&3&-4\\2&0&1&-1\\1&-5&3&-3\end{vmatrix}$，$D$ 的 $(i,j)$ 元的代数余子式记作 $A_{ij}$，求
 $$A_{31}+3A_{32}-2A_{33}+2A_{34}.$$`,
-      ans: String.raw`把 $D$ 的第 $3$ 行换成 $1,3,-2,2$，其余行不变，所得行列式按第 $3$ 行展开恰好就是 $A_{31}+3A_{32}-2A_{33}+2A_{34}$。记该行列式为 $D'$，作 $c_4+c_3$：
-$$D'=\begin{vmatrix}3&1&-1&1\\-5&1&3&-1\\1&3&-2&0\\1&-5&3&0\end{vmatrix}.$$
-按第 $4$ 列展开：
-$$D'=1\cdot(-1)^{1+4}\begin{vmatrix}-5&1&3\\1&3&-2\\1&-5&3\end{vmatrix}+(-1)\cdot(-1)^{2+4}\begin{vmatrix}3&1&-1\\1&3&-2\\1&-5&3\end{vmatrix}.$$
-第一个三阶行列式为 $-5(9-10)-(3+2)+3(-5-3)=5-5-24=-24$，第二个为 $3(9-10)-(3+2)-(-5-3)=-3-5+8=0$。所以 $D'=24$，即 $A_{31}+3A_{32}-2A_{33}+2A_{34}=24$。`,
-      exp: String.raw`按某行展开的逆用：组合系数 $1,3,-2,2$ 替换第 $3$ 行后作行列式，再计算该行列式。`,
+      ans: String.raw`把第三行换为$(1,3,-2,2)$，沿这一行展开，正好得到所求线性组合。
+用新第三行把第一列的其余位置消零，再沿第一列展开，符号为正，得
+$$\begin{vmatrix}-8&5&-4\\16&-7&6\\-8&5&-5\end{vmatrix}.$$
+末行减首行即$(0,0,-1)$，所以结果为$-[(-8)(-7)-5\times16]=24$。`,
+      exp: String.raw`这些代数余子式都来自第三行。删掉第三行才能计算它们，所以任意改变第三行都不会改变它们。`,
       rubric: [
-        {text: String.raw`说明该式等于把第 $3$ 行换成 $1,3,-2,2$ 所得的行列式，2分`, score: 2},
-        {text: String.raw`正确计算该行列式，结果 $24$，3分`, score: 3}
+        {text: String.raw`说明替换第三行的依据`, score: 2},
+        {text: String.raw`消元后降阶并处理符号`, score: 2},
+        {text: String.raw`得到24`, score: 1}
       ]
     }
   ]

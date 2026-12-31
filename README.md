@@ -335,7 +335,7 @@ Issue标题示例：
 
 每门课程目录建议放一个README.md。单独下载目录时也能看到来源和免责声明。模板见 [templates/course-readme-template.md](templates/course-readme-template.md)，填写时请一并注明AI使用情况（如有）。
 
-在线习题集网站可参考 [templates/习题集网站框架/](templates/习题集网站框架/README.md)，复制到课程目录后按说明替换配置与题库。
+新增在线课程时，按[课程模板](templates/习题集网站框架/README.md)整理讲义和题目。维护者运行`node scripts/sync.mjs 课程文件.json`，课程和导航会一起更新。
 
 ## 免责声明
 

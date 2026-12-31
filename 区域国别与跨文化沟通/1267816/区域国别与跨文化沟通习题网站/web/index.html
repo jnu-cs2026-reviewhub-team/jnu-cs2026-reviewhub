@@ -6,44 +6,27 @@
 <title>区域国别与跨文化沟通期末题库</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="区域国别与跨文化沟通期末题库：学习必背Unit1至Unit9（含中英对照课文原文）、学习通题库、原创模拟题、18篇Cultural Reading阅读理解、27道Blind Box案例分析，支持章节专项、题型专项与110分钟模拟考试。">
-<script>
-(function(){
-  var t = null;
-  try { t = localStorage.getItem('reviewhub.nav.theme'); } catch(e){}
-  if (t !== 'light' && t !== 'dark') {
-    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  }
-  document.documentElement.dataset.theme = t;
-})();
-</script>
+<script src="../../../../skins/skins.config.js"></script>
+<script src="../../../../skins/skin-loader.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
 <!-- 主题皮肤：光丝（默认）；共享模块在仓库根 skins/site-theme/ -->
 <link rel="stylesheet" href="../../../../skins/site-theme/site-theme.css">
-<script src="../../../../skins/site-theme/site-theme.js" data-site="guobie"></script>
+<link rel="stylesheet" href="../../../../framework/ui.css">
+<script src="../../../../framework/catalog.js"></script>
+<script src="../../../../skins/site-theme/site-theme.js" defer></script>
 <link rel="stylesheet" href="../../../../skins/site-tutorial/tutorial.css">
 <script src="../../../../skins/site-tutorial/tutorial.js" data-site="guobie" defer></script>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand">区域国别与跨文化沟通</div>
+    <a class="brand" href="../../../../" title="返回全部课程" aria-label="区域国别与跨文化沟通，返回全部课程">区域国别与跨文化沟通</a>
     <nav class="nav" id="nav"></nav>
   </div>
 </header>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>
-if (location.protocol === 'file:') {
-  document.addEventListener('DOMContentLoaded', function () {
-    document.getElementById('app').innerHTML =
-      '<div class="wrap" style="padding:70px 0;max-width:720px">' +
-      '<h2 style="margin-bottom:12px">请用本地服务器打开</h2>' +
-      '<p style="color:var(--dim);line-height:1.9">本页使用ES Module，双击打开（file://）会被浏览器安全策略拦截。<br>' +
-      '在本目录执行 <code style="font-family:var(--mono)">python -m http.server 8000</code>，' +
-      '然后访问 <code style="font-family:var(--mono)">http://localhost:8000/web/</code> 即可。</p></div>';
-  });
-}
-</script>
+<script src="../../../../framework/local.js"></script>
 <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
