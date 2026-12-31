@@ -74,9 +74,43 @@ def open_site(page, url):
     return {c.get_attribute("data-course"): c.locator(".btn-accent").evaluate("a=>a.href") for c in cards.all()}
 
 
+def check_modal_cursor(page):
+    # The custom home cursor is below native modal dialogs in the top layer.
+    for _ in range(2):
+        for trigger, dialog, button in (
+            ("[data-news]", ".rh-notice", "[data-dismiss]"),
+            (".skin-toggle", "#rh-skin-overlay", "[data-skin=plain]"),
+        ):
+            page.locator(trigger).hover()
+            page.wait_for_function(
+                "s => getComputedStyle(document.querySelector(s)).cursor === 'none'",
+                arg=trigger,
+            )
+            page.locator(trigger).click()
+            control = page.locator(dialog + " " + button)
+            control.hover()
+            assert control.evaluate("e => getComputedStyle(e).cursor") == "pointer"
+            assert page.locator(".target-cursor").evaluate(
+                "e => getComputedStyle(e).display"
+            ) == "none"
+            page.keyboard.press("Escape")
+            page.locator(dialog).wait_for(state="detached")
+            page.locator(trigger).hover()
+            page.wait_for_function(
+                "s => getComputedStyle(document.querySelector(s)).cursor === 'none'",
+                arg=trigger,
+            )
+            assert page.locator(".target-cursor").evaluate(
+                "e => getComputedStyle(e).display"
+            ) != "none"
+        page.locator("[data-act=theme]").click()
+
+
 def check_course(page, url):
     links = open_site(page, url)
     assert links[SAMPLE] == url + "learn/?course=" + SAMPLE
+    if page.viewport_size["width"] >= 700:
+        check_modal_cursor(page)
     page.click(".skin-toggle")
     page.click("dialog [data-skin=plain]")
     page.keyboard.press("Escape")
