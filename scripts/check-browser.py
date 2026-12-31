@@ -315,6 +315,32 @@ def check_drafts(page, links):
         assert page.locator("[data-act=pick-opt][data-k=A]").get_attribute("aria-pressed") == "true"
 
 
+def check_tabs(browser, url):
+    context = browser.new_context(locale="zh-CN")
+    first, second = context.new_page(), context.new_page()
+    second.goto(url, wait_until="networkidle")
+    first.goto(url+"?question=s3-choice-8")
+    first.click("[data-act=opt][data-v=B]")
+    first.click("[data-act=confirm]")
+    first.click("[data-act=fav]")
+    second.bring_to_front()
+    second.locator('[data-act="start:set"]').first.click()
+    second.click("[data-act=opt][data-v=A]")
+    second.click("[data-act=confirm]")
+    second.click("[data-act=fav]")
+    first.close()
+    second.reload(wait_until="networkidle")
+    saved = second.evaluate("JSON.parse(localStorage['cquiz.v1'])")
+    assert saved["progress"] == {"s3-choice-8":"ok", "s1-choice-1":"no"}, saved["progress"]
+    assert set(saved["fav"]) == set(saved["progress"])
+    assert saved["wrong"] == {"s1-choice-1":1}
+    assert saved["session"]["ids"][0] == "s1-choice-1"
+    second.locator("[data-resume]").first.click()
+    second.wait_for_selector(".fb.no")
+    context.close()
+    print("两个页面的答案、错题和收藏都保留，关闭旧页后仍能继续新练习")
+
+
 def run(browser, url, width):
     page = browser.new_page(viewport={"width":width, "height":844}, locale="zh-CN",
                             has_touch=width < 700, is_mobile=width < 700)
@@ -323,6 +349,8 @@ def run(browser, url, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
     links = check_course(page, url)
+    if width == 1366:
+        check_tabs(browser, links["cquiz"])
     check_native(page, links)
     check_keys(page, links)
     check_practice(page, links)

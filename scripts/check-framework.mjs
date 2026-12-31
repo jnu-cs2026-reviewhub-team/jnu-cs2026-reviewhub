@@ -14,6 +14,45 @@ const example = readCourse(new URL('templates/习题集网站框架/course.json'
 const list = collect();
 const storage = () => openProgress('test').store;
 
+// 两个标签页交替保存，旧页计时和关闭都不应撤销交卷或恢复已清除的错题。
+{
+  const saved = new Map();
+  const original = Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:key => saved.get(key) ?? null, setItem:(key,value) => saved.set(key,value)
+  }});
+  const first = openProgress('tabs');
+  first.store.paper = {ids:['a'],answers:{},elapsed:0,savedAt:1};
+  const answer = {};
+  recordResult(first.store,'a','no',answer);
+  first.store.fav.a = true;
+  first.persist();
+  const second = openProgress('tabs');
+  delete second.store.paper;
+  second.store.lastExam = {elapsed:10};
+  recordResult(second.store,'a','ok',answer);
+  delete second.store.fav.a;
+  second.persist();
+  first.store.paper.elapsed = 12;
+  first.store.paper.savedAt = 13;
+  first.persist();
+  first.store.fav.b = true;
+  first.persist();
+  const result = openProgress('tabs').store;
+  assert.equal(result.paper,undefined);
+  assert.deepEqual(result.lastExam,{elapsed:10});
+  assert.deepEqual(result.wrong,{});
+  assert.deepEqual(result.progress,{a:'ok'});
+  assert.deepEqual(result.fav,{b:true});
+  saved.set('broken','{');
+  const recovered = openProgress('broken');
+  recovered.store.fav.a = true;
+  recovered.persist();
+  assert.deepEqual(openProgress('broken').store.fav,{a:true},'旧存档读取失败后仍能保存新进度');
+  if (original) Object.defineProperty(globalThis,'localStorage',original);
+  else delete globalThis.localStorage;
+}
+
 async function source(c) {
   const base = new URL(c.entry+'assets/js/',root);
   if (c.id === 'cquiz') return (await import(new URL('data/index.js',base))).QUESTIONS;
