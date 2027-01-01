@@ -20,9 +20,11 @@ function urlFor(site,note) {
   return '?'+query;
 }
 
-function resources(site) {
-  return (site.resources || []).map(r =>
+function resources(links) {
+  if (!links?.length) return '';
+  const items = links.map(r =>
     `<a href="${esc(r.url)}" ${outside}>${esc(r.title)} <span aria-hidden="true">↗</span></a>`).join('');
+  return `<div class="note-links">${items}</div>`;
 }
 
 function noteLink(site,note,current) {
@@ -52,7 +54,7 @@ function library() {
       return `<section class="note-shelf" data-book="${site.id}">
         <h2><a href="${urlFor(site)}">${esc(site.name)}</a></h2>
         <div class="note-list">${notes.map(n => noteLink(site,n)).join('')}</div>
-        <div class="note-links">${resources({resources:links})}</div>
+        ${resources(links)}
       </section>`;
     }).join('') || '<p role="status">没有找到匹配的资料。</p>';
   }
@@ -149,7 +151,7 @@ async function read(site) {
     <details class="note-menu" ${matchMedia('(min-width:801px)').matches ? 'open' : ''}>
       <summary>${site.resources?.length ? '目录与学习网站' : '目录'}</summary>
       ${list.length>1 ? '<nav class="note-list" aria-label="本课笔记">'+list.map(n=>noteLink(site,n,note)).join('')+'</nav>' : ''}
-      ${site.resources?.length ? '<div class="note-links">'+resources(site)+'</div>' : ''}
+      ${resources(site.resources)}
     </details>
     <div class="note-paper">
       <div class="note-tools">${path ? `<a href="${source}" ${outside}>打开原件</a>

@@ -83,16 +83,6 @@ globalThis.REVIEWHUB_SITES = [
       "案例分析"
     ],
     "group": "课程",
-    "resources": [
-      {
-        "title": "外交部各国概况",
-        "url": "https://www.mfa.gov.cn/web/gjhdq_676201/"
-      },
-      {
-        "title": "世界银行分国数据",
-        "url": "https://data.worldbank.org.cn/country"
-      }
-    ],
     "href": "区域国别与跨文化沟通/1267816/区域国别与跨文化沟通习题网站/web/",
     "repo": "区域国别与跨文化沟通/1267816/区域国别与跨文化沟通习题网站"
   },

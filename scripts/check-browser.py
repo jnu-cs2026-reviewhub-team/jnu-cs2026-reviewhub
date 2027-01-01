@@ -655,6 +655,7 @@ def check_notes(page, url, links):
     page.click(".rh-shortcuts a[href='./notes/']")
     page.wait_for_selector("[data-book]")
     assert page.locator(".note-shelf").count() == len(links)
+    assert not page.locator(".note-shelf .note-links:empty").count()
     assert not page.locator("iframe,article img,input[type=file]").count()
     search = page.get_by_role("searchbox")
     for key, course in [("高数", "gaoshu"), ("线代", "xiandai"), ("计导", "jidao")]:
@@ -664,6 +665,8 @@ def check_notes(page, url, links):
     assert page.locator(".note-shelf").count() == 1
     page.click(f"[data-book='{SAMPLE}'] .note-list a")
     page.wait_for_selector("article table")
+    assert page.locator(".note-menu summary").inner_text() == "目录"
+    assert not page.locator(".note-menu .note-links").count()
     assert page.locator("article h1").all_text_contents() == ["数组讲义"]
     assert page.locator("article .katex").count() == 3
     assert page.locator("article code").inner_text() == "$code$"

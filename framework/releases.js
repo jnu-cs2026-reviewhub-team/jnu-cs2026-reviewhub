@@ -1,6 +1,13 @@
 // 新版放在最前。年份按发布计划填写，日期变化不会触发弹窗。
 export const releases = [
   {
+    version:'27.2.1',
+    title:'精简区域国别笔记目录',
+    items:[
+      {text:'移除了国家概况和统计数据两个推荐链接，目录只保留9个单元。',link:'打开区域国别笔记',path:'notes/?course=quyu'}
+    ]
+  },
+  {
     version:'27.2.0',
     title:'课程笔记、分问练习和错题筛选',
     items:[

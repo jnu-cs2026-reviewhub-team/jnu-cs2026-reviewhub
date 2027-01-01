@@ -11,16 +11,6 @@
     "原文对照",
     "案例分析"
   ],
-  "resources": [
-    {
-      "title": "外交部各国概况",
-      "url": "https://www.mfa.gov.cn/web/gjhdq_676201/"
-    },
-    {
-      "title": "世界银行分国数据",
-      "url": "https://data.worldbank.org.cn/country"
-    }
-  ],
   "topics": [
     {
       "id": "west",
