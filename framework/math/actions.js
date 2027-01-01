@@ -1,7 +1,7 @@
-import {updateStar} from '../book.js';
-import {openSheet,syncAnswer,confirmFinish,forward,quizKey} from '../quiz.js';
+import {openSheet,trackHints,syncAnswer,confirmFinish,forward,quizKey} from '../quiz.js';
 import { toast, closeModal, copyText, inputValue, blankValues } from './core/dom.js';
 import { fixSymbols, isSelfAssess } from './core/judge.js';
+import { partNumber, writeDraft } from './domain/parts.js';
 import { ensureKatex } from './core/katex-loader.js';
 
 export function createActions(course) {
@@ -11,7 +11,7 @@ export function createActions(course) {
   const { SITE, EXAM, RANDOM_COUNT, CHAPTERS } = course.config;
   const { emit } = course.events;
   const { curQ, resumeSaved, savedForSet, clearSession, persistSession, stopTimer, startTimer, startSession } = course.session;
-  const { selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill, revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, finishExam, sessionStats } = course.flow;
+  const { selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill, revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, finishExam, needsAssessment, sessionStats } = course.flow;
   const { buildSyncLink, syncSignature } = course.sync;
   const { planExam, examSessionOpts } = course.exam;
   const { viewHome } = course.home;
@@ -26,7 +26,19 @@ export function createActions(course) {
 
   /* 控制器：把DOM事件翻译成领域动作。整个应用只有这一处做事件分发。 */
 
+  function switchPart(n) {
+    const s = state.session;
+    const q = curQ();
+    const a = s.answers[q.id] ??= {};
+    a.whole = n === 0;
+    a.part = n || a.part || 1;
+    emit('render');
+    document.getElementById('partNumber')?.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+
   function bindEvents() {
+    trackHints(state,persistSession);
     window.addEventListener('pagehide', persistSession);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) persistSession();
@@ -91,7 +103,7 @@ export function createActions(course) {
       if (!instant) { try { await ensureKatex(); } catch (err) {} }
       const needExam = act === 'openObjQuick' || act === 'objquick:start' || act === 'view:exam' ||
         act === 'start:exam' || act === 'exam:start' || act === 'view:wrong' || act === 'view:fav' ||
-        act === 'search:open' || act === 'practice:one' || act === 'practice:list' ||
+        act === 'search:open' ||
         act === 'resume' || act === 'resume:saved' || act === 'discard:saved' ||
         act === 'result:last' || act === 'result:review' || act === 'result:back' || act === 'result:retrywrong';
       if (needExam && !examLoadedNow()) {
@@ -141,13 +153,14 @@ export function createActions(course) {
         moreResults();
         return;
       }
-      if (act === 'lookup' || (act === 'search:open' && (state.view === 'quiz' || el.dataset.part))) {
+      if (act === 'search:open' && state.view === 'quiz') {
         openLookup(QMAP[el.dataset.id], Number(el.dataset.part) || 1);
         return;
       }
       if (act === 'search:open') {
         closeModal();
-        startSession({ids: [el.dataset.id], mode: 'practice', title: '搜题练习', fresh: true});
+        startSession({ids:[el.dataset.id], mode:'practice', title:'搜题练习', fresh:true,
+          part:el.dataset.part && Number(el.dataset.part)});
         return;
       }
       if (act === 'transfer:export') {
@@ -319,12 +332,30 @@ export function createActions(course) {
         else submitText(inputValue('ansInput'));
         return;
       }
+      if (act === 'calc:part' || act === 'calc:whole' || act === 'calc:check') {
+        const q = curQ();
+        const a = s.answers[q.id] ??= {};
+        const n = partNumber(q,a,s);
+        if (act === 'calc:part') switchPart(Number(el.dataset.part));
+        if (act === 'calc:whole') switchPart(n ? 0 : a.part || 1);
+        if (act === 'calc:check') {
+          a.part = n;
+          const checked = a.checkedParts ??= {};
+          checked[n] = !checked[n];
+          emit('render');
+          const answer = document.querySelector('.calc-work .calc-ans');
+          answer?.scrollIntoView({block:'nearest'});
+        }
+        return;
+      }
       if (act === 'revealCalc') {
         revealCalc();
+        document.querySelector('.calc-fb')?.scrollIntoView({block:'nearest'});
         return;
       }
       if (act === 'calc:item') {
         toggleCalcItem(Number(el.dataset.i));
+        document.querySelector('[data-act="calc:item"][data-i="'+el.dataset.i+'"]')?.focus({preventScroll:true});
         return;
       }
       if (act === 'calc:all') {
@@ -389,31 +420,6 @@ export function createActions(course) {
         }
         persist();
         if (state.view === 'quiz') emit('render');
-        else if (state.view === 'wrong') updateStar(el, !!store.fav[id]);
-        return;
-      }
-      if (act === 'unwrong') {
-        delete store.wrong[el.dataset.id];
-        delete store.streak[el.dataset.id];
-        persist();
-        viewList('wrong');
-        return;
-      }
-      if (act === 'unfav') {
-        delete store.fav[el.dataset.id];
-        persist();
-        viewList('fav');
-        return;
-      }
-      if (act === 'practice:one') {
-        startSession({ids: [el.dataset.id], mode: 'practice', title: '单题重练', fresh: true});
-        return;
-      }
-      if (act === 'practice:list') {
-        const kind = el.dataset.kind;
-        const ids = Object.keys(kind === 'wrong' ? store.wrong : store.fav).filter(id => QMAP[id]);
-        if (!ids.length) return;
-        startSession({ids, mode: 'practice', title: (kind === 'wrong' ? '错题重练' : '收藏重练') + ids.length + '题', fresh: true});
         return;
       }
       if (act === 'result:last') {
@@ -422,8 +428,13 @@ export function createActions(course) {
       }
       if (act === 'result:review' || act === 'result:pending') {
         if (!s) return;
-        s.idx = act === 'result:review' ? 0 : Math.max(0, s.ids.findIndex(id =>
-          isSelfAssess(QMAP[id]) && !s.answers[id]?.submitted));
+        s.idx = act === 'result:review' ? Number(el.dataset.i || 0) : Math.max(0, s.ids.findIndex(id => needsAssessment(s,id)));
+        const picker = el.closest('.review-item')?.querySelector('.part-picker select');
+        if (picker) {
+          const a = s.answers[s.ids[s.idx]];
+          a.whole = picker.value === '0';
+          a.part = Number(picker.value) || a.part || 1;
+        }
         s.revealed = true;
         state.view = 'quiz';
         stopTimer();
@@ -444,12 +455,12 @@ export function createActions(course) {
         const skipped = act === 'result:skipped';
         const ids = s.ids.filter(id => {
           const a = s.answers[id];
-          if (skipped) return !a?.submitted && !isSelfAssess(QMAP[id]);
+          if (skipped) return !a?.submitted && !needsAssessment(s,id);
           return a && a.submitted && !a.ok;
         });
         if (!ids.length) return;
         const answers = {};
-        if (skipped) for (const id of ids) if (s.answers[id]) answers[id] = {v: s.answers[id].v};
+        if (skipped) for (const id of ids) if (s.answers[id]) answers[id] = {...s.answers[id]};
         startSession({ids, mode: 'practice', title: (skipped ? '补做' : '错题重练') + ids.length + '题', fresh: true, answers});
         return;
       }
@@ -457,6 +468,13 @@ export function createActions(course) {
     });
 
     document.addEventListener('change', function (e) {
+      if (e.target.id === 'partNumber') return switchPart(Number(e.target.value));
+      if (e.target.matches('[data-credit]')) {
+        const {credit} = e.target.dataset;
+        toggleCalcItem(Number(credit),Number(e.target.value));
+        document.querySelector('[data-credit="'+credit+'"]')?.focus({preventScroll:true});
+        return;
+      }
       const el = e.target.closest('[data-exam-field]');
       if (!el) return;
       ensureDraft();
@@ -505,11 +523,6 @@ export function createActions(course) {
       }
     });
 
-    document.addEventListener('toggle', e => {
-      if (!e.target.matches('.answer-hint[open]') || !e.target.isConnected) return;
-      const s = state.session;
-      if (s?.mode === 'practice') (s.answers[curQ().id] ??= {}).hinted = true;
-    }, true);
     document.addEventListener('input', function (e) {
       if (e.isComposing) return;
       const s = state.session;
@@ -519,7 +532,7 @@ export function createActions(course) {
       if (e.target.id === 'ansInput' || e.target.id === 'calcDraft') {
         const a = s.answers[q.id] || {};
         if (isSelfAssess(q)) {
-          if (a.revealed) return;
+          if (a.revealed || s.finished) return;
         } else {
           if (a.submitted && s.mode !== 'exam') return;
           if (s.mode === 'exam' && s.revealed) return;
@@ -533,7 +546,7 @@ export function createActions(course) {
           } catch (err) {}
         }
         if (s.mode === 'exam') a.submitted = false;
-        a.v = fixed;
+        writeDraft(a,partNumber(q,a,s),fixed);
         s.answers[q.id] = a;
         remember(e.target);
       }

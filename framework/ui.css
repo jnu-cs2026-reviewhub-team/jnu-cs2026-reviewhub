@@ -1,4 +1,6 @@
 @import url("../skins/appearance.css");
+@import url("./css/book.css");
+@import url("./css/results.css");
 /* 页面展示文字不允许选中；答题、搜索、代码编辑等输入保留正常选择。 */
 html,html :not(input,textarea,select,.CodeMirror,.CodeMirror *,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:none !important;user-select:none !important}
 html :is(input,textarea,select,.CodeMirror,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:text !important;user-select:text !important}
@@ -19,7 +21,8 @@ html :is(input,textarea,select,.CodeMirror,[contenteditable="true"],[contentedit
 .rh-start :is(.rh-actions,.rh-tools) button:hover { background:var(--panel-2);color:var(--cyan) }
 .rh-actions,.rh-tools { margin-inline:-10px }
 .rh-start .rh-progress { margin-top:8px; padding-top:8px; border-top:1px solid var(--line) }
-.rh-progress button:not([data-news]) { text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px }
+.rh-progress .rh-notes-link {display:inline-flex;align-items:center;min-height:32px;color:inherit}
+.rh-progress button:not([data-news]),.rh-progress .rh-notes-link { text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px }
 @media(min-width:901px){
   .rh-start:has(.rh-tools) {display:grid;grid-template-columns:1fr auto;align-items:center}
   .rh-continue,.rh-progress {grid-column:1/-1}
@@ -31,7 +34,7 @@ html :is(input,textarea,select,.CodeMirror,[contenteditable="true"],[contentedit
 .rh-ui :is(button:not(.btn),.rh-link) { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 14px; border-radius:10px; cursor:pointer; color:var(--txt); background:var(--panel-2); border:1px solid var(--line); text-decoration:none; min-height:42px; font-size:15px; line-height:1.4; box-sizing:border-box }
 .rh-ui :is(button:not(.btn),.rh-link):hover { border-color:var(--cyan); color:var(--cyan) }
 .rh-start .rh-progress button { color:inherit; background:transparent; cursor:pointer; min-height:32px; padding:0; border:none }
-.rh-progress button:hover { color:var(--cyan); text-decoration:underline }
+.rh-progress :is(button,a):hover { color:var(--cyan); text-decoration:underline }
 :where(.rh-start,.rh-ui) :is(button,a,input,summary,textarea,select):focus-visible { outline:2px solid var(--cyan); outline-offset:3px }
 html:has(dialog.rh-dialog[open]) { overflow:hidden }
 dialog.rh-dialog { position:fixed; inset:0; width:min(740px,94vw); max-width:none; max-height:90vh; max-height:90dvh; margin:auto; padding:0; border:1px solid var(--line); border-radius:18px; background:var(--bg-soft); color:var(--txt); box-shadow:0 20px 90px -12px #0c132545; overflow:hidden }
@@ -56,6 +59,11 @@ dialog.rh-dialog::backdrop { background:rgb(9 16 30 / 44%) }
 .rh-ui .rh-feature p { margin:4px 0; font-size:15px; line-height:1.55 }
 .rh-ui :is(input[type=search],input[type=date],textarea,input[type=text],select) { min-width:0; max-width:100%; border:1px solid var(--line-strong); border-radius:10px; padding:10px 12px; background:var(--bg-soft); color:var(--txt); font-size:16px; min-height:44px; outline-offset:2px }
 .rh-ui input[type=search] { width:100%; margin-bottom:14px }
+.rh-tabs + [data-find] {margin-top:18px}
+.rh-study [data-find] + .rh-feature {padding:4px 0 10px}
+.rh-study [data-find]:not(:placeholder-shown) + .rh-feature {display:none}
+.rh-list h3:first-child {margin-top:8px}
+.rh-list [data-do=more-hits] {width:100%;min-height:44px;margin-top:12px}
 .rh-ui :is(.rh-topic,.rh-item):not(.btn) { display:flex; width:100%; padding:14px 4px; justify-content:space-between; text-align:left; border:0; border-bottom:1px solid var(--line); background:none; border-radius:0; column-gap:16px; font-size:16px }
 .rh-ui .rh-topic span:last-child { font-size:14px; color:var(--txt-2); flex-shrink:0 }
 .rh-ui .rh-item:not(.btn) { display:block }
@@ -87,9 +95,11 @@ dialog.rh-dialog::backdrop { background:rgb(9 16 30 / 44%) }
 .rh-agenda details[open] {flex:1 1 100%}
 .rh-agenda summary {cursor:pointer;color:var(--txt-2);padding:9px 0}
 .rh-agenda details ol {margin:0;padding-left:2em;line-height:1.8;list-style:decimal}
-.rh-reading p code {font:500 .91em var(--mono,monospace);padding:0 .16em;color:var(--cyan);overflow-wrap:normal}
-.rh-example pre {font:15px/1.65 var(--mono,monospace);overflow:auto;white-space:pre;margin:14px 0;color:var(--txt)}
-.rh-example pre code {font:inherit}
+.rh-reading p code {font:500 .94em var(--mono,monospace);padding:0 .12em;color:inherit;overflow-wrap:anywhere}
+.rh-reading pre {font:15px/1.6 var(--mono,monospace);overflow:auto;white-space:pre;margin:12px 0;color:var(--txt);tab-size:4}
+.rh-reading pre code {font:inherit;color:inherit}
+.rh-recall pre {background:var(--panel-2);border-radius:8px;padding:12px 14px}
+.rh-reading .katex-display {margin:.65em 0}
 .rh-reading p { margin:18px 0 }
 .rh-reading .rh-example { background:var(--panel-2); border-left:3px solid var(--cyan); padding:14px 20px; margin:18px 0; border-radius:0 10px 10px 0 }
 .rh-reading .rh-example h3 { margin:0 0 6px }
@@ -137,6 +147,7 @@ dialog.rh-dialog::backdrop { background:rgb(9 16 30 / 44%) }
   .rh-ui .rh-topic span:last-child { font-size:13px }
   .rh-reading { font-size:16px }
   .rh-reading .rh-example { padding:12px }
+  .rh-reading pre {font-size:14px}
 }
 @media(max-width:350px){
   .rh-start .rh-actions button {flex-direction:column;gap:3px}
@@ -234,13 +245,13 @@ html .rh-run .q-meta button.chip.link:hover {text-decoration:underline;text-unde
 .qcard .opt.sel {border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 6%,var(--bg-soft))}
 .qcard .opt[aria-disabled=true],.rh-run .opt[aria-disabled=true] {cursor:default}
 @media(max-width:760px) {
-  .topbar:has(~ #app :is(.quiz-wrap,.rh-run)) .rh-menu {display:grid;place-items:center;position:absolute;right:121px;top:6px;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt)}
-  .topbar:has(~ #app :is(.quiz-wrap,.rh-run)) .rh-menu[aria-expanded=false]+.nav {display:none}
-  html[data-site-theme="on"] .topbar:has(~ #app :is(.quiz-wrap,.rh-run)) .brand {padding-right:148px}
+  .topbar:has(.rh-menu):has(~ #app :is(.quiz-wrap,.rh-run,.rh-result,.rh-book)) .rh-menu {display:grid;place-items:center;position:absolute;right:121px;top:6px;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt)}
+  .topbar:has(.rh-menu):has(~ #app :is(.quiz-wrap,.rh-run,.rh-result,.rh-book)) .rh-menu[aria-expanded=false]+.nav {display:none}
+  html[data-site-theme="on"] .topbar:has(.rh-menu):has(~ #app :is(.quiz-wrap,.rh-run,.rh-result,.rh-book)) .brand {padding-right:148px}
   html[data-site-theme="on"] .topbar .rh-menu[aria-expanded=true] + .nav {padding:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   html[data-site-theme="on"] .topbar .rh-menu[aria-expanded=true] + .nav>* {margin:0;text-align:center}
   .topbar:has(~ #app .rh-run) {position:static}
-  #app>.wrap:has(.rh-run),#app.wrap:has(.rh-run) {padding-top:0}
+  #app>.wrap:has(.rh-run,.rh-book,.rh-result),#app.wrap:has(.rh-run) {padding-top:0}
   .rh-run {padding-top:6px}
   .rh-run-head {gap:8px;font-size:13px}
   .rh-run-head .btn {padding-inline:8px}
@@ -254,7 +265,7 @@ html .rh-run .q-meta button.chip.link:hover {text-decoration:underline;text-unde
   .rh-run>progress {margin:8px 0 14px}
 }
 @media(max-width:370px) {
-  html[data-site-theme="on"] .topbar:has(~ #app :is(.quiz-wrap,.rh-run)) .brand {font-size:14px;gap:5px;text-wrap:balance}
+  html[data-site-theme="on"] .topbar:has(.rh-menu):has(~ #app :is(.quiz-wrap,.rh-run,.rh-result,.rh-book)) .brand {font-size:14px;gap:5px;text-wrap:balance}
   .rh-run .opts {margin-top:12px}
   .rh-run .rh-turn {margin-top:12px}
   .rh-run>.q-card {padding-block:12px}

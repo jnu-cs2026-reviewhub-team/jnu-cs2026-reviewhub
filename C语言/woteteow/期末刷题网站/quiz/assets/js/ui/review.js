@@ -23,8 +23,8 @@ function reviewAnswer(q){
     <div class="exp">${esc(q.exp)}</div>`;
 }
 
-function reviewBody(q){
-  return reviewQuestion(q) + reviewAnswer(q);
+function reviewBody(q, mine){
+  return reviewQuestion(q) + mine + reviewAnswer(q);
 }
 
 export { solution, reviewBody, reviewQuestion, reviewAnswer };

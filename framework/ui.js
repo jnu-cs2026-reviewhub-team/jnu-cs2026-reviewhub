@@ -26,7 +26,7 @@ function shortcut([kind,label,action]) {
     fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${icons[kind]}</svg>${label}</button>`;
 }
 
-export function launch({title, summary, primary, tools='', progress='', discard='', selector='', search, shortcuts}) {
+export function launch({courseId, title, summary, primary, tools='', progress='', discard='', selector='', search, shortcuts}) {
   const links = shortcuts || [
     ['learn','学习路线','data-study="learn"'],
     ['plan','复习安排','data-study="plan"'],
@@ -40,7 +40,10 @@ export function launch({title, summary, primary, tools='', progress='', discard=
     </div>
     <div class="rh-actions">${links.map(shortcut).join('')}</div>
     ${tools ? '<div class="rh-tools">'+tools+'</div>' : ''}
-    <div class="rh-progress">${progress}<button data-news aria-haspopup="dialog" aria-label="查看${current}更新记录">更新记录</button></div>
+    <div class="rh-progress">${progress}
+      <a class="rh-notes-link" href="${linkTo('notes/?course='+courseId)}">课程笔记</a>
+      <button data-news aria-haspopup="dialog" aria-label="查看${current}更新记录">更新记录</button>
+    </div>
   </section>`;
 }
 

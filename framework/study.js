@@ -1,5 +1,7 @@
 import {choosePractice, plan, topicState, timeFor} from './plan.js';
 import {bindMedia} from './material.js';
+import {keywordFilter, normalize, partLabels, requestedPart} from './search.js';
+import {shortStem, topicParagraph} from './math/core/format.js';
 import {esc} from './ui.js';
 
 const asText = s => esc(s).replace(/\n/g,'<br>');
@@ -10,10 +12,6 @@ function dayText({days, daily}) {
   if (days === null || days < 0) return '';
   if (days === 0) return '今天考试';
   return '还有' + days + '天' + (daily ? '，剩余题目平均每天' + daily + '题' : '');
-}
-
-function matches(value, query) {
-  return String(value || '').toLowerCase().replace(/\s/g, '').includes(query);
 }
 
 export function groups(topics, render) {
@@ -41,14 +39,16 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
   const {topics, byTopic} = lib;
   let tab = route.study === 'plan' ? 'plan' : 'learn';
   let query = '';
+  let index;
+  const batch = 10;
+  let results = [], shown = 0;
   let topic = byTopic.get(route.topic);
   let mode = topic ? 'topic' : tab;
   let returnMode = tab;
   const trail = [];
   const items = new Map(lib.questions.map(q => [q.id, q]));
   const mins = () => settings.minutes || 15;
-  const paragraph = s => s.split(/(\x60[^\x60\n]+\x60)/g).map((part, i) =>
-    i % 2 ? '<code>' + esc(part.slice(1,-1)) + '</code>' : format(part,{prose:true})).join('');
+  const paragraph = s => topicParagraph(s,format);
 
   function heading() {
     if (mode === 'topic' || mode === 'settings') {
@@ -61,17 +61,33 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
 
   const topicRow = t => topicLink(t,store);
 
+  function nextRows() {
+    const part = requestedPart(query);
+    const rows = results.slice(shown,shown+batch).map(({q}) => {
+      const section = q.parts?.[part-1];
+      const label = q.label || byTopic.get(q.topic).title;
+      const title = label + (section ? '（'+part+'）' : '') + (q.src ? '　配套题' : section ? '　原题' : '');
+      const stem = section?.q || q.parts?.[0]?.q || q.stem;
+      return `<button class="rh-item" data-do="question" data-id="${esc(q.id)}"${section ? ' data-part="'+part+'"' : ''}>
+        <strong>${esc(title)}</strong>
+        <span>${format(shortStem(stem))}</span>
+      </button>`;
+    });
+    shown += rows.length;
+    return rows.join('') + (shown < results.length ? button('more-hits','再看'+Math.min(batch,results.length-shown)+'题') : '');
+  }
+
   function list() {
-    const term = query.toLowerCase().replace(/\s/g, '');
-    if (!term) return groups(topics, topicRow);
-    const hits = topics.filter(t => [t.title,t.chapter,t.note,t.example,t.exampleCode,t.recall?.prompt].some(s => matches(s, term)));
-    const qs = lib.questions.filter(q => [q.stem,q.label,q.id].some(s => matches(s,term)));
-    const rows = qs.slice(0,40).map(q => `<button class="rh-item" data-do="question" data-id="${esc(q.id)}">
-      <strong>${esc(q.label || byTopic.get(q.topic).title)}</strong>
-      <span>${format(q.stem)}</span>
-    </button>`).join('');
-    return hits.map(topicRow).join('') + (rows ? `<h3>相关题目（${qs.length}）</h3>${rows}` : '') +
-      (qs.length > 40 ? '<p>已列出前40题，输入更长的关键词可缩小范围。</p>' : '') ||
+    if (!query.trim()) return groups(topics, topicRow);
+    const hit = keywordFilter(query);
+    const hits = topics.filter(t => hit({text:normalize([t.title,t.chapter,t.note,t.example,t.exampleCode,
+      t.recall?.prompt,t.recall?.code].join('|'))}));
+    index ??= lib.questions.map(q => ({
+      q, text:normalize([q.stem,q.label,q.id,q.focus,q.code,...partLabels(q)].join('|'))
+    }));
+    results = index.filter(hit);
+    shown = 0;
+    return hits.map(topicRow).join('') + (results.length ? `<h3>相关题目（${results.length}）</h3>` + nextRows() : '') ||
       '<p role="status">没找到相关知识点或题目。</p>';
   }
 
@@ -81,10 +97,11 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
     const t = recent && !store.read?.[recent.id] ? recent : next;
     const lead = t ? `<div class="rh-feature"><div><p>${t === recent ? '上次读到' : '建议先看'}</p>
       <h2>${esc(t.title)}</h2></div>${button('topic','打开讲解',t.id,true)}</div>` : '';
-    return `${lead}
-      <input type="search" data-find placeholder="查知识点、题号或题干" aria-label="查知识点、题号或题干" value="${esc(query)}">
-      <div class="rh-list">${list()}</div>`;
+    return `<input type="search" data-find placeholder="查知识点、题号或题干" aria-label="查知识点、题号或题干" value="${esc(query)}">
+      ${lead}<div class="rh-list">${list()}</div>`;
   }
+
+  const codeBlock = code => code ? '<pre><code>'+esc(code)+'</code></pre>' : '';
 
   function topicHTML(t) {
     const {recall} = t;
@@ -100,11 +117,12 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
       <p>${paragraph(t.note)}</p>
       ${t.material ? material(t.material,true) : ''}
       ${t.example || t.exampleCode ? `<div class="rh-example"><h3>${esc(t.exampleTitle || '例子')}</h3>
-        ${t.exampleCode ? '<pre><code>'+esc(t.exampleCode)+'</code></pre>' : ''}
+        ${codeBlock(t.exampleCode)}
         ${t.example ? '<p>'+paragraph(t.example)+'</p>' : ''}</div>` : ''}
       ${recall ? `<div class="rh-recall">
         <h3>试一试</h3>
         <p>${paragraph(recall.prompt)}</p>
+        ${codeBlock(recall.code)}
         ${recall.hint ? `<details><summary>提示</summary><p>${paragraph(recall.hint)}</p></details>` : ''}
         <details><summary>核对思路</summary>${recall.answer.split('\n').map(s => '<p>'+paragraph(s)+'</p>').join('')}</details>
       </div>` : ''}
@@ -142,7 +160,8 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
     const totals = stats.done ? '已练'+stats.done+'/'+stats.total+'题，答对'+stats.correct+'题' : '共'+stats.total+'题';
     const titles = session.questions.map(q => {
       const title = byTopic.get(q.topic).title;
-      return `<li>${esc(q.label && q.label !== title ? q.label+'　'+title : title)}</li>`;
+      const label = q.label && q.label !== title ? q.label+'　'+title : title;
+      return `<li>${esc(label)}${q.parts?.length ? '（共'+q.parts.length+'问）' : ''}</li>`;
     }).join('');
     return `<div class="rh-feature rh-scope">
         <div><h2>${scope}</h2><p>${totals}</p>${dayText(p) ? `<p>${dayText(p)}</p>` : ''}</div>
@@ -196,8 +215,8 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
     }
   }
 
-  function practice(qs, title) {
-    if (qs.length) start(qs.map(q => q.id), title);
+  function practice(qs, title, part) {
+    if (qs.length) start(qs.map(q => q.id), title, part);
   }
   function open(t) {
     if (mode === 'topic') trail.push(topic);
@@ -208,8 +227,8 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
     persist();
     draw();
   }
-  el.oninput = e => {
-    if (!e.target.matches('[data-find]')) return;
+  el.oninput = el.oncompositionend = e => {
+    if (!e.target.matches('[data-find]') || e.isComposing || query === e.target.value) return;
     query = e.target.value;
     el.querySelector('.rh-list').innerHTML = list();
   };
@@ -247,7 +266,15 @@ export function mountStudy(el, {lib, store, persist, start, format = asText, mat
     }
     if (act === 'minutes') { settings.minutes = Number(id); persist(); draw(btn.dataset); }
     if (act === 'topic') open(byTopic.get(id));
-    if (act === 'question') practice([items.get(id)], byTopic.get(items.get(id).topic).title);
+    if (act === 'more-hits') {
+      btn.insertAdjacentHTML('afterend',nextRows());
+      btn.nextElementSibling.focus({preventScroll:true});
+      btn.remove();
+    }
+    if (act === 'question') {
+      const q = items.get(id);
+      practice([q],byTopic.get(q.topic).title,btn.dataset.part && Number(btn.dataset.part));
+    }
     if (act === 'more') more.open(topic);
     if (act === 'read') {
       const read = store.read ??= {};

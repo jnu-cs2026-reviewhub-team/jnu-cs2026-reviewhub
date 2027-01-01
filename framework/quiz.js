@@ -23,6 +23,19 @@ export function options(q, ans, show, format) {
   return `<div class="${tf ? 'tf-row' : 'opts'}">${buttons.join('')}</div>`;
 }
 
+export function questionHeader(q, {type, label, score, favorite, report, part}) {
+  return `<div class="qhead">
+    <div class="question-info">
+      ${type ? `<span class="badge ${q.type}">${esc(type)}</span>` : ''}
+      <span class="idx">${esc(label)}</span>
+      ${score ? `<span class="idx">${score}分</span>` : ''}
+    </div>
+    ${part == null ? '' : `<button class="btn sm ghost" data-act="calc:whole">${part ? '看整题' : '分问练'}</button>`}
+    <a class="report-link" href="${esc(report)}" target="_blank" rel="noopener" title="到GitHub反馈这道题">纠错</a>
+    <button class="fav${favorite ? ' on' : ''}" data-act="fav" title="收藏（F）" aria-label="${favorite ? '取消收藏' : '收藏本题'}" aria-pressed="${favorite}">${favorite ? '★' : '☆'}</button>
+  </div>`;
+}
+
 function answerState(a, exam) {
   if (a?.submitted) return exam ? 'done' : a.status === 'partial' ? 'partial' : a.ok ? 'ok' : 'no';
   return hasAnswer(a?.v) || a?.revealed ? exam ? 'done' : 'draft' : 'unanswered';
@@ -51,6 +64,20 @@ function sheet(s) {
   </div>`;
 }
 
+// 查阅另一题不改变当前作答。只把当前题的提示记在本次练习里。
+export function trackHints(state, save) {
+  document.addEventListener('toggle', e => {
+    const panel = e.target;
+    if (!panel.matches('[data-hint-for][open]') || !panel.isConnected) return;
+    const s = state.session, id = panel.dataset.hintFor;
+    if (state.view !== 'quiz' || s.mode !== 'practice' || s.finished || s.ids[s.idx] !== id) return;
+    const answer = s.answers[id] ??= {};
+    if (answer.submitted || answer.revealed || answer.hinted) return;
+    answer.hinted = true;
+    save();
+  }, true);
+}
+
 export function syncAnswer(s) {
   const exam = s.mode === 'exam';
   const state = answerState(s.answers[s.ids[s.idx]],exam);
@@ -73,7 +100,7 @@ export function confirmFinish(s) {
     return confirm((left ? '还有'+left+'题没答。' : '已答完全部题目。')+'现在交卷吗？');
   }
   const drafts = s.ids.filter(id => answerState(s.answers[id],false) === 'draft').length;
-  return !drafts || confirm('还有'+drafts+'题写了答案但没提交。只看已提交的成绩吗？');
+  return !drafts || confirm('有'+drafts+'题还没提交。保留草稿，先看成绩吗？');
 }
 
 export function forward(s, go) {
@@ -92,7 +119,7 @@ export function quizKey(e, toast) {
   let button;
   if (key === 'enter') {
     if (!modifier) {
-      if (input.closest('button,summary,a,textarea')) return;
+      if (input.closest('button,summary,a,textarea,select')) return;
       if (input.hasAttribute('data-blank')) {
         const fields = [...quiz.querySelectorAll('[data-blank]')];
         const next = fields[fields.indexOf(input)+1];
@@ -109,11 +136,12 @@ export function quizKey(e, toast) {
         }
       }
     }
-    button = quiz.querySelector('.quiz-nav .primary');
+    button = quiz.querySelector('.calc-work .primary,.quiz-nav .primary');
   } else {
     if (input.matches('input,textarea,select')) return;
     const action = {arrowleft:'prev',arrowright:'next',f:'fav'}[key];
-    if (action) button = quiz.querySelector('[data-act="'+action+'"]');
+    if (action) button = quiz.querySelector('.part-picker [data-step="'+action+'"]') ||
+      quiz.querySelector('[data-act="'+action+'"]');
     else if (/^[a-d1-4]$/.test(key)) {
       const index = 'abcd1234'.indexOf(key) % 4;
       button = quiz.querySelectorAll('.opt')[index];
@@ -124,7 +152,7 @@ export function quizKey(e, toast) {
   button.click();
 }
 
-function actions(s, q, self) {
+function actions(s, q, self, part) {
   const ans = s.answers[q.id] || {};
   const last = s.idx === s.ids.length-1;
   const exam = s.mode === 'exam' && !s.finished;
@@ -134,12 +162,16 @@ function actions(s, q, self) {
   if (ans.submitted) return next(last ? '查看成绩' : '下一题 →');
   const skip = next(last ? '查看成绩' : hasAnswer(ans.v) || ans.revealed ? '稍后答' : '跳过',false);
   if (self && ans.revealed) return skip;
+  if (part) {
+    const done = part === q.parts.length && ans.checkedParts?.[part];
+    return skip + `<button class="btn${done ? ' primary' : ''}" data-act="revealCalc">整题自评</button>`;
+  }
   const choose = !!choiceActions[q.type];
   const act = self ? 'revealCalc' : choose ? 'confirm' : 'submit';
   return skip + `<button class="btn primary" data-act="${act}" ${choose && !hasAnswer(ans.v) ? 'disabled' : ''}>${self ? '查看答案' : '提交答案'}</button>`;
 }
 
-export function quizFrame(s, q, question, self=false) {
+export function quizFrame(s, q, question, self=false, part=0) {
   const total = s.ids.length;
   const title = s.title.replace(/\s*练习模式$/,'');
   return `<div class="view"><div class="wrap"><div class="quiz-wrap">
@@ -154,7 +186,7 @@ export function quizFrame(s, q, question, self=false) {
       <div class="card qcard">${question}</div>
       <div class="quiz-nav">
         <button class="btn" data-act="prev" ${s.idx === 0 ? 'disabled':''}>← 上一题</button>
-        ${actions(s,q,self)}
+        ${actions(s,q,self,part)}
       </div>
     </main>
     <aside class="quiz-side">${sheet(s)}</aside>

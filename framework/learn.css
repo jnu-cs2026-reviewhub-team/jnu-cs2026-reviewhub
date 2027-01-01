@@ -5,14 +5,15 @@ button{cursor:pointer}
 .nav a {color:var(--txt-2);font-size:14px}
 #app{max-width:918px;padding:26px clamp(14px,4vw,40px) 88px}
 #app h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.3}
-.rh-work,.rh-result {background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,32px)}
+.rh-work,.rh-result .card,.rh-book .card {background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,32px)}
 #app .rh-feature{margin:0;padding:0 0 12px}
 .rh-class {display:flex;align-items:center;gap:10px;color:var(--txt-2)}
 .rh-course .rh-start {margin:0 0 24px}
 .rh-course .rh-class {margin-bottom:16px}
 .rh-course .rh-class select {max-width:75%}
 .rh-course .rh-continue .btn {white-space:normal;max-width:100%}
-.rh-result h2{margin-top:26px}
+.rh-result .rh-sheet{flex-basis:100%;margin:0}
+#app :is(.rh-book,.rh-result){padding-top:0}
 .rh-task,.rh-material {scroll-margin-top:160px}
 .rh-task {border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
 .rh-ui .rh-meta,.rh-work-actions,.rh-bar {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}

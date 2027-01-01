@@ -1,11 +1,12 @@
-import { afterPractice } from '../../../../../../../framework/notices.js';
+import { quizResults } from '../../../../../../../framework/results.js';
+import { store } from '../core/store.js';
 /* 结果视图：结算页与错题回看。 */
 import { state } from '../core/state.js';
 import { QMAP } from '../data/index.js';
 import { TYPES } from '../config.js';
-import { esc, mmss } from '../core/utils.js';
+import { esc } from '../core/utils.js';
 import { reviewBody } from './review.js';
-import { sessionElapsed } from '../domain/session.js';
+import { sessionElapsed, startSession } from '../domain/session.js';
 import { markNav } from './nav.js';
 import { viewHome } from './home.js';
 import { app } from '../core/dom.js';
@@ -15,81 +16,20 @@ function viewResult(note){
   const r = state.lastResult;
   if(!r) return viewHome();
   const s = r.session;
-  const pct = r.total ? Math.round(r.ok/r.total*100) : 0;
-  const circ = 2*Math.PI*72;
-  const dash = circ*(1-pct/100);
-  const used = r.elapsed != null ? r.elapsed : Math.round(sessionElapsed(s));
-  const wrongItems = s.ids.map(id=>QMAP[id]).filter(q=>{
-    const a = s.answers[q.id];
-    return a && a.submitted && !a.ok;
+  quizResults(app,r,{
+    note, elapsed:r.elapsed ?? Math.round(sessionElapsed(s)),
+    pool:QMAP, store, start:startSession,
+    review(q,i) {
+      const v = s.answers[q.id].v;
+      const mine = q.type === 'tf' ? (v === '1' ? '正确' : '错误') : Array.isArray(v) ? v.join(' / ') : v;
+      return {
+        label:[q.setLabel+TYPES[q.type].name+'第'+q.num+'题',...q.point.slice(1)].join('　'),
+        content:reviewBody(q, v == null ? '' : `<div class="rh-mine">你的答案　${esc(mine)}</div>`),
+        tools:`<button class="btn sm" data-act="result:review" data-i="${i}">查看第${i+1}题作答</button>`
+      };
+    }
   });
-  const unanswered = s.ids.filter(id=>{
-    const a = s.answers[id];
-    return !a || !a.submitted;
-  });
-
-  const word = !r.answered ? '还没有提交答案' :
-    unanswered.length ? `还有${unanswered.length}题未提交` :
-    wrongItems.length ? `答对${r.ok}题，答错${r.no}题` : '全部答对';
-
-  app.innerHTML = `
-  <div class="view">
-    <div class="wrap">
-      <div class="card result-head">
-        <div class="result-ring">
-          <svg width="170" height="170" viewBox="0 0 170 170">
-            <defs>
-              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3EE9FF"/><stop offset="55%" stop-color="#8FB4FF"/><stop offset="100%" stop-color="#A08CFF"/>
-              </linearGradient>
-            </defs>
-            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="11"/>
-            <circle cx="85" cy="85" r="72" fill="none" stroke="url(#g2)" stroke-width="11" stroke-linecap="round"
-              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"
-              transform="rotate(-90 85 85)"/>
-          </svg>
-          <div class="txt"><b>${pct}<span>%</span></b><small>正确率</small></div>
-        </div>
-        <div class="result-info">
-          <h2>${word}</h2>
-          <p>${esc(s.title)}　${note?esc(note)+'　':''}用时${mmss(used)}</p>
-          <div class="result-kpis">
-            <div class="kpi"><b style="color:var(--green)">${r.ok}</b><span>答对</span></div>
-            <div class="kpi"><b style="color:var(--red)">${r.no}</b><span>答错</span></div>
-            <div class="kpi"><b>${unanswered.length}</b><span>未作答</span></div>
-            <div class="kpi"><b>${r.answered}/${r.total}</b><span>完成度</span></div>
-          </div>
-          <div class="hero-actions" style="margin-top:22px">
-            ${unanswered.length ? `<button class="btn primary" data-act="result:skipped">补做未提交的题（${unanswered.length}）</button>` : ''}
-            <button class="btn" data-act="result:review">逐题看解析</button>
-            ${wrongItems.length?`<button class="btn" data-act="result:retrywrong">只重练错题（${wrongItems.length}）</button>`:''}
-            <button class="btn ghost" data-act="copySyncLink">复制同步链接</button>
-            <button class="btn ghost" data-act="home">返回题库</button>
-          </div>
-
-        </div>
-      </div>
-
-      ${wrongItems.length? `
-      <section class="block">
-        <div class="sec-head"><div><h2>需要回看的题（${wrongItems.length}）</h2><p>已自动收进错题本，连续2次答对后会自动移出</p></div></div>
-        <div class="review-list">
-          ${wrongItems.map(q=>`
-            <div class="review-item">
-              <div class="rh">
-                <span class="badge ${q.type}">${TYPES[q.type].name}</span>
-                <span style="font-size:12px;color:var(--dim);font-family:var(--sans)">${q.setLabel} 第 ${q.num} 题</span>
-              </div>
-              ${(q.point||[]).length?`<div class="point-line">${q.point.map(p=>`<span class="point-tag">${esc(p)}</span>`).join('')}</div>`:''}
-              ${reviewBody(q)}
-              <button class="btn sm" data-act="result:review" data-i="${s.ids.indexOf(q.id)}">查看我的作答</button>
-            </div>`).join('')}
-        </div>
-      </section>`:''}
-    </div>
-  </div>`;
   markNav('');
-  afterPractice(s.ids.filter(id => s.answers[id]?.submitted && !s.answers[id].prev).length, s.ids.length, s.mode, app.querySelector('.result-head'));
 }
 
 export { viewResult };

@@ -47,6 +47,19 @@ export function* formulas(str) {
   }
 }
 
+// 搜索只排版题干开头，截断点不能落在公式内部。
+export function shortStem(text, limit = 180) {
+  if (text.length <= limit) return text;
+  for (const {start,end} of formulas(text)) {
+    if (start >= limit) break;
+    if (end > limit) {
+      limit = start < 8 ? end : start;
+      break;
+    }
+  }
+  return text.slice(0,limit) + (limit < text.length ? '…' : '');
+}
+
 function rich(s, {prose = false} = {}) {
   const str = String(s ?? '');
   const text = v => esc(v.replaceAll('\\$', '$'));
@@ -70,6 +83,11 @@ function figures(paths, altText = '题目配图') {
     const alt = label ? '图' + label[1] : altText;
     return `<figure class="qfig"><a href="${esc(src)}" target="_blank" rel="noopener" title="查看原图"><img src="${esc(src)}" alt="${alt}" loading="lazy"></a></figure>`;
   }).join('');
+}
+
+export function topicParagraph(s, format = rich) {
+  return s.split(/(\x60[^\x60\n]+\x60)/g).map((part, i) =>
+    i % 2 ? '<code>' + esc(part.slice(1,-1)) + '</code>' : format(part,{prose:true})).join('');
 }
 
 export {rich, spaceMatrixRows, figures};

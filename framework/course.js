@@ -13,11 +13,19 @@ function validURL(url) {
   try { new URL(url); return true; } catch { return false; }
 }
 
+function checkLinks(links = [], id) {
+  check(Array.isArray(links), id, '学习资源应为列表');
+  for (const link of links) {
+    check(text(link.title) && /^https?:\/\//.test(link.url) && validURL(link.url), id, '资料需要标题和有效网址');
+  }
+}
+
 export function validateCourse(course) {
   const { id, title, summary, tags = [], topics = [], questions = [], entry, materials = [], classes = [] } = course;
   check(stableId(id), '课程id', '用小写字母、数字、短横线或下划线，首位用字母或数字');
   check(text(title) && text(summary), id, '请填写课程标题title和简介summary');
   check(Array.isArray(tags) && tags.every(text), id, 'tags应为文字列表');
+  checkLinks(course.resources, id);
   for (const key of ['group', 'author', 'name']) if (course[key] != null) check(text(course[key]), id, key + '应为文字');
   check(Array.isArray(topics) && Array.isArray(questions), id, 'topics和questions都应为列表');
   if (course.order != null) check(Number.isFinite(course.order), id, '排序值order应为数字');
@@ -53,15 +61,14 @@ export function validateCourse(course) {
     check(text(topic.title) && text(topic.note), topic.id, '请填写知识点标题和讲解');
     for (const key of ['example','exampleCode','exampleTitle']) if (topic[key] != null) check(text(topic[key]),topic.id,key+'应为文字');
     if (topic.recall != null) {
-      const {prompt,hint,answer} = topic.recall;
+      const {prompt,hint,answer,code} = topic.recall;
       check(text(prompt) && text(answer),topic.id,'自测需要问题和解答');
       if (hint != null) check(text(hint),topic.id,'自测提示应为文字');
+      if (code != null) check(text(code),topic.id,'自测代码应为文字');
     }
     check(Array.isArray(topic.requires ?? []), topic.id, 'requires应为先修知识点id列表');
     if (topic.material) check(materialIds.has(topic.material), topic.id, '找不到材料 ' + topic.material);
-    for (const link of topic.links || []) {
-      check(text(link.title) && /^https?:\/\//.test(link.url) && validURL(link.url), topic.id, '资料需要标题和有效网址');
-    }
+    checkLinks(topic.links, topic.id);
     index.set(topic.id, topic);
   }
   const done = new Set();
@@ -173,6 +180,7 @@ export function siteFor(course) {
   const {id, title, summary, author = '', tags = [], group = '课程', entry} = course;
   return {
     id, name: course.name || title, title, desc: summary, contributor: author, tags, group,
+    ...(course.resources?.length && {resources:course.resources}),
     href: entry || 'learn/?course=' + id,
     repo: course.repo || 'courses/' + id
   };

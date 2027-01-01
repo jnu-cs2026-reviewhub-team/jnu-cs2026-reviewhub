@@ -1,0 +1,53 @@
+/* 错题本、收藏夹和查题解答 */
+.rh-book {max-width:940px;margin:0 auto;padding:clamp(16px,3vw,32px) 0 64px;color:var(--txt)}
+.rh-book [hidden] {display:none!important}
+.rh-book :is(.list-head,.rh-book-tools,.rh-book-info,.rh-pages,.rh-book-head,.rh-book-end) {display:flex;align-items:center;gap:10px}
+.rh-book .list-head {flex-wrap:wrap;margin-bottom:16px}
+.rh-book .list-head h1 {font-size:clamp(21px,3vw,27px);margin:0 auto 0 0;letter-spacing:-.02em}
+.rh-book .list-head .btn {min-height:42px}
+.rh-book .rh-book-tools input {flex:1;min-width:0}
+.rh-book input[type=search],.rh-book select {height:44px;border-radius:10px;border:1px solid var(--line-strong);color:var(--txt);background:var(--panel);padding:0 12px;font:inherit;font-size:16px}
+.rh-book .rh-book-tools select {padding-right:6px;max-width:42%}
+.rh-book .rh-book-info {flex-wrap:wrap;justify-content:space-between;gap:0 6px;margin:8px 0}
+.rh-book-info span:not(:empty) {padding:6px 0}
+.rh-book-info span:empty {display:none}
+.rh-book :is(.rh-book-info,.rh-book-head),.rh-source {color:var(--txt-2);font-size:14px;line-height:1.6}
+.rh-book .rh-pages {gap:2px;margin-left:auto;font-variant-numeric:tabular-nums}
+.rh-book .rh-pages select {border:none;font-size:15px;padding:0 4px;background:transparent}
+.rh-book .rh-pages button,.rh-book .rh-book-head button,.rh-book .rh-book-undo button,.rh-book .empty button {background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 4px;min-height:42px}
+.rh-book .rh-pages button {width:42px;font-size:20px;border-radius:8px}
+.rh-book .rh-pages button:disabled {opacity:.36;cursor:default}
+.rh-book .rh-pages button:enabled:hover,.rh-book .rh-book-head .fav:hover {background:var(--panel-2)}
+.rh-book .rh-book-end {margin-top:12px}
+.rh-book .empty {text-align:center;padding:44px 0;color:var(--txt-2)}
+.rh-book .empty button,.rh-book .rh-book-undo button {color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.rh-book .rh-book-undo:not(:empty) {position:sticky;bottom:16px;z-index:4;margin:0 auto;padding:4px 16px;width:fit-content;border:1px solid var(--line);background:var(--bg-soft);border-radius:12px;box-shadow:var(--shadow);backdrop-filter:blur(24px)}
+.rh-book .rh-book-undo button {margin-left:16px}
+.rh-book .book-list {display:grid;gap:14px}
+.rh-book .book-item {margin:0;min-width:0;padding:12px clamp(14px,3vw,24px) 18px;overflow-wrap:anywhere}
+.rh-book .rh-book-head {margin-bottom:8px}
+.rh-book-head>div {flex:1;min-width:0}
+.rh-book-head>div span {display:inline-block}
+.rh-book .rh-book-head button {flex:none}
+.rh-book .rh-book-head button.fav {min-width:42px;font-size:22px;border-radius:8px;line-height:1}
+.rh-book .rh-book-head button.fav[aria-pressed=true] {color:var(--amber);background:none;border-color:transparent}
+.rh-book .rh-remove:hover {text-decoration:underline}
+.rh-book :is(.qstem,.q-stem,.rh-stem) {font-size:16px;line-height:1.8;white-space:pre-wrap;color:var(--txt);margin:0}
+:is(.rh-book,.rh-result) .book-opts {display:grid;margin-top:10px;gap:6px}
+:is(.rh-book,.rh-result) .book-opt {display:flex;gap:10px;background:transparent;border:0;padding:2px 0;font-size:15px;line-height:1.75;color:var(--txt)}
+:is(.rh-book,.rh-result) .book-opt .key {font-weight:600;color:var(--txt-2)}
+:is(.rh-book,.rh-result) .book-opt .txt {min-width:0}
+.rh-book-actions {margin-top:16px;display:flow-root}
+.rh-book-actions>.btn {float:left;margin-right:18px;min-height:42px}
+.rh-book-actions .rh-review>summary {cursor:pointer;width:fit-content;margin-left:122px;line-height:42px;font-size:15px;color:var(--txt-2)}
+.rh-book-actions .rh-review>summary:hover {color:var(--txt)}
+.rh-solution {clear:both;margin-top:14px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.rh-source {margin-bottom:10px}
+.rh-solution .exp {font-size:16px;color:var(--txt);margin-top:10px;line-height:1.85}
+.rh-solution .report-link {display:inline-block;margin-left:0;margin-top:12px}
+.rh-solution .btn+.report-link {margin-left:16px}
+@media(max-width:560px) {
+  .rh-book :is(.list-head,.rh-book-head) {gap:6px}
+  .rh-book .list-head .btn {padding-inline:10px}
+  .rh-book .rh-book-info:has(.rh-pages) {margin:4px 0}
+}

@@ -2,7 +2,7 @@ import { isRight, isSelfAssess, judgeFill } from '../core/judge.js';
 
 export function createFlow(course) {
   const {state} = course;
-  const { persist } = course.local;
+  const { store, persist } = course.local;
   const { QMAP } = course.data;
   const { record, rubricScore, statusForScore } = course.progress;
   const { curQ, clearSession, stopTimer, sessionElapsed, scoreFor, hasInput } = course.session;
@@ -16,7 +16,7 @@ export function createFlow(course) {
     if (!s || !q) return;
     const a = s.answers[q.id] || {};
     if (s.finished || (a.submitted && s.mode === 'practice')) return;
-    s.answers[q.id] = {v, submitted: false};
+    s.answers[q.id] = {...a, v, submitted: false};
     emit('render');
   }
 
@@ -30,7 +30,7 @@ export function createFlow(course) {
     const i = arr.indexOf(v);
     if (i >= 0) arr.splice(i, 1);
     else arr.push(v);
-    s.answers[q.id] = {v: arr, submitted: false};
+    s.answers[q.id] = {...a, v: arr, submitted: false};
     emit('render');
   }
 
@@ -58,7 +58,7 @@ export function createFlow(course) {
     if (s.mode === 'exam' && s.revealed) return;
     const ok = isRight(q, val);
     const status = ok ? 'ok' : 'no';
-    s.answers[q.id] = {v: val, ok, status, score: ok ? q.score : 0, submitted: true};
+    s.answers[q.id] = {...a, v: val, ok, status, score: ok ? q.score : 0, submitted: true};
     if (s.mode === 'practice') record(q, status, ok ? q.score : 0, false, s.answers[q.id]);
     emit('render');
     if (s.mode === 'practice') emit('feedback');
@@ -75,7 +75,7 @@ export function createFlow(course) {
     vals = Array.isArray(vals) ? vals : [vals];
     const {ok, parts} = judgeFill(q, vals);
     const status = ok ? 'ok' : 'no';
-    s.answers[q.id] = {v: vals, ok, status, score: ok ? q.score : 0, submitted: true, parts};
+    s.answers[q.id] = {...a, v: vals, ok, status, score: ok ? q.score : 0, submitted: true, parts};
     if (s.mode === 'practice') record(q, status, ok ? q.score : 0, false, s.answers[q.id]);
     emit('render');
     if (s.mode === 'practice') emit('feedback');
@@ -93,9 +93,7 @@ export function createFlow(course) {
     emit('render');
   }
 
-  /* 解答题：查看参考答案与评分标准后，按评分项逐项勾选给分。
-     items[i] 表示第 i 条评分标准是否得分，合计即本题得分；
-     状态由得分推出：满分 ok、0 分 no、其余 partial；未满分的题进入错题本，满分后移出。 */
+  // 改分始终算同一次作答，勾满分后撤销本次产生的错题记录。
   function applyCalc(q, s, a, items, forced) {
     const full = scoreFor(q, s);
     const list = Array.isArray(q.rubric) ? q.rubric : [];
@@ -109,11 +107,12 @@ export function createFlow(course) {
     const prevScore = wasSubmitted ? Number(a.score) || 0 : -1;
     a.revealed = true;
     a.submitted = true;
-    a.items = list.map((_, i) => !!(items && items[i]));
+    a.items = items;
     a.status = status;
     a.ok = status === 'ok';
     a.score = score;
     s.answers[q.id] = a;
+    if (store.drafts?.[q.id] === a) delete store.drafts[q.id];
     if (!wasSubmitted || prevStatus !== status || prevScore !== score) {
       const own = Number(q.score) || 0;
       const recScore = full !== own && full > 0 && own > 0
@@ -125,7 +124,6 @@ export function createFlow(course) {
       Object.assign(state.lastResult, sessionStats(s));
     }
     emit('render');
-    emit('toast', status === 'ok' ? `已记满分 ${full} 分` : `已记 ${score} 分，留在错题本`);
   }
 
   /* 进入评分项勾选前，确保该题处于可自评状态：练习需先点开参考答案，考试交卷回看时可直接自评。 */
@@ -144,15 +142,15 @@ export function createFlow(course) {
     return a;
   }
 
-  function toggleCalcItem(i) {
+  function toggleCalcItem(i, points) {
     const s = state.session;
     const q = curQ();
     const a = calcTarget(q, s);
     if (!a) return;
     const list = Array.isArray(q.rubric) ? q.rubric : [];
     if (i < 0 || i >= list.length) return;
-    const items = list.map((_, k) => !!(a.items && a.items[k]));
-    items[i] = !items[i];
+    const items = list.map((_, k) => a.items?.[k] ?? false);
+    items[i] = points ?? !items[i];
     applyCalc(q, s, a, items);
   }
 
@@ -215,6 +213,12 @@ export function createFlow(course) {
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
+  function needsAssessment(s, id) {
+    const a = s.answers[id];
+    return !a?.submitted && isSelfAssess(QMAP[id]) &&
+      (s.mode === 'exam' || a?.revealed || hasInput(a?.v) || Object.values(a?.checkedParts || {}).some(Boolean));
+  }
+
   function sessionStats(s) {
     let ok = 0, partial = 0, no = 0, answered = 0, score = 0, maxScore = 0, totalScore = 0, pendingCalc = 0;
     s.ids.forEach(id => {
@@ -223,13 +227,8 @@ export function createFlow(course) {
       if (!q) return;
       const full = scoreFor(q, s);
       totalScore += full;
-      if (!a) {
-        if (isSelfAssess(q)) pendingCalc++;
-        return;
-      }
-      const counted = a.submitted;
-      if (!counted) {
-        if (isSelfAssess(q)) pendingCalc++;
+      if (!a?.submitted) {
+        if (needsAssessment(s,id)) pendingCalc++;
         return;
       }
       answered++;
@@ -292,5 +291,5 @@ export function createFlow(course) {
     emit('result', auto ? '时间到，已自动交卷' : '');
   }
 
-  return {selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill, revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, sessionStats, finishPractice, finishExam};
+  return {selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill, revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, needsAssessment, sessionStats, finishPractice, finishExam};
 }

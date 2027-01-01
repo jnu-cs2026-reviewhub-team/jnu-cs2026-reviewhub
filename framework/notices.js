@@ -16,8 +16,8 @@ export const versionButton = `<button type="button" data-news aria-haspopup="dia
 
 function note(item) {
   const site = globalThis.REVIEWHUB_SITES.find(s => s.id === item.course);
-  if (!site) return `<li>${esc(item.text)}</li>`;
-  const url = new URL(linkTo(site.href));
+  if (!site && !item.path) return `<li>${esc(item.text)}</li>`;
+  const url = new URL(linkTo(item.path || site.href));
   new URLSearchParams(item.query).forEach((v,k) => url.searchParams.set(k,v));
   return `<li>${esc(item.text)} <a target="_top" href="${esc(url.href)}">${esc(item.link)} →</a></li>`;
 }

@@ -25,7 +25,6 @@
   .mine-grid{grid-template-columns:1fr}
   .qcard{padding:20px 18px}
   .qstem{font-size:15.5px}
-  .result-head{padding:24px 20px;gap:22px}
 
   .code{font-size:12px;padding:13px 14px}
   .tf-row{grid-template-columns:1fr}
@@ -35,6 +34,13 @@
   .quiz-main .quiz-nav .btn {padding:12px 10px;font-size:14px}
   .quiz-main .quiz-nav .btn.ghost {padding-inline:2px;border:0}
   .quiz-main .quiz-nav {gap:4px}
+  .qhead:has([data-act="calc:whole"]) {gap:4px}
+  .qhead .btn[data-act="calc:whole"] {padding-inline:7px}
+  .part-picker {gap:5px}
+  .part-picker .btn[data-step] {min-width:42px;padding:0;font-size:0}
+  .part-picker [data-step]::before {content:"←";font-size:19px}
+  .part-picker [data-step=next]::before {content:"→"}
+  .part-picker select {padding-inline:2px}
 }
 
 /* ============ 手机端触控尺寸与首页首屏 ============ */
@@ -49,7 +55,6 @@
   .sp-filter,.sp-select,.sp-input{min-height:40px}
   .qr-toc a{min-height:40px;display:inline-flex;align-items:center;padding:8px 13px}
   .si-pt{min-height:30px;display:inline-flex;align-items:center}
-  .book-item .ft .report-link,.review-item .rh .report-link{margin-left:auto}
   .home-wrap .block-mine{margin-top:36px}
   .home-wrap footer{padding-top:36px}
   /* 手机端关闭大范围毛玻璃，降低滚动掉帧；颜色令牌不变 */

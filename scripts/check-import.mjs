@@ -3,6 +3,7 @@ import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {root, collect, importCourse, output, readCourse, updateCatalog} from './catalog.mjs';
+import {courseNotes} from './notes.mjs';
 
 const sample = readCourse(join(root,'templates/习题集网站框架/course.json'));
 const base = mkdtempSync(join(tmpdir(),'reviewhub-test-'));
@@ -53,7 +54,24 @@ try {
   writeFileSync(join(courses,data.id,'course.json'),JSON.stringify(revised));
   updateCatalog(base);
   assert.equal(readFileSync(catalog,'utf8'),output([revised]));
-  console.log('导入预览、重跑、同名冲突、媒体和导航更新通过');
+  prepare({...data,resources:[{title:'教程',url:'file:///test'}]});
+  assert.throws(preview,/有效网址/);
+  const notes = join(courses,data.id,'notes');
+  mkdirSync(join(notes,'images'),{recursive:true});
+  mkdirSync(join(notes,'第1周'));
+  const put = (name,body='') => writeFileSync(join(notes,name),body);
+  put('README.md'); put('_未整理.md'); put('images/图.png');
+  put('1.pdf'); put('第1周/扫描.jpg');
+  put('10 小结.md'); put('2 公式.md','# 矩阵\n\n$x_1$和`$x`\n\n![图](images/图.png)');
+  assert.throws(() => updateCatalog(base,true),/清单已过期/);
+  updateCatalog(base);
+  assert.deepEqual(courseNotes(notes).map(n=>n.title),['矩阵','10 小结','1','扫描']);
+  assert.match(readFileSync(catalog,'utf8'),/第1周\/扫描.jpg/);
+  put('2 公式.md','![图](images/没放图.png)');
+  assert.throws(() => updateCatalog(base), /找不到配图/);
+  put('2 公式.md','$$\n\\frac{1}\n$$');
+  assert.throws(() => updateCatalog(base), /2 公式.md.*KaTeX/);
+  console.log('导入预览、重跑、同名冲突、媒体、课程笔记和导航更新通过');
 } finally {
   rmSync(base,{recursive:true});
 }

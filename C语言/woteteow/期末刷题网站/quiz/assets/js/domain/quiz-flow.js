@@ -13,7 +13,7 @@ function selectAnswer(v){
   const a = s.answers[q.id] || {};
   if(a.submitted && s.mode==='practice') return;
   if(s.mode==='exam' && s.revealed) return;
-  s.answers[q.id] = {v, submitted:false};   // 只选中，不判题
+  s.answers[q.id] = {...a, v, submitted:false};   // 只选中，不判题
   emit('render');
 }
 function confirmAnswer(){
@@ -35,7 +35,7 @@ function submitText(val){
   if(a.submitted && s.mode !== 'exam') return;
   if(s.mode === 'exam' && s.revealed) return;
   const ok = isRight(q, val);
-  s.answers[q.id] = {v:val, ok, submitted:true};
+  s.answers[q.id] = {...a, v:val, ok, submitted:true};
   if(s.mode==='practice') record(q, s.answers[q.id]);
   emit('render');
   if(s.mode==='practice') emit('feedback');
@@ -49,7 +49,7 @@ function submitCodefill(vals){
   if(s.mode === 'exam' && s.revealed) return;
   vals = Array.isArray(vals) ? vals : [];
   const {ok, parts} = judgeCodefill(q, vals);
-  s.answers[q.id] = {v:vals, ok, submitted:true, parts};
+  s.answers[q.id] = {...a, v:vals, ok, submitted:true, parts};
   if(s.mode==='practice') record(q, s.answers[q.id]);
   emit('render');
 }

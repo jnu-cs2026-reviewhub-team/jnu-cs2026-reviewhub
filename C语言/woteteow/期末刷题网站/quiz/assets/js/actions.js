@@ -1,5 +1,4 @@
-import {openSheet,syncAnswer,confirmFinish,forward,quizKey} from '../../../../../../framework/quiz.js';
-import {updateStar} from '../../../../../../framework/book.js';
+import {openSheet,trackHints,syncAnswer,confirmFinish,forward,quizKey} from '../../../../../../framework/quiz.js';
 /* 控制器：把 DOM 事件翻译成领域动作。整个应用只有这一处做事件分发，
    所以"按钮点了干什么"永远只需要看这个文件。 */
 import { state } from './core/state.js';
@@ -28,6 +27,7 @@ function search(){
 }
 
 export function bindEvents(){
+trackHints(state,persistSession);
 window.addEventListener('pagehide', persistSession);
 document.addEventListener('visibilitychange', ()=>{
   if(document.hidden) persistSession();
@@ -182,26 +182,13 @@ document.addEventListener('click', function(e){
     else { store.fav[id] = 1; toast('已收藏 ★'); }
     persist();
     if(state.view==='quiz') emit('render');
-    else if(state.view==='wrong') updateStar(el, !!store.fav[id]);
-    return;
-  }
-  if(act === 'unwrong'){ delete store.wrong[el.dataset.id]; delete store.streak[el.dataset.id]; persist(); viewList('wrong'); return; }
-  if(act === 'unfav'){ delete store.fav[el.dataset.id]; persist(); viewList('fav'); return; }
-  if(act === 'practice:one'){
-    startSession({ids:[el.dataset.id], mode:'practice', title:'单题重练', fresh:true});
-    return;
-  }
-  if(act === 'practice:list'){
-    const kind = el.dataset.kind;
-    const ids = Object.keys(kind==='wrong'? store.wrong : store.fav).filter(id=>QMAP[id]);
-    if(!ids.length) return;
-    startSession({ids, mode:'practice', title:(kind==='wrong'?'错题重练':'收藏重练')+'　'+ids.length+' 题', fresh:true});
     return;
   }
   if(act === 'result:last'){ reviewLastExam(sessionStats); return; }
   if(act === 'result:review'){
     if(!s) return;
     s.idx = Number(el.dataset.i || 0); s.revealed = true; state.view='quiz'; stopTimer(); emit('render');
+    window.scrollTo(0,0);
     return;
   }
   if(act === 'result:back'){ emit('result'); return; }
@@ -238,8 +225,8 @@ document.addEventListener('input', function(e){
   if(blank != null){
     const parts = Array.isArray(a.v) ? a.v.slice() : q.blanks.map(()=>'');
     parts[+blank] = value;
-    s.answers[q.id] = {v:parts};
-  }else s.answers[q.id] = {v:value};
+    s.answers[q.id] = {...a, v:parts};
+  }else s.answers[q.id] = {...a, v:value};
   syncAnswer(s);
 });
 

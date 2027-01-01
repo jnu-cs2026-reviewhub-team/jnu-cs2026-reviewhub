@@ -1,8 +1,10 @@
-import {quizFrame,options} from '../../quiz.js';
+import {quizFrame,options,questionHeader} from '../../quiz.js';
 import { esc } from '../core/utils.js';
 import { rich, figures } from '../core/format.js';
 import { fmtAns, isSelfAssess } from '../core/judge.js';
 import { app } from '../core/dom.js';
+import { partPicker } from './parts.js';
+import { partNumber, draftAt } from '../domain/parts.js';
 import { reportUrl } from '../core/report.js';
 
 export function createQuiz(course) {
@@ -10,9 +12,8 @@ export function createQuiz(course) {
   const { store } = course.local;
   const { SITE, TYPES, CIRCLED } = course.config;
   const { curQ, persistSession, scoreFor } = course.session;
-  const { rubricScores } = course.progress;
+  const { rubricScores, credit } = course.progress;
   const { viewHome } = course.home;
-  const { partButton } = course.list;
 
   /* 答题视图：只负责把state渲染成HTML，所有动作交给actions.js。 */
 
@@ -36,9 +37,11 @@ export function createQuiz(course) {
     const showFb = !hideJudge && (submitted || s.finished);
     const showCalc = selfAssess && !hideJudge && (ans.revealed || s.revealed);
 
+    const part = partNumber(q,ans,s);
     app.innerHTML = quizFrame(s, q, `
-      ${questionHead(q, s)}
-      <div class="qstem">${rich(q.q)}</div>
+      ${questionHead(q, s, part)}
+      ${part ? partPicker(q,part,ans) : ''}
+      <div class="qstem">${rich(part ? q.parts[part-1].q : q.q)}</div>
       ${figures(q.fig)}
       ${q.code ? '<pre class="code plain">' + esc(q.code) + '</pre>' : ''}
       ${questionBody(q, ans, showFb, s)}
@@ -46,23 +49,16 @@ export function createQuiz(course) {
         ? (showCalc ? feedbackCalc(q, ans, s) : '')
         : (showFb ? feedback(q, ans, s) : '')}
       ${showFb || showCalc ? `<button class="rh-related" data-concept="${q.id}">回看${esc(q.point[1])}的讲解</button>` : ''}
-    `, selfAssess);
+    `, selfAssess, part);
     persistSession();
   }
 
-  function questionHead(q, s) {
-    const fav = !!store.fav[q.id];
-    const full = scoreFor(q, s);
-    return `
-    <div class="qhead">
-      <span class="badge ${q.type}">${TYPES[q.type].name}</span>
-      <span class="idx">${esc(q.sourceLabel)}</span>
-      ${s.mode === 'practice' || s.revealed ? partButton(q) : ''}
-      ${full ? `<span class="idx">${full}分</span>` : ''}
-      ${s.mode === 'exam' && s.revealed ? '<span class="chip">解析已开放</span>' : ''}
-      <a class="report-link" href="${esc(reportUrl(SITE.title, q))}" target="_blank" rel="noopener" title="到 GitHub 提交本题勘误">纠错</a>
-      <button class="fav ${fav ? 'on' : ''}" data-act="fav" title="收藏（F）" aria-label="${fav ? '取消收藏' : '收藏本题'}" aria-pressed="${fav}">${fav ? '★' : '☆'}</button>
-    </div>`;
+  function questionHead(q, s, part) {
+    const split = q.parts.length && (s.mode === 'practice' || s.revealed);
+    return questionHeader(q, {
+      type:split ? '' : TYPES[q.type].name, label:q.sourceLabel, score:scoreFor(q,s),
+      favorite:!!store.fav[q.id], report:reportUrl(SITE.title,q), part:split ? part : null
+    });
   }
 
   function questionBody(q, ans, showFb, s) {
@@ -71,10 +67,21 @@ export function createQuiz(course) {
     if (isSelfAssess(q)) {
       const revealed = s.revealed || (s.mode === 'practice' && ans.revealed);
       const practice = s.mode === 'practice' && !revealed;
-      return `<div style="margin-top:18px">
-        <textarea class="mono-input" id="calcDraft" rows="4" placeholder="${esc(SITE.placeholders.calc)}" ${revealed ? 'disabled' : ''} spellcheck="false">${esc(ans.v || '')}</textarea>
-        ${practice && q.type === 'calc' && q.exp ? `<details class="answer-hint">
-          <summary class="btn sm ghost">看思路</summary>
+      const n = partNumber(q,ans,s);
+      const draft = draftAt(ans,n);
+      const label = n ? '第'+n+'问草稿' : '整题草稿';
+      const checked = n && ans.checkedParts?.[n];
+      const field = revealed && !draft ? '' : `<textarea class="mono-input" id="calcDraft" rows="${n ? 3 : 4}"
+        aria-label="${label}" placeholder="${q.parts.length ? label : esc(SITE.placeholders.calc)}" ${revealed ? 'readonly' : ''} spellcheck="false">${esc(draft)}</textarea>`;
+      return `<div class="calc-work">
+        ${field}
+        ${practice && n ? `<div class="fb-actions">
+          ${checked && n < q.parts.length ? `<button class="btn sm primary" data-act="calc:part" data-part="${n+1}">下一问 →</button>` : ''}
+          <button class="btn sm${checked ? ' ghost' : ' primary'}" data-act="calc:check">
+            ${checked ? '收起本问解答' : '核对第'+n+'问'}</button>
+        </div>${checked ? `<div class="calc-ans">${rich(q.parts[n-1].ans)}</div>` : ''}` : ''}
+        ${practice && q.type === 'calc' && q.exp ? `<details class="answer-hint" data-hint-for="${esc(q.id)}">
+          <summary class="btn sm ghost">${n ? '整题思路' : '看思路'}</summary>
           <div class="fb-exp">${rich(q.exp)}</div>
         </details>` : ''}
         ${!revealed && s.mode === 'exam' ? '<div class="pending">交卷后对照答案自评</div>' : ''}
@@ -145,27 +152,26 @@ export function createQuiz(course) {
     const pts = rubricScores(q, full);
     const status = ans.status || '';
     const assessed = !!ans.submitted && !!status;
-    const items = list.map((_, i) => !!(ans.items && ans.items[i]));
-    const got = assessed ? (Number(ans.score) || 0)
-      : list.reduce((sum, r, i) => sum + (items[i] ? (pts[i] || 0) : 0), 0);
-    const cls = assessed ? (status === 'ok' ? 'ok' : status === 'partial' ? 'partial' : 'no') : '';
-    const head = assessed
-      ? (status === 'ok' ? '✓ 已记为完全正确' : status === 'partial' ? '◐ 部分正确' : '✗ 没答对')
-      : (list.length ? '参考答案与评分标准' : '参考答案与自评');
-    const statusText = status === 'ok' ? '完全正确' : status === 'partial' ? '部分正确' : '没答对';
-    const ansText = fmtAns(q);
-    const rubricRows = list.map((r, i) => `
-          <li class="rubric-row${items[i] ? ' on' : ''}">
-            <button type="button" class="rubric-dot${items[i] ? ' on' : ''}" data-act="calc:item" data-i="${i}" aria-pressed="${items[i]}" aria-label="第${i + 1}条评分标准${items[i] ? '已得分' : '未得分'}">${items[i] ? '✓' : ''}</button>
-            <span class="rubric-text">${rich(r && r.text || '')}</span>
-            <span class="rubric-score">${esc(String(pts[i] || 0))}分</span>
-          </li>`).join('');
+    const cls = assessed ? status : '';
+    const part = partNumber(q,ans,s);
+    const ansText = part ? q.parts[part-1].ans : fmtAns(q);
+    const rubricRows = list.map((r,i) => {
+      const max = pts[i], score = credit(ans.items?.[i],max);
+      const checked = score > 0, partial = checked && score < max;
+      const value = max > 1 ? `<select data-credit="${i}" aria-label="第${i+1}项得分，满分${max}分">
+        ${Array.from({length:max+1},(_,k) => `<option value="${k}" ${k===score?'selected':''}>${k}/${max}分</option>`).join('')}
+      </select>` : `<span class="rubric-score">${max}分</span>`;
+      return `<li><button type="button" class="rubric-row${checked ? ' on' : ''}" data-act="calc:item" data-i="${i}" aria-pressed="${partial ? 'mixed' : checked}">
+        <span class="rubric-dot${checked ? ' on' : ''}" aria-hidden="true">${partial ? '−' : checked ? '✓' : ''}</span>
+        <span class="rubric-text">${rich(r.text)}</span>
+      </button>${value}</li>`;
+    }).join('');
+    const total = `<div class="calc-score" role="status">${assessed ? '已得'+ans.score+'/'+full+'分' : '满分'+full+'分'}</div>`;
     const body = list.length
       ? `<div class="rubric">
-          <div class="rubric-title">评分标准（本题满分${full}分）<span class="rubric-tip">对照步骤勾选得分项，自动累计</span></div>
+          <div class="rubric-title">${part ? '整题自评' : '按步骤自评'}${total}</div>
           <ul class="rubric-list">${rubricRows}</ul>
         </div>
-        <div class="calc-score">本题得分：<b>${got}</b> / ${full} 分${assessed ? `（${statusText}）` : ''}</div>
         <div class="fb-actions calc-assess">
           <button class="btn sm ${status === 'ok' ? 'primary' : ''}" data-act="calc:all" data-v="ok">全部得分（${full}分）</button>
           <button class="btn sm ${status === 'no' ? 'primary' : ''}" data-act="calc:all" data-v="no">都没做到（0分）</button>
@@ -175,8 +181,8 @@ export function createQuiz(course) {
           <button class="btn sm ${status === 'no' ? 'primary' : ''}" data-act="calc:all" data-v="no">没答对（0分）</button>
         </div>`;
     return `<div class="fb calc-fb ${cls}">
-      <div class="fb-head">${head}</div>
-      ${ansText ? `<div class="fb-line">参考答案：</div><div class="calc-ans">${rich(ansText)}</div>` : ''}
+      ${list.length ? '' : total}
+      ${ansText ? `<div class="fb-line">${part ? '第'+part+'问解答' : '参考答案'}</div><div class="calc-ans">${rich(ansText)}</div>` : ''}
       ${figures(q.answerFig, '参考图像')}
       ${q.exp && q.type === 'fill' ? '<div class="fb-exp"><b style="color:var(--txt)">解析　</b>' + rich(q.exp) + '</div>' : ''}
       ${body}

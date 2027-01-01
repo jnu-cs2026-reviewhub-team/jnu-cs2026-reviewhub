@@ -58,6 +58,7 @@ function viewHome(){
   <div class="view">
     <div class="wrap home-wrap">
       ${setHome({
+        courseId:'cquiz',
         store, questions: QUESTIONS, saved: svIds.length ? sv : null, first: '开始第一套卷',
         tools: `<button data-act="start:random">随机20题</button>
           <button data-act="start:exam">模拟考试</button>

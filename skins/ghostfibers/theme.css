@@ -126,7 +126,7 @@ html[data-theme='light']{
 }
 .course-card.c2{--c:var(--c2)}
 .course-card.c3{--c:var(--c3)}
-.course-card::before{height:var(--card-top-line);background:var(--c)}
+.course-card::before{background:linear-gradient(var(--c) var(--card-top-line),transparent var(--card-top-line))}
 .course-card:hover{border-color:var(--line-h);
   background:linear-gradient(180deg,var(--card-bg-hover-top),var(--card-bg-hover-bottom))}
 .tag{color:var(--c);border:1px solid color-mix(in srgb,var(--c) 34%,transparent);

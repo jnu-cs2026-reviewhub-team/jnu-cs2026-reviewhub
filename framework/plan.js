@@ -18,9 +18,9 @@ export function fromBank(course, bank) {
     const unit = q.unit ?? q.ch ?? (course.id === 'cquiz' ? Number(q.point[0].match(/\d+/)[0]) : q.point[1]);
     const key = Array.isArray(q.point) ? q.point[1] : q.point;
     return {
-      id: q.id, type: q.type, topic: keys.get(unit), stem: q.q || q.title,
+      id: q.id, type: q.type, topic: keys.get(unit), stem: q.q || q.title, code:q.code,
       label: q.sourceLabel || [q.setLabel, key].filter(Boolean).join(' '),
-      src: q.src, auto: q.auto, focus:key,
+      src: q.src, auto: q.auto, focus:key, minutes:q.minutes, parts:q.parts,
       priority: q.priority === '重点' || q.priority === '必背'
     };
   }));
@@ -54,6 +54,7 @@ export function firstStep(library, store, topic, selected) {
 export function timeFor(question) {
   if (question.minutes) return question.minutes;
   if (question.type === 'case') return 15;
+  if (question.parts?.length) return Math.max(6,question.parts.length);
   if (['calc', 'written', 'comp','sqlwrite'].includes(question.type) || question.auto === false) return 6;
   if (['noun', 'short', 'codefill', 'read'].includes(question.type)) return 3;
   return question.type === 'fill' ? 2 : 1;
@@ -62,6 +63,31 @@ export function timeFor(question) {
 // 同章的题不一定考同一件事。数学题的原题和从中拆出的小问也不能互当新题。
 const source = q => q.src || q.id;
 const focus = q => q.topic + '/' + (q.focus || '');
+
+function subject(q) {
+  if (q.topic) return focus(q);
+  if (Array.isArray(q.point)) return q.point.length > 1 ? q.point.join('/') : '';
+  return q.point ? [q.unit ?? q.ch, q.point].join('/') : '';
+}
+
+export function similarQuestion(q, pool, store, ids) {
+  const key = subject(q);
+  if (!key) return;
+  const run = new Set(ids);
+  const seen = new Set([source(q)]);
+  const candidates = [];
+  for (const other of pool) {
+    const id = other.id;
+    if (run.has(id) || store.progress[id] || store.wrong[id] || store.attempts[id] ||
+        store.drafts?.[id] || store.session?.answers?.[id] || store.resume?.sel?.[id]) {
+      seen.add(source(other));
+    } else if (key === subject(other)) candidates.push(other);
+  }
+  const text = item => [item.stem || item.q || item.title, item.code].join('').replace(/\s+/g,'');
+  const stem = text(q);
+  const fresh = candidates.filter(item => !seen.has(source(item)) && text(item) !== stem);
+  return fresh.find(item => item.type === q.type) || fresh[0];
+}
 
 export function choosePractice(questions, store, {minutes = Infinity, limit = Infinity, unseenOnly = false} = {}) {
   const weak = new Set(), seen = new Set();

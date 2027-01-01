@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = "browser-example"
 
 
-def import_sample(tmp):
+def import_sample(tmp, browser):
     site = tmp / "public" / "reviewhub"
     shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"))
     data = json.loads((ROOT / "templates/习题集网站框架/course.json").read_text(encoding="utf-8"))
@@ -42,6 +42,35 @@ def import_sample(tmp):
     assert after == snapshot(), "重复导入不应重写文件"
     subprocess.run(["node", "scripts/sync.mjs"], cwd=site, check=True)
     assert after == snapshot(), "未改内容时全量同步不应重写文件"
+    notes = site / "courses" / SAMPLE / "notes"
+    (notes / "images").mkdir(parents=True)
+    (notes / "01 讲义.md").write_text(r"""# 数组讲义
+
+## 访问元素
+
+第$i$项的地址是\(a+i\)。`$code$`
+
+$$
+\begin{pmatrix}1&2\\3&4\end{pmatrix}
+$$
+
+| 下标 | 元素 |
+| --- | --- |
+| 0 | a |
+
+![示意图](images/配图.png)
+
+## 练习
+
+[看手稿](手稿.png)
+""", encoding="utf-8")
+    demo = browser.new_page(viewport={"width":480, "height":180})
+    demo.set_content("<h1>Array</h1><pre>a[0]   a[1]   a[2]</pre>")
+    demo.screenshot(path=notes / "images" / "配图.png")
+    demo.screenshot(path=notes / "手稿.png")
+    demo.pdf(path=notes / "02 原件.pdf")
+    demo.close()
+    sync()
     subprocess.run(["node", "scripts/check-all.mjs"], cwd=site, check=True)
 
 
@@ -76,6 +105,20 @@ def open_site(page, url):
     assert page.locator("#ghost-back-top svg").get_attribute("width") == "15"
     assert page.locator("#themeBtn svg").get_attribute("width") == "16"
     return {c.get_attribute("data-course"): c.locator(".btn-accent").evaluate("a=>a.href") for c in cards.all()}
+
+
+def check_cursor_frame(page, selector):
+    # 在目标中心悬停，等弹性动画把四个角移到目标边缘。
+    page.locator(selector).hover()
+    page.wait_for_function("""selector => {
+        const box = document.querySelector(selector).getBoundingClientRect();
+        const corners = [...document.querySelectorAll('.target-cursor__corner')]
+            .map(e => e.getBoundingClientRect());
+        const near = (x, y) => corners.some(c =>
+            Math.abs(c.left + c.width/2 - x) < 10 && Math.abs(c.top + c.height/2 - y) < 10);
+        return near(box.left, box.top) && near(box.right, box.top) &&
+               near(box.left, box.bottom) && near(box.right, box.bottom);
+    }""", arg=selector)
 
 
 def check_modal_cursor(page):
@@ -114,11 +157,28 @@ def check_course(page, url):
     links = open_site(page, url)
     assert not page.locator("dialog[open]").count()
     assert not page.locator("#sites a[href*='github.com']:visible").count()
+    desktop = page.viewport_size["width"] >= 700
+    if desktop:
+        card = page.locator("[data-course=cquiz]")
+        bottom = card.evaluate("el => el.getBoundingClientRect().bottom")
+        check_cursor_frame(page, "[data-course=cquiz]")
+        assert card.evaluate("""async (card, bottom) => {
+            await Promise.all(card.getAnimations().map(a => a.finished));
+            const r = card.getBoundingClientRect();
+            return [r.top + 2, bottom - 2].every(y =>
+                document.elementFromPoint(r.left + r.width/2, y).closest('.btn-accent'));
+        }""", bottom), "卡片上浮后，顶部色线和原来的下沿都应能点击"
     page.click("[data-detail]")
     assert page.locator("#sites a[href*='github.com']:visible").count() == len(links)
+    if desktop:
+        check_cursor_frame(page, "[data-course=cquiz] .btn-accent")
     page.click("[data-detail]")
+    assert page.locator("[data-course=cquiz] h3").evaluate("""title => {
+        const r = title.getBoundingClientRect();
+        return !!document.elementFromPoint(r.x + 10, r.y + 10).closest('.btn-accent');
+    }"""), "收起详情后应能立即点击课程名"
     assert links[SAMPLE] == url + "learn/?course=" + SAMPLE
-    if page.viewport_size["width"] >= 700:
+    if desktop:
         check_modal_cursor(page)
     page.click(".skin-toggle")
     page.click("dialog [data-skin=plain]")
@@ -178,6 +238,22 @@ def check_course(page, url):
     assert "4/4" in page.inner_text(".rh-feedback")
     cmd("results")
     assert "4/13" in page.inner_text(".rh-result")
+
+    # 只导入课程资料的站点也能展开错题、单题重练。
+    page.goto(links[SAMPLE] + "&question=s-pop")
+    page.fill('[data-blank="0"]', "7")
+    page.fill('[data-blank="1"]', "8")
+    cmd("submit")
+    cmd("home")
+    cmd("mistakes")
+    row = page.locator('.book-item[data-id="s-pop"]')
+    assert not row.locator(".ans").count()
+    row.locator(".rh-review summary").click()
+    row.locator(".ans").wait_for()
+    row.locator('[data-act="practice:one"]').click()
+    page.wait_for_selector('[data-q="s-pop"]')
+    assert not page.input_value('[data-blank="0"]')
+    assert not page.locator(".rh-feedback").count()
     return links
 
 
@@ -219,7 +295,7 @@ def check_native(page, links):
     assert not page.locator(".book-item").count()
     assert page.evaluate("!JSON.parse(localStorage['cquiz.v1']).wrong['s1-fill-1']")
     assert page.evaluate("JSON.parse(localStorage['cquiz.v1']).progress['s1-fill-1']") == "ok"
-    page.click("[data-act=home]")
+    page.click(".rh-book [data-act=home]")
     page.click('[data-act="start:exam"]')
     if page.locator(".sheet-fab").is_visible():
         page.click(".sheet-fab")
@@ -318,6 +394,9 @@ def check_drafts(page, links):
             assert choice.get_attribute("aria-pressed") == "true"
         start(second)
         assert page.locator("[data-act=pick-opt][data-k=A]").get_attribute("aria-pressed") == "true"
+        page.click("[data-act=next-q]")
+        page.click("[data-act=retry-skipped]")
+        assert page.locator("[data-act=pick-opt][data-k=A]").get_attribute("aria-pressed") == "true"
 
 
 def check_review(browser, url, links, width):
@@ -339,6 +418,8 @@ def check_review(browser, url, links, width):
     page.click("[data-dismiss]")
     retry = page.locator("[data-course=xiandai] .rh-retry")
     assert "2道错题" in retry.inner_text()
+    if width >= 700:
+        check_cursor_frame(page, "[data-course=xiandai] .rh-retry")
     retry.click()
     page.wait_for_selector(".qcard")
     assert page.locator(".sheet-fab b").text_content() == "1/2"
@@ -411,6 +492,220 @@ def check_tabs(browser, url):
     print("两个页面的答案、错题和收藏都保留，关闭旧页后仍能继续新练习")
 
 
+def check_parts(page, url):
+    page.goto(url, wait_until="networkidle")
+    page.evaluate("""() => localStorage.setItem('gaoshu.v1',
+        JSON.stringify({wrong:{'ch4-2-q2':1, 'ch1-1-q1':1}}))""")
+    page.goto(url+"?study=search", wait_until="networkidle")
+    page.fill("[data-find]", "求")
+    hits = page.locator(".rh-list .rh-item")
+    count = hits.count()
+    page.click("[data-do=more-hits]")
+    assert hits.count() > count > 0
+    page.fill("[data-find]", "４－２ 第２题 第４４问")
+    first = page.locator('.rh-item[data-id="ch4-2-q2"]')
+    assert "原题" in first.inner_text()
+    assert "配套题" in page.inner_text(".rh-list")
+    first.click()
+    assert page.input_value("#partNumber") == "44"
+    page.click("[data-act=exit]")
+    if page.locator(".rh-menu").is_visible():
+        page.click(".rh-menu")
+    page.locator('[data-act="view:wrong"]').first.click()
+    page.fill(".rh-book input[type=search]", "4-2第2题（44）")
+    picker = page.locator(".part-picker select")
+    assert picker.input_value() == "44"
+    page.click(".rh-review summary")
+    page.wait_for_selector(".rh-solution .calc-ans")
+    picker.select_option("43")
+    assert not page.locator(".rh-solution .calc-ans").count()
+    page.click('[data-act="practice:one"]')
+    assert page.input_value("#partNumber") == "43"
+    page.fill("#calcDraft", "试着换元")
+    page.keyboard.press("Control+k")
+    page.fill("#searchInput", "ch1-1-q2")
+    page.click('.search-item[data-id="ch1-1-q2"]')
+    page.click("#lookup summary")
+    page.wait_for_selector("#lookup details[open]")
+    page.keyboard.press("Escape")
+    assert page.input_value("#calcDraft") == "试着换元"
+    page.keyboard.press("Control+Enter")
+    page.wait_for_selector(".calc-ans")
+    page.keyboard.press("Enter")
+    assert picker.input_value() == "44"
+    page.locator(".qstem").first.click()
+    page.keyboard.press("ArrowLeft")
+    assert picker.input_value() == "43"
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("ArrowRight")
+    assert picker.input_value() == "44", "不能越过最后一问直接交卷"
+    assert page.input_value("#calcDraft") == "" and not page.locator(".calc-ans").count()
+    page.fill("#calcDraft", "最后一问")
+    page.click('[data-act="calc:whole"]')
+    page.fill("#calcDraft", "整题草稿")
+    page.click('[data-act="calc:whole"]')
+    page.click("[data-act=exit]")
+    page.goto(url+"?study=resume", wait_until="networkidle")
+    assert picker.input_value() == "44" and page.input_value("#calcDraft") == "最后一问"
+    assert not page.evaluate("JSON.parse(localStorage['gaoshu.v1']).session.answers['ch4-2-q2'].hinted")
+    picker.select_option("43")
+    assert page.input_value("#calcDraft") == "试着换元"
+    assert page.locator(".calc-ans").is_visible()
+    page.click("[data-act=revealCalc]")
+    page.select_option('[data-credit="0"]', "1")
+    page.locator(".rubric-text").nth(1).click()
+    assert "3/10" in page.inner_text(".calc-score")
+    page.click("[data-act=next]")
+    assert page.locator(".review-item select").input_value() == "43"
+    assert "试着换元" in page.inner_text(".review-item .rh-mine.draft")
+    picker.select_option("44")
+    assert "最后一问" in page.inner_text(".review-item")
+    page.click('.review-item [data-act="result:review"]')
+    assert picker.input_value() == "44"
+    page.click('[data-act="calc:all"][data-v=ok]')
+    page.click('[data-act="result:back"]')
+    assert not page.locator(".review-item").count()
+    assert page.evaluate("JSON.parse(localStorage['gaoshu.v1']).attempts['ch4-2-q2']") == 1
+
+
+def check_results(page, url):
+    page.goto(url, wait_until="networkidle")
+    page.evaluate("""() => {
+        const ids = ['1','2','3','4','5-s1'].map(n => 'o-ch1-1-q'+n);
+        const dict = v => Object.fromEntries(ids.map(id => [id,v]));
+        localStorage.setItem('xiandai.v1',JSON.stringify({wrong:dict(1), progress:dict('no'), attempts:dict(1)}));
+    }""")
+    page.goto(url+"?study=mistakes", wait_until="networkidle")
+    for _ in range(5):
+        page.click('[data-act=opt][data-v=B]')
+        page.click('[data-act=confirm]')
+        page.wait_for_selector(".fb")
+        page.click('[data-act=next]')
+    page.wait_for_selector(".result-head")
+    assert page.evaluate("scrollY === 0"), "成绩页应从页首显示"
+    item = page.locator(".review-item")
+    assert item.count() == 1
+    assert item.evaluate("e => e.getBoundingClientRect().top < innerHeight * .65")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    first = item.get_attribute("data-id")
+    page.click("[data-review=next]")
+    assert item.get_attribute("data-id") != first
+    original = item.locator('[data-act="result:review"]')
+    index = int(original.get_attribute("data-i"))
+    original.click()
+    assert page.inner_text(".sheet-fab b") == f"{index+1}/5"
+    page.click('[data-act="result:back"]')
+    assert item.get_attribute("data-id") != first
+    page.click('[data-act="result:retrywrong"]')
+    assert page.inner_text(".sheet-fab b") == "1/4"
+    assert not page.locator(".opt.sel,.fb").count()
+
+    page.goto(url+"?question=o-ch1-1-q1", wait_until="networkidle")
+    page.click('[data-act=opt][data-v=B]')
+    page.click('[data-act=confirm]')
+    page.click('[data-act=next]')
+    page.click(".review-item [data-similar]")
+    page.wait_for_selector(".qcard")
+    assert not page.locator(".opt.sel,.fb,.calc-ans").count()
+    assert page.inner_text(".sheet-fab b") == "1/1"
+
+
+def check_book(page, url):
+    page.goto(url, wait_until="networkidle")
+    ids = page.evaluate("""async () => {
+        const bank = await import(new URL('assets/js/data/all.js', location.href));
+        const ids = bank.default.flatMap(s => s.questions).slice(0, 32).map(q => q.id);
+        const wrong = Object.fromEntries(ids.map((id,i) => [id, i % 2 + 1]));
+        localStorage.setItem("gaoshu.v1", JSON.stringify({wrong, streak:{[ids[0]]:1}}));
+        return ids;
+    }""")
+    page.reload(wait_until="networkidle")
+    if page.locator(".rh-menu").is_visible():
+        page.click(".rh-menu")
+    page.locator('[data-act="view:wrong"]').first.click()
+    items = page.locator(".book-item")
+    items.first.wait_for()
+    assert 1 < items.count() < len(ids), "错题本不应一次排版整本书"
+    assert not page.locator(".rh-solution .katex").count()
+    items.first.locator(".rh-review summary").click()
+    items.first.locator(".rh-solution .katex").first.wait_for()
+    assert not items.nth(1).locator(".rh-solution .katex").count()
+    search = page.locator(".rh-book input[type=search]")
+    search.fill("１－１ 第１题")
+    assert items.count() == 1
+    items.first.locator(".rh-remove").click()
+    assert not items.count()
+    page.click("[data-book=undo]")
+    assert search.input_value() == "１－１ 第１题"
+    assert page.evaluate("JSON.parse(localStorage['gaoshu.v1']).streak['ch1-1-q1']") == 1
+    search.fill("不在这套题里")
+    assert not items.count() and not page.locator('[data-act="practice:list"]:enabled:visible').count()
+    search.fill("")
+    page.select_option(".rh-book select[data-filter]", "repeat")
+    page.locator('[data-book="next"]').first.click()
+    assert items.first.locator("[data-id]").first.get_attribute("data-id") in ids[1::2][1:]
+    page.locator('[data-act="practice:list"]').click()
+    page.wait_for_selector(".qcard")
+    assert page.inner_text(".sheet-fab b") == "1/16"
+    assert not page.locator(".calc-ans").count()
+
+
+def check_notes(page, url, links):
+    page.goto(url)
+    page.click(".rh-shortcuts a[href='./notes/']")
+    page.wait_for_selector("[data-book]")
+    assert page.locator(".note-shelf").count() == len(links)
+    assert not page.locator("iframe,article img,input[type=file]").count()
+    search = page.get_by_role("searchbox")
+    for key, course in [("高数", "gaoshu"), ("线代", "xiandai"), ("计导", "jidao")]:
+        search.fill(key)
+        assert page.locator(f"[data-book='{course}']").count() == 1
+    search.fill("数组讲义")
+    assert page.locator(".note-shelf").count() == 1
+    page.click(f"[data-book='{SAMPLE}'] .note-list a")
+    page.wait_for_selector("article table")
+    assert page.locator("article h1").all_text_contents() == ["数组讲义"]
+    assert page.locator("article .katex").count() == 3
+    assert page.locator("article code").inner_text() == "$code$"
+    assert page.locator("article img").evaluate("async i => {await i.decode(); return i.naturalWidth}") == 480
+    assert page.locator(".note-tools a").last.get_attribute("href").startswith(
+        f"https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/blob/main/courses/{SAMPLE}/notes/")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.locator("[aria-label=本篇目录] a").count() == 2
+    page.click("article a")
+    page.wait_for_selector("article h1")
+    assert page.locator("article h1").inner_text() == "手稿"
+    assert page.locator("article img").evaluate("async i => {await i.decode(); return i.naturalWidth}") == 480
+    if not page.locator(".note-menu").evaluate("el => el.open"):
+        page.click(".note-menu summary")
+    page.get_by_text("02 原件", exact=False).first.click()
+    page.wait_for_selector("article iframe")
+    assert page.locator("iframe").get_attribute("src") == page.locator(".note-tools a").first.get_attribute("href")
+    page.click("#nav a")
+    # 上次离开示例课时在重练s-pop，从笔记回去仍要停在这道题。
+    page.wait_for_selector('[data-q="s-pop"]')
+    page.click('[data-cmd="home"]')
+    page.wait_for_selector(".rh-notes-link")
+    assert page.url == links[SAMPLE]
+    page.click(".rh-notes-link")
+    page.wait_for_selector("article table")
+    page.goto(links["gaoshu"])
+    page.click(".rh-notes-link")
+    page.wait_for_selector("article .katex")
+    assert page.locator(".note-links a[target=_blank]").count() >= 2
+    assert not page.locator(".katex-error").count()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if not page.locator(".note-menu").evaluate("el => el.open"):
+        page.click(".note-menu summary")
+    page.click(".note-menu a[href='#sequence']")
+    page.wait_for_function("location.hash === '#sequence'")
+    page.locator("#sequence + p").wait_for()
+    page.locator("section:has(#sequence) .to-topic").click()
+    page.wait_for_selector(".rh-reading")
+    assert "数列极限" in page.locator(".rh-reading h2").inner_text()
+    print("笔记检索、公式、目录、配图、原件、学习网站与自测跳转通过")
+
+
 def run(browser, url, width):
     page = browser.new_page(viewport={"width":width, "height":844}, locale="zh-CN",
                             has_touch=width < 700, is_mobile=width < 700)
@@ -419,6 +714,7 @@ def run(browser, url, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
     links = check_course(page, url)
+    check_notes(page, url, links)
     check_review(browser, url, links, width)
     if width == 1366:
         check_tabs(browser, links["cquiz"])
@@ -426,6 +722,9 @@ def run(browser, url, width):
     check_keys(page, links)
     check_practice(page, links)
     check_drafts(page, links)
+    check_book(page, links["gaoshu"])
+    check_results(page, links["xiandai"])
+    check_parts(page, links["gaoshu"])
     page.close()
     assert not errors, errors
     print(f"{width}像素通过示例课和五科的导航、续练、交卷、自评、快捷键、回看讲解与切换外观")
@@ -434,9 +733,9 @@ def run(browser, url, width):
 if __name__ == "__main__":
     with TemporaryDirectory(prefix="reviewhub-browser-") as folder:
         tmp = Path(folder)
-        import_sample(tmp)
         with serve(tmp / "public") as url, sync_playwright() as playwright:
             browser = playwright.chromium.launch(channel=os.getenv("BROWSER_CHANNEL"))
+            import_sample(tmp, browser)
             for width in (390, 1366):
                 run(browser, url, width)
             browser.close()

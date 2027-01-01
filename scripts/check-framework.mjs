@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readCourse,collect} from './catalog.mjs';
-import {fromBank,library,choosePractice,plan,daysLeft,firstStep,topicState} from '../framework/plan.js';
+import {fromBank,library,choosePractice,similarQuestion,plan,timeFor,daysLeft,firstStep,topicState} from '../framework/plan.js';
 import {loadBank} from '../framework/math/bank.js';
 import {recordResult,openProgress} from '../framework/progress.js';
 import {validateCourse, classFor, siteFor} from '../framework/course.js';
@@ -13,6 +13,23 @@ const root = new URL('../',import.meta.url);
 const example = readCourse(new URL('templates/习题集网站框架/course.json',root));
 const list = collect();
 const storage = () => openProgress('test').store;
+
+// 推荐要换一道原题。题号不同的同源改编题、已练题、别章同名考点都不算。
+{
+  const store = storage();
+  const q = {id:'obj', src:'base', type:'choice', point:['第一章','计算'], q:'求甲'};
+  const make = (id, data={}) => ({...q, src:'', id, q:id, ...data});
+  const pool = [q,make('base'),make('sibling',{src:'base'}),make('other',{point:['第二章','计算']}),
+    make('tried'),make('tried-obj',{src:'tried'}),make('this-run'),make('draft'),make('copy',{q:'求甲'})];
+  store.progress.tried = 'ok';
+  store.drafts = {draft:{v:'草稿'}};
+  const run = [q.id, 'this-run'];
+  assert.equal(similarQuestion(q,pool,store,run),undefined);
+  pool.push(make('written',{type:'calc'}),make('fresh'));
+  assert.equal(similarQuestion(q,pool,store,run).id,'fresh');
+  const next = {id:'next',topic:'array',stem:'另一个例子'};
+  assert.equal(similarQuestion({id:'old',topic:'array',stem:'练习'}, [next], store, ['old']),next);
+}
 
 // 两个标签页交替保存，旧页计时和关闭都不应撤销交卷或恢复已清除的错题。
 {
@@ -73,10 +90,22 @@ const libs = new Map();
 for (const c of list) {
   const lib = c.entry ? fromBank(c,await source(c)) : library(c);
   libs.set(c.id,lib);
+  if (c.id === 'gaoshu') {
+    const long = lib.questions.find(q => q.id === 'ch4-2-q2');
+    const review = storage();
+    recordResult(review,long.id,'no');
+    assert.equal(timeFor(long),44,'44问不能当成一道6分钟的计算题');
+    assert.equal(timeFor({...long,minutes:60}),60);
+    assert(!plan(lib,review,{minutes:15}).session.questions.includes(long));
+    assert.equal(plan(lib,review,{minutes:45}).session.questions[0],long);
+  }
   assert.equal(new Set(lib.questions.map(q => q.id)).size,lib.questions.length);
   const state = storage();
   for (const t of lib.topics) {
-    if (c.entry) assert(t.questions.length, c.title+'没有关联原题 '+t.title);
+    if (c.entry) {
+      assert(t.questions.length, c.title+'没有关联原题 '+t.title);
+      assert(t.recall?.hint?.trim(), c.title+'缺少带提示的自测 '+t.title);
+    }
     if (t.questions.some(q=>q.src)) {
       for (const q of t.questions) {
         const tried = storage();
@@ -262,6 +291,7 @@ function invalid(fn,match) {
 invalid(c=>c.topics[0].requires=['bfs'],/成环/);
 invalid(c=>c.topics[0].recall={prompt:'换个条件呢？'},/自测需要问题和解答/);
 invalid(c=>c.topics[0].recall={prompt:'栈顶是谁？',hint:1,answer:'最后入栈的元素。'},/自测提示/);
+invalid(c=>c.topics[0].recall={prompt:'输出什么？',code:[],answer:'0'},/自测代码/);
 invalid(c=>c.questions[1].id=c.questions[0].id,/重复/);
 invalid(c=>c.questions[0].answer='E',/选项字母/);
 invalid(c=>c.questions[0].options[1]=c.questions[0].options[0],/选项重复/);

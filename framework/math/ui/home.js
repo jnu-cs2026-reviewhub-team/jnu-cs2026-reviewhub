@@ -42,6 +42,7 @@ export function createHome(course) {
     <div class="view">
       <div class="wrap home-wrap">
         ${setHome({
+          courseId:SITE.id,
           store, questions: QUESTIONS, saved: svIds.length ? sv : null, first: '开始第一章',
           tools: `<button data-act="openObjQuick">客观题快刷</button>
             <button data-act="view:quickref">考前速查</button>

@@ -2,13 +2,15 @@ import {classFor, validateCourse} from './course.js';
 import {library, plan} from './plan.js';
 import {openProgress, preview} from './progress.js';
 import {groups, mountStudy, topicLink} from './study.js';
-import {afterPractice, bindNotices} from './notices.js';
+import {bindNotices} from './notices.js';
 import {recent, esc, linkTo, popup, readJSON, readRoute, launch as courseHome} from './ui.js';
 import {rich} from './math/core/format.js';
 import {ensureKatex} from './math/core/katex-loader.js';
 import {renderMaterial, bindMedia} from './material.js';
-import {startPractice, examFor, grade, report, finish, hasAnswer, timeUp, keepQuestions} from './assessment.js';
-import {exercise, summary, answerSheet} from './exercise.js';
+import {startPractice, examFor, grade, report, fmt, finish, hasAnswer, timeUp, keepQuestions} from './assessment.js';
+import {mountResults} from './results.js';
+import {mountBook, reviewOptions} from './book.js';
+import {exercise, answerSheet, questionText, reference} from './exercise.js';
 
 const app = document.getElementById('app');
 const notice = document.getElementById('notice');
@@ -110,10 +112,21 @@ function launch(course, key, source) {
     const title = continuing ? session.title : course.title;
     const summary = continuing ? '第'+(session.index+1)+'/'+session.ids.length+'题' : course.summary;
     app.innerHTML = `<div class="rh-course">
-      ${courseHome({title,summary,selector,primary,shortcuts,progress})}
+      ${courseHome({courseId:course.id,title,summary,selector,primary,shortcuts,progress})}
       <h2>学习路线</h2>
       ${groups(lib.topics, t => topicLink(t,store,'data-cmd'))}
     </div>`;
+    jump();
+  }
+
+  function book(kind) {
+    mountBook(app, {
+      kind, store, persist, questions:lib.questions, home:'data-cmd="home"',
+      source:q => lib.byTopic.get(q.topic).title,
+      body:q => (q.material ? material(q.material,false) : '') + questionText(q) + reviewOptions(q,rich),
+      solution:q => reference(q) + `<button data-cmd="explain" data-id="${q.topic}">回看本节讲解</button>`,
+      start:begin, onRender:bindMedia
+    });
     jump();
   }
 
@@ -151,13 +164,34 @@ function launch(course, key, source) {
     finish(current,map,store,auto);
     persist();
     results();
-    const r = report(current, map);
-    afterPractice(r.right.length+r.wrong.length,current.ids.length,current.mode,app.querySelector('.rh-result .rh-row'));
   }
 
-  function results(){
-    app.innerHTML = summary(current,map);
-    jump();
+  function results() {
+    const s = current;
+    const r = report(s,map);
+    const pending = r.pending.length, wrong = r.wrong.length, skipped = r.skipped.length;
+    mountResults(app, {
+      session:s, ids:s.ids, pool:lib.questions, store, start:begin, command:'cmd',
+      completed:r.right.length+wrong,
+      title:s.auto ? '时间到，已交卷' : s.title,
+      heading:(pending ? '暂得' : '得分')+fmt(r.points)+'/'+fmt(r.total),
+      counts:['全对'+r.right.length+'题',wrong && '未全对'+wrong+'题',skipped && '未答'+skipped+'题',pending && '待自评'+pending+'题'],
+      actions:[pending && ['pending','去自评'+pending+'题'], wrong && ['wrong','重练'+wrong+'道错题'],
+        skipped && ['skipped','补做'+skipped+'题'],['review','逐题看解析']],
+      breakdown:answerSheet(s),
+      links:'<button class="btn ghost" data-cmd="again">重做整组</button><button class="btn ghost" data-cmd="home">返回课程</button>',
+      wrong:r.wrong.map(id=>map.get(id)), onRender:bindMedia,
+      review(q,i) {
+        const value = s.answers[q.id].value;
+        const mine = q.type === 'tf' ? (value ? '正确' : '错误') : Array.isArray(value) ? value.join(' / ') : value;
+        return {
+          label:lib.byTopic.get(q.topic).title,
+          content:(q.material ? material(q.material,true) : '') + questionText(q) + reviewOptions(q,rich) +
+            `<div class="rh-mine">你的答案　${esc(mine)}</div>${reference(q)}`,
+          tools:`<button class="btn sm" data-cmd="review" data-index="${i}">查看第${i+1}题作答</button>`
+        };
+      }
+    });
   }
 
   function draw() {
@@ -286,15 +320,12 @@ function launch(course, key, source) {
     }
     if (cmd === 'topic' || cmd === 'explain') return study({topic:id, concept:cmd === 'explain'});
     if (cmd === 'search' || cmd === 'plan') return study({study:cmd});
-    if (cmd === 'mistakes' || cmd === 'stars') {
-      const errors = cmd === 'mistakes';
-      return begin(errors ? mistakes() : lib.questions.filter(q => store.fav[q.id]).map(q => q.id), errors ? '错题重练' : '收藏');
-    }
+    if (cmd === 'mistakes' || cmd === 'stars') return book(cmd === 'mistakes' ? 'wrong' : 'fav');
     if (cmd === 'prev') return show(current.index-1);
     if (cmd === 'next') return show(current.index+1);
     if (cmd === 'finish') return confirmFinish();
     if (cmd === 'results') return results();
-    if (cmd === 'index' || cmd === 'review') return show(Number(index));
+    if (cmd === 'index' || cmd === 'review') return show(Number(index || 0));
     if (cmd === 'pending') return show(current.ids.indexOf(report(current,map).pending[0]));
     if (cmd === 'wrong' || cmd === 'skipped') return begin(report(current,map)[cmd],cmd === 'wrong' ? '重做错题' : '补做漏题');
     if (cmd === 'again') return begin(current.ids,'重做练习');

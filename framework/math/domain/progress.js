@@ -39,11 +39,14 @@ export function createProgress(course) {
     return out;
   }
 
-  /* 按评分标准逐项累计：items[i] 为 true 表示该条得分。 */
+  // 旧记录用勾选表示整项得分，部分得分直接记分值。
+  function credit(mark, maximum) {
+    return mark === true ? maximum : Math.min(maximum, Math.max(0,mark || 0));
+  }
   function rubricScore(q, items, full) {
     const pts = rubricScores(q, full);
     let sum = 0;
-    pts.forEach((p, i) => { if (items && items[i]) sum += p; });
+    pts.forEach((p, i) => { sum += credit(items?.[i],p); });
     const max = full != null ? Number(full) : pts.reduce((a, b) => a + b, 0);
     return Math.max(0, Math.min(max, sum));
   }
@@ -150,5 +153,5 @@ export function createProgress(course) {
     persist();
   }
 
-  return {normStatus, scoreOf, rubricScores, rubricScore, statusForScore, stats, quickStats, pickQuestions, setStats, typeStats, record};
+  return {normStatus, scoreOf, credit, rubricScores, rubricScore, statusForScore, stats, quickStats, pickQuestions, setStats, typeStats, record};
 }

@@ -1,0 +1,72 @@
+.notes-page {padding-block:clamp(24px,5vw,60px) 96px;--ink:color-mix(in srgb,var(--cyan) 62%,var(--txt))}
+.notes-page a,.topbar :is(.brand,.nav a) {color:inherit;text-decoration:none}
+.notes-page a:hover,.topbar a:hover {color:var(--ink,var(--cyan));text-decoration:underline;text-underline-offset:4px}
+.notes-page a:focus-visible,.notes-page summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+.notes-page :is(h1,h2,h3) {line-height:1.4;letter-spacing:-.02em;text-wrap:pretty}
+.notes-page h1 {font-size:clamp(25px,3vw,34px)}
+.note-library {max-width:950px;margin:auto}
+.note-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+.note-heading input {width:min(290px,100%);font:inherit;font-size:15px;color:inherit;background:var(--panel);border:1px solid var(--line-strong);padding:10px 14px;border-radius:10px}
+.note-heading input:focus {outline:2px solid var(--ink)}
+.note-heading input::placeholder {color:var(--txt-2)}
+.note-shelf {display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:24px;padding:22px 0;border-top:1px solid var(--line-strong);overflow-wrap:anywhere}
+.note-shelf h2 {font-size:20px;padding:5px 0}
+.note-list,.note-links,.note-menu nav {display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.note-list a,.note-links a,.note-menu nav a {padding:5px 0;max-width:100%;overflow-wrap:anywhere}
+.note-list a,.note-menu [aria-current],.note-text a {color:var(--ink)}
+.note-links,.note-menu {color:var(--txt-2);font-size:15px}
+.note-format {font:12px var(--mono);color:var(--txt-2);margin-left:8px}
+.note-reader {display:grid;grid-template-columns:minmax(205px,1fr) minmax(0,790px);align-items:start;gap:clamp(28px,5vw,78px);max-width:1100px;margin:auto}
+.note-menu {position:sticky;top:92px;max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px 12px 6px 0}
+.note-menu summary {font-weight:600;cursor:pointer;font-size:16px;color:var(--txt)}
+.note-menu[open] summary {margin-bottom:14px}
+.note-menu :is(nav,div)+:is(nav,div) {border-top:1px solid var(--line-strong);padding-top:15px;margin-top:15px}
+.note-menu a.subheading {padding-left:15px}
+.note-paper {background:color-mix(in srgb,var(--bg-soft) 91%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,52px);min-width:0}
+.note-tools {display:flex;gap:20px;flex-wrap:wrap;color:var(--txt-2);font-size:15px;margin-bottom:10px}
+.note-text {line-height:1.9;font-size:17px;overflow-wrap:anywhere}
+.note-text section+section {border-top:1px solid var(--line);margin-top:32px}
+.note-text :is(h1,h2,h3) {scroll-margin-top:100px}
+.note-text h2 {font-size:1.28em;margin:28px 0 12px}
+.note-text h3 {font-size:1.1em;margin:22px 0 10px}
+.note-text :is(p,pre,ul,ol,table,blockquote,hr) {margin:1em 0}
+.note-text section p {white-space:pre-line}
+.note-text ul,.note-text ol {padding-left:1.5em}
+.note-text hr {border:0;border-top:1px solid var(--line-strong)}
+.note-text blockquote {border-left:3px solid var(--line-strong);padding-left:1em;color:var(--txt-2)}
+.note-text blockquote p {margin:.5em 0}
+.note-text code {font: .93em/1.6 var(--mono);background:var(--panel-2);padding:2px 4px;border-radius:4px}
+.note-text pre,.note-text table,.note-text .katex-display {display:block;overflow-x:auto;max-width:100%;padding:6px 0}
+.note-text pre {padding:14px 16px;background:var(--panel-2);border-radius:10px}
+.note-text pre code {background:none;padding:0}
+.note-text .katex {font-size:1.08em}
+.note-text .katex-display>.katex {width:max-content;min-width:100%}
+.note-text table {border-collapse:collapse}
+.note-text :is(th,td) {border:1px solid var(--line-strong);padding:6px 12px}
+.note-text img {display:block;max-width:100%;height:auto;margin:15px auto}
+.note-text iframe {display:block;width:100%;height:75dvh;border:none;margin-top:20px}
+.note-text .to-topic {display:inline-block;padding:5px 0;font-size:15px}
+@media(max-width:800px) {
+  .wrap {padding-inline:18px}
+  .topbar-in {height:58px;gap:10px}
+  .topbar .nav {font-size:14px;white-space:nowrap}
+  .note-reader {display:block}
+  .note-menu {background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 16px;top:62px;z-index:4;max-height:65dvh;margin-bottom:14px}
+  .note-text :is(h1,h2,h3) {scroll-margin-top:124px}
+  .note-text {font-size:16px}
+  .note-shelf {grid-template-columns:1fr 1fr;gap:8px 16px}
+  .note-shelf h2 {grid-column:1/-1}
+}
+@media(max-width:760px) {
+  html[data-site-theme="on"] .topbar .topbar-in .brand {flex:1 1 auto;padding:0}
+  html[data-site-theme="on"] .topbar .topbar-in .nav {flex:0 0 auto;margin-right:100px}
+}
+@media(max-width:560px) {
+  .note-heading {gap:14px;margin-bottom:18px}
+  .note-heading input {width:100%}
+  .note-shelf {display:block;padding:14px 0}
+  .note-shelf h2 {font-size:18px}
+  .note-shelf :is(.note-list,.note-links) {flex-direction:row;flex-wrap:wrap;gap:0 18px}
+  .note-shelf :is(.note-list,.note-links) a {padding-block:8px}
+  .note-paper {margin-inline:-9px;padding:20px 15px}
+}

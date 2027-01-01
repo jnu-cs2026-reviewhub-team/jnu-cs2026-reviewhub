@@ -1,5 +1,5 @@
-import { afterPractice } from '../../../../../../framework/notices.js';
-import { practiceFrame, practiceOptions, practiceMeta, restoreWork } from '../../../../../../framework/practice.js';
+import { mountBook, reviewOptions } from '../../../../../../framework/book.js';
+import { practiceFrame, practiceOptions, practiceMeta, restoreWork, saveDrafts, practiceResults } from '../../../../../../framework/practice.js';
 import { chapterRow, launch } from '../../../../../../framework/ui.js';
 import { installStudy } from '../../../../../../framework/native.js';
 import { openProgress } from '../../../../../../framework/progress.js';
@@ -147,6 +147,10 @@ function answerHTML(q) {
   return (q.answerTable ? resultTable(q.answerTable) : '') + esc(q.ans);
 }
 
+function bookQuestion(q) {
+  return stemHTML(q) + reviewOptions(q,esc);
+}
+
 function reviewHTML(q) {
   return stemHTML(q) + (q.opts || []).map((o, i) => `<div class="exp">${String.fromCharCode(65 + i)}. ${esc(o)}</div>`).join('');
 }
@@ -282,6 +286,7 @@ function homeHTML() {
   }).join('');
   const upcoming = next ? '第' + next.id + '章 ' + next.name : '各章已练完';
   const home = launch({
+    courseId:'jidao',
     title: rs ? rs.title : upcoming,
     summary: rs ? '第' + (rs.idx + 1) + '/' + rs.ids.length + '题' :
       next ? '本章还有' + QS.filter(q => q.ch === next.id && !store.progress[q.id]).length + '题没练' : '可以做一份整卷，或单独练SQL。',
@@ -797,35 +802,30 @@ function practiceBackLabel() {
 
 function curQ() { return session ? QMAP[session.ids[session.idx]] : null; }
 
+function showPracticeResults() {
+  practiceResults(app, {
+    session, store, pool:QS, map:QMAP,
+    back:session.back && session.back.v !== 'home' ? practiceBackLabel() : '',
+    judge(q) {
+      if (SUBJECTIVE.has(q.type)) return session.scores[q.id] >= selfFull(q) - 1e-9 ? 'full' : 'no';
+      return objCorrect(q,session.sel[q.id],session.accepted[q.id]) ? 'ok' : 'no';
+    },
+    review(q,i) {
+      const mine = SUBJECTIVE.has(q.type) ? session.drafts[q.id] : answerDisplay(q,session.sel[q.id]);
+      return {
+        label:'第'+(i+1)+'题　'+q.point,
+        content:`${bookQuestion(q)}${mine ? '<div class="rh-mine">你的答案　'+esc(mine)+'</div>' : ''}
+          <div class="ans"><b>参考答案</b><div class="ans-body">${answerHTML(q)}</div></div>
+          <div class="exp">${esc(q.exp)}</div>${regradeHTML(q,session.sel[q.id],session.accepted[q.id],'practice')}`,
+        tools:`<button class="btn sm" data-concept="${q.id}">回看本节讲解</button>`
+      };
+    },
+    start:(ids,title) => startSession(ids.map(id=>QMAP[id]), title, session.back)
+  });
+}
+
 function practiceHTML() {
   if (!session) return homeHTML();
-  if (session.done) {
-    const total = session.ids.length;
-    const answered = Object.keys(session.submitted).length;
-    let objOk = 0, selfFullCount = 0;
-    session.ids.forEach(id => {
-      const q = QMAP[id];
-      if (!session.submitted[id]) return;
-      if (SUBJECTIVE.has(q.type)) { if ((session.scores[id] || 0) >= selfFull(q) - 1e-9) selfFullCount++; }
-      else if (objCorrect(q, session.sel[id], session.accepted[id])) objOk++;
-    });
-    return `<section class="card q-card">
-      <h2 style="font-size:20px">练习完成</h2>
-      <p class="hint" style="margin-top:6px">${esc(session.title)}</p>
-      <div class="grid g4" style="margin-top:16px">
-        <div class="card stat"><b>${total}</b><span>题目</span></div>
-        <div class="card stat"><b>${answered}</b><span>已作答</span></div>
-        <div class="card stat"><b>${objOk}</b><span>客观题答对</span></div>
-        <div class="card stat"><b>${selfFullCount}</b><span>主观题满分</span></div>
-      </div>
-      <div class="q-actions">
-        ${total > objOk + selfFullCount ? '<button type="button" class="btn primary" data-act="retry-session">重做错题和跳过的题</button>' : ''}
-        <button type="button" class="btn" data-act="restart-session">再练一遍</button>
-        <button type="button" class="btn" data-act="exit-practice">${practiceBackLabel()}</button>
-        <button type="button" class="btn sm ghost" data-act="go" data-v="home">回首页</button>
-      </div>
-    </section>`;
-  }
   const q = curQ();
   const total = session.ids.length;
   const submitted = !!session.submitted[q.id];
@@ -911,25 +911,17 @@ function submitCurrent() {
 }
 
 /* ---------------- 视图：错题本、收藏 ---------------- */
-function listHTML(kind) {
-  const isWrong = kind === 'wrong';
-  const list = QS.filter(q => isWrong ? store.wrong[q.id] : store.fav[q.id]);
-  const title = isWrong ? '错题本' : '收藏';
-  const empty = isWrong ? '暂无错题。答错的题会自动收入这里，连续两次全对后移出。' : '暂无收藏。练习页可收藏题目。';
-  return `<div class="sec-head"><h2>${title}</h2><p>共${list.length}题</p></div>
-    ${list.length ? `<div class="toolbar"><button type="button" class="btn primary sm" data-act="start" data-scope="${kind}" data-val="">开始练${title}（${list.length}）</button></div>` : ''}
-    ${list.length ? list.map(q => {
-      const preview = `<details><summary>看答案和解析</summary><div class="exp">${answerHTML(q)}</div><div class="exp">${esc(q.exp)}</div></details>`;
-      return `<div class="card list-item">
-        <div class="q-meta">${badges(q)}</div>
-        ${reviewHTML(q)}
-        <div class="hint">${preview}</div>
-        <div class="q-actions">
-          <button type="button" class="btn sm" data-act="start" data-scope="single" data-val="${q.id}">单题练习</button>
-          ${isWrong ? `<button type="button" class="btn sm ghost" data-act="remove-wrong" data-id="${q.id}">移出错题本</button>` : `<button type="button" class="btn sm ghost" data-act="toggle-fav" data-id="${q.id}">取消收藏</button>`}
-        </div>
-      </div>`;
-    }).join('') : `<div class="card empty">${empty}</div>`}`;
+function showBook(kind) {
+  app.innerHTML = '<main class="wrap"></main>';
+  mountBook(app.firstElementChild, {
+    kind, store, questions:QS, home:'data-act="go" data-v="home"',
+    persist() { save(); renderNav(); },
+    source:q => (q.ch === 'sql' ? 'SQL上机' : '第'+q.ch+'章') + '　' + typeLabel(q),
+    body:bookQuestion,
+    solution:q => `<div class="q-meta">${badges(q)}</div>
+      <div class="exp">${answerHTML(q)}</div><div class="exp">${esc(q.exp)}</div>`,
+    start:(ids,title) => startSession(ids.map(id=>QMAP[id]), title, {v:kind})
+  });
 }
 
 /* ---------------- 视图：搜索 ---------------- */
@@ -1029,15 +1021,20 @@ function render() {
   else if (view === 'exam') html = examHTML();
   else if (view === 'result') html = resultHTML();
   else if (view === 'practice') {
-    if (session && !session.done) saveResume(); else if (session === store.resume) clearResume();
+    if (session?.done) {
+      if (session === store.resume) {
+        saveDrafts(store, session);
+        clearResume();
+      }
+      return showPracticeResults();
+    }
+    if (session) saveResume();
     html = practiceHTML();
   }
-  else if (view === 'wrong') html = listHTML('wrong');
-  else if (view === 'fav') html = listHTML('fav');
+  else if (view === 'wrong' || view === 'fav') return showBook(view);
   else if (view === 'search') html = searchHTML();
   else html = homeHTML();
   app.innerHTML = `<main class="wrap">${html}</main>`;
-  if (view === 'practice' && session?.done) afterPractice(Object.keys(session.submitted).length, session.ids.length, 'practice', app.querySelector('.q-card'));
 }
 
 /* ---------------- 事件 ---------------- */
@@ -1212,13 +1209,6 @@ document.addEventListener('click', async e => {
     if (session) { session.done = true; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     return;
   }
-  if (act === 'restart-session' || act === 'retry-session') {
-    const list = session.ids.map(id => QMAP[id]).filter(q =>
-      act === 'restart-session' || !session.submitted[q.id] ||
-      (SUBJECTIVE.has(q.type) ? session.scores[q.id] < selfFull(q) : !session.result[q.id]));
-    await startSession(list, session.title, session.back);
-    return;
-  }
   if (act === 'toggle-fav') {
     const q = session && !session.done ? curQ() : null;
     const id = btn.dataset.id || (q && q.id);
@@ -1226,16 +1216,8 @@ document.addEventListener('click', async e => {
     if (store.fav[id]) delete store.fav[id]; else store.fav[id] = 1;
     save();
     toast(store.fav[id] ? '已收藏' : '已取消收藏');
-    if (view === 'practice') render(); else if (view === 'wrong' || view === 'fav') render();
+    if (view === 'practice') render();
     else renderNav();
-    return;
-  }
-  if (act === 'remove-wrong') {
-    const id = btn.dataset.id;
-    if (id && store.wrong[id]) {
-      delete store.wrong[id]; delete store.wrongStreak[id];
-      save(); toast('已移出错题本'); render();
-    }
     return;
   }
   if (act === 'start-exam') {

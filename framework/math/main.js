@@ -78,7 +78,7 @@ bindEvents();
       await Promise.all([ensureExamData(), ensureKatex()]);
       return Object.values(course.data.QMAP);
     },
-    start: (ids, title) => course.session.startSession({ids, title, mode:'practice', fresh:true}),
+    start: (ids, title, part) => course.session.startSession({ids, title, part, mode:'practice', fresh:true}),
     more: reference(course.quickref.viewQuickRef)
   });
   initFitMath();

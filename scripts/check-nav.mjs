@@ -8,7 +8,7 @@ const sites = updateCatalog(root, true).map(siteFor);
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const plain = read('index.html');
 const ghost = read('skins/ghostfibers/index.html');
-for (const page of [plain, ghost, read('learn/index.html'), read('framework/navigation.js'), read('framework/learn.js')]) {
+for (const page of [plain, ghost, read('learn/index.html'), read('notes/index.html'), read('framework/notes.js'), read('framework/navigation.js'), read('framework/learn.js')]) {
   assert.doesNotMatch(page, /导入课程|课程导入|type=["']file["']|showOpenFilePicker/,'课程只从维护端加入');
 }
 assert(read('framework/learn.js').includes('REVIEWHUB_SITES.find'), '课程页应按导航中的课程编号取资料');
@@ -17,7 +17,7 @@ assert(plain.includes('src="./framework/catalog.js"') && plain.includes('src="./
 assert(nav.includes('globalThis.REVIEWHUB_SITES'));
 assert(!/reviewhub-skin-frame|<iframe/.test(plain+nav+read('skins/skin-loader.js')), '切换外观时保留原来的导航和课程列表');
 assert(ghost.includes('location.replace(url)') && ghost.includes('ghostfibers'), '旧光丝入口应回到总导航');
-const pages = ['index.html','learn/index.html',...new Set(sites.filter(s => !s.href.includes('?')).map(s => s.href+'index.html'))];
+const pages = ['index.html','learn/index.html','notes/index.html',...new Set(sites.filter(s => !s.href.includes('?')).map(s => s.href+'index.html'))];
 pages.push(sites.find(s => s.id === 'cquiz').href + 'oj.html');
 for (const file of pages) {
   const html = read(file);

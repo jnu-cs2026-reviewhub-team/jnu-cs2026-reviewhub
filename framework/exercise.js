@@ -1,7 +1,7 @@
 import {esc} from './ui.js';
 import {rich} from './math/core/format.js';
 import {markBlanks} from './grading.js';
-import {fmt, labels, weight, maximum, hasAnswer, report} from './assessment.js';
+import {fmt, labels, weight, maximum, hasAnswer} from './assessment.js';
 
 const status = {ok:'答对', partial:'部分正确', no:'未答对'};
 const letter = i => String.fromCharCode(65+i);
@@ -56,6 +56,19 @@ function feedback(q,a,s) {
   </section>`;
 }
 
+export function questionText(q) {
+  return `${q.passage ? `<div class="rh-passage">${rich(q.passage)}</div>` : ''}
+    <div class="rh-stem">${rich(q.stem)}</div>
+    ${q.code ? `<pre><code>${esc(q.code)}</code></pre>` : ''}`;
+}
+
+export function reference(q) {
+  const answer = q.type === 'tf' ? (q.answer ? '正确' : '错误')
+    : q.type === 'fill' ? q.blanks.map(blank => blank.join('或')).join('、') : q.answer;
+  return `<div class="ans"><b>参考答案</b><div class="ans-body">${rich(answer)}</div></div><div class="exp">${rich(q.explanation)}</div>
+    ${q.source ? '<p>'+esc(q.source)+'</p>' : ''}`;
+}
+
 export function exercise(q,index,s,store,topic) {
   const a = s.answers[q.id] || {};
   const locked = s.done || !!a.status || a.revealed;
@@ -65,9 +78,7 @@ export function exercise(q,index,s,store,topic) {
     <div class="rh-meta"><span>第${index+1}题　${esc(q.kind || labels[q.type])}　${fmt(maximum(s,q))}分</span>
       <button data-cmd="fav" aria-pressed="${!!store.fav[q.id]}">${store.fav[q.id] ? '已收藏' : '收藏'}</button>
     </div>
-    ${q.passage ? `<div class="rh-passage">${rich(q.passage)}</div>` : ''}
-    <div class="rh-stem">${rich(q.stem)}</div>
-    ${q.code ? `<pre><code>${esc(q.code)}</code></pre>` : ''}
+    ${questionText(q)}
     ${controls}
     ${practicing && !locked ? `<div class="rh-answer">
       ${q.hint ? `<details data-hint><summary>看思路</summary><p>${rich(q.hint)}</p></details>` : ''}
@@ -88,30 +99,4 @@ export function answerSheet(s) {
       return `<button class="${flag}" data-cmd="index" data-index="${i}" aria-current="${current}" aria-label="第${i+1}题 ${status[flag] || (flag ? '已填' : '未填')}">${i+1}</button>`;
     }).join('')}</div>
   </details>`;
-}
-
-export function summary(s,map) {
-  const r = report(s,map);
-  const action = (ids,label,cmd) => ids.length ? `<button data-cmd="${cmd}">${label}${ids.length}题</button>` : '';
-  return `<section class="rh-result">
-    <div class="rh-feature">
-      <div><p>${s.auto ? '时间到，已交卷' : esc(s.title)}</p><h1>${r.pending.length ? '已评得分' : '得分'}${fmt(r.points)}/${fmt(r.total)}</h1>
-        <p>答对${r.right.length}题，未全对${r.wrong.length}题，未答${r.skipped.length}题${r.pending.length ? '，待评'+r.pending.length+'题' : ''}</p></div>
-      <button data-cmd="home">返回课程</button>
-    </div>
-    <div class="rh-row">
-      ${action(r.pending,'继续自评','pending')}
-      ${action(r.wrong,'重做错题','wrong')}
-      ${action(r.skipped,'补做漏题','skipped')}
-      <button data-cmd="again">重做整组</button>
-    </div>
-    <h2>查看答卷</h2>
-    ${s.ids.map((id,i) => {
-      const a = s.answers[id], q = map.get(id);
-      const label = status[a?.status] || (hasAnswer(a?.value) ? '待评' : '未答');
-      return `<button class="rh-topic" data-cmd="review" data-index="${i}">
-        <span>${i+1}　${esc(q.stem.slice(0,45))}${q.stem.length>45 ? '…':''}</span>
-        <span>${label} ${fmt(a?.score || 0)}/${fmt(maximum(s,q))}</span></button>`;
-    }).join('')}
-  </section>`;
 }

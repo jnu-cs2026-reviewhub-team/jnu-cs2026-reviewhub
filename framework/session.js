@@ -43,7 +43,15 @@ export function createSession({state, local, data, events}, isSelfAssess = () =>
     return out;
   }
 
-  const draft = a => a && !a.submitted && (a.hinted || a.revealed || a.redo || hasInput(a.v));
+  const draft = a => a && !a.submitted && (a.hinted || a.revealed || a.redo || a.part || hasInput(a.v));
+
+  function keepDrafts(answers) {
+    const drafts = store.drafts ??= {};
+    for (const [id,a] of Object.entries(answers)) {
+      if (draft(a)) drafts[id] = a;
+    }
+    return drafts;
+  }
 
   function makeSession({ids,mode,title,duration=0,baseElapsed=0,set,answers,fresh,meta}) {
     const now = Date.now();
@@ -69,7 +77,12 @@ export function createSession({state, local, data, events}, isSelfAssess = () =>
 
   function startSession(opts) {
     if (opts.mode === 'exam' && store.paper) return resumeSaved(store.paper);
-    state.session = makeSession(opts);
+    const s = state.session = makeSession(opts);
+    if (opts.part != null) {
+      const answer = s.answers[s.ids[0]] ??= {};
+      answer.part = opts.part || 1;
+      answer.whole = opts.part === 0;
+    }
     state.view = 'quiz';
     emit('render');
     startTimer();
@@ -95,10 +108,7 @@ export function createSession({state, local, data, events}, isSelfAssess = () =>
     if (!exam && s.ids !== store.session?.ids) {
       const started = s.idx > 0 || Object.values(s.answers).some(a => !a.prev && (a.submitted || draft(a)));
       if (!started) return false;
-      const drafts = store.drafts ??= {};
-      for (const [id,a] of Object.entries(store.session?.answers || {})) {
-        if (draft(a)) drafts[id] = a;
-      }
+      const drafts = keepDrafts(store.session?.answers || {});
       for (const id of s.ids) delete drafts[id];
     }
     store[exam ? 'paper' : 'session'] = {
@@ -114,6 +124,7 @@ export function createSession({state, local, data, events}, isSelfAssess = () =>
     const s = state.session;
     const key = (s || store.paper)?.mode === 'exam' ? 'paper' : 'session';
     if (!store[key] || (s && store[key].ids !== s.ids)) return;
+    if (key === 'session' && s?.finished) keepDrafts(s.answers);
     if (key === 'paper' && s?.finished) {
       store.lastExam = {session:s, elapsed:state.lastResult.elapsed};
     }

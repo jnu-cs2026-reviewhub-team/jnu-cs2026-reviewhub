@@ -1,18 +1,22 @@
 import {esc} from './ui.js';
+import {mountResults} from './results.js';
 
 // 计导和区域国别保留各自的存档格式。换组时只带回尚未提交的答案。
-export function restoreWork(store, previous, session, ids) {
+export function saveDrafts(store, previous) {
   const drafts = store.drafts ??= {};
-  if (previous) {
-    for (const id of previous.ids || previous.list) {
-      delete drafts[id];
-      if (previous.submitted[id]) continue;
-      const sel = previous.sel[id], text = previous.drafts?.[id];
-      if (sel || text || previous.revealed?.[id]) {
-        drafts[id] = {sel, text, revealed:previous.revealed?.[id], rubric:previous.rubric?.[id]};
-      }
+  for (const id of previous.ids || previous.list) {
+    delete drafts[id];
+    if (previous.submitted[id]) continue;
+    const sel = previous.sel[id], text = previous.drafts?.[id];
+    if (sel || text || previous.revealed?.[id]) {
+      drafts[id] = {sel, text, revealed:previous.revealed?.[id], rubric:previous.rubric?.[id]};
     }
   }
+}
+
+export function restoreWork(store, previous, session, ids) {
+  if (previous) saveDrafts(store, previous);
+  const drafts = store.drafts ??= {};
   for (const id of ids) {
     const saved = drafts[id];
     if (!saved) continue;
@@ -22,6 +26,40 @@ export function restoreWork(store, previous, session, ids) {
     if (saved.rubric) session.rubric[id] = saved.rubric;
     delete drafts[id];
   }
+}
+
+export function practiceResults(app, {session, store, pool, map, judge, back, review, start}) {
+  const ids = session.ids || session.list;
+  const wrong = [], skipped = [];
+  let right = 0, full = 0, cases = 0;
+  for (const id of ids) {
+    if (!session.submitted[id]) { skipped.push(id); continue; }
+    const q = map[id];
+    const mark = judge(q);
+    if (mark === 'case') cases++;
+    else if (mark === 'full') full++;
+    else if (mark === 'ok') right++;
+    else wrong.push(q);
+  }
+  const completed = ids.length - skipped.length;
+  app.innerHTML = '<main class="wrap"></main>';
+  const root = mountResults(app.firstElementChild,{
+    session, ids, wrong, store, pool, completed, start, review,
+    title:session.title,
+    heading:'已提交'+completed+'/'+ids.length+'题',
+    counts:[right && '客观题答对'+right+'题',full && '主观题满分'+full+'题',cases && '案例已答'+cases+'题',
+      wrong.length && '未全对'+wrong.length+'题',skipped.length && '未提交'+skipped.length+'题'],
+    actions:[wrong.length && ['retry-wrong','重练'+wrong.length+'道错题'],
+      skipped.length && ['retry-skipped','补做'+skipped.length+'题'],['restart-session','再练一遍']],
+    links:`${back ? '<button class="btn ghost" data-act="exit-practice">'+esc(back)+'</button>' : ''}
+      <button class="btn ghost" data-act="go" data-v="home">返回首页</button>`
+  });
+  root.querySelector('.rh-steps').onclick = e => {
+    const action = e.target.dataset.act;
+    if (action === 'retry-wrong') start(wrong.map(q=>q.id),'重练错题');
+    if (action === 'retry-skipped') start(skipped,'补做未提交的题');
+    if (action === 'restart-session') start(ids,session.title);
+  };
 }
 
 export function practiceMeta(type, tags, point, report) {

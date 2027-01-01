@@ -1,8 +1,9 @@
 import { esc } from '../core/utils.js';
-import { rich } from '../core/format.js';
+import { rich, shortStem } from '../core/format.js';
 import { openModal, toast } from '../core/dom.js';
 import { ensureKatex } from '../core/katex-loader.js';
-import { searchIndex, keywordFilter } from '../core/search.js';
+import { searchIndex } from '../core/search.js';
+import { keywordFilter, requestedPart } from '../../search.js';
 
 export function createSearch(course) {
   const { QMAP, ensureExamData } = course.data;
@@ -77,28 +78,9 @@ export function createSearch(course) {
     if (st === 'no') return '<span class="s-tag no">没答对</span>';
     return '<span class="s-tag">未练</span>';
   }
-  function stemHtml(q) {
-    const s = String(q && q.q || '');
-    const MAX = 180;
-    if (s.length <= MAX) return rich(s);
-    /* 按完整公式块截断，避免把$...$或$$...$$切断导致公式渲染失败 */
-    const re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$]+?)\$/g;
-    let out = '', len = 0, i = 0, m;
-    while ((m = re.exec(s))) {
-      const plain = s.slice(i, m.index);
-      if (len + plain.length > MAX) return rich((out + plain).slice(0, MAX)) + '…';
-      out += plain; len += plain.length;
-      if (len + m[0].length > MAX) return rich(out || m[0]) + '…';
-      out += m[0]; len += m[0].length;
-      i = re.lastIndex;
-    }
-    const tail = s.slice(i);
-    if (len + tail.length > MAX) return rich(out + tail.slice(0, MAX - len)) + '…';
-    return rich(s);
-  }
   function resultHtml(list) {
     if (!list.length) return '<div class="search-empty">没有匹配的题目，换个关键词或筛选条件试试</div>';
-    const requested = Number(keyword.match(/题\s*[（(](\d+)[）)]/)?.[1]);
+    const requested = requestedPart(keyword);
     const rows = list.slice(0, shown).map(item => {
       const t = TYPES[item.y] || {short: item.y};
       const q = QMAP[item.id];
@@ -109,7 +91,7 @@ export function createSearch(course) {
       const obj = isObjective(item.id);
       return `<div class="search-item" role="button" tabindex="0" data-act="search:open" data-id="${esc(item.id)}"${part ? ' data-part="' + requested + '"' : ''}>
         <div class="si-top"><span class="si-id">${esc(q.sourceLabel)}${part ? '（' + requested + '）' : ''}</span><span class="si-type${obj ? ' obj' : ''}">${obj ? '配套' : ''}${esc(t.short)}</span>${statusTag(item.id)}${store.fav[item.id] ? '<span class="s-tag fav">★</span>' : ''}</div>
-        <div class="si-stem">${stemHtml(part || q)}</div>
+        <div class="si-stem">${rich(shortStem((part || q).q))}</div>
         <div class="si-pts">${pts}</div>
       </div>`;
     }).join('');

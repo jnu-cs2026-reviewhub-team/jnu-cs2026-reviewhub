@@ -1,4 +1,4 @@
-import {quizFrame,options} from '../../../../../../../framework/quiz.js';
+import {quizFrame,options,questionHeader} from '../../../../../../../framework/quiz.js';
 /* 答题视图：只负责把 state 渲染成 HTML，所有动作交给 actions.js。 */
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
@@ -20,7 +20,7 @@ function renderQuiz(){
   const showFb = s.finished || (submitted && s.mode==='practice');
 
   app.innerHTML = quizFrame(s, q, `
-    ${questionHead(q, s)}
+    ${questionHead(q)}
     <div class="qstem">${esc(q.q)}</div>
     ${q.code ? codeBlock(q.code, q.type==='codefill') : ''}
     ${questionBody(q, ans, showFb, s)}
@@ -30,16 +30,11 @@ function renderQuiz(){
   persistSession();
 }
 
-function questionHead(q, s){
-  const fav = !!store.fav[q.id];
-  return `
-  <div class="qhead">
-    <span class="badge ${q.type}">${TYPES[q.type].name}</span>
-    <span class="idx">${q.setLabel}第${q.num}题</span>
-    ${s.mode==='exam' && s.revealed ? '<span class="chip">解析已开放</span>':''}
-    <a class="report-link" href="${esc(reportUrl('C语言期末刷题站', q))}" target="_blank" rel="noopener" title="到 GitHub 提交本题勘误">纠错</a>
-    <button class="fav ${fav?'on':''}" data-act="fav" title="收藏（F）" aria-label="${fav?'取消收藏':'收藏本题'}" aria-pressed="${fav}">${fav?'★':'☆'}</button>
-  </div>`;
+function questionHead(q){
+  return questionHeader(q, {
+    type:TYPES[q.type].name, label:q.setLabel+'第'+q.num+'题',
+    favorite:!!store.fav[q.id], report:reportUrl('C语言期末刷题站', q)
+  });
 }
 
 function questionBody(q, ans, showFb, s){

@@ -11,6 +11,16 @@ globalThis.REVIEWHUB_SITES = [
       "上机OJ"
     ],
     "group": "课程",
+    "resources": [
+      {
+        "title": "网道C语言教程",
+        "url": "https://wangdoc.com/clang/"
+      },
+      {
+        "title": "C语言参考手册",
+        "url": "https://en.cppreference.com/w/c.html"
+      }
+    ],
     "href": "C语言/woteteow/期末刷题网站/quiz/",
     "repo": "C语言/woteteow"
   },
@@ -25,6 +35,16 @@ globalThis.REVIEWHUB_SITES = [
       "逐步自评"
     ],
     "group": "课程",
+    "resources": [
+      {
+        "title": "3Blue1Brown微积分图解",
+        "url": "https://www.3blue1brown.com/lessons/essence-of-calculus/"
+      },
+      {
+        "title": "MIT单变量微积分",
+        "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+      }
+    ],
     "href": "高等数学（上）/1267816/高等数学习题网站/web/",
     "repo": "高等数学（上）/1267816/高等数学习题网站"
   },
@@ -39,6 +59,16 @@ globalThis.REVIEWHUB_SITES = [
       "模拟考试"
     ],
     "group": "课程",
+    "resources": [
+      {
+        "title": "3Blue1Brown向量图解",
+        "url": "https://www.3blue1brown.com/lessons/vectors/"
+      },
+      {
+        "title": "MIT线性代数",
+        "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+      }
+    ],
     "href": "线性代数/1267816/线性代数习题网站/web/",
     "repo": "线性代数/1267816/线性代数习题网站"
   },
@@ -53,6 +83,16 @@ globalThis.REVIEWHUB_SITES = [
       "案例分析"
     ],
     "group": "课程",
+    "resources": [
+      {
+        "title": "外交部各国概况",
+        "url": "https://www.mfa.gov.cn/web/gjhdq_676201/"
+      },
+      {
+        "title": "世界银行分国数据",
+        "url": "https://data.worldbank.org.cn/country"
+      }
+    ],
     "href": "区域国别与跨文化沟通/1267816/区域国别与跨文化沟通习题网站/web/",
     "repo": "区域国别与跨文化沟通/1267816/区域国别与跨文化沟通习题网站"
   },
@@ -67,6 +107,16 @@ globalThis.REVIEWHUB_SITES = [
       "SQL上机"
     ],
     "group": "课程",
+    "resources": [
+      {
+        "title": "Hello算法图解",
+        "url": "https://www.hello-algo.com/"
+      },
+      {
+        "title": "SQLBolt在线练习",
+        "url": "https://sqlbolt.com/"
+      }
+    ],
     "href": "计算机导论/1267816/计算机导论期末冲刺网站/web/",
     "repo": "计算机导论/1267816/计算机导论期末冲刺网站"
   }

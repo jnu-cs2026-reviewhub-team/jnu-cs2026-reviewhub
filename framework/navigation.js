@@ -44,9 +44,9 @@ function courseCard(site, i) {
     <p class="desc">${esc(site.desc)}</p>
     ${site.contributor ? '<p class="meta">贡献者：'+esc(site.contributor)+'</p>' : ''}
     <div class="card-act btn-row">
-      <a class="btn btn-accent cursor-target" data-cursor-label="进入" href="${esc(site.href)}" aria-label="进入${esc(site.name)}">进入课程</a>
+      <a class="btn btn-accent" data-cursor-label="进入" href="${esc(site.href)}" aria-label="进入${esc(site.name)}">进入课程</a>
       ${wrong && !paper ? `<a class="rh-retry cursor-target" href="${studyLink(site,'mistakes')}" aria-label="重练${esc(site.name)}的${wrong}道错题">重练${wrong}道错题</a>` : ''}
-      <a class="btn btn-ghost cursor-target" data-cursor-label="目录" href="${esc(source)}" target="_blank" rel="noopener">课程文件 ↗</a>
+      <a class="btn btn-ghost" data-cursor-label="目录" href="${esc(source)}" target="_blank" rel="noopener">课程文件 ↗</a>
     </div>
   </article>`;
 }
@@ -95,7 +95,7 @@ function refresh() {
 }
 
 let lastLink = '';
-nav.innerHTML = `${versionButton}
+nav.innerHTML = `<a class="cursor-target" href="./notes/">课程笔记</a>${versionButton}
   <button type="button" data-detail aria-controls="sites" aria-expanded="false">课程详情</button>`;
 const detail = nav.querySelector('[data-detail]');
 detail.onclick = () => {

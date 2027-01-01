@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {siteFor, validateCourse, mediaFiles} from '../framework/course.js';
 import {verifyCourseMath} from './verify-tex.mjs';
 import {syncText} from './generated.mjs';
+import {courseNotes} from './notes.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -61,14 +62,20 @@ export function collect(base = root) {
   return courses.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id));
 }
 
-export function output(courses) {
+export function output(courses, base = root) {
+  const sites = courses.map(course => {
+    const site = siteFor(course);
+    const notes = courseNotes(path.join(base,'courses',course.id,'notes'));
+    if (notes.length) site.notes = notes;
+    return site;
+  });
   return '// 由node scripts/sync.mjs汇总，课程内容在courses/。\n' +
-    'globalThis.REVIEWHUB_SITES = ' + JSON.stringify(courses.map(siteFor), null, 2) + ';\n';
+    'globalThis.REVIEWHUB_SITES = ' + JSON.stringify(sites, null, 2) + ';\n';
 }
 
 export function updateCatalog(base = root, check = false) {
   const courses = collect(base);
   const file = path.join(base, 'framework/catalog.js');
-  syncText(file,output(courses),check && '课程清单已过期，请运行node scripts/sync.mjs');
+  syncText(file,output(courses,base),check && '课程清单已过期，请运行node scripts/sync.mjs');
   return courses;
 }

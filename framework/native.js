@@ -60,7 +60,7 @@ export function installStudy({id, store, persist, bank, start, format, more}) {
         const item = library.questions.find(q => q.id === route.concept);
         route.topic = item.topic;
       }
-      const begin = (ids, title) => { panel.close(); start(ids, title); };
+      const begin = (ids, title, part) => { panel.close(); start(ids, title, part); };
       if (route.study === 'mistakes') {
         const ids = library.questions.filter(q => store.wrong[q.id] > 0).map(q => q.id);
         if (ids.length) begin(ids, '错题重练');

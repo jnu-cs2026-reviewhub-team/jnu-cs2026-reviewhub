@@ -1,6 +1,16 @@
 // 新版放在最前。年份按发布计划填写，日期变化不会触发弹窗。
 export const releases = [
   {
+    version:'27.2.0',
+    title:'课程笔记、分问练习和错题筛选',
+    items:[
+      {text:'五门课的知识点和例题可以连着读了。按目录找考点，也能直接跳去自测。',link:'看课程笔记',path:'notes/'},
+      {text:'高数和线代的长题可以一问一问核对，切换小问会保留各自的草稿。',link:'试做第1小问',course:'gaoshu',query:'question=ch1-1-q1'},
+      {text:'错题本能搜题号，也能单独练多次答错的题。看成绩时，还能换一道同考点的新题。'},
+      {text:'五科的77个知识点都有了自测。想不出来可以先看提示，再核对思路。',link:'试试方程组的三种情况',course:'xiandai',query:'topic=systems'}
+    ]
+  },
+  {
     version:'27.1.2',
     title:'从首页直接重练错题',
     items:[
