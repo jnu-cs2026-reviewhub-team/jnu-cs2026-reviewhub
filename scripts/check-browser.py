@@ -692,12 +692,21 @@ def check_notes(page, url, links):
     assert page.url == links[SAMPLE]
     page.click(".rh-notes-link")
     page.wait_for_selector("article table")
-    page.goto(links["gaoshu"])
-    page.click(".rh-notes-link")
-    page.wait_for_selector("article .katex")
-    assert page.locator(".note-links a[target=_blank]").count() >= 2
-    assert not page.locator(".katex-error").count()
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for subject in ("xiandai", "gaoshu"):
+        page.goto(links[subject])
+        page.click(".rh-notes-link")
+        page.wait_for_selector("article .katex")
+        assert page.locator(".note-links a[target=_blank]").count() >= 2
+        assert page.locator("article .katex .colorbox").count()
+        assert not page.locator(".katex-error").count()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator(".note-text h1").inner_text().startswith("第一章")
+        assert page.locator(".note-list a[aria-current=page]").text_content() == page.locator(".note-text h1").text_content()
+    # 课程首页默认打开第一章，知识点速览仍能跳到原题。
+    if not page.locator(".note-menu").evaluate("el => el.open"):
+        page.click(".note-menu summary")
+    page.click(".note-list a[href*='overview=1']")
+    page.wait_for_selector("#sequence")
     if not page.locator(".note-menu").evaluate("el => el.open"):
         page.click(".note-menu summary")
     page.click(".note-menu a[href='#sequence']")

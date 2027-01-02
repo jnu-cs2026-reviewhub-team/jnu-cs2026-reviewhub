@@ -14,6 +14,7 @@
 .note-list,.note-links,.note-menu nav {display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .note-list a,.note-links a,.note-menu nav a {padding:5px 0;max-width:100%;overflow-wrap:anywhere}
 .note-list a,.note-menu [aria-current],.note-text a {color:var(--ink)}
+.note-menu .note-list [aria-current] {color:var(--txt);font-weight:650}
 .note-links,.note-menu {color:var(--txt-2);font-size:15px}
 .note-format {font:12px var(--mono);color:var(--txt-2);margin-left:8px}
 .note-reader {display:grid;grid-template-columns:minmax(205px,1fr) minmax(0,790px);align-items:start;gap:clamp(28px,5vw,78px);max-width:1100px;margin:auto}
@@ -40,6 +41,12 @@
 .note-text pre {padding:14px 16px;background:var(--panel-2);border-radius:10px}
 .note-text pre code {background:none;padding:0}
 .note-text .katex {font-size:1.08em}
+.note-text :not(.katex-display)>.katex {
+  display:inline-block;vertical-align:middle;max-width:100%;white-space:normal;
+  overflow-x:auto;overflow-y:hidden;padding:.4em .12em;margin-block:-.3em
+}
+.note-text .rh-math-end {white-space:nowrap}
+.note-text .rh-math-end>.katex {max-width:calc(100% - 1em)}
 .note-text .katex-display>.katex {width:max-content;min-width:100%}
 .note-text table {border-collapse:collapse}
 .note-text :is(th,td) {border:1px solid var(--line-strong);padding:6px 12px}
@@ -69,4 +76,8 @@
   .note-shelf :is(.note-list,.note-links) {flex-direction:row;flex-wrap:wrap;gap:0 18px}
   .note-shelf :is(.note-list,.note-links) a {padding-block:8px}
   .note-paper {margin-inline:-9px;padding:20px 15px}
+  .note-text .katex-display>.katex {font-size:1em}
+  .note-text .katex:has(.colorbox) {font-size:min(1.08em,4.45vw)}
+  .note-text :is(th,td) {padding:6px 8px}
+  .note-text th {white-space:nowrap}
 }

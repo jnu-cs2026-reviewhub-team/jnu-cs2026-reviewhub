@@ -1,6 +1,14 @@
 // 新版放在最前。年份按发布计划填写，日期变化不会触发弹窗。
 export const releases = [
   {
+    version:'27.2.2',
+    title:'高数和线代新增12章笔记',
+    items:[
+      {text:'高数上第1至6章，从函数与极限到定积分的应用。',link:'看高数笔记',path:'notes/?course=gaoshu'},
+      {text:'线性代数第1至6章，从行列式到二次型。',link:'看线代笔记',path:'notes/?course=xiandai'}
+    ]
+  },
+  {
     version:'27.2.1',
     title:'精简区域国别笔记目录',
     items:[

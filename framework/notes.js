@@ -116,13 +116,17 @@ function contents(article) {
   const toc = document.createElement('nav');
   toc.setAttribute('aria-label','本篇目录');
   for (const heading of headings) {
-    const base = heading.id || heading.textContent.trim().toLowerCase().replace(/\s+/g,'-');
+    const label = heading.textContent.replace(/\u200b/g,'').trim();
+    const base = heading.id || label.toLowerCase().replace(/\s+/g,'-');
     let id = base || 'section';
     for (let i=1;document.getElementById(id) && document.getElementById(id)!==heading;i++) id=base+'-'+i;
     heading.id = id;
     const a = document.createElement('a');
     a.href = '#'+encodeURIComponent(heading.id);
-    a.textContent = heading.textContent;
+    // 目录中保留分式的上下结构，彩色文字标题沿用目录的普通文字颜色。
+    if (heading.querySelector('.katex') && !heading.querySelector('.colorbox,a')) {
+      for (const child of heading.childNodes) a.append(child.cloneNode(true));
+    } else a.textContent = label;
     if (heading.tagName === 'H3') a.classList.add('subheading');
     toc.append(a);
   }
